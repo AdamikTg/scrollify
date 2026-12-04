@@ -1,4 +1,5 @@
 import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js";
+import { preloadSfx, setSfxEnabled } from "./audio.js";
 import { runGiftRevealFlow } from "./giftModal.js";
 import { createTranslator } from "./i18n.js";
 import { hydrateTabIcons } from "./icons.js";
@@ -26,6 +27,7 @@ function applyThemeAndPrefs(user) {
   document.documentElement.setAttribute("data-theme", theme);
   document.documentElement.setAttribute("lang", user.ui_language || "ru");
   document.documentElement.classList.toggle("reduced-motion", Boolean(user.reduced_motion));
+  setSfxEnabled(user.sound_effects_enabled !== false);
   syncTelegramChrome(theme);
   applyNavLabels(user.ui_language || "ru");
 }
@@ -196,6 +198,10 @@ async function switchTab(tab, force = false, opts = {}) {
             if (patch.tts_enabled !== undefined) {
               state.bootstrap.user.tts_enabled = patch.tts_enabled;
             }
+            if (patch.sound_effects_enabled !== undefined) {
+              state.bootstrap.user.sound_effects_enabled = patch.sound_effects_enabled;
+              setSfxEnabled(patch.sound_effects_enabled);
+            }
             if (patch.reduced_motion !== undefined) {
               state.bootstrap.user.reduced_motion = patch.reduced_motion;
               applyThemeAndPrefs(state.bootstrap.user);
@@ -253,7 +259,7 @@ async function boot() {
   });
 
   await refreshBootstrap();
-  // Brief, natural fade-out with zero artificial loading delay
+  preloadSfx();
   requestAnimationFrame(() => hideSplash());
 
   const u = state.bootstrap.user;

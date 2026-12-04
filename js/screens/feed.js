@@ -1,5 +1,5 @@
 import { api, haptic } from "../api.js";
-import { speakText } from "../audio.js";
+import { playSfx, speakText } from "../audio.js";
 import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl } from "../icons.js";
 import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js";
 
@@ -132,6 +132,7 @@ export async function renderFeedScreen({
               title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
               subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
               icon: a.image,
+              sound: "achievement",
             })
           );
         }
@@ -613,6 +614,7 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
             title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
             subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
             icon: a.image,
+            sound: "achievement",
           })
         );
       }
@@ -639,6 +641,7 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
           title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
           subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
           icon: a.image,
+          sound: "achievement",
         })
       );
     }
@@ -656,6 +659,9 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
           if (res.is_correct) onNext();
         },
       });
+      if (res.is_correct && res.topic_completed) {
+        playSfx("topic_complete", { delayMs: 280, gain: 0.74 });
+      }
     };
 
     if (deferVfx) {

@@ -1,4 +1,5 @@
 import { api, haptic } from "../api.js";
+import { playSfx } from "../audio.js";
 import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js";
 import { escapeHtml, showToast } from "../vfx.js";
 
@@ -203,28 +204,7 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
     let heartTimer = null;
 
     function playPetChime() {
-      if (!state.bootstrap?.user?.tts_enabled) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
-        const now = ctx.currentTime;
-        [523.25, 659.25].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.08 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.26);
-        });
-      } catch {
-        // ignore audio restrictions
-      }
+      playSfx("pet_tap");
     }
 
     const neutralSrc = pet.stage_image || "./assets/mascot/capybara_master.png";
@@ -429,6 +409,7 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
           haptic("success");
           try {
             data = await api.buyItem(btn.dataset.buyItem);
+            playSfx("purchase");
             state.bootstrap.user.oranges_balance = data.oranges_balance;
             previewItem = null;
             render();

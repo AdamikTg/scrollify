@@ -1,4 +1,5 @@
 import { api, haptic } from "../api.js";
+import { playSfx, setSfxEnabled } from "../audio.js";
 import { attachSafeImgFallback } from "../icons.js";
 import { escapeHtml, showToast } from "../vfx.js";
 import { openAdminPanel } from "./admin.js";
@@ -138,6 +139,11 @@ export async function renderProfileScreen({
         </div>
 
         <div class="settings-row">
+          <div class="settings-row-title">${t("set_sfx")}</div>
+          <button type="button" class="ios-switch ${u.sound_effects_enabled !== false ? "is-on" : ""}" data-toggle-sfx aria-pressed="${u.sound_effects_enabled !== false}"></button>
+        </div>
+
+        <div class="settings-row">
           <div class="settings-row-title">${t("set_motion")}</div>
           <button type="button" class="ios-switch ${u.reduced_motion ? "is-on" : ""}" data-toggle-motion aria-pressed="${u.reduced_motion}"></button>
         </div>
@@ -251,6 +257,18 @@ export async function renderProfileScreen({
     e.currentTarget.setAttribute("aria-pressed", String(u.tts_enabled));
     onSettingsChanged?.({ tts_enabled: u.tts_enabled, inPlace: true });
     api.updateSettings({ tts_enabled: u.tts_enabled }).catch(() => {});
+  });
+
+  container.querySelector("[data-toggle-sfx]")?.addEventListener("click", (e) => {
+    haptic("selection");
+    const nextVal = !(u.sound_effects_enabled !== false);
+    u.sound_effects_enabled = nextVal;
+    setSfxEnabled(nextVal);
+    e.currentTarget.classList.toggle("is-on", nextVal);
+    e.currentTarget.setAttribute("aria-pressed", String(nextVal));
+    if (nextVal) playSfx("correct", { gain: 0.55 });
+    onSettingsChanged?.({ sound_effects_enabled: nextVal, inPlace: true });
+    api.updateSettings({ sound_effects_enabled: nextVal }).catch(() => {});
   });
 
   container.querySelector("[data-toggle-motion]")?.addEventListener("click", (e) => {

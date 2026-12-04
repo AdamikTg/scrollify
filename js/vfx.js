@@ -1,4 +1,5 @@
 import { haptic } from "./api.js";
+import { playSfx } from "./audio.js";
 
 /**
  * Duolingo-Inspired Dynamic Celebration VFX Engine:
@@ -23,6 +24,10 @@ export function triggerAnswerVFX({
 
   const reduced = document.documentElement.classList.contains("reduced-motion");
   haptic(isCorrect ? "success" : "error");
+  playSfx(isCorrect ? "correct" : "wrong");
+  if (isCorrect && reward?.oranges_awarded > 0) {
+    playSfx("oranges", { delayMs: 185, gain: 0.68 });
+  }
 
   // 1. Burst Celebration (ONLY on correct answers)
   if (isCorrect && !reduced) {
@@ -125,9 +130,14 @@ export function clearVFX() {
   if (layer) layer.innerHTML = "";
 }
 
-export function showToast({ title, subtitle = "", icon = null, duration = 3600 }) {
+export function showToast({ title, subtitle = "", icon = null, duration = 3600, sound = null }) {
   const root = document.getElementById("toast-root");
   if (!root) return;
+  if (sound) {
+    playSfx(sound);
+  } else if (icon && String(icon).includes("achievements")) {
+    playSfx("achievement");
+  }
   const card = document.createElement("div");
   card.className = "toast-card";
   card.innerHTML = `
