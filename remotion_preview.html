@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrollify × Remotion — Галерея анимаций</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=13" />
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 18px 48px;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 16px;
+      font-family: var(--font-display);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    video, .webp-box img {
+      width: 100%;
+      border-radius: 16px;
+      background: #EDF3FA;
+      display: block;
+    }
+    .webp-box {
+      border-radius: 16px;
+      background: radial-gradient(circle, #ffffff 0%, #EDF3FA 100%);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .webp-box img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      background: transparent;
+      cursor: pointer;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <h1>Scrollify × Remotion Studio</h1>
+        <p style="margin:4px 0 0;color:var(--text-secondary);font-size:14px">
+          Все 60fps-анимации, отрендеренные в <code>video-studio/</code>
+        </p>
+      </div>
+      <a href="/" class="back-link">← Открыть приложение Scrollify</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Подъём лапок (2D-риг капибары)</h2>
+        <p>Плавное вращение обеих лапок от плечевых суставов через пружинную физику, прищур-улыбка и искры — не скачок между 2 фото.</p>
+        <video src="./assets/videos/capybara-wave.mp4" controls autoplay loop muted playsinline></video>
+        <div class="meta">600×600 · 60 fps · 2.00 s · <code>CapybaraWaveRig</code></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Реакция на поглаживание (Loop)</h2>
+        <p>Бесшовный 3-секундный цикл дыхания, подпрыгивания с squash &amp; stretch, сердечек и волны по воде.</p>
+        <video src="./assets/videos/capybara-pet.mp4" controls autoplay loop muted playsinline></video>
+        <div class="meta">600×600 · 60 fps · 3.00 s · <code>CapybaraPetAnim</code></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Промо-ролик Scrollify Intro</h2>
+        <p>Вертикальный 9:16 бренд-ролик: иконка-бассейн с кругами на воде, приземление мандарина юдзу и карточки Scrollify.</p>
+        <video src="./assets/videos/scrollify-intro.mp4" controls autoplay loop muted playsinline style="max-height:420px;object-fit:contain"></video>
+        <div class="meta">1080×1920 · 60 fps · 6.00 s · <code>ScrollifyIntro</code></div>
+      </div>
+
+      <div class="card">
+        <h2>4. Прозрачный WebP в приложении</h2>
+        <p>Тот же риг из Remotion без фона для экрана питомца (нажми на капибару, чтобы воспроизвести снова).</p>
+        <div class="webp-box">
+          <img id="webp-demo" src="./assets/pet/anim/capy_wave_stage12.webp" alt="Remotion animated WebP" />
+        </div>
+        <div class="meta">512×512 RGBA · <code>capy_wave_stage12.webp</code></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/remotion_preview.js"></script>
+</body>
+</html>

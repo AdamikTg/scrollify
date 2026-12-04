@@ -1,0 +1,851 @@
+import { api, haptic } from "../api.js";
+import { speakText } from "../audio.js";
+import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl } from "../icons.js";
+import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js";
+
+/**
+ * TikTok-Style 60fps Vertical Snap Educational Feed
+ * - Pointer Events 1:1 tracking with Apple WWDC momentum projection & rubber-banding
+ * - Only COMPLETED card transitions increment the swipe counter (accidental micro-drags snap back!)
+ * - Supports all 8 reusable educational templates without per-task custom components
+ * - 3 minimalist #557DB5 bottom icons in exact order: 1. Audio, 2. 3-stage Hint, 3. Save
+ */
+export async function renderFeedScreen({
+  container,
+  state,
+  t,
+  topicId = null,
+  customCards = null,
+  headerLabel = null,
+  onCloseSubfeed = null,
+  onOpenPaywall,
+  onLimitsUpdated,
+}) {
+  clearVFX();
+
+  let cards = customCards;
+  let currentIndex = 0;
+  let easingActive = false;
+
+  if (!cards) {
+    const data = await api.getFeed(topicId, 95);
+    cards = data.cards || [];
+    currentIndex = topicId ? 0 : Math.min(data.resume_index || 0, Math.max(0, cards.length - 1));
+    easingActive = Boolean(data.easing_active);
+    if (data.limits) onLimitsUpdated?.(data.limits);
+  }
+
+  if (!cards.length) {
+    container.innerHTML = `
+      <div class="empty-state-box">
+        <img src="./assets/mascot/capybara_sad_limit.png" alt="Capybara" class="sad-mascot-img" data-safe-mascot />
+        <p style="color:var(--text-secondary)">Нет доступных карточек</p>
+      </div>`;
+    container.querySelectorAll("[data-safe-mascot]").forEach((el) => attachSafeImgFallback(el, "mascot"));
+    return () => {};
+  }
+
+  const targetLang = state.bootstrap.user.direction === "ru_en" ? "en" : "ru";
+
+  container.innerHTML = `
+    ${
+      headerLabel
+        ? `<div class="subfeed-bar">
+             <button type="button" class="subfeed-pill" data-subfeed-back>← ${escapeHtml(headerLabel)}</button>
+             <div style="display:flex;align-items:center;gap:6px;pointer-events:auto">
+               <button type="button" class="subfeed-pill" style="padding:0 10px" data-subfeed-prev aria-label="Предыдущая">↑</button>
+               <span class="subfeed-pill tabular" data-subfeed-counter>${currentIndex + 1}/${cards.length}</span>
+               <button type="button" class="subfeed-pill" style="padding:0 10px" data-subfeed-next aria-label="Следующая">↓</button>
+             </div>
+           </div>`
+        : ""
+    }
+    <div class="feed-viewport ${headerLabel ? "is-subfeed" : ""}" id="feed-viewport">
+      <div class="feed-track" id="feed-track"></div>
+      ${currentIndex === 0 && cards.length > 1 ? `<div class="swipe-cue" id="swipe-cue">↑ ${t("swipe_hint")}</div>` : ""}
+    </div>
+  `;
+
+  container.querySelector("[data-subfeed-back]")?.addEventListener("click", () => {
+    clearVFX();
+    onCloseSubfeed?.();
+  });
+  container.querySelector("[data-subfeed-prev]")?.addEventListener("click", () => transitionTo(currentIndex - 1));
+  container.querySelector("[data-subfeed-next]")?.addEventListener("click", () => transitionTo(currentIndex + 1));
+
+  const viewport = container.querySelector("#feed-viewport");
+  const track = container.querySelector("#feed-track");
+  const counterEl = container.querySelector("[data-subfeed-counter]");
+
+  // Render all slides efficiently
+  cards.forEach((card, idx) => {
+    const slide = document.createElement("section");
+    slide.className = "feed-slide";
+    slide.dataset.index = String(idx);
+    slide.dataset.cardId = card.id;
+    slide.innerHTML = buildCardMarkup(card, t, easingActive);
+    track.appendChild(slide);
+    wireCardInteractions(slide, card, {
+      t,
+      targetLang,
+      state,
+      onNext: () => transitionTo(currentIndex + 1),
+      onOpenPaywall,
+      onLimitsUpdated,
+    });
+  });
+
+  function slideHeight() {
+    return viewport.clientHeight || window.innerHeight;
+  }
+
+  function applyTranslate(yPx, animate = false) {
+    track.style.transition = animate ? "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    track.style.transform = `translate3d(0, ${yPx}px, 0)`;
+  }
+
+  applyTranslate(-currentIndex * slideHeight(), false);
+
+  async function transitionTo(nextIndex) {
+    const clamped = Math.max(0, Math.min(cards.length - 1, nextIndex));
+    if (clamped === currentIndex) {
+      applyTranslate(-currentIndex * slideHeight(), true);
+      return;
+    }
+
+    // Check & record completed card transition on server (unless reviewing custom Saved subfeed? Even there server tracks!)
+    const fromCard = cards[currentIndex];
+    const toCard = cards[clamped];
+
+    if (!customCards) {
+      try {
+        const res = await api.recordSwipe({
+          from_material_id: fromCard?.id || null,
+          to_material_id: toCard.id,
+          position_index: clamped,
+          direction_delta: clamped > currentIndex ? 1 : -1,
+        });
+        if (res.limits) onLimitsUpdated?.(res.limits);
+        if (res.new_achievements?.length) {
+          res.new_achievements.forEach((a) =>
+            showToast({
+              title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
+              subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
+              icon: a.image,
+            })
+          );
+        }
+        if (!res.allowed && res.limit_reached) {
+          // Snap back gently & show non-blocking limit modal (settings & profile remain accessible!)
+          applyTranslate(-currentIndex * slideHeight(), true);
+          showLimitModal({
+            title: t("limit_swipes_title"),
+            desc: t("limit_swipes_desc"),
+            t,
+            onOpenPaywall,
+          });
+          return;
+        }
+      } catch {
+        // Offline resilient fallback: still allow moving smoothly
+      }
+    }
+
+    clearVFX();
+    currentIndex = clamped;
+    haptic("selection");
+    applyTranslate(-currentIndex * slideHeight(), true);
+    if (counterEl) counterEl.textContent = `${currentIndex + 1}/${cards.length}`;
+    const cue = container.querySelector("#swipe-cue");
+    if (cue && currentIndex > 0) cue.remove();
+  }
+
+  // ---- Apple Fluid Interfaces Pointer Events Swipe Physics ----
+  let dragging = false;
+  let startY = 0;
+  let startX = 0;
+  let currentDy = 0;
+  let lockedAxis = null;
+  let velocityHistory = [];
+
+  function rubberband(overshoot, dim) {
+    return (overshoot * dim * 0.42) / (dim + 0.42 * Math.abs(overshoot));
+  }
+
+  let suppressNextClick = false;
+
+  function onPointerDown(e) {
+    if (e.target.closest("input, textarea")) return;
+    dragging = true;
+    suppressNextClick = false;
+    startY = e.clientY;
+    startX = e.clientX;
+    currentDy = 0;
+    lockedAxis = null;
+    velocityHistory = [{ y: e.clientY, t: performance.now() }];
+  }
+
+  function onPointerMove(e) {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!lockedAxis) {
+      if (Math.abs(dy) < 14 && Math.abs(dx) < 14) return;
+      lockedAxis = Math.abs(dy) >= Math.abs(dx) ? "y" : "x";
+    }
+    if (lockedAxis !== "y") return;
+    suppressNextClick = true;
+
+    currentDy = dy;
+    const h = slideHeight();
+    const now = performance.now();
+    velocityHistory.push({ y: e.clientY, t: now });
+    if (velocityHistory.length > 5) velocityHistory.shift();
+
+    let offset = dy;
+    if ((currentIndex === 0 && dy > 0) || (currentIndex === cards.length - 1 && dy < 0)) {
+      offset = rubberband(dy, h);
+    }
+    applyTranslate(-currentIndex * h + offset, false);
+  }
+
+  function onPointerUp() {
+    if (!dragging) return;
+    dragging = false;
+    if (lockedAxis !== "y") return;
+
+    const h = slideHeight();
+    let velocity = 0; // px/s
+    if (velocityHistory.length >= 2) {
+      const first = velocityHistory[0];
+      const last = velocityHistory[velocityHistory.length - 1];
+      const dt = Math.max(1, last.t - first.t);
+      velocity = ((last.y - first.y) / dt) * 1000;
+    }
+
+    // Apple momentum projection: small crisp flick commits cleanly, tiny tap/slip snaps back!
+    const projected = currentDy + (velocity / 1000) * (0.994 / (1 - 0.994)) * 0.16;
+    const threshold = Math.min(92, h * 0.16);
+
+    if (projected < -threshold && currentIndex < cards.length - 1) {
+      transitionTo(currentIndex + 1);
+    } else if (projected > threshold && currentIndex > 0) {
+      transitionTo(currentIndex - 1);
+    } else {
+      // Accidental gesture that did NOT change cards — snaps back, does NOT count as a swipe!
+      applyTranslate(-currentIndex * h, true);
+    }
+  }
+
+  // Wheel & Keyboard support for desktop browser testing
+  let wheelLock = false;
+  function onWheel(e) {
+    if (wheelLock || Math.abs(e.deltaY) < 28) return;
+    wheelLock = true;
+    if (e.deltaY > 0) transitionTo(currentIndex + 1);
+    else transitionTo(currentIndex - 1);
+    setTimeout(() => (wheelLock = false), 380);
+  }
+
+  function onKeyDown(e) {
+    if (e.target.closest("input, textarea")) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown") transitionTo(currentIndex + 1);
+    if (e.key === "ArrowUp" || e.key === "PageUp") transitionTo(currentIndex - 1);
+  }
+
+  function onResize() {
+    applyTranslate(-currentIndex * slideHeight(), false);
+  }
+
+  function onClickCapture(e) {
+    if (suppressNextClick) {
+      e.stopPropagation();
+      e.preventDefault();
+      suppressNextClick = false;
+    }
+  }
+
+  viewport.addEventListener("pointerdown", onPointerDown);
+  viewport.addEventListener("click", onClickCapture, true);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp);
+  viewport.addEventListener("wheel", onWheel, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("resize", onResize);
+
+  return () => {
+    viewport.removeEventListener("pointerdown", onPointerDown);
+    viewport.removeEventListener("click", onClickCapture, true);
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", onPointerUp);
+    viewport.removeEventListener("wheel", onWheel);
+    window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("resize", onResize);
+  };
+}
+
+function buildActionIconsHtml(card) {
+  return `
+    <div class="card-actions">
+      <button type="button" class="card-action-btn" data-act-audio aria-label="Озвучить" ${!card.tts_text ? "disabled" : ""}>
+        ${CARD_ACTION_ICONS.audio}
+      </button>
+      <button type="button" class="card-action-btn" data-act-hint aria-label="Подсказка">
+        ${CARD_ACTION_ICONS.hint}
+        <span class="hint-stage-dots">
+          <span class="hint-dot" data-dot="1"></span>
+          <span class="hint-dot" data-dot="2"></span>
+          <span class="hint-dot" data-dot="3"></span>
+        </span>
+      </button>
+      <button type="button" class="card-action-btn ${card.is_saved ? "is-active" : ""}" data-act-save aria-label="Сохранить">
+        ${card.is_saved ? CARD_ACTION_ICONS.saveFilled : CARD_ACTION_ICONS.save}
+      </button>
+    </div>
+    <div class="hint-drawer hidden" data-hint-drawer>
+      <div class="hint-drawer-head"><span data-hint-label></span></div>
+      <div class="hint-drawer-body" data-hint-body></div>
+    </div>
+  `;
+}
+
+function buildCardMarkup(card, t, easingActive) {
+  const fmt = card.format;
+
+  // Format 1: Pure New Word Intro Card (Clean empty top space, large word, blurred translation tap-to-reveal, 3 bottom icons)
+  if (fmt === "word_intro") {
+    return `
+      <div class="edu-card edu-card--word">
+        <div class="word-hero">${escapeHtml(card.target_text)}</div>
+        ${card.transcription ? `<div class="word-transcription">${escapeHtml(card.transcription)}</div>` : ""}
+        <button type="button" class="word-translation-wrap" data-reveal-wrap>
+          <span class="word-translation">${escapeHtml(card.translation)}</span>
+          <span class="word-reveal-cue">${t("tap_to_reveal")}</span>
+        </button>
+        ${
+          card.example_target
+            ? `<div class="word-example">
+                 <div class="word-example-target">${escapeHtml(card.example_target)}</div>
+                 <div class="word-example-trans">${escapeHtml(card.example_translation || "")}</div>
+               </div>`
+            : ""
+        }
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 2: Grammar Explainer Card
+  if (fmt === "grammar_card") {
+    return `
+      <div class="edu-card">
+        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <h2 class="task-question">${escapeHtml(card.rule_title)}</h2>
+        <div style="font-size:14.5px;color:var(--text-secondary);line-height:1.5">${escapeHtml(card.summary)}</div>
+        ${card.pattern ? `<div class="grammar-pattern">${escapeHtml(card.pattern)}</div>` : ""}
+        <div class="grammar-example-list">
+          ${(card.examples || [])
+            .map(
+              (ex) => `
+            <div class="grammar-example-item">
+              <div style="font-weight:500">${escapeHtml(ex.target)}</div>
+              <div style="font-size:13px;color:var(--text-secondary)">${escapeHtml(ex.translation)}</div>
+            </div>`
+            )
+            .join("")}
+        </div>
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 3: Chat Dialogue ("Продолжи переписку" — natural title, never "Мессенджер")
+  if (fmt === "chat_dialogue") {
+    return `
+      <div class="edu-card">
+        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <div class="chat-thread" data-chat-thread>
+          ${(card.messages || [])
+            .map(
+              (m) => `
+            <div class="chat-bubble">
+              ${m.name ? `<div class="chat-bubble-sender">${escapeHtml(m.name)}</div>` : ""}
+              <div>${escapeHtml(m.text)}</div>
+              ${m.translation ? `<div class="chat-bubble-trans">${escapeHtml(m.translation)}</div>` : ""}
+            </div>`
+            )
+            .join("")}
+        </div>
+        <div class="option-stack" style="margin-bottom:4px">
+          ${(card.options || [])
+            .map(
+              (opt, idx) => `
+            <button type="button" class="choice-card" data-mcq-opt="${idx}">
+              <div class="choice-title">${escapeHtml(opt)}</div>
+            </button>`
+            )
+            .join("")}
+        </div>
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 4: Two Columns Matching
+  if (fmt === "two_columns") {
+    const pairs = card.pairs || [];
+    const lefts = pairs.map((p, i) => ({ text: p.left, idx: i }));
+    const rights = pairs
+      .map((p, i) => ({ text: p.right, idx: i }))
+      .sort((a, b) => ((a.idx * 7 + 3) % 11) - ((b.idx * 7 + 3) % 11));
+    return `
+      <div class="edu-card">
+        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <div class="match-grid">
+          <div class="match-col">
+            ${lefts
+              .map((l) => `<button type="button" class="match-chip" data-match-left="${l.idx}">${escapeHtml(l.text)}</button>`)
+              .join("")}
+          </div>
+          <div class="match-col">
+            ${rights
+              .map((r) => `<button type="button" class="match-chip" data-match-right="${r.idx}">${escapeHtml(r.text)}</button>`)
+              .join("")}
+          </div>
+        </div>
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 5: Guess by Image — MCQ
+  if (fmt === "image_guess_mcq") {
+    return `
+      <div class="edu-card">
+        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <div class="guess-art-box">
+          <img class="guess-art-img" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
+        </div>
+        <div class="option-grid-2" style="margin-bottom:4px">
+          ${(card.options || [])
+            .map(
+              (opt, idx) => `
+            <button type="button" class="choice-card" style="justify-content:center;text-align:center" data-mcq-opt="${idx}">
+              <div class="choice-title">${escapeHtml(opt)}</div>
+            </button>`
+            )
+            .join("")}
+        </div>
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 6: Guess by Image — Free Input
+  if (fmt === "image_guess_input") {
+    return `
+      <div class="edu-card">
+        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <div class="guess-art-box">
+          <img class="guess-art-img" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
+        </div>
+        <form class="text-input-row" data-input-form>
+          <input type="text" class="scrollify-input" data-guess-input placeholder="${escapeHtml(card.placeholder || "...")}" autocomplete="off" autocapitalize="off" />
+          <button type="submit" class="btn btn-primary btn-full">${t("btn_check")}</button>
+        </form>
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 7: Sentence Builder (Duolingo tactile volume × Opal smooth FLIP motion in Scrollify palette)
+  if (fmt === "sentence_builder") {
+    const allTokens = [...(card.correct_tokens || []), ...(card.distractor_tokens || [])]
+      .map((tok, i) => ({ tok, i }))
+      .sort((a, b) => a.tok.localeCompare(b.tok));
+    const placeholderText = card.direction === "en_ru"
+      ? "Tap words below to build the sentence"
+      : "Нажимай на слова ниже, чтобы собрать фразу";
+    return `
+      <div class="edu-card">
+        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <h2 class="task-question">${escapeHtml(card.source_sentence)}</h2>
+        <div class="sb-stage" data-sentence-drop>
+          <span class="sb-placeholder">${placeholderText}</span>
+        </div>
+        <div class="sb-status-bar" data-sb-status></div>
+        <div class="word-bank" data-word-bank>
+          ${allTokens
+            .map((item) => `<button type="button" class="word-token" data-bank-idx="${item.i}" data-tok="${escapeHtml(item.tok)}">${escapeHtml(item.tok)}</button>`)
+            .join("")}
+        </div>
+        <button type="button" class="btn-tactile-check" data-check-sentence disabled>${t("btn_check")}</button>
+        ${buildActionIconsHtml(card)}
+      </div>
+    `;
+  }
+
+  // Format 8: Standard Quiz
+  return `
+    <div class="edu-card">
+      <div class="task-kicker">${escapeHtml(card.prompt_title || "")}${easingActive ? ` · ${t("easing_banner")}` : ""}</div>
+      <h2 class="task-question">${escapeHtml(card.question)}</h2>
+      ${card.subtext ? `<div style="font-size:14px;color:var(--text-secondary);margin-bottom:14px">${escapeHtml(card.subtext)}</div>` : ""}
+      <div class="option-stack" style="margin-bottom:4px">
+        ${(card.options || [])
+          .map(
+            (opt, idx) => `
+          <button type="button" class="choice-card" data-mcq-opt="${idx}">
+            <div class="choice-title">${escapeHtml(opt)}</div>
+          </button>`
+          )
+          .join("")}
+      </div>
+      ${buildActionIconsHtml(card)}
+    </div>
+  `;
+}
+
+function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpenPaywall, onLimitsUpdated }) {
+  let hintsUsed = 0;
+  let attempts = 0;
+  let solved = false;
+
+  slide.querySelectorAll("[data-card-art]").forEach((img) => {
+    attachSafeImgFallback(img, "topic", img.dataset.cardArt);
+  });
+
+  // 1. Word blur-to-reveal tap
+  slide.querySelector("[data-reveal-wrap]")?.addEventListener("click", (e) => {
+    haptic("light");
+    e.currentTarget.classList.toggle("is-revealed");
+  });
+
+  // 2. Audio button
+  slide.querySelector("[data-act-audio]")?.addEventListener("click", (e) => {
+    speakText(card.tts_text, targetLang, e.currentTarget);
+  });
+
+  // 3. 3-Stage Progressive Hint button
+  const hintBtn = slide.querySelector("[data-act-hint]");
+  const hintDrawer = slide.querySelector("[data-hint-drawer]");
+  const hintLabel = slide.querySelector("[data-hint-label]");
+  const hintBody = slide.querySelector("[data-hint-body]");
+  hintBtn?.addEventListener("click", async () => {
+    if (hintsUsed >= 3) {
+      hintDrawer?.classList.toggle("hidden");
+      return;
+    }
+    hintsUsed += 1;
+    haptic("light");
+    hintBtn.classList.add("is-active");
+    hintBtn.querySelectorAll(".hint-dot").forEach((d) => {
+      if (Number(d.dataset.dot) <= hintsUsed) d.classList.add("is-lit");
+    });
+
+    try {
+      const res = await api.requestHint(card.id, hintsUsed);
+      hintLabel.textContent = t(`hint_stage_${res.stage}`);
+      hintBody.textContent = res.text;
+      hintDrawer.classList.remove("hidden");
+    } catch {
+      const localHints = card.hints || [];
+      hintLabel.textContent = t(`hint_stage_${hintsUsed}`);
+      hintBody.textContent = localHints[hintsUsed - 1] || localHints[localHints.length - 1] || "";
+      hintDrawer.classList.remove("hidden");
+    }
+  });
+
+  // 4. Save / Unsave button
+  const saveBtn = slide.querySelector("[data-act-save]");
+  saveBtn?.addEventListener("click", async () => {
+    haptic("light");
+    try {
+      const res = await api.toggleSave(card.id);
+      if (res.limits) onLimitsUpdated?.(res.limits);
+      if (res.limit_reached) {
+        showLimitModal({
+          title: t("limit_saves_title"),
+          desc: t("limit_saves_desc"),
+          t,
+          onOpenPaywall,
+        });
+        return;
+      }
+      card.is_saved = res.saved;
+      saveBtn.classList.toggle("is-active", res.saved);
+      saveBtn.innerHTML = res.saved ? CARD_ACTION_ICONS.saveFilled : CARD_ACTION_ICONS.save;
+      if (res.new_achievements?.length) {
+        res.new_achievements.forEach((a) =>
+          showToast({
+            title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
+            subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
+            icon: a.image,
+          })
+        );
+      }
+    } catch (err) {
+      showToast({ title: "Error", subtitle: err.message });
+    }
+  });
+
+  async function finalizeAnswer(payload) {
+    attempts += 1;
+    const res = await api.submitAnswer({
+      material_id: card.id,
+      hints_used: hintsUsed,
+      first_try: attempts === 1,
+      ...payload,
+    });
+    if (res.is_correct) solved = true;
+    if (res.reward?.oranges_balance !== undefined) {
+      state.bootstrap.user.oranges_balance = res.reward.oranges_balance;
+    }
+    if (res.new_achievements?.length) {
+      res.new_achievements.forEach((a) =>
+        showToast({
+          title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
+          subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
+          icon: a.image,
+        })
+      );
+    }
+
+    triggerAnswerVFX({
+      isCorrect: res.is_correct,
+      tier: res.celebration_tier,
+      streak: res.current_streak,
+      reward: res.reward,
+      explanation: res.explanation_wrong,
+      correctDisplay: res.correct_display,
+      t,
+      onContinue: () => {
+        if (res.is_correct) onNext();
+      },
+    });
+    return res;
+  }
+
+  // MCQ (standard_quiz, chat_dialogue, image_guess_mcq)
+  slide.querySelectorAll("[data-mcq-opt]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (solved) return;
+      const idx = Number(btn.dataset.mcqOpt);
+      const res = await finalizeAnswer({ selected_index: idx });
+      btn.classList.add(res.is_correct ? "is-correct" : "is-wrong");
+      if (res.is_correct && card.format === "chat_dialogue") {
+        const thread = slide.querySelector("[data-chat-thread]");
+        if (thread) {
+          const reply = document.createElement("div");
+          reply.className = "chat-bubble chat-bubble--reply";
+          reply.textContent = card.options[idx];
+          thread.appendChild(reply);
+        }
+      }
+    });
+  });
+
+  // Free text input (image_guess_input)
+  slide.querySelector("[data-input-form]")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (solved) return;
+    const input = slide.querySelector("[data-guess-input]");
+    const val = input?.value?.trim() || "";
+    if (!val) return;
+    await finalizeAnswer({ text_answer: val });
+  });
+
+  // Two Columns Matching
+  let selLeft = null;
+  let selRight = null;
+  let matchedCount = 0;
+  const totalPairs = (card.pairs || []).length;
+
+  function checkMatch() {
+    if (!selLeft || !selRight) return;
+    const lIdx = selLeft.dataset.matchLeft;
+    const rIdx = selRight.dataset.matchRight;
+    if (lIdx === rIdx) {
+      haptic("success");
+      selLeft.classList.remove("is-selected");
+      selRight.classList.remove("is-selected");
+      selLeft.classList.add("is-matched");
+      selRight.classList.add("is-matched");
+      selLeft.disabled = true;
+      selRight.disabled = true;
+      matchedCount += 1;
+      selLeft = null;
+      selRight = null;
+      if (matchedCount >= totalPairs && !solved) {
+        const verifiedPairs = (card.pairs || []).map((p) => [p.left, p.right]);
+        finalizeAnswer({ pairs_completed: true, matched_pairs: verifiedPairs });
+      }
+    } else {
+      haptic("error");
+      const a = selLeft;
+      const b = selRight;
+      a.classList.remove("is-selected");
+      b.classList.remove("is-selected");
+      a.classList.add("is-shake");
+      b.classList.add("is-shake");
+      selLeft = null;
+      selRight = null;
+      setTimeout(() => {
+        a.classList.remove("is-shake");
+        b.classList.remove("is-shake");
+      }, 360);
+    }
+  }
+
+  slide.querySelectorAll("[data-match-left]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      haptic("selection");
+      slide.querySelectorAll("[data-match-left]").forEach((b) => b.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      selLeft = btn;
+      checkMatch();
+    })
+  );
+  slide.querySelectorAll("[data-match-right]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      haptic("selection");
+      slide.querySelectorAll("[data-match-right]").forEach((b) => b.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      selRight = btn;
+      checkMatch();
+    })
+  );
+
+  // Sentence Builder — Tactile Duolingo Tiles + Smooth FLIP Motion (Bank <-> Interactive Sentence Stage)
+  const dropzone = slide.querySelector("[data-sentence-drop]");
+  const statusBar = slide.querySelector("[data-sb-status]");
+  const checkSentBtn = slide.querySelector("[data-check-sentence]");
+  const chosen = [];
+
+  function animateFlip(fromRect, targetEl) {
+    if (!fromRect || !targetEl || document.documentElement.classList.contains("reduced-motion")) return;
+    const toRect = targetEl.getBoundingClientRect();
+    const dx = fromRect.left - toRect.left;
+    const dy = fromRect.top - toRect.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    targetEl.style.transition = "none";
+    targetEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.95)`;
+    targetEl.style.zIndex = "20";
+    void targetEl.offsetWidth;
+    targetEl.style.transition = "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
+    targetEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+    setTimeout(() => {
+      targetEl.style.transition = "";
+      targetEl.style.transform = "";
+      targetEl.style.zIndex = "";
+    }, 300);
+  }
+
+  function resetSentenceFeedback() {
+    dropzone?.classList.remove("is-correct", "is-wrong");
+    checkSentBtn?.classList.remove("is-correct-btn", "is-wrong-btn");
+    if (statusBar) {
+      statusBar.className = "sb-status-bar";
+      statusBar.textContent = "";
+    }
+  }
+
+  function syncSentenceUI(flipMeta = null) {
+    if (!dropzone) return;
+    resetSentenceFeedback();
+    dropzone.classList.toggle("has-tokens", chosen.length > 0);
+    // Preserve placeholder span while rebuilding placed chips
+    const placeholder = dropzone.querySelector(".sb-placeholder");
+    dropzone.innerHTML = "";
+    if (placeholder) dropzone.appendChild(placeholder);
+
+    chosen.forEach((entry, pos) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "word-token is-placed";
+      chip.textContent = entry.tok;
+      chip.addEventListener("click", () => {
+        if (solved) return;
+        haptic("light");
+        const fromRect = chip.getBoundingClientRect();
+        chosen.splice(pos, 1);
+        entry.bankBtn.classList.remove("is-used");
+        syncSentenceUI();
+        animateFlip(fromRect, entry.bankBtn);
+      });
+      dropzone.appendChild(chip);
+      if (flipMeta && flipMeta.addedIdx === pos) {
+        animateFlip(flipMeta.fromRect, chip);
+      }
+    });
+    if (checkSentBtn) checkSentBtn.disabled = chosen.length === 0;
+  }
+
+  slide.querySelectorAll("[data-bank-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (solved || btn.classList.contains("is-used")) return;
+      haptic("selection");
+      const fromRect = btn.getBoundingClientRect();
+      btn.classList.add("is-used");
+      const addedIdx = chosen.length;
+      chosen.push({ tok: btn.dataset.tok, bankBtn: btn });
+      syncSentenceUI({ addedIdx, fromRect });
+    });
+  });
+
+  checkSentBtn?.addEventListener("click", async () => {
+    if (solved || !chosen.length) return;
+    const res = await finalizeAnswer({ tokens_answer: chosen.map((c) => c.tok) });
+    if (res.is_correct) {
+      dropzone?.classList.add("is-correct");
+      checkSentBtn.classList.add("is-correct-btn");
+      if (statusBar) {
+        statusBar.className = "sb-status-bar is-visible is-ok";
+        statusBar.textContent = `✓ ${t("correct_title")}`;
+      }
+    } else {
+      dropzone?.classList.add("is-wrong");
+      checkSentBtn.classList.add("is-wrong-btn");
+      if (statusBar) {
+        statusBar.className = "sb-status-bar is-visible is-err";
+        statusBar.textContent = `✕ ${t("wrong_title")}`;
+      }
+    }
+  });
+}
+
+export function showLimitModal({ title, desc, t, onOpenPaywall }) {
+  const modal = document.getElementById("modal-root");
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  modal.innerHTML = `
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="flow-mascot-box" style="margin:4px 0 12px">
+        <img class="flow-mascot-img sad-mascot-img" style="width:118px;height:118px" src="./assets/mascot/capybara_sad_limit.png" alt="Capybara" data-safe-mascot />
+      </div>
+      <h2 class="flow-heading" style="font-size:21px;text-align:center">${escapeHtml(title)}</h2>
+      <p class="flow-sub" style="text-align:center;margin-bottom:18px">${escapeHtml(desc)}</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button type="button" class="btn btn-primary btn-full" data-go-prem>${t("btn_open_premium")}</button>
+        <button type="button" class="btn btn-secondary btn-full" data-close-modal>${t("btn_close")}</button>
+      </div>
+    </div>
+  `;
+  modal.querySelectorAll("[data-safe-mascot]").forEach((el) => attachSafeImgFallback(el, "mascot"));
+  const close = () => {
+    modal.classList.add("hidden");
+    modal.innerHTML = "";
+  };
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+  modal.querySelector("[data-close-modal]")?.addEventListener("click", close);
+  modal.querySelector("[data-go-prem]")?.addEventListener("click", () => {
+    close();
+    onOpenPaywall?.();
+  });
+}

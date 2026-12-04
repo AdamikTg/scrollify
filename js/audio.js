@@ -1,0 +1,110 @@
+import { api, haptic } from "./api.js";
+
+let currentAudio = null;
+const memoryCache = new Map();
+
+export async function speakText(text, lang = "en", triggerBtn = null) {
+  if (!text) return;
+  haptic("light");
+
+  // Stop previous playback cleanly
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  const setSpeaking = (active) => {
+    if (triggerBtn) triggerBtn.classList.toggle("is-speaking", active);
+  };
+
+  setSpeaking(true);
+  const cacheKey = `${lang}:${text.trim().toLowerCase()}`;
+
+  try {
+    if (memoryCache.has(cacheKey)) {
+      await playBlobUrl(memoryCache.get(cacheKey));
+      setSpeaking(false);
+      return;
+    }
+
+    const resp = await api.ttsRaw(text, lang);
+    const contentType = resp.headers.get("content-type") || "";
+    if (contentType.includes("audio/")) {
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      memoryCache.set(cacheKey, url);
+      await playBlobUrl(url);
+      setSpeaking(false);
+      return;
+    }
+
+    const data = await resp.json();
+    if (data.mode === "disabled") {
+      setSpeaking(false);
+      return;
+    }
+    await speakBrowserFallback(data.text || text, data.lang || (lang.startsWith("ru") ? "ru-RU" : "en-US"));
+  } catch {
+    await speakBrowserFallback(text, lang.startsWith("ru") ? "ru-RU" : "en-US");
+  } finally {
+    setSpeaking(false);
+  }
+}
+
+let audioCtx = null;
+
+function playBlobUrl(url) {
+  return new Promise((resolve) => {
+    const audio = new Audio(url);
+    audio.volume = 1.0;
+    currentAudio = audio;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const src = audioCtx.createMediaElementSource(audio);
+        const gain = audioCtx.createGain();
+        gain.gain.value = 1.65;
+        const limiter = audioCtx.createDynamicsCompressor();
+        limiter.threshold.value = -3;
+        limiter.ratio.value = 12;
+        src.connect(gain);
+        gain.connect(limiter);
+        limiter.connect(audioCtx.destination);
+      }
+    } catch {
+      // Fallback to direct 100% volume HTMLAudioElement
+    }
+    audio.onended = () => resolve();
+    audio.onerror = () => resolve();
+    audio.play().catch(() => resolve());
+  });
+}
+
+function speakBrowserFallback(text, langTag) {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window)) {
+      resolve();
+      return;
+    }
+    try {
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = langTag;
+      utt.volume = 1.0;
+      utt.rate = 0.92;
+      utt.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find((v) => v.lang.toLowerCase().startsWith(langTag.slice(0, 2).toLowerCase()));
+      if (match) utt.voice = match;
+      utt.onend = () => resolve();
+      utt.onerror = () => resolve();
+      window.speechSynthesis.speak(utt);
+    } catch {
+      resolve();
+    }
+  });
+}
