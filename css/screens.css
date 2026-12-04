@@ -530,44 +530,362 @@
   margin-bottom: 16px;
 }
 
-/* Chat Dialogue Format ("Продолжи переписку" — never called "Мессенджер") */
+/* Living Chat Dialogue (Duolingo tactile energy × Opal smooth choreography × Scrollify palette) */
+.edu-card--chat {
+  padding-top: 16px;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.chat-avatar-wrap {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.chat-avatar-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: var(--bg-surface-subtle);
+  border: 1.5px solid var(--border-hairline);
+}
+
+.chat-online-dot {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #34B369;
+  border: 2px solid var(--bg-surface);
+}
+
+.chat-react-badge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 3px 10px rgba(15, 29, 52, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  opacity: 0;
+  transform: scale(0.4) translateY(6px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-react-badge.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.chat-react-badge.is-happy {
+  border-color: rgba(46, 160, 67, 0.4);
+  background: var(--bg-surface);
+}
+
+.chat-react-badge.is-confused {
+  border-color: rgba(240, 138, 36, 0.45);
+}
+
+.chat-header-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chat-header-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.chat-kicker-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--brand-primary);
+  background: var(--brand-tint-8);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.chat-header-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.chat-status-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34B369;
+  opacity: 0.85;
+}
+
 .chat-thread {
   display: flex;
   flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-end;
   gap: 8px;
-  margin-bottom: 16px;
+}
+
+.chat-row--in {
+  justify-content: flex-start;
+}
+
+.chat-row--out {
+  justify-content: flex-end;
+}
+
+.chat-row-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-surface-subtle);
+}
+
+.chat-row-spacer {
+  width: 26px;
+  flex-shrink: 0;
+}
+
+.chat-msg-enter {
+  animation: chatMsgReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chatMsgReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .chat-bubble {
-  max-width: 88%;
-  padding: 11px 14px;
-  border-radius: 16px;
+  max-width: 82%;
+  padding: 10px 13px;
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+.chat-bubble--in {
   border-bottom-left-radius: 5px;
   background: var(--bg-surface-subtle);
   color: var(--text-primary);
-  font-size: 15px;
-  line-height: 1.4;
+  border: 1px solid var(--border-hairline);
 }
 
-.chat-bubble-sender {
-  font-size: 11px;
-  color: var(--brand-primary);
-  font-weight: 600;
-  margin-bottom: 3px;
+.chat-bubble-text {
+  font-weight: 400;
+  color: var(--text-primary);
 }
 
 .chat-bubble-trans {
   font-size: 12px;
+  font-weight: 400;
   color: var(--text-secondary);
-  margin-top: 3px;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-hairline);
 }
 
-.chat-bubble--reply {
-  align-self: flex-end;
-  border-bottom-left-radius: 16px;
+.chat-bubble--out {
   border-bottom-right-radius: 5px;
   background: var(--brand-primary);
   color: #FFFFFF;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  box-shadow: 0 3px 10px rgba(85, 125, 181, 0.22);
+}
+
+.chat-read-ticks {
+  font-size: 11px;
+  opacity: 0.8;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Typing dots bubble */
+.chat-bubble--typing {
+  padding: 11px 14px;
+}
+
+.chat-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 14px;
+}
+
+.chat-typing-dots span {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  opacity: 0.45;
+  animation: chatTypingBounce 1.1s ease-in-out infinite;
+}
+
+.chat-typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.chat-typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes chatTypingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.95;
+  }
+}
+
+/* Duolingo Tactile 3D-Lipped Choice Buttons for Chat */
+.chat-options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.chat-choice-card {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 17px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 3px 0 rgba(85, 125, 181, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 180ms ease,
+              background-color 180ms ease, opacity 200ms ease;
+}
+
+html[data-theme="dark"] .chat-choice-card {
+  box-shadow: 0 3px 0 rgba(255, 255, 255, 0.08);
+}
+
+.chat-choice-card:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(85, 125, 181, 0.14);
+}
+
+html[data-theme="dark"] .chat-choice-card:active:not(:disabled) {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.chat-choice-key {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-choice-text {
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.chat-choice-card.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+  box-shadow: 0 3px 0 rgba(46, 160, 67, 0.25);
+}
+
+.chat-choice-card.is-correct .chat-choice-key {
+  background: var(--success);
+  border-color: var(--success);
+  color: #FFFFFF;
+}
+
+.chat-choice-card.is-wrong {
+  border-color: var(--error);
+  background: var(--error-soft);
+  box-shadow: 0 3px 0 rgba(224, 82, 82, 0.24);
+  animation: chatChoiceShake 360ms ease;
+}
+
+.chat-choice-card.is-wrong .chat-choice-key {
+  background: var(--error);
+  border-color: var(--error);
+  color: #FFFFFF;
+}
+
+.chat-choice-card.is-dimmed {
+  opacity: 0.45;
+}
+
+@keyframes chatChoiceShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
 }
 
 /* Two Columns Matching Format */
@@ -1275,12 +1593,11 @@ html[data-theme="dark"] .map-node.state-needs_review .map-circle { background: #
   width: 210px;
   height: 210px;
   object-fit: contain;
-  animation: capyBreathe 3.4s ease-in-out infinite;
-  transition: transform 220ms var(--ease-bounce);
+  transition: transform 280ms var(--ease-spring);
 }
 
 .capy-compositor.is-petted .capy-base-img {
-  animation: capyBlushSquish 650ms var(--ease-bounce);
+  transform: translateY(-4px) scale(1.025);
 }
 
 .capy-layer-item {
