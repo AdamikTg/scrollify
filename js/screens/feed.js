@@ -363,9 +363,9 @@ function buildCardMarkup(card, t, easingActive) {
   // Format 3: Living Chat Dialogue (Duolingo tactile 3D replies × Opal smooth message choreography)
   if (fmt === "chat_dialogue") {
     const msgs = card.messages || [];
-    const speakerName = msgs[0]?.name || (state?.bootstrap?.user?.ui_language === "ru" ? "Собеседник" : "Friend");
+    const isRu = document.documentElement.getAttribute("lang") !== "en";
+    const speakerName = msgs[0]?.name || (isRu ? "Собеседник" : "Friend");
     const avatarSrc = card.avatar || "./assets/avatars/char_boy_blue.png";
-    const isRu = state?.bootstrap?.user?.ui_language === "ru";
     const letters = ["A", "B", "C", "D"];
 
     return `
