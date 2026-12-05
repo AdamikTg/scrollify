@@ -35,7 +35,8 @@
       "Full set to memorize: В=V, Н=N, Р=R, С=S, У=OO, Х=KH — test them on «ресторан» (restaurant)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_002",
@@ -59,7 +60,8 @@
       "«Привет» (pree-VYET) means 'Hi!' — use it casually with friends, classmates, and family."
     ],
     "intro_prereq_id": "en_ru_001",
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_003",
@@ -87,7 +89,9 @@
     ],
     "intro_prereq_id": "en_ru_001",
     "is_listening": false,
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "card_role": "recognition"
   },
   {
     "id": "en_ru_004",
@@ -116,7 +120,8 @@
     "intro_prereq_id": "en_ru_001",
     "is_listening": true,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_005",
@@ -152,7 +157,8 @@
       "Matches: Subway -> метро, Park -> парк, Sport -> спорт, Theater -> театр."
     ],
     "intro_prereq_id": "en_ru_001",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_006",
@@ -190,7 +196,8 @@
       "Summary: дом (consonant -> он), книга (-а -> она), окно (-о -> оно)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_007",
@@ -218,7 +225,9 @@
     ],
     "intro_prereq_id": "en_ru_006",
     "is_listening": false,
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "card_role": "recognition"
   },
   {
     "id": "en_ru_008",
@@ -246,7 +255,9 @@
     ],
     "intro_prereq_id": "en_ru_006",
     "is_listening": false,
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "en_ru_009",
@@ -282,7 +293,8 @@
       "Pairs: мой телефон, моя семья, моё пальто, мои ключи."
     ],
     "intro_prereq_id": "en_ru_006",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_010",
@@ -311,7 +323,8 @@
     "intro_prereq_id": "en_ru_006",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_011",
@@ -349,7 +362,8 @@
       "Examples: «Я студент» (I'm a student), «Это мой брат» (This is my brother)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_012",
@@ -387,7 +401,8 @@
       "Keep the possessed noun in its base form: «У меня есть собака»."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_013",
@@ -418,7 +433,8 @@
     ],
     "intro_prereq_id": "en_ru_012",
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_014",
@@ -456,7 +472,8 @@
       "Remember the pattern: Москва -> в Москве, стол -> на столе, работа -> на работе."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_015",
@@ -494,7 +511,8 @@
       "Examples: «Я читаю книгу», «Я пью воду», «Я вижу телефон»."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_016",
@@ -522,7 +540,9 @@
     ],
     "intro_prereq_id": "en_ru_014",
     "is_listening": false,
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "en_ru_017",
@@ -560,7 +580,8 @@
       "Remember these cafe classics: «без сахара», «без молока», «нет машины»."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_018",
@@ -589,7 +610,8 @@
     "intro_prereq_id": "en_ru_017",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_019",
@@ -620,7 +642,8 @@
       "Full sentence: «У нас нет сахара и молока»."
     ],
     "intro_prereq_id": "en_ru_017",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_020",
@@ -644,7 +667,8 @@
       "«Семья» (syem-YAH) = 'family'."
     ],
     "intro_prereq_id": "en_ru_006",
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_021",
@@ -668,7 +692,8 @@
       "«Сестра» (syest-RAH) means 'sister' (feminine -> «моя сестра»)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_022",
@@ -692,7 +717,8 @@
       "«Родители» (rah-DEE-tye-lee) means 'parents'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_023",
@@ -718,7 +744,8 @@
       "The answer is «семья» (syem-YAH) — 'family'."
     ],
     "intro_prereq_id": "en_ru_020",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_024",
@@ -754,43 +781,43 @@
       "Pairs: Mom -> мама, Dad -> папа, Brother -> брат, Sister -> сестра."
     ],
     "intro_prereq_id": "en_ru_021",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_025",
     "direction": "en_ru",
     "topic_id": "family",
     "skill": "reading",
-    "difficulty": 2,
+    "difficulty": 1,
     "format": "chat_dialogue",
     "prompt_title": "Continue the chat",
     "messages": [
       {
         "sender": "friend",
-        "name": "Dasha",
+        "name": "Аня",
         "text": "Привет! У тебя большая семья?",
         "translation": "Hi! Do you have a big family?"
       },
       {
         "sender": "friend",
-        "name": "Dasha",
+        "name": "Аня",
         "text": "У тебя есть братья или сёстры?",
-        "translation": "Do you have any brothers or sisters?"
+        "translation": "Do you have brothers or sisters?"
       }
     ],
     "options": [
-      "Нет, я сейчас в кафе.",
       "Да, у меня есть младшая сестра.",
-      "Спасибо, кофе очень вкусный.",
-      "Мой поезд в семь вечера."
+      "Да, я имею младший сестра.",
+      "Да, у меня есть младший сестра."
     ],
-    "correct_index": 1,
+    "correct_index": 0,
     "tts_text": "Привет! У тебя большая семья? У тебя есть братья или сёстры?",
-    "explanation_wrong": "Dasha is asking whether you have siblings, so «Да, у меня есть младшая сестра» ('Yes, I have a younger sister') answers her question naturally.",
+    "explanation_wrong": "In Russian, 'I have' is naturally 'У меня есть', and feminine 'сестра' requires feminine adjective agreement: 'младшая сестра'.",
     "hints": [
-      "Dasha is asking about your siblings — look for a reply using «У меня есть...».",
-      "Spot the word «сестра» (sister) in the choices.",
-      "Pick «Да, у меня есть младшая сестра» ('Yes, I have a younger sister')."
+      "Check the natural Russian 'I have' pattern and feminine adjective ending for 'сестра'.",
+      "'У меня есть' + feminine 'младшая сестра'.",
+      "Correct reply: 'Да, у меня есть младшая сестра.'"
     ],
     "intro_prereq_id": "en_ru_021",
     "speaker_avatar": "avatar_1",
@@ -798,7 +825,10 @@
       "text": "Как здорово! Сколько ей лет?",
       "translation": "How nice! How old is she?"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Как здорово! Сколько ей лет?",
+    "reply_followup_translation": "How lovely! How old is she?",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_026",
@@ -827,7 +857,8 @@
     "intro_prereq_id": "en_ru_022",
     "is_listening": true,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_027",
@@ -857,7 +888,8 @@
       "Correct order: «Моя сестра живёт в Петербурге»."
     ],
     "intro_prereq_id": "en_ru_014",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_028",
@@ -893,43 +925,43 @@
       "Pairs: Grandmother -> бабушка, Grandfather -> дедушка, Aunt -> тётя, Uncle -> дядя."
     ],
     "intro_prereq_id": "en_ru_020",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_029",
     "direction": "en_ru",
     "topic_id": "family",
     "skill": "reading",
-    "difficulty": 4,
+    "difficulty": 2,
     "format": "chat_dialogue",
     "prompt_title": "Reply to your friend",
     "messages": [
       {
         "sender": "friend",
-        "name": "Artem",
-        "text": "Какие планы на воскресенье? Пойдём в кино днём?",
-        "translation": "What are your plans for Sunday? Want to catch a movie in the afternoon?"
+        "name": "Дима",
+        "text": "Пойдём в парк в это воскресенье?",
+        "translation": "Shall we go to the park this Sunday?"
       },
       {
         "sender": "friend",
-        "name": "Artem",
+        "name": "Дима",
         "text": "Или ты снова занят с родными?",
         "translation": "Or are you busy with your family again?"
       }
     ],
     "options": [
-      "В воскресенье мы обычно собираемся всей семьёй у бабушки, давай лучше в субботу!",
-      "Я забыл выключить будильник вчера утром.",
-      "Этот свитер совсем не подходит по размеру.",
-      "На следующей станции пересадка на другую линию."
+      "В воскресенье мы собираемся у бабушки — давай в субботу!",
+      "На воскресенье мы собираемся в бабушка — давай на суббота!",
+      "В воскресенье мы собирался у бабушка — давай в субботу!"
     ],
     "correct_index": 0,
     "tts_text": "Какие планы на воскресенье? Пойдём в кино днём? Или ты снова занят с родными?",
-    "explanation_wrong": "«Собираемся всей семьёй у бабушки» ('we get together as a whole family at grandma's') is an authentic Russian idiom for Sunday family gatherings, and politely suggests Saturday instead.",
+    "explanation_wrong": "Days of the week take 'в' + Accusative ('в воскресенье', 'в субботу'), 'at grandma's' uses 'у' + Genitive ('у бабушки'), and 'мы' takes plural 'собираемся'.",
     "hints": [
-      "Artem asks about Sunday plans and mentions «родные» (relatives / family).",
-      "Look for the reply mentioning Sunday («воскресенье») and «всей семьёй» (the whole family).",
-      "Choose «В воскресенье мы обычно собираемся всей семьёй у бабушки, давай лучше в субботу!»."
+      "Check preposition with days ('в воскресенье') and 'at grandma's' ('у бабушки').",
+      "'мы собираемся у бабушки — давай в субботу!'",
+      "Correct reply: 'В воскресенье мы собираемся у бабушки — давай в субботу!'"
     ],
     "intro_prereq_id": "en_ru_020",
     "speaker_avatar": "avatar_2",
@@ -937,7 +969,10 @@
       "text": "Отлично, тогда давай в субботу днём пойдём в кино!",
       "translation": "Great, then let's go to the movies Saturday afternoon!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Отлично, тогда договорились на субботу днём!",
+    "reply_followup_translation": "Awesome, Saturday afternoon it is then!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_030",
@@ -961,7 +996,8 @@
       "«Друг» (drook) means 'friend'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_031",
@@ -985,7 +1021,8 @@
       "«Встречаться» means 'to meet up' (and can also mean 'to date' in context!)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_032",
@@ -1009,7 +1046,8 @@
       "«Доверять» (dah-vye-RYAT) means 'to trust'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_033",
@@ -1035,7 +1073,8 @@
       "The right word is «друзья» (friends)."
     ],
     "intro_prereq_id": "en_ru_030",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_034",
@@ -1048,76 +1087,74 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Katya",
+        "name": "Максим",
         "text": "Привет! Давно не виделись. Как дела?",
-        "translation": "Hi! Long time no see. How are things?"
+        "translation": "Hey! Long time no see. How are you?"
       }
     ],
     "options": [
-      "Мне нужен билет на поезд.",
-      "Книга лежит на столе.",
-      "Вчера был сильный дождь.",
-      "Привет! Всё отлично, спасибо! А у тебя?"
+      "Привет! Всё отлично, спасибо! А у тебя?",
+      "Привет! Всё отлично, спасибо! А на тебя?",
+      "Спокойной ночи! Всё отлично, спасибо!"
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "Привет! Давно не виделись. Как дела?",
-    "explanation_wrong": "«Как дела?» means 'How are you / How are things?'. Returning the greeting with «Привет! Всё отлично, спасибо! А у тебя?» ('Hi! Everything's great, thanks! And you?') is warm and natural.",
+    "explanation_wrong": "'And how about you?' when returning 'Как дела?' is 'А у тебя?' (not 'на тебя'), and 'Спокойной ночи' means 'Good night'.",
     "hints": [
-      "Katya opens with «Привет!» and asks «Как дела?» ('How are you?').",
-      "Look for a friendly greeting back that also asks how she's doing («А у тебя?»).",
-      "Choose «Привет! Всё отлично, спасибо! А у тебя?»."
+      "Look for the natural greeting and 'How about you?'",
+      "'А у тебя?' returns 'Как дела?' naturally.",
+      "Correct reply: 'Привет! Всё отлично, спасибо! А у тебя?'"
     ],
     "intro_prereq_id": "en_ru_002",
-    "speaker_avatar": "avatar_1",
+    "speaker_avatar": "avatar_3",
     "followup_reply": {
       "text": "У меня тоже всё супер! Давай выпьем кофе на неделе?",
       "translation": "Everything's great with me too! Want to grab coffee this week?"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "У меня тоже всё супер! Давай выпьем кофе на неделе.",
+    "reply_followup_translation": "Everything's great with me too! Let's grab coffee this week.",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_035",
     "direction": "en_ru",
     "topic_id": "friends",
     "skill": "reading",
-    "difficulty": 3,
+    "difficulty": 2,
     "format": "chat_dialogue",
     "prompt_title": "Make plans with a friend",
     "messages": [
       {
         "sender": "friend",
-        "name": "Maxim",
-        "text": "Привет! Мы идём сегодня в новое кафе?",
-        "translation": "Hey! Are we going to the new cafe today?"
-      },
-      {
-        "sender": "friend",
-        "name": "Maxim",
-        "text": "Во сколько мы встречаемся?",
-        "translation": "What time are we meeting up?"
+        "name": "Лена",
+        "text": "Во сколько мы встречаемся сегодня?",
+        "translation": "What time are we meeting today?"
       }
     ],
     "options": [
       "Давай в семь вечера у метро!",
-      "У меня есть зелёная куртка.",
-      "Он очень спокойный человек.",
-      "Я не пью молоко по утрам."
+      "Давай на семь вечера в метро!",
+      "Давай в семь вечера из метро!"
     ],
     "correct_index": 0,
     "tts_text": "Привет! Мы идём сегодня в новое кафе? Во сколько мы встречаемся?",
-    "explanation_wrong": "«Во сколько?» means 'At what time?'. «Давай в семь вечера у метро!» ('Let's meet at 7 p.m. by the metro!') gives both time and meeting spot naturally.",
+    "explanation_wrong": "Clock time uses 'в' ('в семь вечера'), and 'by/near the metro' uses 'у' ('у метро').",
     "hints": [
-      "Maxim asks «Во сколько...?» — he wants a specific time to meet.",
-      "«Давай...» is the go-to Russian word for 'Let's...'.",
-      "Pick «Давай в семь вечера у метро!» ('Let's do 7 p.m. by the subway!')."
+      "Time takes 'в' ('в семь вечера'), meeting near a spot takes 'у' ('у метро').",
+      "'Давай в семь вечера у метро!'",
+      "Correct reply: 'Давай в семь вечера у метро!'"
     ],
     "intro_prereq_id": "en_ru_031",
-    "speaker_avatar": "avatar_5",
+    "speaker_avatar": "avatar_4",
     "followup_reply": {
       "text": "Договорились! Буду ждать тебя у выхода из метро.",
       "translation": "Deal! I'll be waiting for you by the metro exit."
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Супер, буду ровно в семь у главного выхода!",
+    "reply_followup_translation": "Great, I'll be right at the main exit at seven!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_036",
@@ -1146,7 +1183,8 @@
     "intro_prereq_id": "en_ru_030",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_037",
@@ -1176,51 +1214,48 @@
       "Full sentence: «Я очень доверяю лучшему другу»."
     ],
     "intro_prereq_id": "en_ru_032",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_038",
     "direction": "en_ru",
     "topic_id": "friends",
     "skill": "reading",
-    "difficulty": 4,
+    "difficulty": 3,
     "format": "chat_dialogue",
     "prompt_title": "Keep the conversation going",
     "messages": [
       {
         "sender": "friend",
-        "name": "Anya",
-        "text": "Вы с Димой дружите ещё со школы, правда?",
-        "translation": "You and Dima have been friends since school, right?"
-      },
-      {
-        "sender": "friend",
-        "name": "Anya",
-        "text": "Как вам удаётся оставаться такими близкими друзьями столько лет?",
-        "translation": "How do you manage to stay such close friends for so many years?"
+        "name": "Олег",
+        "text": "Вы дружите со школы! Как вам удаётся оставаться близкими друзьями?",
+        "translation": "You've been friends since school! How do you stay so close?"
       }
     ],
     "options": [
-      "Я положил ключи в передний карман рюкзака.",
-      "Билеты на ночной поезд уже почти распроданы.",
       "Мы всегда поддерживаем друг друга и честно говорим обо всём.",
-      "В этом кафе отличный яблочный пирог с корицей."
+      "Мы всегда поддерживаем себя и честно говорим о всё.",
+      "Мы никогда не поддерживаем друг друга, но часто спорим."
     ],
-    "correct_index": 2,
+    "correct_index": 0,
     "tts_text": "Вы с Димой дружите ещё со школы, правда? Как вам удаётся оставаться такими близкими друзьями столько лет?",
-    "explanation_wrong": "«Мы всегда поддерживаем друг друга» ('We always support each other') directly answers Anya's question about lasting friendship. Note the handy reciprocal phrase «друг друга» ('each other').",
+    "explanation_wrong": "'Each other' in Russian is 'друг друга' (not 'себя'), and 'about everything' takes Prepositional case: 'обо всём'.",
     "hints": [
-      "Anya asks what keeps a long-term friendship strong.",
-      "Look for the Russian expression «друг друга» ('each other') and «поддерживаем» ('support').",
-      "Select «Мы всегда поддерживаем друг друга и честно говорим обо всём.»."
+      "Check how Russian expresses 'each other' and 'about everything'.",
+      "'друг друга' + 'обо всём'.",
+      "Correct reply: 'Мы всегда поддерживаем друг друга и честно говорим обо всём.'"
     ],
     "intro_prereq_id": "en_ru_032",
-    "speaker_avatar": "avatar_6",
+    "speaker_avatar": "avatar_5",
     "followup_reply": {
       "text": "Это правда редкая и очень тёплая дружба!",
       "translation": "That really is a rare and wonderful friendship!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Это дорогого стоит — таких друзей нужно беречь!",
+    "reply_followup_translation": "That's priceless — friends like that are worth cherishing!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_039",
@@ -1244,7 +1279,8 @@
       "«Глаза» (glah-ZAH) means 'eyes'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_040",
@@ -1268,7 +1304,8 @@
       "«Высокий» (vy-SO-keey) means 'tall / high'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_041",
@@ -1292,7 +1329,8 @@
       "«Кудрявый» means 'curly' (plural: «кудрявые волосы»)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_042",
@@ -1328,7 +1366,8 @@
       "Pairs: Eyes -> глаза, Hair -> волосы, Smile -> улыбка, Beard -> борода."
     ],
     "intro_prereq_id": "en_ru_039",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_043",
@@ -1356,51 +1395,49 @@
     ],
     "intro_prereq_id": "en_ru_039",
     "is_listening": false,
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "en_ru_044",
     "direction": "en_ru",
     "topic_id": "appearance",
     "skill": "reading",
-    "difficulty": 3,
+    "difficulty": 2,
     "format": "chat_dialogue",
     "prompt_title": "Describe someone in chat",
     "messages": [
       {
         "sender": "friend",
-        "name": "Sasha",
-        "text": "Я уже на вокзале, но не вижу твоего брата.",
-        "translation": "I'm already at the station, but I don't see your brother."
-      },
-      {
-        "sender": "friend",
-        "name": "Sasha",
-        "text": "Как он выглядит?",
-        "translation": "What does he look like?"
+        "name": "Маша",
+        "text": "Я ещё не знакома с твоим братом. Как он выглядит?",
+        "translation": "I haven't met your brother yet. What does he look like?"
       }
     ],
     "options": [
       "Он высокий, с тёмными волосами и в очках.",
-      "Он любит пиццу и горячий чай.",
-      "У него нет билета на автобус.",
-      "Он работает с понедельника по пятницу."
+      "Он высокая, с тёмный волосы и на очки.",
+      "Он очень добрый, спокойный и весёлый."
     ],
     "correct_index": 0,
     "tts_text": "Я уже на вокзале, но не вижу твоего брата. Как он выглядит?",
-    "explanation_wrong": "«Как он выглядит?» means 'What does he look like?'. Replying «Он высокий, с тёмными волосами и в очках» ('He's tall, with dark hair and glasses') helps Sasha spot him right away.",
+    "explanation_wrong": "'Как он выглядит?' asks about physical appearance (not personality), masculine 'высокий', Instrumental plural 'с тёмными волосами', and 'в очках' (wearing glasses).",
     "hints": [
-      "Sasha is trying to recognize your brother in a crowd — she needs physical features.",
-      "Spot «высокий» (tall), «волосами» (hair), and «в очках» (wearing glasses).",
-      "Choose «Он высокий, с тёмными волосами и в очках.»."
+      "The question asks about appearance, not character.",
+      "Masculine 'высокий', Instrumental 'с тёмными волосами', 'в очках'.",
+      "Correct reply: 'Он высокий, с тёмными волосами и в очках.'"
     ],
     "intro_prereq_id": "en_ru_040",
-    "speaker_avatar": "avatar_8",
+    "speaker_avatar": "avatar_6",
     "followup_reply": {
       "text": "А, точно! Я сразу его узнал, спасибо!",
       "translation": "Oh right! I recognized him right away, thanks!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Поняла! Думаю, я его сразу узнаю на вокзале.",
+    "reply_followup_translation": "Got it! I think I'll recognize him right away at the station.",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_045",
@@ -1429,7 +1466,8 @@
     "intro_prereq_id": "en_ru_041",
     "is_listening": true,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_046",
@@ -1460,7 +1498,8 @@
       "Full sentence: «Он очень похож на старшего брата»."
     ],
     "intro_prereq_id": "en_ru_015",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_047",
@@ -1484,7 +1523,8 @@
       "«Добрый» (DOB-ryy) means 'kind'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_048",
@@ -1508,7 +1548,8 @@
       "«Спокойный» means 'calm / peaceful'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_049",
@@ -1532,7 +1573,8 @@
       "«Надёжный» (nah-DYOZH-nyy) means 'reliable / dependable'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_050",
@@ -1568,7 +1610,8 @@
       "Pairs: Kind -> добрый, Cheerful -> весёлый, Honest -> честный, Modest -> скромный."
     ],
     "intro_prereq_id": "en_ru_047",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_051",
@@ -1596,51 +1639,49 @@
     ],
     "intro_prereq_id": "en_ru_048",
     "is_listening": false,
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "en_ru_052",
     "direction": "en_ru",
     "topic_id": "personality",
     "skill": "reading",
-    "difficulty": 4,
+    "difficulty": 3,
     "format": "chat_dialogue",
     "prompt_title": "Share your impression",
     "messages": [
       {
         "sender": "friend",
-        "name": "Lena",
-        "text": "Ну как тебе ваш новый коллега в команде?",
-        "translation": "So how do you like your new teammate?"
-      },
-      {
-        "sender": "friend",
-        "name": "Lena",
-        "text": "Какой он по характеру?",
-        "translation": "What's his personality like?"
+        "name": "Игорь",
+        "text": "Расскажи про нового коллегу! Какой он по характеру?",
+        "translation": "Tell me about the new colleague! What's his personality like?"
       }
     ],
     "options": [
-      "Станция метро находится прямо за углом.",
-      "Я предпочитаю зелёный чай без сахара.",
-      "На улице сегодня довольно прохладно.",
-      "Очень надёжный и спокойный, с ним легко работать."
+      "Очень надёжный и спокойный, с ним легко работать.",
+      "Очень надёжная и спокойная, с него легко работать.",
+      "Он высокого роста и носит синий пиджак."
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "Ну как тебе ваш новый коллега в команде? Какой он по характеру?",
-    "explanation_wrong": "«Какой он по характеру?» asks about someone's personality. «Очень надёжный и спокойный, с ним легко работать» ('Very reliable and calm, easy to work with') fits naturally.",
+    "explanation_wrong": "Masculine 'он' requires masculine adjectives ('надёжный и спокойный') and Instrumental 'с ним' ('with him'), while the third option describes appearance instead of personality.",
     "hints": [
-      "«По характеру» means 'in terms of character / personality'.",
-      "Look for personality adjectives like «надёжный» (reliable) and «спокойный» (calm).",
-      "Pick «Очень надёжный и спокойный, с ним легко работать.»."
+      "Match masculine adjectives and 'with him' = 'с ним'.",
+      "'надёжный и спокойный, с ним легко работать'.",
+      "Correct reply: 'Очень надёжный и спокойный, с ним легко работать.'"
     ],
     "intro_prereq_id": "en_ru_049",
-    "speaker_avatar": "avatar_3",
+    "speaker_avatar": "avatar_7",
     "followup_reply": {
       "text": "Звучит отлично — с такими людьми приятно в одной команде!",
       "translation": "Sounds great — it's a pleasure having people like that on a team!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Отлично, с такими людьми приятно вести проекты!",
+    "reply_followup_translation": "Awesome, it's a pleasure to run projects with people like that!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_053",
@@ -1668,7 +1709,9 @@
     ],
     "intro_prereq_id": "en_ru_047",
     "is_listening": true,
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "en_ru_054",
@@ -1694,10 +1737,11 @@
       "«Упрямый» has a stubborn, obstinate feel; the other comes from «упор» (steady effort/support).",
       "Choose «упорный» — 'He is a persistent athlete and trains every day.'"
     ],
-    "intro_prereq_id": null,
+    "intro_prereq_id": "en_ru_047",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_055",
@@ -1725,8 +1769,9 @@
       "Match the verb to «я» (I): «я пью», not «ты пьёшь».",
       "Correct sentence: «Утром я пью кофе»."
     ],
-    "intro_prereq_id": null,
-    "learning_stage": 5
+    "intro_prereq_id": "en_ru_stage2_gr_daily_life",
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_056",
@@ -1750,7 +1795,8 @@
       "«Будильник» (boo-DEEL-neek) means 'alarm clock'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_057",
@@ -1776,7 +1822,8 @@
       "The right word is «будильник» (alarm clock)."
     ],
     "intro_prereq_id": "en_ru_056",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_058",
@@ -1811,8 +1858,9 @@
       "«Утро» (morning) appears in «Доброе утро!», and «сон» is short and sweet for 'sleep'.",
       "Pairs: Morning -> утро, Evening -> вечер, Work -> работа, Sleep -> сон."
     ],
-    "intro_prereq_id": null,
-    "learning_stage": 4
+    "intro_prereq_id": "en_ru_056",
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_059",
@@ -1836,52 +1884,49 @@
       "The word is «собака» (Latin: sobaka)."
     ],
     "intro_prereq_id": "en_ru_012",
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_060",
     "direction": "en_ru",
     "topic_id": "daily_life",
     "skill": "listening",
-    "difficulty": 3,
+    "difficulty": 2,
     "format": "chat_dialogue",
     "prompt_title": "Reply to your friend",
     "messages": [
       {
         "sender": "friend",
-        "name": "Dima",
-        "text": "Привет! Ты сегодня рано онлайн.",
-        "translation": "Hey! You're online early today."
-      },
-      {
-        "sender": "friend",
-        "name": "Dima",
+        "name": "Катя",
         "text": "Во сколько ты обычно просыпаешься в будни?",
         "translation": "What time do you usually wake up on weekdays?"
       }
     ],
     "options": [
-      "Эта бутылка сделана из толстого стекла.",
       "Обычно в семь утра, сразу после будильника.",
-      "У него очень смешная и добрая собака.",
-      "Билеты на самолёт лучше купить заранее."
+      "Обычно на семь утро, сразу после будильник.",
+      "Обычно в семь вечера, перед ужином."
     ],
-    "correct_index": 1,
+    "correct_index": 0,
     "tts_text": "Привет! Ты сегодня рано онлайн. Во сколько ты обычно просыпаешься в будни?",
-    "explanation_wrong": "Dima asks what time you usually wake up («Во сколько ты обычно просыпаешься?»). «Обычно в семь утра, сразу после будильника» ('Usually at 7 a.m., right after the alarm') answers clearly.",
+    "explanation_wrong": "Clock time uses 'в' + Genitive 'утра' ('в семь утра'), and 'после' requires Genitive case ('после будильника').",
     "hints": [
-      "Listen or read for «Во сколько» ('at what time') and «просыпаешься» ('wake up').",
-      "Look for a time of day («в семь утра») and «будильник» (alarm clock).",
-      "Choose «Обычно в семь утра, сразу после будильника.»."
+      "Look for 'в семь утра' and Genitive after 'после'.",
+      "'в семь утра, сразу после будильника'.",
+      "Correct reply: 'Обычно в семь утра, сразу после будильника.'"
     ],
     "intro_prereq_id": "en_ru_056",
-    "speaker_avatar": "avatar_2",
+    "speaker_avatar": "avatar_8",
     "followup_reply": {
       "text": "Ничего себе, настоящий жаворонок!",
       "translation": "Wow, a true early bird!"
     },
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "reply_followup": "Ого, ты настоящий жаворонок! Я раньше восьми не встаю.",
+    "reply_followup_translation": "Wow, you're a real early bird! I don't get up before eight.",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_061",
@@ -1919,7 +1964,8 @@
       "Example: работать -> я работаю, ты работаешь, он работает, мы работаем."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_062",
@@ -1943,7 +1989,8 @@
       "«Отдыхать» (aht-dy-KHAT) means 'to rest / relax'."
     ],
     "intro_prereq_id": "en_ru_061",
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_063",
@@ -1979,7 +2026,8 @@
       "Pairs: To work -> работать, To read -> читать, To rest -> отдыхать, To go for a walk -> гулять."
     ],
     "intro_prereq_id": "en_ru_062",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_064",
@@ -2017,7 +2065,8 @@
       "Pair to remember: читать / прочитать (read / finish reading), делать / сделать (do / finish doing)."
     ],
     "intro_prereq_id": "en_ru_061",
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_065",
@@ -2046,7 +2095,8 @@
     "intro_prereq_id": "en_ru_064",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_066",
@@ -2070,7 +2120,8 @@
       "«Куртка» means 'jacket'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_067",
@@ -2094,7 +2145,8 @@
       "«Свитер» means 'sweater' (masculine -> «тёплый свитер»)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_068",
@@ -2120,7 +2172,8 @@
       "Select «куртка» ('jacket')."
     ],
     "intro_prereq_id": "en_ru_066",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_069",
@@ -2146,7 +2199,8 @@
       "The answer is «свитер» ('sweater')."
     ],
     "intro_prereq_id": "en_ru_067",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_070",
@@ -2172,7 +2226,8 @@
       "Type «куртка» (or «kurtka» in Latin letters)."
     ],
     "intro_prereq_id": "en_ru_066",
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_071",
@@ -2208,51 +2263,54 @@
       "Pairs: Jacket -> куртка, Sweater -> свитер, Footwear -> обувь, Winter hat -> шапка."
     ],
     "intro_prereq_id": "en_ru_067",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_072",
     "direction": "en_ru",
     "topic_id": "clothing",
     "skill": "reading",
-    "difficulty": 4,
+    "difficulty": 3,
     "format": "chat_dialogue",
     "prompt_title": "Continue the chat",
     "messages": [
       {
         "sender": "friend",
-        "name": "Olya",
-        "text": "Ты уже выходишь из дома?",
-        "translation": "Are you heading out of the house already?"
+        "name": "Вика",
+        "text": "На улице похолодало и сильный ветер!",
+        "translation": "It got cold outside and it's really windy!"
       },
       {
         "sender": "friend",
-        "name": "Olya",
-        "text": "На улице сегодня сильный ветер и всего плюс три!",
-        "translation": "There's a strong wind outside today and it's only +3°C!"
+        "name": "Вика",
+        "text": "Ты точно не замёрзнешь?",
+        "translation": "Are you sure you won't freeze?"
       }
     ],
     "options": [
-      "Спасибо за предупреждение! Тогда надену тёплую куртку и шарф.",
-      "Мои родители приедут в гости на следующей неделе.",
-      "Этот стул сделан из натурального дерева.",
-      "Мы заказали две большие пиццы на ужин."
+      "Не волнуйся, я уже надел тёплый свитер и шарф.",
+      "Не волнуйся, я уже одел тёплый свитер и шарф.",
+      "Не волнуйся, я уже снял тёплый свитер и шарф."
     ],
     "correct_index": 0,
     "tts_text": "Ты уже выходишь из дома? На улице сегодня сильный ветер и всего плюс три!",
-    "explanation_wrong": "Olya warns you about cold, windy weather, so replying «Спасибо за предупреждение! Тогда надену тёплую куртку и шарф» ('Thanks for the heads-up! Then I'll put on a warm jacket and scarf') fits perfectly.",
+    "explanation_wrong": "In Russian, you 'надеть' clothing onto yourself ('надел свитер'), whereas 'одеть' is used for dressing someone else, and 'снял' means took off!",
     "hints": [
-      "Olya is warning you about cold weather («сильный ветер», «плюс три»).",
-      "Look for warm clothing words like «куртка» (jacket) and «шарф» (scarf).",
-      "Choose «Спасибо за предупреждение! Тогда надену тёплую куртку и шарф.»."
+      "Remember the classic Russian rule: надеть (put on clothes) vs. одеть (dress someone).",
+      "'я уже надел тёплый свитер и шарф'.",
+      "Correct reply: 'Не волнуйся, я уже надел тёплый свитер и шарф.'"
     ],
     "intro_prereq_id": "en_ru_066",
-    "speaker_avatar": "avatar_6",
+    "speaker_avatar": "avatar_1",
     "followup_reply": {
       "text": "Правильно, и шарф не забудь — ветер сегодня ледяной!",
       "translation": "Good call, and don't forget a scarf — the wind is freezing today!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Молодец! Тогда бери зонт на всякий случай, и выходим.",
+    "reply_followup_translation": "Good job! Grab an umbrella just in case, and let's head out.",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_073",
@@ -2281,7 +2339,8 @@
     "intro_prereq_id": "en_ru_067",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_074",
@@ -2312,7 +2371,8 @@
       "Full sentence: «Вчера я купил тёплый шерстяной свитер»."
     ],
     "intro_prereq_id": "en_ru_067",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_075",
@@ -2336,7 +2396,8 @@
       "«Книга» (KNEE-gah) means 'book'."
     ],
     "intro_prereq_id": "en_ru_006",
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_076",
@@ -2360,7 +2421,8 @@
       "«Рюкзак» (ryook-ZAHK) means 'backpack'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_077",
@@ -2384,7 +2446,8 @@
       "«Зонт» (zohnt) means 'umbrella'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_078",
@@ -2410,7 +2473,8 @@
       "Pick «рюкзак» ('backpack')."
     ],
     "intro_prereq_id": "en_ru_076",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_079",
@@ -2436,7 +2500,8 @@
       "The answer is «книга» ('book')."
     ],
     "intro_prereq_id": "en_ru_075",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_080",
@@ -2462,7 +2527,8 @@
       "Type «зонт» (or «zont» / «зонтик»)."
     ],
     "intro_prereq_id": "en_ru_077",
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_081",
@@ -2485,8 +2551,9 @@
       "Starts with О (pronounced 'ah'), followed by ч-к-и: ahch-KEE.",
       "Type «очки» (or «ochki» in Latin letters)."
     ],
-    "intro_prereq_id": null,
-    "learning_stage": 5
+    "intro_prereq_id": "en_ru_075",
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_082",
@@ -2522,52 +2589,49 @@
       "Pairs: Book -> книга, Keys -> ключи, Phone -> телефон, Glasses -> очки."
     ],
     "intro_prereq_id": "en_ru_075",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_083",
     "direction": "en_ru",
     "topic_id": "objects",
     "skill": "reading",
-    "difficulty": 3,
+    "difficulty": 2,
     "format": "chat_dialogue",
     "prompt_title": "Help a friend find something",
     "messages": [
       {
         "sender": "friend",
-        "name": "Ilya",
-        "text": "Слушай, я никак не могу найти свой рюкзак!",
-        "translation": "Hey, I just can't find my backpack anywhere!"
-      },
-      {
-        "sender": "friend",
-        "name": "Ilya",
-        "text": "Ты случайно не видел, где он?",
-        "translation": "Have you happened to see where it is?"
+        "name": "Рома",
+        "text": "Не могу найти ключи от квартиры! Ты их не видел?",
+        "translation": "I can't find the apartment keys! Have you seen them?"
       }
     ],
     "options": [
-      "Сегодня отличный солнечный день для прогулки.",
-      "Давай закажем чай с лимоном и десерт.",
-      "Он стоит в коридоре, прямо рядом с зонтом.",
-      "Моя младшая сестра очень любит читать."
+      "Они лежат на столе рядом с рюкзаком.",
+      "Он лежит в стол рядом с рюкзак.",
+      "Они лежат под столом вчера утром."
     ],
-    "correct_index": 2,
+    "correct_index": 0,
     "tts_text": "Слушай, я никак не могу найти свой рюкзак! Ты случайно не видел, где он?",
-    "explanation_wrong": "Ilya is looking for his backpack («рюкзак»), so telling him «Он стоит в коридоре, прямо рядом с зонтом» ('It's standing in the hallway, right next to the umbrella') solves his search!",
+    "explanation_wrong": "'Ключи' is plural ('Они лежат'), 'on the table' takes Prepositional 'на столе', and 'рядом с' takes Instrumental ('с рюкзаком').",
     "hints": [
-      "Ilya asks «где он?» ('where is it?') about his masculine «рюкзак».",
-      "Look for a location reply using «в коридоре» (in the hallway) and «рядом с зонтом» (next to the umbrella).",
-      "Select «Он стоит в коридоре, прямо рядом с зонтом.»."
+      "'Ключи' is plural -> 'Они лежат'; 'рядом с' takes Instrumental.",
+      "'Они лежат на столе рядом с рюкзаком.'",
+      "Correct reply: 'Они лежат на столе рядом с рюкзаком.'"
     ],
     "intro_prereq_id": "en_ru_076",
-    "speaker_avatar": "avatar_7",
+    "speaker_avatar": "avatar_2",
     "followup_reply": {
       "text": "Точно, вот он! Спасибо, что подсказал!",
       "translation": "Right, there it is! Thanks for letting me know!"
     },
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "reply_followup": "Точно, прямо перед глазами! Спасибо!",
+    "reply_followup_translation": "Right there in front of my eyes! Thanks!",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_084",
@@ -2591,7 +2655,8 @@
       "«Дерево» means 'wood / tree' (adjective: «деревянный»)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_085",
@@ -2615,51 +2680,48 @@
       "«Стекло» means 'glass' (adjective: «стеклянный»)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_086",
     "direction": "en_ru",
     "topic_id": "materials",
     "skill": "reading",
-    "difficulty": 4,
+    "difficulty": 3,
     "format": "chat_dialogue",
     "prompt_title": "Answer your friend's question",
     "messages": [
       {
         "sender": "friend",
-        "name": "Nastya",
-        "text": "Какой классный у тебя новый свитер!",
-        "translation": "What a great new sweater you have!"
-      },
-      {
-        "sender": "friend",
-        "name": "Nastya",
-        "text": "Из чего он сделан? Выглядит очень мягким.",
-        "translation": "What is it made of? It looks super soft."
+        "name": "Нина",
+        "text": "Какой красивый стул! Из чего он сделан?",
+        "translation": "What a lovely chair! What is it made of?"
       }
     ],
     "options": [
-      "Я обычно встаю без пятнадцати восемь.",
-      "Мой поезд приходит на главный вокзал утром.",
-      "Мы встречаемся с друзьями возле парка.",
-      "Из натуральной шерсти — в нём совсем не холодно зимой!"
+      "Он сделан из натурального дерева, очень прочный.",
+      "Она сделана из натуральный дерево, очень прочная.",
+      "Он сделан в натуральное дерево, очень холодный."
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "Какой классный у тебя новый свитер! Из чего он сделан? Выглядит очень мягким.",
-    "explanation_wrong": "«Из чего он сделан?» asks 'What is it made of?'. Replying «Из натуральной шерсти» ('Of natural wool') answers directly using «из» + Genitive.",
+    "explanation_wrong": "'Стул' is masculine ('Он сделан'), and 'made of' uses 'из' + Genitive case ('из натурального дерева').",
     "hints": [
-      "«Из чего он сделан?» means 'What is it made out of?'.",
-      "Look for a reply beginning with «Из...» ('Out of...') naming a fabric like «шерсть» (wool).",
-      "Choose «Из натуральной шерсти — в нём совсем не холодно зимой!»."
+      "'Стул' is masculine, and 'из' requires Genitive case.",
+      "'Он сделан из натурального дерева'.",
+      "Correct reply: 'Он сделан из натурального дерева, очень прочный.'"
     ],
     "intro_prereq_id": "en_ru_067",
-    "speaker_avatar": "avatar_1",
+    "speaker_avatar": "avatar_3",
     "followup_reply": {
       "text": "Класс, надо и себе такой тёплый шарф присмотреть!",
       "translation": "Nice, I should get myself a warm scarf like that too!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Обожаю деревянную мебель — она сразу делает комнату уютнее!",
+    "reply_followup_translation": "I love wooden furniture — it makes a room feel cozy right away!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_087",
@@ -2685,7 +2747,8 @@
       "Pick «деревянный стул» ('wooden chair')."
     ],
     "intro_prereq_id": "en_ru_084",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_088",
@@ -2711,7 +2774,8 @@
       "Choose «стеклянная бутылка» ('glass bottle')."
     ],
     "intro_prereq_id": "en_ru_085",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_089",
@@ -2734,8 +2798,9 @@
       "Four letters: С-Т-У-Л (unlike «стол», table, which has an О).",
       "Type «стул» (or «stul» in Latin letters)."
     ],
-    "intro_prereq_id": null,
-    "learning_stage": 5
+    "intro_prereq_id": "en_ru_084",
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_090",
@@ -2771,7 +2836,8 @@
       "Pairs: Wood -> дерево, Glass -> стекло, Metal -> металл, Cotton -> хлопок."
     ],
     "intro_prereq_id": "en_ru_085",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_091",
@@ -2800,7 +2866,8 @@
     "intro_prereq_id": "en_ru_017",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_092",
@@ -2824,7 +2891,8 @@
       "«Кофе» (KO-fye) means 'coffee'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_093",
@@ -2837,38 +2905,34 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Igor",
-        "text": "Ты, наверное, устал после дороги!",
-        "translation": "You're probably tired after the trip!"
-      },
-      {
-        "sender": "friend",
-        "name": "Igor",
-        "text": "Что будешь пить — чай, кофе или воду?",
-        "translation": "What would you like to drink — tea, coffee, or water?"
+        "name": "Оля",
+        "text": "Я заварила свежий чай! Будешь с лимоном или с молоком?",
+        "translation": "I brewed fresh tea! Would you like it with lemon or milk?"
       }
     ],
     "options": [
-      "Просто стакан холодной воды, пожалуйста.",
-      "Моя семья живёт недалеко от парка.",
-      "Завтра мы едем в аэропорт на такси.",
-      "У меня новый деревянный стол в комнате."
+      "С лимоном и без сахара, пожалуйста!",
+      "С лимон и без сахар, пожалуйста!",
+      "В лимоне и на сахаре, пожалуйста!"
     ],
     "correct_index": 0,
     "tts_text": "Ты, наверное, устал после дороги! Что будешь пить — чай, кофе или воду?",
-    "explanation_wrong": "Igor offers tea, coffee, or water («чай, кофе или воду»), so «Просто стакан холодной воды, пожалуйста» ('Just a glass of cold water, please') is polite and natural.",
+    "explanation_wrong": "'С' (with) takes Instrumental ('с лимоном'), and 'без' (without) takes Genitive ('без сахара').",
     "hints": [
-      "Igor asks «Что будешь пить?» ('What will you drink?').",
-      "Look for a drink word like «воды» (of water) and polite «пожалуйста» (please).",
-      "Choose «Просто стакан холодной воды, пожалуйста.»."
+      "Check endings after 'с' (Instrumental) and 'без' (Genitive).",
+      "'С лимоном и без сахара, пожалуйста!'",
+      "Correct reply: 'С лимоном и без сахара, пожалуйста!'"
     ],
     "intro_prereq_id": "en_ru_092",
-    "speaker_avatar": "avatar_5",
+    "speaker_avatar": "avatar_4",
     "followup_reply": {
       "text": "Сейчас принесу свежую холодную воду!",
       "translation": "I'll bring you some fresh cold water right away!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Уже несу! И ещё тёплый пирог к чаю.",
+    "reply_followup_translation": "Bringing it right over! Plus warm pie to go with the tea.",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_094",
@@ -2894,7 +2958,8 @@
       "The answer is «кофе» ('coffee')."
     ],
     "intro_prereq_id": "en_ru_092",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_095",
@@ -2920,7 +2985,8 @@
       "Pick «пицца» ('pizza')."
     ],
     "intro_prereq_id": "en_ru_001",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_096",
@@ -2944,7 +3010,8 @@
       "Type «яблоко» (or «yabloko» in Latin letters)."
     ],
     "intro_prereq_id": "en_ru_006",
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_097",
@@ -2979,9 +3046,10 @@
       "«Хлеб» (khlyep) is bread, leaving short «сыр» (syr) for cheese.",
       "Pairs: Bread -> хлеб, Cheese -> сыр, Tea -> чай, Soup -> суп."
     ],
-    "intro_prereq_id": null,
+    "intro_prereq_id": "en_ru_092",
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_098",
@@ -3005,7 +3073,8 @@
       "«Счёт» means 'bill / check' (and also 'score' or 'bank account'!)."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_099",
@@ -3018,38 +3087,34 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Barista",
-        "text": "Доброе утро! Что для вас приготовить?",
-        "translation": "Good morning! What can I make for you?"
-      },
-      {
-        "sender": "friend",
-        "name": "Barista",
-        "text": "Вам кофе с молоком или без?",
-        "translation": "Would you like your coffee with milk or without?"
+        "name": "Бариста",
+        "text": "Добрый день! Что для вас приготовить?",
+        "translation": "Good afternoon! What can I make for you?"
       }
     ],
     "options": [
-      "Он очень высокий и носит очки.",
-      "У меня нет времени сегодня вечером.",
-      "Нам нужен билет туда и обратно.",
-      "С молоком, пожалуйста, и без сахара."
+      "Можно мне, пожалуйста, большой капучино с собой?",
+      "Можно я, пожалуйста, большая капучино в собой?",
+      "Принесите, пожалуйста, вчерашний счёт."
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "Доброе утро! Вам кофе с молоком или без?",
-    "explanation_wrong": "«С молоком или без?» means 'With milk or without?'. Answering «С молоком, пожалуйста, и без сахара» ('With milk, please, and without sugar') sounds like a local regular!",
+    "explanation_wrong": "A polite Russian order uses 'Можно мне...' (Dative), masculine 'большой капучино', and 'с собой' (to go).",
     "hints": [
-      "Listen or read the barista's choice: «с молоком или без?» ('with milk or without?').",
-      "Look for a reply mentioning «молоко» (milk) and «сахар» (sugar).",
-      "Choose «С молоком, пожалуйста, и без сахара.»."
+      "Polite café order: 'Можно мне...' + 'с собой' (to go).",
+      "'Можно мне, пожалуйста, большой капучино с собой?'",
+      "Correct reply: 'Можно мне, пожалуйста, большой капучино с собой?'"
     ],
     "intro_prereq_id": "en_ru_092",
-    "speaker_avatar": "avatar_4",
+    "speaker_avatar": "avatar_5",
     "followup_reply": {
       "text": "Отлично, будет готово через пару минут!",
       "translation": "Great, it will be ready in a couple of minutes!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Конечно! Один большой капучино с собой — будет готов через пару минут.",
+    "reply_followup_translation": "Of course! One large cappuccino to go — ready in a couple of minutes.",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_100",
@@ -3077,7 +3142,9 @@
     ],
     "intro_prereq_id": "en_ru_098",
     "is_listening": true,
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "en_ru_101",
@@ -3107,51 +3174,48 @@
       "Full order: «Мне, пожалуйста, чай без сахара»."
     ],
     "intro_prereq_id": "en_ru_017",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_102",
     "direction": "en_ru",
     "topic_id": "food_cafe",
     "skill": "reading",
-    "difficulty": 4,
+    "difficulty": 3,
     "format": "chat_dialogue",
     "prompt_title": "Share a food recommendation",
     "messages": [
       {
         "sender": "friend",
-        "name": "Masha",
-        "text": "Ты уже успел сходить в то новое бистро рядом с парком?",
-        "translation": "Have you managed to visit that new bistro near the park yet?"
-      },
-      {
-        "sender": "friend",
-        "name": "Masha",
-        "text": "Как тебе их борщ? Стоит попробовать?",
-        "translation": "How was their borscht? Is it worth trying?"
+        "name": "Официант",
+        "text": "Вам понравился ужин? Может быть, десерт или кофе?",
+        "translation": "Did you enjoy dinner? Perhaps dessert or coffee?"
       }
     ],
     "options": [
-      "Я забыл паспорт дома перед вылетом.",
-      "Очень вкусный, особенно со сметаной и свежим хлебом!",
-      "Этот шарф связан из мягкого хлопка.",
-      "У моего соседа двое весёлых детей."
+      "Спасибо, всё было очень вкусно! Принесите, пожалуйста, счёт.",
+      "Спасибо, всё было очень вкусно! Принесите, пожалуйста, меню на завтрак.",
+      "Спасибо, всё был очень вкусный! Принесите, пожалуйста, счёту."
     ],
-    "correct_index": 1,
+    "correct_index": 0,
     "tts_text": "Ты уже успел сходить в то новое бистро рядом с парком? Как тебе их борщ? Стоит попробовать?",
-    "explanation_wrong": "«Вкусный» means 'delicious', and Russian borscht is famously served «со сметаной» ('with sour cream') and fresh bread («свежим хлебом»)!",
+    "explanation_wrong": "Neuter 'всё' takes 'было вкусно', and asking for the bill uses Accusative 'счёт' ('Принесите, пожалуйста, счёт').",
     "hints": [
-      "Masha is asking for your verdict on their borscht («Как тебе их борщ?»).",
-      "Look for «вкусный» (delicious) and classic soup toppings like «сметана» (sour cream) and «хлеб» (bread).",
-      "Choose «Очень вкусный, особенно со сметаной и свежим хлебом!»."
+      "You're finishing dinner and ready to pay.",
+      "'всё было очень вкусно! Принесите, пожалуйста, счёт.'",
+      "Correct reply: 'Спасибо, всё было очень вкусно! Принесите, пожалуйста, счёт.'"
     ],
-    "intro_prereq_id": null,
-    "speaker_avatar": "avatar_3",
+    "intro_prereq_id": "en_ru_098",
+    "speaker_avatar": "avatar_6",
     "followup_reply": {
       "text": "Звучит аппетитно! Обязательно закажу его сегодня!",
       "translation": "Sounds delicious! I'll definitely order it today!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Рад, что вам понравилось! Сейчас принесу счёт — оплата картой или наличными?",
+    "reply_followup_translation": "Glad you enjoyed it! I'll bring the bill right away — card or cash?",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_103",
@@ -3180,7 +3244,8 @@
     "intro_prereq_id": "en_ru_017",
     "is_listening": true,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_104",
@@ -3204,7 +3269,8 @@
       "«Паспорт» (PAHS-pahrt) means 'passport'."
     ],
     "intro_prereq_id": "en_ru_001",
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_105",
@@ -3233,7 +3299,8 @@
       "Full question: «Где можно купить билет»."
     ],
     "intro_prereq_id": "en_ru_015",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_106",
@@ -3257,7 +3324,8 @@
       "Type «паспорт» (or «pasport» in Latin letters)."
     ],
     "intro_prereq_id": "en_ru_104",
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_107",
@@ -3282,8 +3350,9 @@
       "Eliminate alarm clock (будильник), sweater (свитер), and drinking glass (стакан).",
       "Choose «чемодан» (chye-mah-DAHN) — 'suitcase'."
     ],
-    "intro_prereq_id": null,
-    "learning_stage": 4
+    "intro_prereq_id": "en_ru_104",
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "en_ru_108",
@@ -3296,38 +3365,34 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Nikita",
-        "text": "Такси до аэропорта приедет через пять минут!",
-        "translation": "The taxi to the airport will be here in five minutes!"
-      },
-      {
-        "sender": "friend",
-        "name": "Nikita",
-        "text": "Ты точно взял паспорт и билеты?",
-        "translation": "Did you definitely grab your passport and tickets?"
+        "name": "Сергей",
+        "text": "Мы вылетаем в шесть утра! Ты уже собрал чемодан?",
+        "translation": "Our flight leaves at 6 AM! Have you packed your suitcase yet?"
       }
     ],
     "options": [
-      "Да, не переживай, всё уже лежит в рюкзаке!",
-      "У неё зелёные глаза и кудрявые волосы.",
-      "Мне, пожалуйста, чашку чая без молока.",
-      "Вчера я наконец дочитал эту книгу."
+      "Почти! Осталось только положить паспорт и зарядку.",
+      "Почти! Осталось только забыть паспорт и зарядку.",
+      "Почти! Осталось только положить паспортах и зарядках."
     ],
     "correct_index": 0,
     "tts_text": "Такси до аэропорта приедет через пять минут! Ты точно взял паспорт и билеты?",
-    "explanation_wrong": "Nikita is double-checking your travel documents before the taxi arrives. «Да, не переживай, всё уже лежит в рюкзаке!» ('Yes, don't worry, everything is already in my backpack!') reassures him right away.",
+    "explanation_wrong": "'Положить' (to put/pack) takes direct object Accusative ('паспорт и зарядку'), whereas 'забыть' means to forget!",
     "hints": [
-      "Nikita asks «Ты точно взял паспорт и билеты?» ('Did you definitely take your passport and tickets?').",
-      "Look for a reassuring «Да, не переживай...» ('Yes, don't worry...') mentioning your «рюкзак» (backpack).",
-      "Choose «Да, не переживай, всё уже лежит в рюкзаке!»."
+      "You want to say you just need to pack ('положить') your passport and charger.",
+      "'Осталось только положить паспорт и зарядку.'",
+      "Correct reply: 'Почти! Осталось только положить паспорт и зарядку.'"
     ],
     "intro_prereq_id": "en_ru_104",
-    "speaker_avatar": "avatar_2",
+    "speaker_avatar": "avatar_7",
     "followup_reply": {
       "text": "Отлично, тогда выезжаем в аэропорт!",
       "translation": "Awesome, then let's head to the airport!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Отлично, проверь паспорт дважды — такси приедет в четыре!",
+    "reply_followup_translation": "Great, double-check your passport — the taxi comes at four!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_109",
@@ -3364,7 +3429,8 @@
     ],
     "intro_prereq_id": "en_ru_104",
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_110",
@@ -3388,7 +3454,8 @@
       "«Поезд» means 'train'."
     ],
     "intro_prereq_id": null,
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "en_ru_111",
@@ -3411,8 +3478,9 @@
       "Stress is on the last syllable: vye-lah-see-PYET (ends in -д, sounding like 't').",
       "Type «велосипед» (or «velosiped» in Latin letters)."
     ],
-    "intro_prereq_id": null,
-    "learning_stage": 5
+    "intro_prereq_id": "en_ru_110",
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "en_ru_112",
@@ -3448,7 +3516,8 @@
       "Pairs: Train -> поезд, Airplane -> самолёт, Bus -> автобус, Subway -> метро."
     ],
     "intro_prereq_id": "en_ru_110",
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "en_ru_113",
@@ -3477,7 +3546,8 @@
     "intro_prereq_id": "en_ru_110",
     "is_listening": false,
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "en_ru_114",
@@ -3506,7 +3576,8 @@
       "Full phrase: «Как добраться до вокзала»."
     ],
     "intro_prereq_id": "en_ru_017",
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "en_ru_115",
@@ -3519,45 +3590,47 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Pavel",
-        "text": "Ты уже спустился в метро? Как доехать до нашей встречи?",
-        "translation": "Are you down in the metro already? Do you know how to reach our meetup?"
+        "name": "Прохожий",
+        "text": "Вам нужно на центральный вокзал? Лучше поехать на метро.",
+        "translation": "Do you need the central station? Better to take the metro."
       },
       {
         "sender": "friend",
-        "name": "Pavel",
-        "text": "Не забудь, тебе нужна коричневая Кольцевая линия!",
-        "translation": "Don't forget, you need the brown Circle Line!"
+        "name": "Прохожий",
+        "text": "Там будет одна пересадка на синюю ветку.",
+        "translation": "There'll be one transfer to the blue line."
       }
     ],
     "options": [
-      "Эта деревянная мебель прекрасно вписалась в комнату.",
-      "Мой старший брат работает архитектором в Казани.",
-      "Отлично, как раз на следующей станции пересадка на Кольцевую — буду через 15 минут!",
-      "Мне больше нравится зелёный чай с мёдом и лимоном."
+      "Спасибо! А на какой станции мне лучше выйти?",
+      "Спасибо! А в какая станция мне лучше выйти?",
+      "Спасибо! А на какой станции мне лучше прилететь?"
     ],
-    "correct_index": 2,
+    "correct_index": 0,
     "tts_text": "Ты уже спустился в метро? Не забудь, тебе нужна коричневая Кольцевая линия!",
-    "explanation_wrong": "«Пересадка» means 'transfer / line change' in Russian transit, and «Кольцевая» is Moscow's famous Circle Line — so «на следующей станции пересадка на Кольцевую» ('transfer to the Circle Line is at the very next station') is authentic commuter Russian!",
+    "explanation_wrong": "'At which station' takes 'на' + Prepositional ('на какой станции'), and getting off the metro is 'выйти' (not 'прилететь' — to arrive by plane).",
     "hints": [
-      "Pavel reminds you to take «Кольцевая линия» (the Circle Line).",
-      "Look for transit vocabulary: «на следующей станции» (at the next station) and «пересадка» (transfer).",
-      "Choose «Отлично, как раз на следующей станции пересадка на Кольцевую — буду через 15 минут!»."
+      "Check Prepositional case with 'станция' ('на какой станции') and the right verb for getting off.",
+      "'А на какой станции мне лучше выйти?'",
+      "Correct reply: 'Спасибо! А на какой станции мне лучше выйти?'"
     ],
     "intro_prereq_id": "en_ru_110",
-    "speaker_avatar": "avatar_5",
+    "speaker_avatar": "avatar_8",
     "followup_reply": {
       "text": "Супер, удачной дороги! Напиши, как приедешь.",
       "translation": "Great, have a smooth ride! Text me when you arrive."
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Выходите на третьей остановке — выход прямо к главному входу вокзала!",
+    "reply_followup_translation": "Get off at the third stop — the exit leads straight to the station's main entrance!",
+    "learning_phase": 5
   },
   {
     "id": "en_ru_stage2_gr_family",
     "topic_id": "family",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Grammar Rule",
     "rule_title": "У меня есть... (Saying who you have in your family)",
@@ -3576,14 +3649,15 @@
     "audio_text": "У меня есть младшая сестра и старший брат.",
     "hints": [
       "Use «есть» when stating existence: У меня есть сестра."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_family",
     "topic_id": "family",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Family",
@@ -3606,14 +3680,15 @@
     "audio_text": "У меня большая и дружная семья.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_appearance",
     "topic_id": "appearance",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Grammar Rule",
     "rule_title": "Внешность: с + Творительный падеж (with dark hair)",
@@ -3632,14 +3707,15 @@
     "audio_text": "Он высокий, с тёмными волосами и в очках.",
     "hints": [
       "«в очках» = wearing glasses (Prepositional plural)."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_appearance",
     "topic_id": "appearance",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Appearance",
@@ -3662,14 +3738,15 @@
     "audio_text": "У неё красивые зелёные глаза.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_daily_life",
     "topic_id": "daily_life",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Grammar Rule",
     "rule_title": "Время и распорядок дня: в + час, по + будням",
@@ -3688,14 +3765,15 @@
     "audio_text": "Обычно я просыпаюсь в семь утра по будням.",
     "hints": [
       "«в семь утра» = at 7 a.m."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_daily_life",
     "topic_id": "daily_life",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Daily Life",
@@ -3718,14 +3796,15 @@
     "audio_text": "Мой будильник звонит ровно в семь утра.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_food",
     "topic_id": "food",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Grammar Rule",
     "rule_title": "С и Без в еде и напитках (With & Without)",
@@ -3744,14 +3823,15 @@
     "audio_text": "Борщ особенно вкусный со сметаной и свежим хлебом!",
     "hints": [
       "«с» becomes «со» before difficult clusters like сметаной."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_food",
     "topic_id": "food",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Food & Dining",
@@ -3774,14 +3854,15 @@
     "audio_text": "Утром я всегда пью горячий чёрный кофе.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_travel",
     "topic_id": "travel",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Grammar Rule",
     "rule_title": "Куда? (Direction with Accusative) vs Где? (Location)",
@@ -3800,14 +3881,15 @@
     "audio_text": "Паспорт и билеты уже лежат в рюкзаке.",
     "hints": [
       "Movement (куда?) -> в аэропорт; static place (где?) -> в рюкзаке."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_travel",
     "topic_id": "travel",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Travel",
@@ -3830,14 +3912,15 @@
     "audio_text": "Проверь, пожалуйста, паспорт и посадочный талон.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_grammar",
     "topic_id": "grammar",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Core Grammar",
@@ -3863,14 +3946,15 @@
     "audio_text": "Я студент.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_friends",
     "topic_id": "friends",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Grammar Rule",
     "rule_title": "Давай + будущее время (Suggesting plans with friends)",
@@ -3889,14 +3973,15 @@
     "audio_text": "Давай встретимся в семь вечера у метро!",
     "hints": [
       "«друг друга» means 'each other'."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_friends",
     "topic_id": "friends",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Friends",
@@ -3919,14 +4004,15 @@
     "audio_text": "Артём — мой лучший друг.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_personality",
     "topic_id": "personality",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Grammar Rule",
     "rule_title": "Какой он по характеру? (Describing character)",
@@ -3945,14 +4031,15 @@
     "audio_text": "Он очень надёжный и спокойный.",
     "hints": [
       "Masculine adjectives often end in -ый/-ий, feminine in -ая/-яя."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_personality",
     "topic_id": "personality",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Personality",
@@ -3975,14 +4062,15 @@
     "audio_text": "У нас очень добрый и внимательный сосед.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_clothing",
     "topic_id": "clothing",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Grammar Rule",
     "rule_title": "Надеть vs Носить (Put on vs Wear)",
@@ -4001,14 +4089,15 @@
     "audio_text": "Сегодня сильный ветер, я надену тёплую куртку и шапку.",
     "hints": [
       "Feminine -а becomes -у in Accusative: куртка → куртку."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_clothing",
     "topic_id": "clothing",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Clothing",
@@ -4031,14 +4120,15 @@
     "audio_text": "Сегодня прохладно, возьми тёплую куртку.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_objects",
     "topic_id": "objects",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Grammar Rule",
     "rule_title": "Где лежит предмет? Предложный падеж (в коридоре, на столе)",
@@ -4057,14 +4147,15 @@
     "audio_text": "Рюкзак стоит в коридоре, рядом с зонтом.",
     "hints": [
       "«рядом с + Instrumental» = right next to."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_objects",
     "topic_id": "objects",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Everyday Objects",
@@ -4087,14 +4178,15 @@
     "audio_text": "Эта книга настолько интересная, что я читаю её каждый вечер.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_materials",
     "topic_id": "materials",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 3,
     "prompt_title": "Grammar Rule",
     "rule_title": "Из чего сделано? Из + Родительный падеж",
@@ -4113,14 +4205,15 @@
     "audio_text": "Этот шарф сделан из натуральной шерсти.",
     "hints": [
       "дерево → из дерева, стекло → из стекла, шерсть → из шерсти."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_materials",
     "topic_id": "materials",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 3,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Materials",
@@ -4143,14 +4236,15 @@
     "audio_text": "Этот уютный стол сделан из светлого дерева.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_daily_verbs",
     "topic_id": "daily_verbs",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Daily Verbs",
@@ -4175,14 +4269,15 @@
     "audio_text": "В выходные я люблю спокойно отдыхать дома.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_food_cafe",
     "topic_id": "food_cafe",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Grammar Rule",
     "rule_title": "Заказ в кафе: Можно мне... / С молоком, без сахара",
@@ -4201,14 +4296,15 @@
     "audio_text": "Вам кофе с молоком или без?",
     "hints": [
       "молоко → с молоком; сахар → без сахара."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_food_cafe",
     "topic_id": "food_cafe",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Cafe & Ordering",
@@ -4231,14 +4327,15 @@
     "audio_text": "Извините, принесите, пожалуйста, счёт.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage2_gr_travel_transport",
     "topic_id": "travel_transport",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Grammar Rule",
     "rule_title": "Навигация в метро: пересадка на + Винительный",
@@ -4257,14 +4354,15 @@
     "audio_text": "Тебе нужна коричневая Кольцевая линия.",
     "hints": [
       "линия is feminine, so use «нужна»."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_travel_transport",
     "topic_id": "travel_transport",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: City & Transport",
@@ -4287,14 +4385,15 @@
     "audio_text": "Скоростной поезд до Петербурга идёт четыре часа.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_grammar_cyrillic",
     "topic_id": "grammar_cyrillic",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Cyrillic & Sounds",
@@ -4319,14 +4418,15 @@
     "audio_text": "Привет! Рад тебя видеть.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_grammar_gender",
     "topic_id": "grammar_gender",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Noun Gender",
@@ -4352,14 +4452,15 @@
     "audio_text": "дом — он",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "en_ru_stage3_ex_grammar_cases",
     "topic_id": "grammar_cases",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Usage in Context",
     "rule_title": "How it sounds in context: Russian Cases",
@@ -4385,6 +4486,7 @@
     "audio_text": "Я живу в Москве.",
     "hints": [
       "Tap the speaker icon to hear natural pronunciation."
-    ]
+    ],
+    "learning_phase": 0
   }
 ]

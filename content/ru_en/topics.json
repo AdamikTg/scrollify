@@ -9,7 +9,8 @@
     "title_ru": "Английский",
     "title_en": "English",
     "description_ru": "Карта живого английского: от первых слов до свободного общения.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "family",
@@ -21,7 +22,8 @@
     "title_ru": "Семья",
     "title_en": "Family",
     "description_ru": "Близкие люди, родственники, домашние традиции и отношения.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "appearance",
@@ -33,7 +35,10 @@
     "title_ru": "Внешность",
     "title_en": "Appearance",
     "description_ru": "Черты лица, рост, причёски и как деликатно описывать людей.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "family"
+    ]
   },
   {
     "id": "daily_life",
@@ -45,7 +50,8 @@
     "title_ru": "Повседневная жизнь",
     "title_en": "Daily Life",
     "description_ru": "Утренние ритуалы, привычки, дела по дому и планы на день.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "food",
@@ -57,7 +63,10 @@
     "title_ru": "Еда",
     "title_en": "Food & Drinks",
     "description_ru": "Продукты, вкусы, любимые блюда и напитки на каждый день.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "grammar"
+    ]
   },
   {
     "id": "travel",
@@ -69,7 +78,11 @@
     "title_ru": "Путешествия",
     "title_en": "Travel",
     "description_ru": "Аэропорты, маршруты, впечатления и полезные фразы в дороге.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "daily_life",
+      "food"
+    ]
   },
   {
     "id": "grammar",
@@ -81,7 +94,8 @@
     "title_ru": "Основная грамматика",
     "title_en": "Core Grammar",
     "description_ru": "Порядок слов, артикли, местоимения и базовая логика языка.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "friends",
@@ -93,7 +107,10 @@
     "title_ru": "Друзья",
     "title_en": "Friends",
     "description_ru": "Знакомства, встречи, поддержка и непринуждённая переписка.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "family"
+    ]
   },
   {
     "id": "personality",
@@ -105,7 +122,11 @@
     "title_ru": "Характер",
     "title_en": "Personality",
     "description_ru": "Качества человека, темперамент, привычки в общении и эмоции.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "family",
+      "friends"
+    ]
   },
   {
     "id": "clothing",
@@ -117,7 +138,10 @@
     "title_ru": "Одежда",
     "title_en": "Clothing",
     "description_ru": "Гардероб по погоде, посадка вещей, покупки и сочетания.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "appearance"
+    ]
   },
   {
     "id": "objects",
@@ -129,7 +153,10 @@
     "title_ru": "Предметы",
     "title_en": "Everyday Objects",
     "description_ru": "Вещи дома, в рюкзаке и на рабочем столе, которые всегда под рукой.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "daily_life"
+    ]
   },
   {
     "id": "materials",
@@ -141,7 +168,10 @@
     "title_ru": "Материалы",
     "title_en": "Materials",
     "description_ru": "Из чего сделаны вещи: дерево, стекло, шерсть, хлопок и металл.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "objects"
+    ]
   },
   {
     "id": "cafe_dining",
@@ -153,7 +183,10 @@
     "title_ru": "Кафе и кухня",
     "title_en": "Cafes & Cooking",
     "description_ru": "Заказ еды, рецепты, просьбы официанту и разговоры за столом.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "food"
+    ]
   },
   {
     "id": "transport_city",
@@ -165,7 +198,10 @@
     "title_ru": "Транспорт и город",
     "title_en": "Transport & City",
     "description_ru": "Поезда, велосипеды, как спросить дорогу и не опоздать на рейс.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "travel"
+    ]
   },
   {
     "id": "trips_stays",
@@ -177,7 +213,10 @@
     "title_ru": "Поездки и жильё",
     "title_en": "Trips & Stays",
     "description_ru": "Бронирование отеля, заселение, багаж и непредвиденные ситуации.",
-    "level_min": 3
+    "level_min": 3,
+    "prerequisites": [
+      "travel"
+    ]
   },
   {
     "id": "tenses_verbs",
@@ -189,7 +228,10 @@
     "title_ru": "Времена и глаголы",
     "title_en": "Tenses & Verbs",
     "description_ru": "Настоящее, прошедшее, будущее и живые фразовые глаголы.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "daily_life"
+    ]
   },
   {
     "id": "modals_clauses",
@@ -201,6 +243,9 @@
     "title_ru": "Модальные и связки",
     "title_en": "Modals & Clauses",
     "description_ru": "Вежливые просьбы, условия, предположения и связная речь.",
-    "level_min": 3
+    "level_min": 3,
+    "prerequisites": [
+      "tenses_verbs"
+    ]
   }
 ]

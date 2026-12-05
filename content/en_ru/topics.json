@@ -9,7 +9,8 @@
     "title_en": "Russian",
     "title_ru": "Русский",
     "description_en": "Your central map of Russian — from Cyrillic letters and noun genders to real-life conversations.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "family",
@@ -21,7 +22,8 @@
     "title_en": "Family",
     "title_ru": "Семья",
     "description_en": "Talk about parents, siblings, relatives, and warm family traditions in Russian.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "appearance",
@@ -33,7 +35,11 @@
     "title_en": "Appearance",
     "title_ru": "Внешность",
     "description_en": "Describe height, eyes, hair, and recognizable features with natural adjective agreement.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "grammar",
+      "grammar_gender"
+    ]
   },
   {
     "id": "daily_life",
@@ -45,7 +51,10 @@
     "title_en": "Daily Life",
     "title_ru": "Повседневная жизнь",
     "description_en": "Morning routines, time of day, pets, and talking about your typical schedule.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "family"
+    ]
   },
   {
     "id": "food",
@@ -57,7 +66,11 @@
     "title_en": "Food & Dining",
     "title_ru": "Еда и напитки",
     "description_en": "Core foods, drinks, flavors, and everyday meals across Russian cuisine.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "grammar",
+      "grammar_gender"
+    ]
   },
   {
     "id": "travel",
@@ -69,7 +82,11 @@
     "title_en": "Travel",
     "title_ru": "Путешествия",
     "description_en": "Passports, suitcases, flights, hotels, and real-world trip scenarios.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "daily_life",
+      "food"
+    ]
   },
   {
     "id": "grammar",
@@ -81,7 +98,10 @@
     "title_en": "Core Grammar",
     "title_ru": "Основная грамматика",
     "description_en": "Essential Russian building blocks: sentence structure, 'I have', and how words connect.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "grammar_cyrillic"
+    ]
   },
   {
     "id": "friends",
@@ -93,7 +113,10 @@
     "title_en": "Friends",
     "title_ru": "Друзья",
     "description_en": "Greet friends, make plans to meet up, text naturally, and talk about close friendships.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "family"
+    ]
   },
   {
     "id": "personality",
@@ -105,7 +128,11 @@
     "title_en": "Personality",
     "title_ru": "Характер",
     "description_en": "Express character traits, temperament, and subtle Russian nuances about people.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "family",
+      "friends"
+    ]
   },
   {
     "id": "clothing",
@@ -117,7 +144,10 @@
     "title_en": "Clothing",
     "title_ru": "Одежда",
     "description_en": "Everyday outfits, seasonal layers, shopping phrases, and the classic надеть vs. одеть rule.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "appearance"
+    ]
   },
   {
     "id": "objects",
@@ -129,7 +159,10 @@
     "title_en": "Everyday Objects",
     "title_ru": "Предметы",
     "description_en": "Essential things you carry and use every day — books, backpacks, keys, and umbrellas.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "daily_life"
+    ]
   },
   {
     "id": "materials",
@@ -141,7 +174,10 @@
     "title_en": "Materials",
     "title_ru": "Материалы",
     "description_en": "Name wood, glass, wool, metal, and cotton, and describe what everyday items are made of.",
-    "level_min": 3
+    "level_min": 3,
+    "prerequisites": [
+      "objects"
+    ]
   },
   {
     "id": "daily_verbs",
@@ -153,7 +189,10 @@
     "title_en": "Daily Verbs",
     "title_ru": "Повседневные глаголы",
     "description_en": "Conjugate common Russian action verbs and grasp ongoing vs. completed actions.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "daily_life"
+    ]
   },
   {
     "id": "food_cafe",
@@ -165,7 +204,10 @@
     "title_en": "Cafe & Ordering",
     "title_ru": "В кафе",
     "description_en": "Order coffee, ask for the bill, customize your drink, and book a table politely.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "food"
+    ]
   },
   {
     "id": "travel_transport",
@@ -177,7 +219,10 @@
     "title_en": "City & Transport",
     "title_ru": "Город и транспорт",
     "description_en": "Trains, metro transfers, directions, and Russian verbs of motion on foot vs. by vehicle.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "travel"
+    ]
   },
   {
     "id": "grammar_cyrillic",
@@ -189,7 +234,8 @@
     "title_en": "Cyrillic & Sounds",
     "title_ru": "Кириллица и звуки",
     "description_en": "Master the Cyrillic alphabet, spot 'false friend' letters, and read Russian words smoothly.",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": []
   },
   {
     "id": "grammar_gender",
@@ -201,7 +247,10 @@
     "title_en": "Noun Gender",
     "title_ru": "Род существительных",
     "description_en": "Learn how Russian nouns split into masculine (он), feminine (она), and neuter (оно).",
-    "level_min": 1
+    "level_min": 1,
+    "prerequisites": [
+      "grammar_cyrillic"
+    ]
   },
   {
     "id": "grammar_cases",
@@ -213,6 +262,10 @@
     "title_en": "Russian Cases",
     "title_ru": "Русские падежи",
     "description_en": "Understand how word endings show location, objects, and absence without memorizing dry tables.",
-    "level_min": 2
+    "level_min": 2,
+    "prerequisites": [
+      "grammar",
+      "grammar_gender"
+    ]
   }
 ]

@@ -9,7 +9,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.database import get_db
 from backend.app.models import MaterialProgress, User, utcnow
 from backend.app.security import get_current_user
-from backend.app.services.adaptive import build_adaptive_feed, update_material_mastery
+from backend.app.services.adaptive import (
+    TopicLockedError,
+    build_adaptive_feed,
+    update_material_mastery,
+)
 from backend.app.services.content_loader import get_content_store
 from backend.app.services.economy import award_task_completion, check_and_unlock_achievements
 from backend.app.services.limits import (
@@ -85,14 +89,28 @@ async def get_feed(
 ) -> dict:
     limits = await get_limits_snapshot(db, user)
     direction = user.direction
-    cards = await build_adaptive_feed(
-        db=db,
-        user=user,
-        direction=direction,
-        mood_today=limits["mood_today"],
-        topic_id=topic_id,
-        limit=limit,
-    )
+    try:
+        cards = await build_adaptive_feed(
+            db=db,
+            user=user,
+            direction=direction,
+            mood_today=limits["mood_today"],
+            topic_id=topic_id,
+            limit=limit,
+        )
+    except TopicLockedError as exc:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "topic_locked",
+                "topic_id": exc.topic_id,
+                "title_ru": exc.title_ru,
+                "title_en": exc.title_en,
+                "missing_prerequisites": exc.missing_prerequisites,
+                "message_ru": exc.message_ru,
+                "message_en": exc.message_en,
+            },
+        ) from exc
     # Because build_adaptive_feed always places the next unstudied/unmastered step at index 0,
     # only resume to last_card_id if it is still near the head of the active topic.
     saved_pos = 0
@@ -257,9 +275,11 @@ async def submit_answer(
     prog = await _get_or_create_progress(db, user, direction, mat)
     prog.seen_count = max(1, prog.seen_count)
 
-    # Server-authoritative integrity: never trust client-forged first_try or hints_used!
+    # Server-authoritative integrity: on first attempt, never trust client-forged 0 hints if
+    # /api/feed/hint was already invoked; on subsequent independent retry attempts, evaluate THIS attempt's hints!
     server_first_try = prog.attempts_count == 0
-    server_hints_used = max(prog.hints_used_total, max(0, min(3, body.hints_used)))
+    clamped_hints = max(0, min(3, body.hints_used))
+    server_hints_used = max(prog.hints_used_total, clamped_hints) if server_first_try else clamped_hints
     update_material_mastery(prog, is_correct=is_correct, hints_used=server_hints_used)
 
     usage = await get_or_create_daily_usage(db, user)

@@ -248,40 +248,54 @@ async def test_pet_auto_feed_oranges_anti_abuse_shop_slots_and_delete(test_env):
 @pytest.mark.asyncio
 async def test_six_stage_topic_progression_and_materials_sync(test_env):
     """
-    Programmatically verify the 6-stage learning progression inside each topic
-    and direct synchronization between Main Feed and Materials topic states:
-      1. New words -> 2. Grammar rules -> 3. Usage examples ->
-      4. Basic practice -> 5. Interactive practice -> 6. Final check.
+    End-to-end verification of Scrollify's educational architecture:
+      1. Server-enforced topic lock (HTTP 403 on locked prerequisite-dependent topics).
+      2. Strict taught-before-tested progression (Phase 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6).
+      3. Viewing cards alone NEVER completes a topic; heavy hints don't grant independent mastery.
+      4. Mistakes resurface teaching refresher + remediation before Phase 6 Final Check.
+      5. Real mastery + passing Final Check marks topic completed, unlocks dependent topics,
+         and persists cleanly across app reload/restart.
     """
     client, _ = test_env
     headers = {"X-Dev-User-Id": "4004"}
     await client.post("/api/subscription/test-sandbox", headers=headers, json={"action": "activate"})
 
-    # 1. Inspect initial Main Feed for a fresh user
+    # 1. Fresh beginner map: entry topics available, dependent topics strictly locked on server!
+    map_init = (await client.get("/api/materials/map", headers=headers)).json()
+    nodes_init = {n["id"]: n for n in map_init["nodes"]}
+    assert nodes_init["family"]["state"] == "available"
+    assert nodes_init["friends"]["state"] == "locked"
+    assert nodes_init["friends"]["is_locked"] is True
+    assert "Семья" in nodes_init["friends"]["unlock_requirement_ru"]
+    assert nodes_init["clothing"]["state"] == "locked"
+
+    # Server refuses direct open of locked topic with HTTP 403
+    locked_resp = await client.get("/api/feed?topic_id=friends", headers=headers)
+    assert locked_resp.status_code == 403
+    assert locked_resp.json()["detail"]["code"] == "topic_locked"
+
+    # 2. Inspect initial Main Feed for first unlocked topic ('family')
     feed1 = (await client.get("/api/feed?limit=40", headers=headers)).json()
     cards = feed1["cards"]
     assert len(cards) >= 10
     first_topic = cards[0]["topic_id"]
+    assert first_topic == "family"
 
-    # Collect contiguous cards belonging to the active first topic
     topic_block = []
     for c in cards:
         if c["topic_id"] != first_topic:
             break
         topic_block.append(c)
 
-    stages = [c["learning_stage"] for c in topic_block]
-    # Must stay monotonically non-decreasing (1 -> 2 -> 3 -> 4 -> 5 -> 6)
-    assert stages == sorted(stages), f"Stages out of pedagogical order: {stages}"
-    # Must teach material (1, 2, 3) BEFORE graded practice (4, 5, 6)
-    assert stages[0] == 1
-    assert set(stages) >= {1, 2, 3, 4, 5, 6}, f"Missing stages in topic {first_topic}: {set(stages)}"
-    first_practice_idx = next(i for i, s in enumerate(stages) if s >= 4)
-    assert all(s <= 3 for s in stages[:first_practice_idx])
-    assert stages[-1] == 6
+    phases = [c["learning_phase"] for c in topic_block]
+    # Must stay monotonically non-decreasing (0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6)
+    assert phases == sorted(phases), f"Phases out of pedagogical order: {phases}"
+    assert phases[0] == 0
+    assert {0, 1, 2, 3, 4, 5, 6}.issubset(set(phases)), f"Missing phases in {first_topic}: {set(phases)}"
+    assert phases[-1] == 6
 
-    # 2. Swipe through teaching cards (Stages 1..3) -> Materials marks topic in_progress
-    teaching_cards = [c for c in topic_block if c["learning_stage"] <= 3]
+    # 3. Swipe through ALL teaching cards (Phase 0) -> topic becomes in_progress, NEVER completed!
+    teaching_cards = [c for c in topic_block if c["learning_phase"] == 0]
     for i, tc in enumerate(teaching_cards):
         next_id = topic_block[min(i + 1, len(topic_block) - 1)]["id"]
         await client.post(
@@ -293,57 +307,120 @@ async def test_six_stage_topic_progression_and_materials_sync(test_env):
     map_mid = (await client.get("/api/materials/map", headers=headers)).json()
     node_mid = next(n for n in map_mid["nodes"] if n["id"] == first_topic)
     assert node_mid["state"] == "in_progress"
-    assert node_mid["progress_pct"] > 0
-    assert node_mid["current_stage"] >= 4
+    assert 0 < node_mid["progress_pct"] <= 30  # passive viewing alone never completes topic!
+    assert node_mid["current_phase"] >= 1
 
-    # 3. Make 2 mistakes on a Stage 4/5 graded card -> verify mistake & refresher resurface before Stage 6
-    graded_cards = [c for c in topic_block if c["learning_stage"] >= 4]
-    mcq_card = next(
-        c for c in graded_cards if c["format"] in ("standard_quiz", "chat_dialogue", "image_guess_mcq")
-    )
-    wrong_idx = 0 if mcq_card["correct_index"] != 0 else 1
-    for _ in range(2):
-        r_wrong = (
-            await client.post(
-                "/api/feed/answer",
-                headers=headers,
-                json={"material_id": mcq_card["id"], "selected_index": wrong_idx},
-            )
-        ).json()
-        assert r_wrong["is_correct"] is False
+    # 4. Heavy hint usage (3 hints) gives scaffolded credit, NOT independent mastery
+    graded_cards = [c for c in topic_block if c["learning_phase"] >= 1]
+    rec_card = next(c for c in graded_cards if c["learning_phase"] == 1)
+    hinted_ans = (
+        await client.post(
+            "/api/feed/answer",
+            headers=headers,
+            json={"material_id": rec_card["id"], "selected_index": rec_card["correct_index"], "hints_used": 3},
+        )
+    ).json()
+    assert hinted_ans["is_correct"] is True
+    assert hinted_ans["is_mastered"] is False  # heavy hints do not grant independent mastery!
+
+    # 5. Make mistakes on a practice card -> teaching refresher resurfaces BEFORE Stage 6 Final Check
+    chat_card = next(c for c in graded_cards if c["format"] == "chat_dialogue")
+    wrong_idx = 0 if chat_card["correct_index"] != 0 else 1
+    r_wrong = (
+        await client.post(
+            "/api/feed/answer",
+            headers=headers,
+            json={"material_id": chat_card["id"], "selected_index": wrong_idx},
+        )
+    ).json()
+    assert r_wrong["is_correct"] is False
 
     feed_remediate = (await client.get(f"/api/feed?topic_id={first_topic}&limit=30", headers=headers)).json()["cards"]
     ids_rem = [c["id"] for c in feed_remediate]
-    assert mcq_card["id"] in ids_rem
-    final_cards = [c for c in feed_remediate if c["learning_stage"] == 6]
-    if final_cards:
-        assert ids_rem.index(mcq_card["id"]) < ids_rem.index(final_cards[0]["id"])
-    # Teaching refresher (Stage 1 or 2) must appear before the struggling card
-    assert feed_remediate[0]["learning_stage"] in (1, 2)
+    final_card = next(c for c in graded_cards if c["learning_phase"] == 6)
+    assert ids_rem.index(chat_card["id"]) < ids_rem.index(final_card["id"])
+    # Teaching refresher (Phase 0) injected before the struggling chat card
+    assert any(c["learning_phase"] == 0 for c in feed_remediate[: ids_rem.index(chat_card["id"])])
 
-    # 4. Master all graded cards of the topic -> Materials flips to completed & Feed advances to next topic
+    # 6. Master all graded cards of 'family' (2 clean passes on cards that had mistakes/heavy hints)
     for gc in graded_cards:
         fmt = gc["format"]
         if fmt in ("standard_quiz", "chat_dialogue", "image_guess_mcq"):
-            payload = {"material_id": gc["id"], "selected_index": gc["correct_index"]}
+            payload = {"material_id": gc["id"], "selected_index": gc["correct_index"], "hints_used": 0}
         elif fmt == "image_guess_input":
-            payload = {"material_id": gc["id"], "text_answer": gc["accepted_answers"][0]}
+            payload = {"material_id": gc["id"], "text_answer": gc["accepted_answers"][0], "hints_used": 0}
         elif fmt == "sentence_builder":
-            payload = {"material_id": gc["id"], "tokens_answer": gc["correct_tokens"]}
+            payload = {"material_id": gc["id"], "tokens_answer": gc["correct_tokens"], "hints_used": 0}
         elif fmt == "two_columns":
-            payload = {"material_id": gc["id"], "matched_pairs": [[p["left"], p["right"]] for p in gc["pairs"]]}
+            payload = {"material_id": gc["id"], "matched_pairs": [[p["left"], p["right"]] for p in gc["pairs"]], "hints_used": 0}
         else:
             continue
         ans = (await client.post("/api/feed/answer", headers=headers, json=payload)).json()
         assert ans["is_correct"] is True, f"Failed answering {gc['id']} ({fmt}): {ans}"
+        if not ans["is_mastered"]:
+            ans2 = (await client.post("/api/feed/answer", headers=headers, json=payload)).json()
+            assert ans2["is_correct"] is True
 
+    # 7. Verify 'family' is completed, dependent 'friends' & 'appearance' unlocked, 'clothing' still locked!
     map_done = (await client.get("/api/materials/map", headers=headers)).json()
-    node_done = next(n for n in map_done["nodes"] if n["id"] == first_topic)
-    assert node_done["state"] == "completed", f"Expected completed, got {node_done}"
-    assert node_done["progress_pct"] >= 80
+    nodes_done = {n["id"]: n for n in map_done["nodes"]}
+    assert nodes_done["family"]["state"] == "completed"
+    assert nodes_done["family"]["final_check_passed"] is True
+    assert nodes_done["friends"]["state"] == "available"
+    assert nodes_done["friends"]["is_locked"] is False
+    assert nodes_done["appearance"]["state"] == "available"
+    assert nodes_done["clothing"]["state"] == "locked"  # requires 'appearance'!
 
-    # Main feed now leads with the next uncompleted topic, starting cleanly at Stage 1!
+    # Unlocked dependent topic now opens cleanly (HTTP 200)
+    friends_resp = await client.get("/api/feed?topic_id=friends", headers=headers)
+    assert friends_resp.status_code == 200
+    assert friends_resp.json()["cards"][0]["learning_phase"] == 0
+
+    # 8. Simulated restart persistence: fresh profile + map + feed resume at next unlocked frontier (NOT completed family!)
+    prof_restart = (await client.get("/api/profile", headers=headers)).json()
+    assert prof_restart["stats"]["total_correct_answers"] >= len(graded_cards)
+    assert prof_restart["stats"]["completed_topics"] >= 1
     feed_next = (await client.get("/api/feed?limit=40", headers=headers)).json()
     assert feed_next["cards"][0]["topic_id"] != first_topic
-    assert feed_next["cards"][0]["learning_stage"] == 1
+    assert feed_next["cards"][0]["learning_phase"] == 0
+
+
+@pytest.mark.asyncio
+async def test_diagnostic_placement_credits_foundations_for_strong_learner(test_env):
+    """Strong diagnostic performance credits foundational topics and unlocks frontier topics automatically."""
+    client, _ = test_env
+    headers = {"X-Dev-User-Id": "4005"}
+    await client.post(
+        "/api/onboarding",
+        headers=headers,
+        json={"ui_language": "ru", "age_group": "25_34", "declared_level": 3},
+    )
+
+    # Answer all 10 diagnostic questions correctly using the content store's correct_index
+    from backend.app.services.content_loader import get_content_store
+
+    diag_bank = {q["id"]: q for q in get_content_store().diagnostic_bank("ru_en")}
+    answered = []
+    for _ in range(10):
+        res = (await client.post("/api/diagnostic/next", headers=headers, json={"answered": answered})).json()
+        if res["done"]:
+            break
+        q = res["question"]
+        answered.append({"question_id": q["id"], "selected_index": diag_bank[q["id"]]["correct_index"]})
+
+    done_res = (await client.post("/api/diagnostic/complete", headers=headers, json={"answered": answered})).json()
+    assert done_res["estimated_level"] >= 3
+
+    map_res = (await client.get("/api/materials/map", headers=headers)).json()
+    nodes = {n["id"]: n for n in map_res["nodes"]}
+    # Foundational A1 topics credited automatically -> strong user isn't forced to grind A1 basics!
+    assert nodes["family"]["unlocked_by_diagnostic"] is True
+    assert nodes["family"]["state"] == "completed"
+    assert nodes["grammar"]["state"] == "completed"
+    # Higher frontier topics are unlocked directly
+    assert nodes["trips_stays"]["state"] == "available" or nodes["modals_clauses"]["state"] == "available"
+    # Main feed skips credited A1 basics and starts on the learner's real frontier!
+    feed = (await client.get("/api/feed?limit=30", headers=headers)).json()
+    assert feed["cards"][0]["topic_id"] not in ("family", "grammar")
+
 

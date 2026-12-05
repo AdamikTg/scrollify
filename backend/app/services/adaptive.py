@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -210,36 +211,141 @@ def evaluate_diagnostic(
 
 
 STAGE_LABELS = {
-    1: ("Новые слова", "New Words"),
-    2: ("Грамматика", "Grammar Rule"),
-    3: ("Примеры в контексте", "Usage Examples"),
-    4: ("Простая тренировка", "Basic Practice"),
-    5: ("Интерактивная практика", "Interactive Practice"),
+    1: ("Новые слова и правила", "Words & Grammar"),
+    2: ("Узнавание и сопоставление", "Recognition & Matching"),
+    3: ("Воспроизведение", "Active Recall"),
+    4: ("Сборка предложений", "Sentence Building"),
+    5: ("Живая переписка", "Real-Life Dialogue"),
+    6: ("Итоговая проверка", "Final Mastery Check"),
+}
+
+PHASE_LABELS = {
+    0: ("Изучение материала", "Learn & Prime"),
+    1: ("Узнавание слов", "Word Recognition"),
+    2: ("Сопоставление пар", "Match Pairs"),
+    3: ("Воспроизведение", "Active Recall"),
+    4: ("Составление фраз", "Sentence Building"),
+    5: ("Живая переписка", "Real-Life Dialogue"),
     6: ("Итоговая проверка", "Final Check"),
 }
 
 TEACHING_FORMATS = {"word_intro", "grammar_card"}
+RECALL_THRESHOLD = 0.72
+
+
+class TopicLockedError(Exception):
+    """Raised when a learner attempts to open a topic whose prerequisites are not yet completed."""
+
+    def __init__(
+        self,
+        topic_id: str,
+        title_ru: str,
+        title_en: str,
+        missing_prerequisites: list[dict],
+        message_ru: str,
+        message_en: str,
+    ) -> None:
+        super().__init__(message_en)
+        self.topic_id = topic_id
+        self.title_ru = title_ru
+        self.title_en = title_en
+        self.missing_prerequisites = missing_prerequisites
+        self.message_ru = message_ru
+        self.message_en = message_en
+
+
+def get_card_phase(card: dict) -> int:
+    """
+    Return canonical pedagogical phase (0..6) inside a topic unit:
+      0: Teach & Prime (word_intro, grammar_rule, usage_examples)
+      1: Recognition (recognition quiz, image_guess_mcq)
+      2: Matching (two_columns)
+      3: Active Recall (recall quiz, image_guess_input)
+      4: Sentence Construction (sentence_builder)
+      5: Contextual Dialogue (chat_dialogue)
+      6: Final Mastery Check (final_check)
+    """
+    explicit_phase = card.get("learning_phase")
+    if isinstance(explicit_phase, int) and 0 <= explicit_phase <= 6:
+        return explicit_phase
+    fmt = card.get("format", "word_intro")
+    role = card.get("card_role", "")
+    if fmt in TEACHING_FORMATS:
+        return 0
+    if role == "final_check":
+        return 6
+    if fmt == "chat_dialogue":
+        return 5
+    if fmt == "sentence_builder":
+        return 4
+    if fmt == "image_guess_input" or role == "recall":
+        return 3
+    if fmt == "two_columns":
+        return 2
+    if fmt == "image_guess_mcq" or role == "recognition":
+        return 1
+    # Fallback for remaining standard_quiz cards: difficulty >= 2 -> recall (3), else recognition (1)
+    return 3 if int(card.get("difficulty", 1)) >= 2 else 1
 
 
 def get_card_stage(card: dict) -> int:
-    """Return canonical pedagogical stage (1..6) for a learning card."""
-    explicit = card.get("learning_stage")
-    if isinstance(explicit, int) and 1 <= explicit <= 6:
-        return explicit
-    fmt = card.get("format", "word_intro")
-    if fmt == "word_intro":
+    """Map pedagogical phase (0..6) onto the 6-step learner progress indicator (1..6)."""
+    phase = get_card_phase(card)
+    if phase == 0:
         return 1
-    if fmt == "grammar_card":
-        return 3 if card.get("card_role") == "usage_examples" else 2
-    if fmt in ("image_guess_mcq", "two_columns"):
+    if phase in (1, 2):
+        return 2
+    if phase == 3:
+        return 3
+    if phase == 4:
         return 4
-    if fmt in ("chat_dialogue", "sentence_builder", "image_guess_input"):
+    if phase == 5:
         return 5
-    return 6 if card.get("card_role") == "final_check" else 4
+    return 6
 
 
 def _is_teaching_card(card: dict) -> bool:
-    return card.get("format") in TEACHING_FORMATS or get_card_stage(card) <= 3
+    return card.get("format") in TEACHING_FORMATS or get_card_phase(card) == 0
+
+
+def compute_memory_half_life_hours(progress: MaterialProgress) -> float:
+    """
+    Continuous Half-Life Regression (HLR)-inspired memory stability estimate (hours).
+    No fixed review intervals: scales smoothly with clean completions, streak, errors, and hint reliance.
+    """
+    exponent = (
+        1.8
+        + 1.15 * max(0, progress.correct_count)
+        + 0.45 * max(0, progress.consecutive_correct)
+        - 0.95 * max(0, progress.wrong_count)
+        - 0.55 * max(0, progress.hints_used_total)
+    )
+    exponent = max(-1.5, min(9.5, exponent))
+    return float(2.0 ** exponent)
+
+
+def compute_recall_probability(progress: MaterialProgress | None, now: datetime) -> float:
+    """Predict probability of successful independent recall p = 2^(-delta_t / h)."""
+    if not progress or progress.attempts_count == 0:
+        return 0.0
+    last = progress.last_seen_at or now
+    if last.tzinfo is None:
+        last = last.replace(tzinfo=timezone.utc)
+    delta_hours = max(0.0, (now - last).total_seconds() / 3600.0)
+    half_life = compute_memory_half_life_hours(progress)
+    return float(2.0 ** (-delta_hours / max(0.25, half_life)))
+
+
+def _item_needs_review(progress: MaterialProgress | None, now: datetime) -> bool:
+    if not progress or progress.attempts_count == 0:
+        return False
+    if progress.wrong_count > progress.correct_count:
+        return True
+    if not progress.is_mastered and (progress.wrong_count > 0 or progress.hints_used_total >= 2):
+        return True
+    if progress.is_mastered:
+        return compute_recall_probability(progress, now) < RECALL_THRESHOLD
+    return False
 
 
 def _compute_topic_stats(
@@ -253,17 +359,25 @@ def _compute_topic_stats(
     teaching_done = 0
     graded_total = 0
     graded_mastered = 0
+    graded_mastery_sum = 0.0
+    final_check_total = 0
+    final_check_passed = 0
+    unresolved_errors = 0
     needs_review_count = 0
-    active_stage = 6
+    active_phase = 6
 
     for m in topic_cards:
         p = prog_map.get(m["id"])
         is_teach = _is_teaching_card(m)
-        stage = get_card_stage(m)
+        phase = get_card_phase(m)
+        is_final = phase == 6
+
         if is_teach:
             teaching_total += 1
         else:
             graded_total += 1
+            if is_final:
+                final_check_total += 1
 
         card_done = False
         if p:
@@ -274,24 +388,48 @@ def _compute_topic_stats(
                     teaching_done += 1
                     card_done = True
             else:
+                graded_mastery_sum += max(0, min(100, p.mastery_score))
                 if p.is_mastered:
                     graded_mastered += 1
+                    if is_final:
+                        final_check_passed += 1
                     card_done = True
-                if p.wrong_count > p.correct_count:
+                if not p.is_mastered and p.wrong_count > p.correct_count:
+                    unresolved_errors += 1
+                if _item_needs_review(p, now):
                     needs_review_count += 1
-                elif p.next_review_at:
-                    nra = p.next_review_at.replace(tzinfo=timezone.utc) if p.next_review_at.tzinfo is None else p.next_review_at
-                    if nra <= now and p.attempts_count > 0:
-                        needs_review_count += 1
-        if not card_done and stage < active_stage:
-            active_stage = stage
+        if not card_done and phase < active_phase:
+            active_phase = phase
+
+    # Viewing teaching cards alone caps progress at 25%; real 25%->100% progress requires practice mastery!
+    teach_ratio = (teaching_done / teaching_total) if teaching_total > 0 else 1.0
+    if graded_total > 0:
+        practice_ratio = (graded_mastery_sum / (graded_total * 100.0))
+        progress_pct = round(teach_ratio * 25.0 + practice_ratio * 75.0)
+    else:
+        progress_pct = round(teach_ratio * 100.0) if total > 0 else 0
+
+    mastered_ratio = (graded_mastered / graded_total) if graded_total > 0 else 0.0
+    final_ok = (final_check_passed >= final_check_total) if final_check_total > 0 else True
+    teach_ok = (teaching_done >= teaching_total) if teaching_total > 0 else True
+
+    # Real completion: taught material studied (or all practice mastered) + >=75% independent mastery
+    # + Final Check passed + zero unresolved mistakes!
+    is_completed = (
+        graded_total > 0
+        and mastered_ratio >= 0.75
+        and final_ok
+        and unresolved_errors == 0
+        and (teach_ok or mastered_ratio >= 0.99)
+    )
+    if is_completed:
+        progress_pct = max(progress_pct, 92)
+        if graded_mastered == graded_total and teach_ok:
+            progress_pct = 100
 
     completed_steps = teaching_done + graded_mastered
-    progress_pct = round((completed_steps / total) * 100) if total > 0 else 0
-    is_completed = (
-        (graded_total > 0 and (graded_mastered / graded_total) >= 0.75)
-        or (graded_total == 0 and total > 0 and teaching_done >= total)
-    )
+    current_stage = 6 if is_completed else get_card_stage({"learning_phase": active_phase})
+
     return {
         "total": total,
         "seen": seen,
@@ -299,11 +437,15 @@ def _compute_topic_stats(
         "teaching_done": teaching_done,
         "graded_total": graded_total,
         "graded_mastered": graded_mastered,
+        "final_check_total": final_check_total,
+        "final_check_passed": final_check_passed,
+        "unresolved_errors": unresolved_errors,
         "completed_steps": completed_steps,
         "needs_review_count": needs_review_count,
-        "progress_pct": progress_pct,
+        "progress_pct": min(100, max(0, progress_pct)),
         "is_completed": is_completed,
-        "current_stage": 6 if is_completed else active_stage,
+        "current_phase": 6 if is_completed else active_phase,
+        "current_stage": current_stage,
     }
 
 
@@ -316,33 +458,35 @@ def _order_topic_cards_pedagogically(
     include_completed_tail: bool = True,
 ) -> list[dict]:
     """
-    Enforce strict 6-stage pedagogical sequence inside a topic:
-      1. New words (word_intro)
-      2. Grammar rules (grammar_card)
-      3. Usage examples (usage_examples)
-      4. Basic practice (two_columns, image_guess_mcq, intro standard_quiz)
-      5. Interactive practice (chat_dialogue, sentence_builder, image_guess_input)
-      6. Final knowledge check (final_check)
+    Enforce strict taught-before-tested progression inside a topic:
+      Phase 0: Teach & Prime (word_intro -> grammar_rule -> usage_examples)
+      Phase 1: Recognition
+      Phase 2: Matching (two_columns)
+      Phase 3: Active Recall
+      Phase 4: Sentence Construction (sentence_builder)
+      Phase 5: Contextual Dialogue (chat_dialogue)
+      Phase 6: Final Mastery Check (final_check)
 
-    Users always study stages 1-3 before stages 4-6. Mistakes resurface for remediation
-    (with teaching refreshers when wrong_count >= 2) before the Stage 6 final check.
+    Struggling items (wrong_count >= 1 unmastered or heavy hints >= 2) automatically resurface
+    with their prerequisite teaching explanation BEFORE Phase 6 Final Check.
     """
     by_id = {m["id"]: m for m in topic_cards}
     unseen_teach: list[dict] = []
     seen_teach: list[dict] = []
-    active_practice_4: list[dict] = []
-    active_practice_5: list[dict] = []
-    active_final_6: list[dict] = []
+    phase_buckets: dict[int, list[dict]] = {1: [], 2: [], 3: [], 4: [], 5: [], 6: []}
     mastered_tail: list[dict] = []
 
-    def is_due(p: MaterialProgress | None) -> bool:
-        if not p or not p.next_review_at:
-            return False
-        nra = p.next_review_at.replace(tzinfo=timezone.utc) if p.next_review_at.tzinfo is None else p.next_review_at
-        return nra <= now
+    def teach_suborder(card: dict) -> int:
+        if card.get("format") == "word_intro":
+            return 0
+        if card.get("card_role") == "grammar_rule":
+            return 1
+        if card.get("card_role") == "usage_examples":
+            return 2
+        return 1
 
     for m in topic_cards:
-        stage = get_card_stage(m)
+        phase = get_card_phase(m)
         p = prog_map.get(m["id"])
         if _is_teaching_card(m):
             if p and p.seen_count > 0:
@@ -350,33 +494,27 @@ def _order_topic_cards_pedagogically(
             else:
                 unseen_teach.append(m)
         else:
-            if p and p.is_mastered and not is_due(p):
+            if p and p.is_mastered and not _item_needs_review(p, now):
                 mastered_tail.append(m)
-            elif stage == 4:
-                active_practice_4.append(m)
-            elif stage == 5:
-                active_practice_5.append(m)
             else:
-                active_final_6.append(m)
+                phase_buckets[phase].append(m)
 
-    # Strict Stage 1 -> 2 -> 3 sort for unseen teaching cards
-    unseen_teach.sort(key=lambda m: (get_card_stage(m), int(m.get("difficulty", 1)), m["id"]))
+    # Strict Phase 0 order: new words -> grammar rule -> usage examples
+    unseen_teach.sort(key=lambda m: (teach_suborder(m), int(m.get("difficulty", 1)), m["id"]))
 
-    # Practice priority inside Stage 4 and Stage 5: mistakes & due reviews first, then difficulty fit
     def practice_sort_key(m: dict) -> tuple:
         p = prog_map.get(m["id"])
+        # Weakest recall & highest mistakes surface first inside their phase
+        needs_rev = 0 if _item_needs_review(p, now) else 1
         wrong_boost = -(p.wrong_count if (p and not p.is_mastered) else 0)
-        due_boost = 0 if is_due(p) else 1
+        hint_boost = -(p.hints_used_total if (p and not p.is_mastered) else 0)
         diff_dist = abs(int(m.get("difficulty", 1)) - effective_level)
         fmt = m.get("format", "")
-        easing_pen = 0
-        if easing_active and fmt in ("image_guess_input", "sentence_builder"):
-            easing_pen = 2
-        return (due_boost, wrong_boost, easing_pen, diff_dist, m["id"])
+        easing_pen = 1 if (easing_active and fmt in ("image_guess_input", "sentence_builder")) else 0
+        return (needs_rev, wrong_boost, hint_boost, easing_pen, diff_dist, m["id"])
 
-    active_practice_4.sort(key=practice_sort_key)
-    active_practice_5.sort(key=practice_sort_key)
-    active_final_6.sort(key=practice_sort_key)
+    for ph in phase_buckets:
+        phase_buckets[ph].sort(key=practice_sort_key)
 
     ordered: list[dict] = []
     added: set[str] = set()
@@ -386,35 +524,81 @@ def _order_topic_cards_pedagogically(
             ordered.append(card)
             added.add(card["id"])
 
-    # 1..3: Unseen learning cards strictly first
+    # Phase 0: Unseen teaching cards strictly first (Taught-Before-Tested!)
     for m in unseen_teach:
         push(m)
 
-    # 4..5: Basic practice -> Interactive practice (re-surface prereq/grammar if user struggled >= 2 times)
-    grammar_ref = next((m for m in seen_teach if get_card_stage(m) == 2), None)
-    for m in active_practice_4 + active_practice_5:
-        p = prog_map.get(m["id"])
-        if p and p.wrong_count >= 2 and not p.is_mastered:
-            prereq_id = m.get("intro_prereq_id")
-            if prereq_id and prereq_id in by_id:
-                push(by_id[prereq_id])
-            elif grammar_ref:
-                push(grammar_ref)
-        push(m)
+    # Find teaching refreshers for remediation when learner struggles
+    grammar_ref = next(
+        (m for m in seen_teach if m.get("format") == "grammar_card" and m.get("card_role") != "usage_examples"),
+        None,
+    )
+    first_word_ref = next((m for m in seen_teach if m.get("format") == "word_intro"), None)
 
-    # 6: Final knowledge check always closes the topic
-    for m in active_final_6:
+    # Phases 1 -> 5: Recognition -> Matching -> Recall -> Sentence Construction -> Dialogue
+    for ph in (1, 2, 3, 4, 5):
+        for m in phase_buckets[ph]:
+            p = prog_map.get(m["id"])
+            struggling = bool(
+                p and not p.is_mastered and (p.wrong_count >= 1 or p.hints_used_total >= 2)
+            )
+            if struggling:
+                prereq_id = m.get("intro_prereq_id")
+                if prereq_id and prereq_id in by_id:
+                    push(by_id[prereq_id])
+                elif m.get("skill") == "grammar" and grammar_ref:
+                    push(grammar_ref)
+                elif first_word_ref:
+                    push(first_word_ref)
+                elif grammar_ref:
+                    push(grammar_ref)
+            push(m)
+
+    # Phase 6: Final Mastery Check always closes the topic after remediation & practice
+    for m in phase_buckets[6]:
+        p = prog_map.get(m["id"])
+        if p and not p.is_mastered and p.wrong_count >= 1 and grammar_ref:
+            push(grammar_ref)
         push(m)
 
     if include_completed_tail:
-        seen_teach.sort(key=lambda m: (get_card_stage(m), m["id"]))
-        mastered_tail.sort(key=lambda m: (get_card_stage(m), m["id"]))
+        seen_teach.sort(key=lambda m: (teach_suborder(m), m["id"]))
+        mastered_tail.sort(key=lambda m: (get_card_phase(m), m["id"]))
         for m in seen_teach:
             push(m)
         for m in mastered_tail:
             push(m)
 
     return ordered
+
+
+def _topic_credited_by_diagnostic(topic: dict, diag: DiagnosticResult | None) -> bool:
+    """
+    Determine if a strong placement diagnostic credits a foundational topic so advanced learners
+    start at their real learning frontier instead of grinding A1 basics.
+    """
+    if not diag or topic.get("tier", 1) == 0:
+        return False
+    est = int(diag.estimated_level or 1)
+    lvl_min = int(topic.get("level_min", 1))
+    if est < 2 or lvl_min >= est:
+        return False
+
+    skills = diag.skills_json if isinstance(diag.skills_json, dict) else {}
+    vals = [float(v) for v in skills.values() if isinstance(v, (int, float))]
+    avg_skill = (sum(vals) / len(vals)) if vals else 0.0
+
+    # Require genuine demonstrated competency on the diagnostic (not lucky 1/10 guessing!)
+    if lvl_min == 1 and est >= 2:
+        # Credit entry foundations (prereqs empty) for A2+ learners with >=60% overall skill,
+        # and all level_min=1 topics for B1+ (est >= 3) learners with >=65% skill.
+        if est >= 3 and avg_skill >= 65:
+            return True
+        if not topic.get("prerequisites") and avg_skill >= 60:
+            return True
+    if lvl_min == 2 and est >= 3 and avg_skill >= 72:
+        return True
+    return False
 
 
 async def build_adaptive_feed(
@@ -427,12 +611,11 @@ async def build_adaptive_feed(
     now_utc: datetime | None = None,
 ) -> list[dict]:
     """
-    Build a structured, topic-coherent 6-stage educational feed:
-    - Guides the user sequentially through their current active topic (Stages 1 -> 6)
-      before advancing to the next unlocked topic.
-    - Respects mood easing (tired/angry/bad) without altering base level.
-    - Adapts to user mistakes by resurfacing due items & teaching refreshers before Stage 6.
-    - Synchronizes directly with Materials topic progress states.
+    Build a unified, mastery-gated vertical educational feed synchronized with Materials:
+    - Rejects direct requests to server-locked topics with TopicLockedError (HTTP 403).
+    - Main feed strictly prioritizes unlocked topics (in_progress -> needs_review ->
+      diagnostic frontier available -> unlocked available) and walks Phase 0 -> 6 inside each topic.
+    - Respects mood easing and injects teaching refreshers on repeated mistakes or heavy hint reliance.
     """
     now = now_utc or utcnow()
     store = get_content_store()
@@ -446,7 +629,23 @@ async def build_adaptive_feed(
             if m.get("format") not in ("image_guess_mcq", "image_guess_input")
         ]
 
-    # Load user's progress map for this direction (strictly isolated EN vs RU)
+    # Single source of truth for topic states, locks & diagnostic placement
+    map_nodes = await compute_topic_map_states(db, user, direction, now_utc=now)
+    node_by_id = {n["id"]: n for n in map_nodes}
+
+    # Server-side enforcement: locked topics cannot be opened directly!
+    if topic_id and topic_id in node_by_id:
+        target_node = node_by_id[topic_id]
+        if target_node.get("is_locked"):
+            raise TopicLockedError(
+                topic_id=topic_id,
+                title_ru=target_node.get("title_ru", topic_id),
+                title_en=target_node.get("title_en", topic_id),
+                missing_prerequisites=target_node.get("missing_prerequisites") or [],
+                message_ru=target_node.get("unlock_requirement_ru") or "Сначала пройди предыдущую тему.",
+                message_en=target_node.get("unlock_requirement_en") or "Complete the prerequisite topic first.",
+            )
+
     prog_rows = (
         await db.scalars(
             select(MaterialProgress).where(
@@ -468,7 +667,6 @@ async def build_adaptive_feed(
         ).all()
     )
 
-    # Determine effective difficulty (diagnostic > declared), softened gently if mood is tough
     latest_diag = await db.scalar(
         select(DiagnosticResult)
         .where(
@@ -485,67 +683,61 @@ async def build_adaptive_feed(
             if isinstance(rt, dict) and "id" in rt:
                 weak_topics.add(rt["id"])
 
-    topic_errors: dict[str, int] = {}
-    for p in prog_rows:
-        if p.wrong_count > p.correct_count:
-            topic_errors[p.topic_id] = topic_errors.get(p.topic_id, 0) + (p.wrong_count - p.correct_count)
-    for tid, errs in topic_errors.items():
-        if errs >= 2:
-            weak_topics.add(tid)
+    # Compute learner's live accuracy to dynamically adapt frontier difficulty
+    graded_attempts = sum(p.attempts_count for p in prog_rows if p.attempts_count > 0)
+    graded_correct = sum(p.correct_count for p in prog_rows if p.attempts_count > 0)
+    live_accuracy = (graded_correct / graded_attempts) if graded_attempts >= 4 else 0.78
 
     easing_active = mood_today in EASING_MOODS
-    effective_level = max(1, base_level - 1) if easing_active else base_level
+    if easing_active or live_accuracy < 0.62:
+        effective_level = max(1, base_level - 1)
+    elif live_accuracy >= 0.88 and graded_attempts >= 6:
+        effective_level = min(4, base_level + 1)
+    else:
+        effective_level = base_level
 
     mats_by_topic: dict[str, list[dict]] = {}
     for m in all_materials:
         mats_by_topic.setdefault(m["topic_id"], []).append(m)
 
-    # Determine ordered topic queue
     if topic_id:
-        ordered_topic_ids = [topic_id]
-        for t in topics_list:
-            if t.get("parent_id") == topic_id and t["id"] not in ordered_topic_ids:
-                ordered_topic_ids.append(t["id"])
-        ordered_topic_ids = [tid for tid in ordered_topic_ids if mats_by_topic.get(tid)]
+        ordered_topic_ids = [topic_id] if mats_by_topic.get(topic_id) else []
         if not ordered_topic_ids:
-            ordered_topic_ids = [t["id"] for t in topics_list if t.get("tier", 1) > 0 and mats_by_topic.get(t["id"])]
+            ordered_topic_ids = [
+                n["id"]
+                for n in map_nodes
+                if n.get("tier", 1) > 0 and not n.get("is_locked") and mats_by_topic.get(n["id"])
+            ]
     else:
-        curriculum_topics = [t for t in topics_list if t.get("tier", 1) > 0 and mats_by_topic.get(t["id"])]
-        topic_stats_map = {
-            t["id"]: _compute_topic_stats(mats_by_topic[t["id"]], prog_map, now)
-            for t in curriculum_topics
-        }
-
-        def topic_priority_key(idx_t: tuple[int, dict]) -> tuple:
-            idx, t = idx_t
-            tid = t["id"]
-            st = topic_stats_map[tid]
-            lvl_min = int(t.get("level_min", 1))
-            in_prog = st["seen"] > 0 and not st["is_completed"]
-            needs_rev = st["needs_review_count"] >= 2 and st["seen"] > 0
-            is_weak = tid in weak_topics
-            is_unlocked = lvl_min <= base_level + 1 or t.get("tier", 1) <= 1
-
-            if in_prog:
-                band = 0
-            elif needs_rev:
-                band = 1
-            elif is_weak and not st["is_completed"] and is_unlocked:
-                band = 2
-            elif not st["is_completed"] and is_unlocked:
-                band = 3
-            elif not st["is_completed"]:
-                band = 4
-            else:
-                band = 5
-            return (band, lvl_min, t.get("tier", 1), idx)
-
-        ordered_topic_ids = [
-            t["id"]
-            for _, t in sorted(enumerate(curriculum_topics), key=topic_priority_key)
+        unlocked_nodes = [
+            n
+            for n in map_nodes
+            if n.get("tier", 1) > 0 and not n.get("is_locked") and mats_by_topic.get(n["id"])
         ]
 
-    # Assemble cards sequentially topic-by-topic with strict 1 -> 6 progression inside each topic
+        def topic_priority_key(idx_n: tuple[int, dict]) -> tuple:
+            idx, n = idx_n
+            tid = n["id"]
+            st = n["state"]
+            lvl_min = int(n.get("level_min", 1))
+            is_weak = tid in weak_topics
+
+            if st == "in_progress":
+                band = 0
+            elif st == "needs_review":
+                band = 1
+            elif st == "available" and is_weak:
+                band = 2
+            elif st == "available":
+                band = 3
+            else:
+                band = 4  # completed topics only as review tail once active frontier is exhausted
+            return (band, abs(lvl_min - effective_level), lvl_min, n.get("tier", 1), idx)
+
+        ordered_topic_ids = [
+            n["id"] for _, n in sorted(enumerate(unlocked_nodes), key=topic_priority_key)
+        ]
+
     ordered: list[dict] = []
     added_ids: set[str] = set()
     deferred_review: list[dict] = []
@@ -563,6 +755,16 @@ async def build_adaptive_feed(
                     ordered.append(m)
                     added_ids.add(m["id"])
         else:
+            node = node_by_id.get(tid, {})
+            # Skip already-completed topics during primary pass (keep them in deferred review tail)
+            if node.get("state") == "completed":
+                full_seq = _order_topic_cards_pedagogically(
+                    t_cards, prog_map, effective_level, easing_active, now, include_completed_tail=True
+                )
+                for m in full_seq:
+                    deferred_review.append(m)
+                continue
+
             active_seq = _order_topic_cards_pedagogically(
                 t_cards, prog_map, effective_level, easing_active, now, include_completed_tail=False
             )
@@ -590,30 +792,31 @@ async def build_adaptive_feed(
 
     ordered = ordered[:limit]
 
-    # Compute live per-topic progress for enriched cards
-    topic_pct_cache: dict[str, int] = {}
     enriched = []
     for m in ordered:
         tid = m["topic_id"]
-        if tid not in topic_pct_cache:
-            topic_pct_cache[tid] = _compute_topic_stats(mats_by_topic.get(tid, []), prog_map, now)["progress_pct"]
+        node = node_by_id.get(tid, {})
         p = prog_map.get(m["id"])
+        phase = get_card_phase(m)
         stage = get_card_stage(m)
-        lbl_ru, lbl_en = STAGE_LABELS.get(stage, STAGE_LABELS[1])
+        lbl_ru, lbl_en = PHASE_LABELS.get(phase, STAGE_LABELS[1])
         tmeta = topic_meta.get(tid, {})
         enriched.append(
             {
                 **m,
+                "learning_phase": phase,
                 "learning_stage": stage,
                 "stage_label_ru": lbl_ru,
                 "stage_label_en": lbl_en,
                 "topic_title_ru": tmeta.get("title_ru", ""),
                 "topic_title_en": tmeta.get("title_en", ""),
-                "topic_progress_pct": topic_pct_cache[tid],
+                "topic_state": node.get("state", "available"),
+                "topic_progress_pct": node.get("progress_pct", 0),
                 "is_saved": m["id"] in saved_ids,
                 "mastery_score": p.mastery_score if p else 0,
                 "is_mastered": p.is_mastered if p else False,
                 "seen_count": p.seen_count if p else 0,
+                "recall_probability": round(compute_recall_probability(p, now), 3) if p else 0.0,
                 "easing_active": easing_active,
             }
         )
@@ -627,10 +830,10 @@ def update_material_mastery(
     now_utc: datetime | None = None,
 ) -> None:
     """
-    Distinguish passive viewing from real mastery:
-    - Viewing a card alone NEVER sets `is_mastered=True`.
-    - Answering correctly without full hints raises mastery & schedules adaptive review further out.
-    - Answering wrong lowers streak & brings the material back sooner.
+    Update real competency and continuous memory stability (no hardcoded fixed review intervals):
+    - Passive viewing NEVER sets is_mastered=True.
+    - Weighs correctness, hint independence (0 vs 1 vs 2-3 hints), streak, and past mistakes.
+    - Next review horizon derives continuously from individualized HLR memory half-life.
     """
     now = now_utc or utcnow()
     progress.attempts_count += 1
@@ -641,50 +844,58 @@ def update_material_mastery(
         progress.correct_count += 1
         if hints_used == 0 and progress.wrong_count == 0:
             progress.consecutive_correct += 1
-            gain = 80
+            gain = 82
         elif hints_used == 0:
             progress.consecutive_correct += 1
+            # After an earlier mistake, require 2 clean consecutive confirmations for full mastery
             gain = 55 if progress.consecutive_correct >= 2 else 45
         elif hints_used == 1:
             progress.consecutive_correct += 1
             gain = 40
         else:
-            gain = 20
+            # Heavy hint usage (2-3 hints): scaffolded credit only, must prove independence later
+            progress.consecutive_correct = 0
+            gain = 18
+
         progress.mastery_score = min(100, progress.mastery_score + gain)
-        if progress.mastery_score >= 80 and (
-            progress.correct_count >= 2 or (hints_used == 0 and progress.wrong_count == 0)
-        ):
+        independent_win = (
+            (hints_used == 0 and progress.wrong_count == 0)
+            or (hints_used == 0 and progress.consecutive_correct >= 2)
+            or (hints_used <= 1 and progress.correct_count >= 2 and progress.wrong_count == 0)
+        )
+        if progress.mastery_score >= 80 and independent_win:
             progress.is_mastered = True
-            hours = min(168, 36 * (2 ** min(2, max(0, progress.consecutive_correct - 1))))
-        else:
-            hours = 6
-        progress.next_review_at = now + timedelta(hours=hours)
     else:
         progress.wrong_count += 1
         progress.consecutive_correct = 0
-        progress.mastery_score = max(0, progress.mastery_score - 25)
+        progress.mastery_score = max(0, progress.mastery_score - 30)
         progress.is_mastered = False
-        progress.next_review_at = now + timedelta(minutes=10)
+
+    # Dynamic HLR-derived review horizon: time until predicted recall drops to RECALL_THRESHOLD (0.72)
+    half_life_h = compute_memory_half_life_hours(progress)
+    threshold_factor = -math.log2(RECALL_THRESHOLD)  # ~0.4739
+    dynamic_hours = half_life_h * threshold_factor
+    progress.next_review_at = now + timedelta(hours=dynamic_hours)
 
 
 async def compute_topic_map_states(
     db: AsyncSession,
     user: User,
     direction: str,
+    now_utc: datetime | None = None,
 ) -> list[dict]:
     """
-    Compute the 5 visual states for every circle on the radial "Кружочки" knowledge map:
-    - not_started ("Ещё не изученная")
-    - available ("Доступная для изучения")
-    - in_progress ("Изучается сейчас")
-    - completed ("Пройденная")
-    - needs_review ("Требующая повторения")
+    Server-authoritative computation of the 5 visual & educational states in Materials:
+      - locked       ("Заблокированная" — prerequisites not met; cannot open)
+      - available    ("Доступная" — prerequisites met; ready to study)
+      - in_progress  ("Текущая" — actively being studied with live mastery %)
+      - completed    ("Пройденная" — real independent mastery + Final Check passed, or diagnostic credit)
+      - needs_review ("Требует повторения" — unresolved mistakes or decayed predicted recall)
     """
-    now = utcnow()
+    now = now_utc or utcnow()
     store = get_content_store()
     topics = store.topics(direction)
     materials = store.materials(direction)
-    declared = get_user_declared_level(user, direction)
 
     settings = get_settings()
     if not settings.enable_image_quiz_cards:
@@ -707,48 +918,115 @@ async def compute_topic_map_states(
     ).all()
     prog_map = {p.material_id: p for p in prog_rows}
 
-    result = []
+    latest_diag = await db.scalar(
+        select(DiagnosticResult)
+        .where(
+            DiagnosticResult.user_id == user.id,
+            DiagnosticResult.direction == direction,
+        )
+        .order_by(DiagnosticResult.created_at.desc())
+        .limit(1)
+    )
+
+    topic_by_id = {t["id"]: t for t in topics}
+    raw_stats: dict[str, dict] = {}
+    diag_credited: dict[str, bool] = {}
+
     for t in topics:
         tid = t["id"]
-        # Tier 0 hub aggregates all materials; Tier 1/2 compute their own exact learning progress
+        t_mats = list(materials) if t.get("tier", 1) == 0 else list(mats_by_topic.get(tid, []))
+        raw_stats[tid] = _compute_topic_stats(t_mats, prog_map, now)
+        diag_credited[tid] = _topic_credited_by_diagnostic(t, latest_diag)
+
+    # First pass: determine which topics count as satisfied prerequisites
+    satisfied_ids: set[str] = set()
+    for t in topics:
+        tid = t["id"]
         if t.get("tier", 1) == 0:
-            t_mats = list(materials)
-        else:
-            t_mats = list(mats_by_topic.get(tid, []))
+            satisfied_ids.add(tid)
+            continue
+        if raw_stats[tid]["is_completed"] or diag_credited[tid]:
+            satisfied_ids.add(tid)
 
-        st = _compute_topic_stats(t_mats, prog_map, now)
-        total = st["total"]
-        seen = st["seen"]
-        mastered = st["graded_mastered"]
-        progress_pct = st["progress_pct"]
-        needs_review_count = st["needs_review_count"]
-        level_min = int(t.get("level_min", 1))
+    # Second pass: compute final state, lock metadata, and unlock requirements
+    result = []
+    completed_topics_count = 0
+    curriculum_topics_count = sum(1 for t in topics if t.get("tier", 1) > 0)
 
-        if st["is_completed"]:
-            state = "needs_review" if needs_review_count >= 2 else "completed"
-        elif needs_review_count >= 2 and seen > 0:
+    for t in topics:
+        tid = t["id"]
+        st = raw_stats[tid]
+        prereqs = [pid for pid in (t.get("prerequisites") or []) if pid in topic_by_id]
+        missing = [
+            {
+                "id": pid,
+                "title_ru": topic_by_id[pid].get("title_ru", pid),
+                "title_en": topic_by_id[pid].get("title_en", pid),
+            }
+            for pid in prereqs
+            if pid not in satisfied_ids
+        ]
+        credited = diag_credited[tid]
+        is_mastered_topic = st["is_completed"] or credited
+        is_locked = False
+        unlock_ru = ""
+        unlock_en = ""
+
+        if t.get("tier", 1) == 0:
+            state = "completed" if st["is_completed"] else ("in_progress" if st["seen"] > 0 else "available")
+        elif is_mastered_topic:
+            if st["needs_review_count"] >= 1 and st["seen"] > 0:
+                state = "needs_review"
+            else:
+                state = "completed"
+            completed_topics_count += 1
+        elif missing:
+            state = "locked"
+            is_locked = True
+            names_ru = " и ".join(f"«{m['title_ru']}»" for m in missing)
+            names_en = " and ".join(f'"{m["title_en"]}"' for m in missing)
+            unlock_ru = f"Чтобы открыть тему «{t.get('title_ru', tid)}», сначала пройди {names_ru}."
+            unlock_en = f'Complete {names_en} first to unlock "{t.get("title_en", tid)}".'
+        elif st["needs_review_count"] >= 2 and st["seen"] > 0:
             state = "needs_review"
-        elif seen > 0:
+        elif st["seen"] > 0:
             state = "in_progress"
-        elif level_min <= declared + 1 or t.get("tier", 1) <= 1:
-            state = "available"
         else:
-            state = "not_started"
+            state = "available"
 
-        stage_lbl_ru, stage_lbl_en = STAGE_LABELS.get(st["current_stage"], STAGE_LABELS[1])
+        progress_pct = 100 if (credited and st["progress_pct"] < 100 and state == "completed") else st["progress_pct"]
+        phase_lbl_ru, phase_lbl_en = PHASE_LABELS.get(st["current_phase"], STAGE_LABELS[1])
 
         result.append(
             {
                 **t,
                 "state": state,
-                "total_materials": total,
-                "seen_materials": seen,
-                "mastered_materials": mastered,
+                "is_locked": is_locked,
+                "unlocked_by_diagnostic": credited,
+                "missing_prerequisites": missing,
+                "unlock_requirement_ru": unlock_ru,
+                "unlock_requirement_en": unlock_en,
+                "total_materials": st["total"],
+                "seen_materials": st["seen"],
+                "mastered_materials": st["graded_mastered"],
+                "graded_total": st["graded_total"],
+                "final_check_passed": st["final_check_passed"] >= st["final_check_total"] if st["final_check_total"] > 0 else True,
                 "completed_steps": st["completed_steps"],
+                "current_phase": st["current_phase"],
                 "current_stage": st["current_stage"],
-                "stage_label_ru": stage_lbl_ru,
-                "stage_label_en": stage_lbl_en,
+                "stage_label_ru": phase_lbl_ru,
+                "stage_label_en": phase_lbl_en,
                 "progress_pct": progress_pct,
             }
         )
+
+    # Update Tier-0 hub overall % to reflect real completed/mastered curriculum progress
+    if result and result[0].get("tier") == 0 and curriculum_topics_count > 0:
+        avg_pct = round(
+            sum(n["progress_pct"] for n in result if n.get("tier", 1) > 0) / curriculum_topics_count
+        )
+        result[0]["progress_pct"] = avg_pct
+        if completed_topics_count > 0 and result[0]["state"] == "available":
+            result[0]["state"] = "in_progress"
+
     return result

@@ -341,25 +341,12 @@ async def get_achievements_overview(db: AsyncSession, user: User) -> tuple[list[
             }
         )
 
-    # Count completed topics across user's active direction
-    dir_materials = store.materials(user.direction)
-    by_topic: dict[str, set[str]] = {}
-    for m in dir_materials:
-        by_topic.setdefault(m["topic_id"], set()).add(m["id"])
+    # Count completed topics across user's active direction via single source of truth (Materials map states)
+    from backend.app.services.adaptive import compute_topic_map_states
 
-    mastered_in_dir = set(
-        (
-            await db.scalars(
-                select(MaterialProgress.material_id).where(
-                    MaterialProgress.user_id == user.id,
-                    MaterialProgress.direction == user.direction,
-                    MaterialProgress.is_mastered.is_(True),
-                )
-            )
-        ).all()
-    )
+    map_nodes = await compute_topic_map_states(db, user, user.direction)
     completed_topics = sum(
-        1 for tids in by_topic.values() if tids and (len(tids & mastered_in_dir) / len(tids)) >= 0.7
+        1 for n in map_nodes if n.get("tier", 1) > 0 and n.get("state") == "completed"
     )
 
     stats = {

@@ -18,7 +18,8 @@
       "Чаще всего используется во множественном числе: siblings.",
       "Запомни через фразу: «I have two siblings — a brother and a sister»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_002",
@@ -39,7 +40,8 @@
       "Как существительное означает «родственник», а как прилагательное — «относительный».",
       "Пример для памяти: «close relatives» — близкие родственники."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_003",
@@ -65,7 +67,8 @@
       "Это базовое слово часто встречается в сочетании «happy ___».",
       "Правильный ответ — «family» (семья)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "ru_en_004",
@@ -101,14 +104,15 @@
       "«Relative» мы уже видели — это «родственник». Остаются племянник и племянница.",
       "Полные пары: кузен/кузина — cousin, племянник — nephew, племянница — niece, родственник — relative."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_005",
     "direction": "ru_en",
     "topic_id": "family",
     "skill": "reading",
-    "difficulty": 2,
+    "difficulty": 1,
     "format": "chat_dialogue",
     "intro_prereq_id": "ru_en_001",
     "prompt_title": "Продолжи переписку",
@@ -116,36 +120,38 @@
       {
         "sender": "friend",
         "name": "Maya",
-        "text": "Are you free this Sunday? We could go to the park!",
-        "translation": "Ты свободен в это воскресенье? Могли бы сходить в парк!"
+        "text": "Are you free this Sunday? Let's go to the park!",
+        "translation": "Ты свободен в это воскресенье? Пойдём в парк!"
       },
       {
         "sender": "friend",
         "name": "Maya",
-        "text": "Or do you already have plans with your family?",
-        "translation": "Или у тебя уже есть планы с семьёй?"
+        "text": "Or do you have plans with your family?",
+        "translation": "Или у тебя уже планы с семьёй?"
       }
     ],
     "options": [
-      "No, I didn't buy any groceries yesterday.",
-      "The park closes on Tuesday morning.",
-      "Yes, I have two brothers and a cat.",
-      "Sorry, my siblings are visiting me for dinner on Sunday!"
+      "Sorry, my siblings visited me on Sunday.",
+      "Sorry, my siblings are visiting me on Sunday!",
+      "Sorry, my siblings are visiting me at Sunday!"
     ],
-    "correct_index": 3,
+    "correct_index": 1,
     "tts_text": "Sorry, my siblings are visiting me for dinner on Sunday!",
-    "explanation_wrong": "Майя спрашивает о планах на воскресенье, поэтому логичнее всего вежливо объяснить, что в этот день к тебе придут братья и сёстры («siblings») на ужин.",
+    "explanation_wrong": "Для запланированной встречи в будущем нужен Present Continuous (are visiting), а с днями недели всегда используется предлог on (on Sunday), а не at.",
     "hints": [
-      "Майя спрашивает, свободен ли ты в воскресенье или занят с семьёй.",
-      "Ищи реплику, где упоминаются планы на воскресенье и члены семьи.",
-      "Подходит вариант «Sorry, my siblings are visiting me for dinner on Sunday!» — «Извини, ко мне в воскресенье придут братья и сёстры на ужин!»."
+      "Речь идёт о планах на ближайшее воскресенье и предлоге с днём недели.",
+      "После 'my siblings' для планов используется 'are visiting', а с днём недели — 'on Sunday'.",
+      "Верный ответ: 'Sorry, my siblings are visiting me on Sunday!'"
     ],
     "speaker_avatar": "avatar_1",
     "followup_reply": {
       "text": "Aww, family dinner sounds lovely! Let's do next Saturday instead!",
       "translation": "Ой, семейный ужин — это здорово! Давай тогда в следующую субботу!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "No problem! Say hi to your siblings from me — let's meet next week!",
+    "reply_followup_translation": "Без проблем! Передавай привет братьям и сёстрам — увидимся на следующей неделе!",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_006",
@@ -176,62 +182,67 @@
       "Помни: после глагола «visit» предлог «to» не ставится.",
       "Готовое предложение: «We visit our relatives every Sunday.»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_007",
     "direction": "ru_en",
     "topic_id": "family",
     "skill": "listening",
-    "difficulty": 3,
+    "difficulty": 1,
     "format": "standard_quiz",
     "intro_prereq_id": "ru_en_001",
     "is_listening": true,
-    "prompt_title": "Послушай и выбери ответ",
-    "question": "Прослушай фразу о братьях и сёстрах. Какие у них отношения сейчас?",
-    "subtext": "Нажми на иконку озвучивания, чтобы прослушать реплику.",
+    "prompt_title": "Узнавание слова в контексте",
+    "question": "Что означает слово «sibling» в предложении: «I have two siblings»?",
+    "subtext": "Вспомни первое слово, которое ты только что изучил в этой теме.",
     "options": [
-      "Они почти перестали общаться",
-      "Они до сих пор постоянно ссорятся",
-      "Они живут в разных странах и редко видятся",
-      "Они отлично ладят, хотя в детстве часто спорили"
+      "Родной брат или родная сестра",
+      "Сосед по лестничной клетке",
+      "Дальний знакомый по работе",
+      "Двоюродный дядя"
     ],
-    "correct_index": 3,
-    "tts_text": "My older sister and I get along really well now, even though we argued all the time as kids.",
-    "explanation_wrong": "Фразовый глагол «get along well» означает «хорошо ладить». Слова «even though we argued as kids» показывают, что споры остались в детстве.",
+    "correct_index": 0,
+    "tts_text": "I have two siblings.",
+    "explanation_wrong": "Слово sibling объединяет родных братьев и сестёр независимо от пола.",
     "hints": [
-      "Прислушайся к фразе «get along really well now».",
-      "«Get along» значит «ладить», а «argued as kids» относится к детству.",
-      "Правильный ответ: они отлично ладят, хотя в детстве часто спорили."
+      "Это слово относится к самым близким членам семьи твоего поколения.",
+      "В русском нет одного слова — мы говорим «родной брат или сестра».",
+      "Верный ответ: «Родной брат или родная сестра»."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "card_role": "recognition"
   },
   {
     "id": "ru_en_008",
     "direction": "ru_en",
     "topic_id": "family",
     "skill": "vocabulary",
-    "difficulty": 4,
+    "difficulty": 1,
     "format": "standard_quiz",
-    "prompt_title": "Точное выражение",
-    "question": "Какой фразовый глагол означает «пойти характером или внешностью в кого-то из родителей»?",
-    "subtext": "Leo really ___ his grandfather — they both have the exact same laugh.",
+    "prompt_title": "Итоговая проверка темы «Семья»",
+    "question": "Как правильно сказать: «Брат моей сестры и наши родственники приедут к нам в воскресенье»?",
+    "subtext": "Объедини изученные слова (relative), притяжательный падеж ('s) и Present Continuous для планов.",
     "options": [
-      "takes after",
-      "runs into",
-      "looks up",
-      "puts off"
+      "My sister's husband and our relatives are visiting us on Sunday.",
+      "My sister husband and our relatives visited us at Sunday.",
+      "My sister's husband and our siblings is visiting us in Sunday.",
+      "Husband my sister and our relatives visit us at Sunday."
     ],
     "correct_index": 0,
-    "tts_text": "Leo really takes after his grandfather — they both have the exact same laugh.",
-    "explanation_wrong": "«Take after someone» — устойчивое выражение для семейного сходства (характером, привычками или внешностью). «Run into» — случайно встретить, «put off» — отложить.",
+    "tts_text": "My sister's husband and our relatives are visiting us on Sunday.",
+    "explanation_wrong": "Нужны притяжательный падеж (My sister's), множественное число глагола для планов (are visiting) и предлог on перед днём недели (on Sunday).",
     "hints": [
-      "В этом выражении есть идея «перенять что-то следом за старшим».",
-      "Глагол начинается с «take» и сочетается с предлогом «after».",
-      "Правильный вариант — «takes after»: «Leo really takes after his grandfather»."
+      "Проверь 3 элемента: притяжательное 's, глагол are visiting и предлог on Sunday.",
+      "Только один вариант содержит и 'My sister's', и 'are visiting', и 'on Sunday'.",
+      "Верный ответ: 'My sister's husband and our relatives are visiting us on Sunday.'"
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "intro_prereq_id": "ru_en_stage2_gr_family",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_009",
@@ -252,7 +263,8 @@
       "Часто идёт с предлогом «with»: «hang out with friends».",
       "Запомни через фразу: «Want to hang out tonight?» — «Хочешь увидеться вечером?»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_010",
@@ -273,7 +285,8 @@
       "Идеально для сообщений друзьям, с которыми давно не виделись.",
       "Пример: «Let's catch up over coffee» — «Давай поболтаем за кофе»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_011",
@@ -299,7 +312,8 @@
       "Это слово начинается на букву F и знакомо каждому с первых уроков.",
       "Правильный ответ — «friends» (друзья)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "ru_en_012",
@@ -323,7 +337,9 @@
       "Короткое слово из трёх букв, начинается на D.",
       "Ответ — «dog» (собака)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_009"
   },
   {
     "id": "ru_en_013",
@@ -338,74 +354,78 @@
       {
         "sender": "friend",
         "name": "Alex",
-        "text": "Hey! Are you busy after work today? Want to hang out?",
-        "translation": "Привет! Ты занят сегодня после работы? Хочешь встретиться?"
+        "text": "Hey! Are you busy after work today?",
+        "translation": "Привет! Ты занят сегодня после работы?"
+      },
+      {
+        "sender": "friend",
+        "name": "Alex",
+        "text": "Want to hang out near the cinema?",
+        "translation": "Хочешь увидеться возле кинотеатра?"
       }
     ],
     "options": [
-      "No, it was yesterday morning.",
-      "Sounds great! Let's meet near the cinema at six.",
-      "Yes, I bought a blue jacket.",
-      "My office is on the fifth floor."
+      "Sounds great! Let's meet at six.",
+      "Sounds great! Let's meeting on six.",
+      "Sounds great! Let's met in six."
     ],
-    "correct_index": 1,
+    "correct_index": 0,
     "tts_text": "Sounds great! Let's meet near the cinema at six.",
-    "explanation_wrong": "«Sounds great!» — отличный естественный способ согласиться на приглашение («Звучит здорово!»), а затем сразу предложить время и место.",
+    "explanation_wrong": "После Let's всегда идёт начальная форма глагола без окончаний (Let's meet), а с точным временем — предлог at (at six).",
     "hints": [
-      "Алекс зовёт тебя увидеться после работы — нужна дружеская реакция на приглашение.",
-      "Ищи вариант, который начинается с одобрения и предлагает время встречи.",
-      "Верный ответ: «Sounds great! Let's meet near the cinema at six.»"
+      "Проверь форму глагола после Let's и предлог перед временем.",
+      "Let's + глагол (meet), время + at (at six).",
+      "Верный ответ: 'Sounds great! Let's meet at six.'"
     ],
     "speaker_avatar": "avatar_2",
     "followup_reply": {
       "text": "Awesome, see you at six by the entrance!",
       "translation": "Супер, увидимся в шесть у входа!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Awesome! I'll grab us two coffees before you get there.",
+    "reply_followup_translation": "Супер! Возьму нам два кофе, пока ты будешь идти.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_014",
     "direction": "ru_en",
     "topic_id": "friends",
     "skill": "reading",
-    "difficulty": 3,
+    "difficulty": 2,
     "format": "chat_dialogue",
     "intro_prereq_id": "ru_en_010",
     "prompt_title": "Поддержи разговор",
     "messages": [
       {
         "sender": "friend",
-        "name": "Chloe",
-        "text": "No way, I just realized we haven't seen each other since last summer!",
-        "translation": "Невероятно, я только поняла, что мы не виделись с прошлого лета!"
-      },
-      {
-        "sender": "friend",
-        "name": "Chloe",
+        "name": "Liam",
         "text": "I'm in town all week — when are you free?",
         "translation": "Я в городе всю неделю — когда ты свободен?"
       }
     ],
     "options": [
       "Thursday evening works for me — I'd love to catch up!",
-      "I forgot to lock the kitchen window.",
-      "Last summer was slightly cooler than usual.",
-      "Please send me your passport number."
+      "Thursday evening work for me — I love catch up!",
+      "Thursday evening is working to me — I'd love catching up!"
     ],
     "correct_index": 0,
     "tts_text": "Thursday evening works for me — I'd love to catch up!",
-    "explanation_wrong": "Фраза «Thursday evening works for me» («Мне подходит вечер четверга») и «I'd love to catch up!» («С радостью поболтаю и узнаю твои новости!») звучат максимально живо и уместно.",
+    "explanation_wrong": "С подлежащим в 3-м лице ед. числа (Thursday evening) глагол требует -s (works for me), а после I'd love нужен инфинитив с to (to catch up).",
     "hints": [
-      "Хлоя спрашивает, когда ты свободен, чтобы наконец увидеться.",
-      "Ищи ответ с конкретным днём и знакомой фразой «catch up».",
-      "Правильный выбор: «Thursday evening works for me — I'd love to catch up!»"
+      "Обрати внимание на окончание глагола после 'Thursday evening' и форму после 'I'd love'.",
+      "'works for me' + 'I'd love to catch up'.",
+      "Верный ответ: 'Thursday evening works for me — I'd love to catch up!'"
     ],
     "speaker_avatar": "avatar_3",
     "followup_reply": {
       "text": "Yay! Thursday it is — I'll book our favorite table!",
       "translation": "Ура! Значит в четверг — я забронирую наш любимый столик!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Thursday evening is perfect! I'll book a cozy table for us.",
+    "reply_followup_translation": "Вечер четверга — идеально! Забронирую нам уютный столик.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_015",
@@ -432,7 +452,9 @@
       "Правильный ответ: он всегда прикроет и поддержит в трудную минуту."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6,
+    "intro_prereq_id": "ru_en_009"
   },
   {
     "id": "ru_en_016",
@@ -453,7 +475,8 @@
       "Антоним слова «shy» (застенчивый).",
       "Запомни: «an outgoing person» — общительный человек."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_017",
@@ -474,7 +497,8 @@
       "Также может означать «задумчивый», но о поступках чаще переводится как «внимательный, чуткий».",
       "Полезная конструкция: «That's so thoughtful of you!» — «Как это мило и заботливо с твоей стороны!»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_018",
@@ -495,7 +519,8 @@
       "Часто используется и про характер, и про психику, и даже про материалы.",
       "Запомни в связке: «stay resilient under pressure» — сохранять стойкость под давлением."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_019",
@@ -531,7 +556,8 @@
       "«Cheerful» хранит корень «cheer» (бодрость), а «patient» означает «терпеливый».",
       "Пары: общительный — outgoing, застенчивый — shy, терпеливый — patient, жизнерадостный — cheerful."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_020",
@@ -545,31 +571,39 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Sam",
-        "text": "How's the new guy on your design team? Have you talked to him yet?",
-        "translation": "Как там новый парень в вашей дизайн-команде? Уже общались?"
+        "name": "Sofia",
+        "text": "Have you talked to the new designer on your team?",
+        "translation": "Ты уже пообщался с новым дизайнером в вашей команде?"
+      },
+      {
+        "sender": "friend",
+        "name": "Sofia",
+        "text": "What is he like?",
+        "translation": "Какой он по характеру?"
       }
     ],
     "options": [
-      "Yes, the meeting room has two large windows.",
-      "He's really outgoing and easy to talk to — we already had lunch together!",
-      "He wears a size medium winter coat.",
-      "I usually take the subway to the office."
+      "He's really outgoing and easy to talk to!",
+      "He's really outgoing and easy for talking!",
+      "He looks tall and has curly dark hair."
     ],
-    "correct_index": 1,
+    "correct_index": 0,
     "tts_text": "He's really outgoing and easy to talk to — we already had lunch together!",
-    "explanation_wrong": "Сэм спрашивает о впечатлении от нового коллеги и общались ли вы с ним — фраза «really outgoing and easy to talk to» («очень открытый и лёгкий в общении») отвечает точно по смыслу.",
+    "explanation_wrong": "Вопрос 'What is he like?' спрашивает про характер (а не внешность 'What does he look like?'), и правильная связка — 'easy to talk to'.",
     "hints": [
-      "Друг интересуется характером нового коллеги.",
-      "Ищи вариант, где описывается, легко ли с ним общаться.",
-      "Верная реплика: «He's really outgoing and easy to talk to — we already had lunch together!»"
+      "Отличи вопрос о характере (What is he like?) от вопроса о внешности.",
+      "После 'easy' используется инфинитив с to: 'easy to talk to'.",
+      "Верный ответ: 'He's really outgoing and easy to talk to!'"
     ],
-    "speaker_avatar": "avatar_5",
+    "speaker_avatar": "avatar_4",
     "followup_reply": {
       "text": "That's great to hear! Introduce me to him tomorrow!",
       "translation": "Здорово слышать! Познакомь нас завтра!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "That's so good to hear! Friendly teammates make work much nicer.",
+    "reply_followup_translation": "Как здорово! С дружелюбными коллегами работать намного приятнее.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_021",
@@ -597,7 +631,8 @@
       "Правильный ответ — «thoughtful» (внимательная, заботливая)."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_022",
@@ -628,7 +663,8 @@
       "Дальше идёт подлежащее «she» и глагол в Present Simple — «remains».",
       "Полная фраза: «Despite setbacks, she remains remarkably resilient.»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_023",
@@ -649,7 +685,8 @@
       "Для сравнения: прямые волосы — straight, волнистые — wavy, кудрявые — curly.",
       "Пример: «short curly hair» — короткие кудрявые волосы."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_024",
@@ -670,7 +707,8 @@
       "Небольшие солнечные пятнышки на носу и щеках.",
       "Запомни в связке: «light freckles» — лёгкие веснушки."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_025",
@@ -695,7 +733,9 @@
       "Образовано от слова «glass» (стекло), но во множественном числе.",
       "Правильный ответ — «glasses» (очки)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_023"
   },
   {
     "id": "ru_en_026",
@@ -731,7 +771,8 @@
       "Борода по-английски пишется с буквами ea: «beard».",
       "Пары: высокий — tall, кудрявый — curly, борода — beard, улыбка — smile."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_027",
@@ -745,31 +786,39 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Liam",
-        "text": "I'm at the café entrance, but I've never met your cousin Anna. What does she look like?",
-        "translation": "Я у входа в кафе, но ни разу не видел твою кузину Анну. Как она выглядит?"
+        "name": "Kate",
+        "text": "I'm at the café, but I've never met your cousin Anna.",
+        "translation": "Я у кафе, но никогда не видела твою кузину Анну."
+      },
+      {
+        "sender": "friend",
+        "name": "Kate",
+        "text": "What does she look like?",
+        "translation": "Как она выглядит?"
       }
     ],
     "options": [
-      "She arrived at the airport yesterday.",
-      "She's tall, has red hair and freckles, and is wearing a green scarf.",
-      "She speaks French and Spanish fluently.",
-      "She really likes jazz and Italian food."
+      "She is very kind, polite, and patient.",
+      "She's tall, has red hair, and is wearing a green scarf.",
+      "She's tall, have red hairs, and wears green scarf now."
     ],
     "correct_index": 1,
     "tts_text": "She's tall, has red hair and freckles, and is wearing a green scarf.",
-    "explanation_wrong": "Вопрос «What does she look like?» всегда касается внешности («Как она выглядит?»), а не увлечений («What does she like?»).",
+    "explanation_wrong": "'What does she look like?' спрашивает о внешности; существительное hair неисчисляемое (без -s), с she нужен has, а одежда в момент речи — is wearing.",
     "hints": [
-      "Обрати внимание на ловушку: «What does she look like?» — про внешность, а не про вкусы.",
-      "Нужен ответ с приметами, по которым Анну легко узнать в толпе.",
-      "Правильный вариант: «She's tall, has red hair and freckles, and is wearing a green scarf.»"
+      "Вопрос про внешность; вспомни, что hair — неисчисляемое существительное.",
+      "She has red hair + Present Continuous 'is wearing a green scarf'.",
+      "Верный ответ: 'She's tall, has red hair, and is wearing a green scarf.'"
     ],
     "speaker_avatar": "avatar_5",
     "followup_reply": {
       "text": "Oh, I see her right by the window! Thanks a lot!",
       "translation": "О, я уже вижу её прямо у окна! Большое спасибо!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Got it — I see her waving by the window right now!",
+    "reply_followup_translation": "Поняла — вижу, как она машет прямо у окна!",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_028",
@@ -797,7 +846,9 @@
       "«Wavy» значит «волнистые», а «neat beard» — аккуратная борода.",
       "Правильный ответ: волнистые тёмно-русые волосы и аккуратная борода."
     ],
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "ru_en_029",
@@ -824,7 +875,9 @@
       "Верный выбор — «well-groomed» (ухоженная, опрятная)."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6,
+    "intro_prereq_id": "ru_en_023"
   },
   {
     "id": "ru_en_030",
@@ -845,7 +898,8 @@
       "Идиома «have a trick up your sleeve» — иметь козырь в рукаве.",
       "Пример: «short sleeves» — короткие рукава."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_031",
@@ -866,7 +920,8 @@
       "Местоимение ставится внутрь: «try it on» (а не «try on it»).",
       "Полезная фраза в магазине: «Can I try this on?»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_032",
@@ -891,7 +946,9 @@
       "Слово похоже на русское «жакет».",
       "Правильный ответ — «jacket» (куртка)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_030"
   },
   {
     "id": "ru_en_033",
@@ -916,7 +973,9 @@
       "Начинается на «sw-», а в середине пишется буквосочетание «ea».",
       "Ответ — «sweater» (также подходит «jumper»)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_030"
   },
   {
     "id": "ru_en_034",
@@ -952,7 +1011,8 @@
       "Слово «sleeve» мы уже выучили — это «рукав».",
       "Пары: толстовка — hoodie, шарф — scarf, карман — pocket, рукав — sleeve."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_035",
@@ -966,37 +1026,39 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Kate",
-        "text": "I found that denim jacket we saw online! Just stepped into the fitting room.",
-        "translation": "Я нашла ту джинсовку, которую мы видели онлайн! Зашла в примерочную."
+        "name": "Emma",
+        "text": "That wool sweater looks great on you!",
+        "translation": "Этот шерстяной свитер отлично на тебе смотрится!"
       },
       {
         "sender": "friend",
-        "name": "Kate",
-        "text": "The shoulders feel a bit tight though. What should I do?",
-        "translation": "Правда, в плечах немного жмёт. Что думаешь?"
+        "name": "Emma",
+        "text": "Does it fit well in the shoulders?",
+        "translation": "Хорошо сидит в плечах?"
       }
     ],
     "options": [
-      "Try on a size up and see if the sleeves are still okay.",
-      "Wear it in the shower so it dries faster.",
-      "Don't forget to water the plants before leaving.",
-      "The bakery down the street sells sourdough bread."
+      "It's a bit tight, so I'll try on a larger size.",
+      "It's a bit tight, so I'll try in a more big size.",
+      "It's too loose, so I'll try on a larger size."
     ],
     "correct_index": 0,
     "tts_text": "Try on a size up and see if the sleeves are still okay.",
-    "explanation_wrong": "Если куртка жмёт в плечах («tight»), логично посоветовать примерить на размер больше («try on a size up») и проверить длину рукавов.",
+    "explanation_wrong": "«Примерить» по-английски — фразовый глагол try on (а не try in), и «больший размер» нужен, когда вещь жмёт (tight), а не велика (loose).",
     "hints": [
-      "Катя жалуется, что куртка тесновата в плечах.",
-      "Ищи совет примерить другой размер — там есть фраза «try on».",
-      "Верный ответ: «Try on a size up and see if the sleeves are still okay.»"
+      "Если вещь жмёт (tight), берём больший размер (larger size).",
+      "Фразовый глагол «примерить» — 'try on'.",
+      "Верный ответ: 'It's a bit tight, so I'll try on a larger size.'"
     ],
-    "speaker_avatar": "avatar_1",
+    "speaker_avatar": "avatar_6",
     "followup_reply": {
       "text": "Good call — I'll grab the medium size right now!",
       "translation": "Хорошая идея — сейчас возьму размер побольше!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Smart call — let me grab the next size up for you!",
+    "reply_followup_translation": "Правильное решение — сейчас принесу тебе следующий размер!",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_036",
@@ -1031,7 +1093,8 @@
       "«На размер меньше» по-английски звучит буквально «в меньшем размере» — «in a smaller size».",
       "Правильный порядок: «Can I try on this jacket in a smaller size?»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_037",
@@ -1058,7 +1121,9 @@
       "Правильный глагол — «suits»: «That deep forest green really suits you»."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6,
+    "intro_prereq_id": "ru_en_030"
   },
   {
     "id": "ru_en_038",
@@ -1079,7 +1144,8 @@
       "Глагол неправильный: прошедшая форма — «overslept».",
       "Пример: «Sorry I'm late, I overslept!» — «Прости за опоздание, я проспал!»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_039",
@@ -1100,7 +1166,8 @@
       "Описывает именно регулярные поездки дом–работа/учёба, а не отпуск.",
       "Запомни фразу: «I listen to podcasts during my commute»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_040",
@@ -1136,7 +1203,8 @@
       "«Tidy» значит «опрятный», поэтому «tidy up» — навести порядок.",
       "Полные пары: расслабиться — unwind, сходить по делам — run errands, прибраться — tidy up, выспаться — catch some sleep."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_041",
@@ -1162,7 +1230,8 @@
       "Состоит из двух слов: «сигнал» + «часы».",
       "Правильный ответ — «alarm clock»."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1
   },
   {
     "id": "ru_en_042",
@@ -1194,7 +1263,8 @@
       "Для будильника используется глагол «set», а не «put».",
       "Верное предложение: «I always set my alarm before bed.»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_043",
@@ -1230,7 +1300,8 @@
       "Оставшийся фразовый глагол «wake up» означает «проснуться».",
       "Пары: проснуться — wake up, почистить зубы — brush teeth, принять душ — take a shower, заправить кровать — make the bed."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_044",
@@ -1244,31 +1315,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Max",
-        "text": "Hey, are you already at the office? Traffic is awful today!",
-        "translation": "Привет, ты уже в офисе? Пробки сегодня ужасные!"
+        "name": "Noah",
+        "text": "Are you already at the office? Traffic is awful today!",
+        "translation": "Ты уже в офисе? Пробки сегодня ужасные!"
       }
     ],
     "options": [
-      "My commute took twice as long, I'll be there in five minutes.",
-      "I bought three apples at the market yesterday.",
-      "The office chair is made of dark wood.",
-      "Yes, my cousin lives in Canada."
+      "My commute took twice as long — I'll be there in five minutes.",
+      "My commute took twice as long — I'll be there on five minutes.",
+      "My commute takes twice as long yesterday — I'm there for five minutes."
     ],
     "correct_index": 0,
     "tts_text": "My commute took twice as long, I'll be there in five minutes.",
-    "explanation_wrong": "Макс спрашивает, добрался ли ты уже до офиса из-за пробок — ответ «My commute took twice as long, I'll be there in five minutes» («Дорога заняла вдвое больше времени, буду через пять минут») идеален по контексту.",
+    "explanation_wrong": "«Через пять минут» по-английски всегда передаётся с предлогом in (in five minutes), а прошедшая дорога — Past Simple (took).",
     "hints": [
-      "Друг жалуется на утренние пробки и уточняет, где ты сейчас.",
-      "Ищи реплику про дорогу на работу («commute») и скорое прибытие.",
-      "Правильный ответ: «My commute took twice as long, I'll be there in five minutes.»"
+      "Проверь предлог в выражении «через пять минут».",
+      "Предлог 'in' используется для значения «через» (in five minutes).",
+      "Верный ответ: 'My commute took twice as long — I'll be there in five minutes.'"
     ],
-    "speaker_avatar": "avatar_2",
+    "speaker_avatar": "avatar_7",
     "followup_reply": {
       "text": "No rush at all, I saved you a cup of coffee!",
       "translation": "Не торопись, я оставил тебе чашку кофе!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Take your time, the stand-up doesn't start until ten.",
+    "reply_followup_translation": "Не торопись, планёрка начнётся только в десять.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_045",
@@ -1296,7 +1369,9 @@
       "Правильный ответ: идёт на тихую прогулку без телефона."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6,
+    "intro_prereq_id": "ru_en_038"
   },
   {
     "id": "ru_en_046",
@@ -1317,7 +1392,8 @@
       "Самая нужная фраза в гостях или кафе: «Can I borrow your charger?».",
       "Пример: «laptop charger» — зарядка для ноутбука."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_047",
@@ -1338,7 +1414,8 @@
       "Происходит от глагола «draw» в значении «тянуть, выдвигать».",
       "Полезная фраза: «in the top drawer» — в верхнем ящике."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_048",
@@ -1363,7 +1440,9 @@
       "В слове спрятано английское «back» (спина).",
       "Правильный ответ — «backpack» (рюкзак)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_046"
   },
   {
     "id": "ru_en_049",
@@ -1387,7 +1466,9 @@
       "Слово из пяти букв, начинается на «ch-».",
       "Ответ — «chair» (стул)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_046"
   },
   {
     "id": "ru_en_050",
@@ -1410,7 +1491,9 @@
       "Слово начинается на букву «u» и заканчивается на «-lla».",
       "Ответ — «umbrella» (зонт)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_046"
   },
   {
     "id": "ru_en_051",
@@ -1446,7 +1529,8 @@
       "Осторожно с ложным другом: «notebook» — это блокнот, а «wallet» — кошелёк.",
       "Пары: зарядка — charger, кошелёк — wallet, наушники — headphones, блокнот — notebook."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_052",
@@ -1460,31 +1544,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Ben",
-        "text": "Hey, I'm trying to open a delivery box — do you know where the scissors are?",
-        "translation": "Привет, пытаюсь открыть посылку — не знаешь, где ножницы?"
+        "name": "Lucas",
+        "text": "I'm opening a delivery box — where are the scissors?",
+        "translation": "Я открываю посылку — где ножницы?"
       }
     ],
     "options": [
+      "It is usually in the second desk drawer on the right.",
       "They're usually in the second desk drawer on the right.",
-      "Yes, I have two older sisters.",
-      "The delivery arrives next Thursday.",
-      "I prefer oat milk in my cappuccino."
+      "They're usually at the second desk drawer in the right."
     ],
-    "correct_index": 0,
+    "correct_index": 1,
     "tts_text": "They're usually in the second desk drawer on the right.",
-    "explanation_wrong": "Бен ищет ножницы («scissors» — в английском всегда во множественном числе, поэтому отвечаем «They're...») и подсказка про второй ящик стола («second desk drawer») отвечает прямо на вопрос.",
+    "explanation_wrong": "Слово scissors в английском всегда во множественном числе (They're, а не It is), «в ящике» — in the drawer, «справа» — on the right.",
     "hints": [
-      "Бен ищет ножницы, чтобы открыть коробку.",
-      "Ищи вариант, который указывает, где они лежат (со словом «drawer»).",
-      "Правильный ответ: «They're usually in the second desk drawer on the right.»"
+      "Вспомни число существительного scissors и предлоги места.",
+      "Scissors = they; внутри ящика = in; справа = on the right.",
+      "Верный ответ: 'They're usually in the second desk drawer on the right.'"
     ],
     "speaker_avatar": "avatar_8",
     "followup_reply": {
       "text": "Found them right away, you're a lifesaver!",
       "translation": "Сразу нашёл, ты просто спаситель!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Found them! Thanks, you saved me ten minutes.",
+    "reply_followup_translation": "Нашёл! Спасибо, сэкономил мне десять минут.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_053",
@@ -1512,7 +1598,8 @@
       "Верный выбор — «misplaced»."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_054",
@@ -1533,7 +1620,8 @@
       "Используется и как существительное (хлопок), и перед другим словом как определение («a cotton shirt»).",
       "Запомни: «organic cotton» — органический хлопок."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_055",
@@ -1554,7 +1642,8 @@
       "Подходит и для стекла/керамики, и в переносном смысле (например, хрупкое доверие).",
       "Запомни произношение: в британском /ˈfrædʒ.aɪl/, в американском /ˈfrædʒ.əl/."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_056",
@@ -1579,7 +1668,9 @@
       "Слово из четырёх букв, от него образовано прилагательное «wooden».",
       "Правильный ответ — «wood» (дерево / древесина)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_054"
   },
   {
     "id": "ru_en_057",
@@ -1604,7 +1695,9 @@
       "Из того же корня образовано слово «glasses» (очки).",
       "Правильный ответ — «glass» (стекло)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_054"
   },
   {
     "id": "ru_en_058",
@@ -1628,7 +1721,9 @@
       "Короткое слово из четырёх букв с двойной «o» в середине.",
       "Ответ — «wool» (шерсть)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_054"
   },
   {
     "id": "ru_en_059",
@@ -1664,7 +1759,8 @@
       "Сталь звучит похоже — «steel», а коже для курток и сумок соответствует «leather».",
       "Пары: хлопок — cotton, кожа — leather, сталь — steel, керамика — ceramic."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_060",
@@ -1692,7 +1788,8 @@
       "Правильный предлог — «from»: «glass is made from melted sand»."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_061",
@@ -1713,7 +1810,8 @@
       "Продуктовый магазин называется «grocery store».",
       "Полезная фраза: «do the grocery shopping» — сходить за продуктами."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_062",
@@ -1734,7 +1832,8 @@
       "Противоположное по остроте слово в меню — «mild» (неострый, мягкий).",
       "Очень выручает в путешествиях: «Not too spicy, please!»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_063",
@@ -1759,7 +1858,9 @@
       "Это слово также стало названием знаменитой технологической компании.",
       "Правильный ответ — «apple» (яблоко)."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_061"
   },
   {
     "id": "ru_en_064",
@@ -1784,7 +1885,9 @@
       "Звучит практически так же, как по-русски.",
       "Правильный ответ — «pizza»."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_061"
   },
   {
     "id": "ru_en_065",
@@ -1809,7 +1912,9 @@
       "В этом слове шесть букв: двойная «f» и двойная «e» на конце.",
       "Ответ — «coffee»."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_061"
   },
   {
     "id": "ru_en_066",
@@ -1845,7 +1950,8 @@
       "Вспомни популярный «sweet and sour» — кисло-сладкий соус!",
       "Пары: сладкий — sweet, кислый — sour, солёный — salty, острый — spicy."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_067",
@@ -1859,31 +1965,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Olga",
-        "text": "I'm at the supermarket picking up groceries. Do we need anything else?",
-        "translation": "Я в супермаркете, беру продукты. Нам нужно ещё что-нибудь?"
+        "name": "Mia",
+        "text": "I'm making breakfast! Would you like coffee or tea?",
+        "translation": "Я готовлю завтрак! Тебе кофе или чай?"
       }
     ],
     "options": [
-      "He has curly brown hair.",
-      "The train arrives at seven thirty.",
-      "Yes, I left my umbrella at the gym.",
-      "Could you grab a loaf of bread and some fresh tomatoes?"
+      "I'd like a cup of coffee with milk, please.",
+      "I like cup of coffee with milk, please.",
+      "I'd like a coffee's cup with milk, please."
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "Could you grab a loaf of bread and some fresh tomatoes?",
-    "explanation_wrong": "Глагол «grab» в разговорной речи отлично заменяет «купить / захватить по пути». Просьба захватить буханку хлеба («a loaf of bread») и свежих помидоров идеально отвечает на вопрос из супермаркета.",
+    "explanation_wrong": "Для вежливой просьбы используется I'd like (а не I like), и устойчивая форма — 'a cup of coffee'.",
     "hints": [
-      "Ольга в магазине и спрашивает, что ещё докупить из еды.",
-      "Ищи ответ со списком продуктов и вежливой просьбой «Could you grab...».",
-      "Верный ответ: «Could you grab a loaf of bread and some fresh tomatoes?»"
+      "Как вежливо сказать «Я бы хотел чашку кофе»?",
+      "Используй 'I'd like' + 'a cup of coffee'.",
+      "Верный ответ: 'I'd like a cup of coffee with milk, please.'"
     ],
-    "speaker_avatar": "avatar_3",
+    "speaker_avatar": "avatar_1",
     "followup_reply": {
       "text": "Got it! Adding fresh bread and tomatoes to the basket.",
       "translation": "Понял! Кладу свежий хлеб и помидоры в корзину."
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Coming right up! Do you want some fresh toast too?",
+    "reply_followup_translation": "Сейчас сделаю! Тебе ещё свежих тостов?",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_068",
@@ -1912,7 +2020,8 @@
       "Правильный ответ: мягкое, неострое карри."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_069",
@@ -1933,7 +2042,8 @@
       "Сложено из «take» (взять) + «away» (унести с собой).",
       "Вопрос бариста звучит так: «For here or to go?» / «Drinking in or takeaway?»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_070",
@@ -1954,7 +2064,8 @@
       "Самая полезная фраза, когда ужинаете компанией друзей.",
       "Пример: «Can we split the bill?» — «Можно нам разделить счёт?»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_071",
@@ -1990,7 +2101,8 @@
       "«Waiter» — от глагола «wait» (обслуживать столик), а «tip» — чаевые.",
       "Пары: официант — waiter, чек — receipt, чаевые — tip, закуска — starter."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_072",
@@ -2004,31 +2116,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Emma",
-        "text": "I'm passing by that cozy bakery on Oak Street! Want me to grab you a coffee?",
-        "translation": "Я прохожу мимо той уютной пекарни на Оук-стрит! Взять тебе кофе?"
+        "name": "Waiter",
+        "text": "Welcome! Are you ready to order, or do you need a minute?",
+        "translation": "Добро пожаловать! Вы готовы заказать или нужна минутка?"
       }
     ],
     "options": [
-      "The bakery opened in 1998.",
-      "No, I usually walk to the station.",
-      "My brother forgot his keys in the drawer.",
-      "Yes please! An iced latte with oat milk takeaway would be amazing."
+      "We're ready! Could I have the pasta and sparkling water?",
+      "We're ready! Can I having the pasta and sparkling water?",
+      "We're ready! Could I take the bill, please?"
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "Yes please! An iced latte with oat milk takeaway would be amazing.",
-    "explanation_wrong": "Эмма предлагает захватить кофе по дороге — естественно поблагодарить и уточнить напиток, молоко и формат с собой («takeaway»).",
+    "explanation_wrong": "В начале ужина мы заказываем еду ('Could I have...'), а не просим счёт ('bill'), и после модального Could глагол стоит в начальной форме (have).",
     "hints": [
-      "Эмма спрашивает, купить ли тебе кофе в пекарне.",
-      "Ищи благодарный ответ с конкретным заказом напитка.",
-      "Правильный ответ: «Yes please! An iced latte with oat milk takeaway would be amazing.»"
+      "Официант спрашивает про заказ в начале визита.",
+      "Вежливый заказ: 'Could I have...' + название блюда.",
+      "Верный ответ: 'We're ready! Could I have the pasta and sparkling water?'"
     ],
-    "speaker_avatar": "avatar_6",
+    "speaker_avatar": "avatar_2",
     "followup_reply": {
       "text": "Coming right up — one iced oat latte on the way!",
       "translation": "Уже беру — один айс-латте на овсяном молоке в пути!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Certainly! Your pasta and sparkling water will be out shortly.",
+    "reply_followup_translation": "Конечно! Ваша паста и газированная вода скоро будут готовы.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_073",
@@ -2060,7 +2174,8 @@
       "«Пополам» по-английски — «in half».",
       "Готовое предложение: «Could we split the bill in half?»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_074",
@@ -2087,7 +2202,9 @@
       "Верный ответ: миндальные тарты без глютена, но на кухне возможны следы орехов."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6,
+    "intro_prereq_id": "ru_en_069"
   },
   {
     "id": "ru_en_075",
@@ -2108,7 +2225,8 @@
       "Синоним в американском английском — «baggage».",
       "Запомни: «hand luggage» — ручная кладь."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_076",
@@ -2129,7 +2247,8 @@
       "Авиакомпании часто шлют письмо с темой «Your flight itinerary».",
       "Пример: «a packed itinerary» — очень насыщенный план поездки."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_077",
@@ -2154,7 +2273,9 @@
       "Звучит почти одинаково на русском и английском.",
       "Правильный ответ — «passport»."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_075"
   },
   {
     "id": "ru_en_078",
@@ -2180,7 +2301,8 @@
       "Начинается на «suit-» и заканчивается на «-case».",
       "Ответ — «suitcase» (чемодан)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3
   },
   {
     "id": "ru_en_079",
@@ -2216,7 +2338,8 @@
       "«Departure» — отправление/вылет, «customs» — таможенный контроль.",
       "Пары: посадочный талон — boarding pass, таможня — customs, вылет — departure, багаж — luggage."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_080",
@@ -2230,31 +2353,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Daniel",
-        "text": "Only three days left until our trip to Prague! Did you draft a rough itinerary yet?",
-        "translation": "До нашей поездки в Прагу всего три дня! Ты уже набросал примерный маршрут?"
+        "name": "Gate Agent",
+        "text": "Good morning! May I see your passport and boarding pass?",
+        "translation": "Доброе утро! Можно ваш паспорт и посадочный талон?"
       }
     ],
     "options": [
-      "Yes, I mapped out the Old Town for day one and left day two flexible for wandering.",
-      "The soup was slightly too salty for my taste.",
-      "My sweater is made of warm wool.",
-      "I misplaced my headphones under the sofa."
+      "Sure, here you are! Is the flight boarding on time?",
+      "Sure, here are you! Does the flight boarding in time?",
+      "Sure, here you are! Did the flight land yesterday?"
     ],
     "correct_index": 0,
     "tts_text": "Yes, I mapped out the Old Town for day one and left day two flexible for wandering.",
-    "explanation_wrong": "«Map out» — распланировать маршрут, «leave day two flexible» — оставить второй день свободным для спонтанных прогулок («wandering»). Такой ответ идеально продолжает обсуждение плана поездки.",
+    "explanation_wrong": "При передаче предмета говорят 'Here you are', для процесса посадки — 'Is the flight boarding', а «по расписанию» — 'on time'.",
     "hints": [
-      "Дэниел спрашивает про план поездки в Прагу.",
-      "Ищи вариант, где упоминаются первый и второй день путешествия.",
-      "Верный ответ: «Yes, I mapped out the Old Town for day one and left day two flexible for wandering.»"
+      "Проверь устойчивую фразу «вот, пожалуйста» и форму вопроса в Present Continuous.",
+      "'Here you are' + 'Is the flight boarding on time?'",
+      "Верный ответ: 'Sure, here you are! Is the flight boarding on time?'"
     ],
-    "speaker_avatar": "avatar_7",
+    "speaker_avatar": "avatar_3",
     "followup_reply": {
       "text": "Perfect balance! Can't wait to explore Prague together!",
       "translation": "Идеальный баланс! Не терпится исследовать Прагу вместе!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Thank you! Yes, boarding starts at Gate 14 in ten minutes.",
+    "reply_followup_translation": "Спасибо! Да, посадка начинается у выхода 14 через десять минут.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_081",
@@ -2283,7 +2408,8 @@
       "Правильный ответ: их стыковочный рейс задержали на два часа."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_082",
@@ -2304,7 +2430,8 @@
       "Очень помогает ориентироваться, когда объясняешь дорогу в городе.",
       "Пример: «Turn left right after the crosswalk» — «Поверни налево сразу за переходом»."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_083",
@@ -2329,7 +2456,9 @@
       "В обычной речи это слово часто сокращают до «bike».",
       "Правильный ответ — «bicycle»."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "intro_prereq_id": "ru_en_082"
   },
   {
     "id": "ru_en_084",
@@ -2355,7 +2484,9 @@
       "Начинается на «pl-» и заканчивается на немую «e».",
       "Ответ — «plane» (также подходит «airplane»)."
     ],
-    "learning_stage": 5
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "intro_prereq_id": "ru_en_082"
   },
   {
     "id": "ru_en_085",
@@ -2391,7 +2522,8 @@
       "«Subway» буквально «подземный путь» (метро), а «ticket» — билет.",
       "Пары: метро — subway, платформа — platform, пешеходный переход — crosswalk, билет — ticket."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_086",
@@ -2405,31 +2537,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Lucas",
-        "text": "I just got off the metro at Central Station. Which way is the art museum?",
-        "translation": "Я только вышел из метро на Центральной станции. В какую сторону художественный музей?"
+        "name": "Daniel",
+        "text": "How do I get to the central station from here?",
+        "translation": "Как мне добраться отсюда до центрального вокзала?"
       }
     ],
     "options": [
-      "Go straight to the crosswalk, turn left, and you'll see it in two minutes.",
-      "The museum café serves great cheesecake.",
-      "I think my uncle painted that picture.",
-      "Yes, I bought a round-trip train ticket."
+      "Take the blue line and get off at the third stop.",
+      "Take the blue line and get out on the third stop.",
+      "Take the blue line and get on at the third stop."
     ],
     "correct_index": 0,
     "tts_text": "Go straight to the crosswalk, turn left, and you'll see it in two minutes.",
-    "explanation_wrong": "Лукас спрашивает направление («Which way is...?»), поэтому чёткий маршрут — «Go straight to the crosswalk, turn left» («Иди прямо до перехода, поверни налево») — помогает ему дойти.",
+    "explanation_wrong": "«Выйти из метро/автобуса/поезда» — фразовый глагол get off (get on — зайти), а с остановкой используется предлог at (at the third stop).",
     "hints": [
-      "Друг стоит у выхода из метро и просит подсказать дорогу.",
-      "Ищи понятные ориентиры: «go straight» (прямо) и «turn left» (налево).",
-      "Правильный ответ: «Go straight to the crosswalk, turn left, and you'll see it in two minutes.»"
+      "Отличи get on (войти) от get off (выйти из транспорта).",
+      "Правильная связка: 'get off at the third stop'.",
+      "Верный ответ: 'Take the blue line and get off at the third stop.'"
     ],
-    "speaker_avatar": "avatar_8",
+    "speaker_avatar": "avatar_4",
     "followup_reply": {
       "text": "Super clear directions, I can already spot the sign!",
       "translation": "Очень понятный маршрут, я уже вижу вывеску!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Super clear, thank you! I should make my train easily.",
+    "reply_followup_translation": "Всё предельно понятно, спасибо! Спокойно успею на поезд.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_087",
@@ -2463,7 +2597,9 @@
       "Готовая фраза: «The train leaves from platform three in ten minutes.»"
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6,
+    "intro_prereq_id": "ru_en_stage2_gr_transport_city"
   },
   {
     "id": "ru_en_088",
@@ -2484,7 +2620,8 @@
       "Противоположное действие при выезде из отеля — «check out».",
       "Существительное пишется через дефис: «check-in time» — время заезда."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_089",
@@ -2505,7 +2642,8 @@
       "В британском английском оно неисчисляемое (без -s на конце), а в написании двойная «c» и двойная «m»!",
       "Запомни шпаргалку по буквам: две «c» и две «m» — aCCoMModation."
     ],
-    "learning_stage": 1
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_090",
@@ -2541,7 +2679,8 @@
       "Антоним «check in» — «check out» (выселиться).",
       "Пары: бронь — reservation, стойка регистрации — reception, ключ-карта — key card, выселиться — check out."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2
   },
   {
     "id": "ru_en_091",
@@ -2555,31 +2694,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Sofia (Host)",
-        "text": "Welcome to Lisbon! Just checking what time you expect to arrive at the apartment?",
-        "translation": "Добро пожаловать в Лиссабон! Уточняю, во сколько примерно вы планируете приехать в апартаменты?"
+        "name": "Receptionist",
+        "text": "Welcome to Hotel Nord! Do you have a reservation?",
+        "translation": "Добро пожаловать в отель Nord! У вас есть бронь?"
       }
     ],
     "options": [
-      "My suitcase is dark blue and made of hard plastic.",
-      "I really enjoy pastel de nata with espresso.",
-      "Our flight lands around nine, so could we do a self check-in around ten?",
-      "Lisbon has very sunny weather in August."
+      "Yes, I booked a double room under the name Petrov.",
+      "Yes, I have booked double room on the name Petrov.",
+      "Yes, I'm checking out a double room under Petrov."
     ],
-    "correct_index": 2,
+    "correct_index": 0,
     "tts_text": "Our flight lands around nine, so could we do a self check-in around ten?",
-    "explanation_wrong": "«Self check-in» — самостоятельное заселение (например, через мини-сейф с кодом), что особенно удобно, если рейс прилетает поздно вечером.",
+    "explanation_wrong": "При заселении говорят 'I booked a double room under the name...' (check out означает выезд из отеля).",
     "hints": [
-      "Хозяйка квартиры спрашивает о времени приезда, чтобы организовать передачу ключей.",
-      "Ищи вариант с временем прилёта и вопросом про «check-in».",
-      "Верный ответ: «Our flight lands around nine, so could we do a self check-in around ten?»"
+      "Ты заселяешься в отель и называешь бронь на свою фамилию.",
+      "Устойчивая фраза: 'booked a double room under the name...'",
+      "Верный ответ: 'Yes, I booked a double room under the name Petrov.'"
     ],
-    "speaker_avatar": "avatar_6",
+    "speaker_avatar": "avatar_5",
     "followup_reply": {
       "text": "Of course! I'll send you the smart-lock code before your flight.",
       "translation": "Конечно! Пришлю вам код от умного замка перед вылетом."
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Found it! Here is your key card — breakfast starts at seven.",
+    "reply_followup_translation": "Нашёл! Вот ваша ключ-карта — завтрак начинается в семь.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_092",
@@ -2608,7 +2749,8 @@
       "Правильный ответ: завтрак включён в проживание, выезд ровно в 11:00."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_093",
@@ -2622,31 +2764,33 @@
     "messages": [
       {
         "sender": "friend",
-        "name": "Hotel Front Desk",
-        "text": "Good evening! I hope you're settling in nicely. Is everything okay with room 204?",
-        "translation": "Добрый вечер! Надеюсь, вы удобно устроились. Всё ли в порядке с номером 204?"
+        "name": "Receptionist",
+        "text": "Our standard check-out is at noon. Will you need anything else?",
+        "translation": "Наш стандартный выезд в полдень. Вам понадобится что-нибудь ещё?"
       }
     ],
     "options": [
-      "Yes, I booked this accommodation two months ago.",
-      "No thanks, I already ate dinner on the plane.",
-      "This room is terrible, move me right now!",
-      "The room is lovely, thank you, though the street noise is quite loud — would it be possible to switch to a courtyard-facing room?"
+      "Could we leave our luggage at reception until our evening train?",
+      "Could we borrow our luggage to reception until our evening train?",
+      "Could we check in our luggage from reception after yesterday's train?"
     ],
-    "correct_index": 3,
+    "correct_index": 0,
     "tts_text": "The room is lovely, thank you, though the street noise is quite loud — would it be possible to switch to a courtyard-facing room?",
-    "explanation_wrong": "В англоязычном сервисе дипломатичная формула («The room is lovely, though... would it be possible to switch...?») работает в разы лучше резкого требования — она вежливо объясняет проблему и предлагает решение.",
+    "explanation_wrong": "«Оставить багаж на ресепшене» — leave our luggage at reception (borrow означает «одолжить», а check in — заселение/регистрация).",
     "hints": [
-      "Сравни тон: резкое требование «move me right now!» звучит грубо, а два других варианта вообще не про номер.",
-      "Ищи мягкую вежливую конструкцию «would it be possible to...».",
-      "Правильный выбор: «The room is lovely, thank you, though the street noise is quite loud — would it be possible to switch to a courtyard-facing room?»"
+      "Нужен глагол «оставить вещи на хранение» + предлог 'at reception'.",
+      "'Could we leave our luggage at reception...'",
+      "Верный ответ: 'Could we leave our luggage at reception until our evening train?'"
     ],
-    "speaker_avatar": "avatar_7",
+    "speaker_avatar": "avatar_6",
     "followup_reply": {
       "text": "We'd be happy to move you to a quiet courtyard room right away.",
       "translation": "Мы с радостью прямо сейчас переселим вас в тихий номер с видом во двор."
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Of course! We'll keep your suitcases safely tagged in the storage room.",
+    "reply_followup_translation": "Конечно! Мы бережно сохраним ваши чемоданы с бирками в камере хранения.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_094",
@@ -2679,7 +2823,8 @@
       "В живой речи формы часто сокращаются: I'm, she's, we're, they're.",
       "Шпаргалка: «I am / he is / we are» — без этой связки английская фраза рассыпается."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_095",
@@ -2712,7 +2857,8 @@
       "Упоминаешь предмет впервые — «a/an», говоришь о нём повторно или он единственный в контексте — «the».",
       "Пример-якорь: «I bought a jacket. The jacket is super warm.»"
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_096",
@@ -2745,7 +2891,8 @@
       "Коварные неисчисляемые в английском: luggage, advice, information, money — с ними всегда «much».",
       "Если сомневаешься в утвердительной фразе — смело используй «a lot of», оно подходит ко всему!"
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_097",
@@ -2772,7 +2919,9 @@
       "Мысленно замени «Both of my cousins» на местоимение «they».",
       "С «they» всегда используется «are»: «Both of my cousins are university students in Berlin.»"
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "card_role": "recognition"
   },
   {
     "id": "ru_en_098",
@@ -2799,7 +2948,9 @@
       "С природными объектами вроде «море» (sea), «небо» (sky) обычно ставится определённый артикль «the».",
       "Верная пара — «a / the»: «a cozy little hotel right next to the sea»."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 1,
+    "card_role": "recognition"
   },
   {
     "id": "ru_en_099",
@@ -2830,7 +2981,8 @@
       "«Из Канады» переводится с предлогом «from», а не «of».",
       "Готовое предложение: «My best friend is from Canada.»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_100",
@@ -2865,7 +3017,9 @@
       "«Whose» отвечает на вопрос о владельце (чей?), а «which» выбирает из вариантов.",
       "Пары: чей — whose, который — which, где — where, почему — why."
     ],
-    "learning_stage": 4
+    "learning_stage": 2,
+    "learning_phase": 2,
+    "intro_prereq_id": "ru_en_094"
   },
   {
     "id": "ru_en_101",
@@ -2893,7 +3047,8 @@
       "Правильный выбор — «much»: «How much hand luggage can we bring on board?»"
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_102",
@@ -2926,7 +3081,8 @@
       "С неисчисляемым «milk» ставим «much», а затем «left in the fridge».",
       "Полная фраза: «There isn't much milk left in the fridge.»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_103",
@@ -2955,7 +3111,8 @@
       "В Continuous не забывай связку am/is/are перед глаголом с -ing!",
       "Запомни контраст: «She works in tech (вообще), and she is working from Lisbon this month (временно)»."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_104",
@@ -2988,7 +3145,8 @@
       "Если в предложении есть точное время в прошлом (yesterday, ago, last night) — это почти всегда Past Simple.",
       "Шпаргалка: «I went → Did you go? → I didn't go»."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_105",
@@ -3021,7 +3179,8 @@
       "Как только появляется закрытое время вроде «yesterday» или «last year», переключайся обратно на Past Simple.",
       "Запомни пару: «I have lost my keys (и до сих пор без них)» vs «I lost my keys yesterday (просто факт из вчера)»."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_106",
@@ -3048,45 +3207,49 @@
       "Для временных ситуаций вокруг настоящего момента используется Present Continuous (am/is/are + V-ing).",
       "Правильный ответ — «am taking»."
     ],
-    "learning_stage": 4
+    "learning_stage": 3,
+    "learning_phase": 3,
+    "card_role": "recall"
   },
   {
     "id": "ru_en_107",
     "direction": "ru_en",
     "topic_id": "tenses_verbs",
     "skill": "grammar",
-    "difficulty": 2,
+    "difficulty": 3,
     "format": "chat_dialogue",
     "intro_prereq_id": "ru_en_104",
     "prompt_title": "Продолжи переписку",
     "messages": [
       {
         "sender": "friend",
-        "name": "Olivia",
-        "text": "Hey! Did you end up going to that jazz concert last night?",
-        "translation": "Привет! Ты в итоге пошёл вчера вечером на тот джазовый концерт?"
+        "name": "Oliver",
+        "text": "You speak English so smoothly! How long have you studied it?",
+        "translation": "Ты так свободно говоришь по-английски! Как давно ты его учишь?"
       }
     ],
     "options": [
-      "No, I didn't went because of the rain.",
-      "Yes, I did! The band played for two hours and sounded incredible.",
-      "Yes, I have went there last night with Mark.",
-      "Yes, I am going yesterday at eight."
+      "I've been learning it for two years, and I practice every day.",
+      "I learn it since two years, and I practiced every day.",
+      "I've been learning it since two years, and I'm practice every day."
     ],
-    "correct_index": 1,
+    "correct_index": 0,
     "tts_text": "Yes, I did! The band played for two hours and sounded incredible.",
-    "explanation_wrong": "С указанием «last night» работает чистый Past Simple: «Yes, I did! The band played...». Варианты «have went», «didn't went» и «am going yesterday» содержат классические грамматические ошибки.",
+    "explanation_wrong": "Для действия, начавшегося в прошлом и продолжающегося сейчас, нужен Present Perfect Continuous (I've been learning), а с периодом времени (two years) используется for, а не since.",
     "hints": [
-      "Обрати внимание на «last night» — это завершённое прошлое, значит нужен Past Simple.",
-      "После «didn't» нельзя ставить «went», а «yesterday» не сочетается с Present Continuous.",
-      "Грамматически безупречный вариант: «Yes, I did! The band played for two hours and sounded incredible.»"
+      "С периодом времени («два года») всегда ставится for, а не since.",
+      "Present Perfect Continuous: 'I've been learning it for two years'.",
+      "Верный ответ: 'I've been learning it for two years, and I practice every day.'"
     ],
-    "speaker_avatar": "avatar_6",
+    "speaker_avatar": "avatar_7",
     "followup_reply": {
       "text": "Whoa, now I'm jealous! Next time I'm definitely coming with you!",
       "translation": "Вау, теперь я завидую! В следующий раз точно пойду с тобой!"
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Daily practice really pays off — keep it up!",
+    "reply_followup_translation": "Ежедневная практика правда окупается — так держать!",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_108",
@@ -3117,7 +3280,8 @@
       "После «Have you ever» нужна третья форма глагола — «tried».",
       "Правильное предложение: «Have you ever tried homemade ramen?»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_109",
@@ -3145,7 +3309,8 @@
       "Правильная пара — «have known / met»."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_110",
@@ -3178,7 +3343,8 @@
       "После «could» и «should» частица «to» никогда не ставится!",
       "Ответ на «Would you mind...?» при согласии — «Not at all!» («Нисколько не против!»)."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_111",
@@ -3207,7 +3373,8 @@
       "Реальный план на завтра → Present + will. Мечта или гипотеза → Past + would.",
       "Запомни пару: «If I have time, I will call» (реально) vs «If I had wings, I would fly» (мечта)."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_112",
@@ -3236,45 +3403,48 @@
       "«Might have» (или «could have») оставляет пространство для сомнений: «может быть, произошло».",
       "Формула-якорь: «The lights are off → they must have gone to sleep»."
     ],
-    "learning_stage": 2
+    "learning_stage": 1,
+    "learning_phase": 0
   },
   {
     "id": "ru_en_113",
     "direction": "ru_en",
     "topic_id": "modals_clauses",
     "skill": "grammar",
-    "difficulty": 3,
+    "difficulty": 4,
     "format": "chat_dialogue",
     "intro_prereq_id": "ru_en_110",
     "prompt_title": "Выбери естественный ответ",
     "messages": [
       {
         "sender": "friend",
-        "name": "Noah",
-        "text": "I'm stepping out for a minute to take a phone call. Would you mind keeping an eye on my laptop?",
-        "translation": "Я выйду на минутку поговорить по телефону. Ты не против присмотреть за моим ноутбуком?"
+        "name": "Chloe",
+        "text": "The sky looks really dark — should we still walk to the museum?",
+        "translation": "Небо совсем тёмное — мы всё равно пойдём в музей пешком?"
       }
     ],
     "options": [
-      "Not at all, take your time!",
-      "You must to leave your charger on the chair.",
-      "No, I didn't buy this laptop last week.",
-      "Yes, I mind it very much — go ahead!"
+      "We should take umbrellas in case it rains on the way.",
+      "We should to take umbrellas in case it will rain on the way.",
+      "We mustn't take umbrellas unless it rains on the way."
     ],
     "correct_index": 0,
     "tts_text": "Not at all, take your time!",
-    "explanation_wrong": "На вопрос «Would you mind...?» («Ты не против...?») положительное согласие звучит через отрицание: «Not at all!» («Нисколько не против!»). Сказать «Yes, I mind» означало бы «Да, я возражаю!».",
+    "explanation_wrong": "После модального should нет частицы to, а после союза 'in case' (на случай если) используется Present Simple (it rains), а не will.",
     "hints": [
-      "Будь осторожен с логикой «Would you mind...?»: «mind» означает «возражать».",
-      "Если ты согласен помочь, нужно ответить «совсем не возражаю» — «Not at all!».",
-      "Правильный ответ: «Not at all, take your time!» — «Нисколько, не торопись!»."
+      "После 'should' не ставится 'to', а после 'in case' используется Present Simple.",
+      "'We should take umbrellas in case it rains...'",
+      "Верный ответ: 'We should take umbrellas in case it rains on the way.'"
     ],
-    "speaker_avatar": "avatar_2",
+    "speaker_avatar": "avatar_8",
     "followup_reply": {
       "text": "Thanks so much! I'll be right back in two minutes.",
       "translation": "Огромное спасибо! Вернусь буквально через две минуты."
     },
-    "learning_stage": 5
+    "learning_stage": 5,
+    "reply_followup": "Good thinking! Let's grab two umbrellas and head out.",
+    "reply_followup_translation": "Отличная идея! Берём два зонта и выходим.",
+    "learning_phase": 5
   },
   {
     "id": "ru_en_114",
@@ -3307,7 +3477,8 @@
       "Во второй части нужен результат в будущем с «will» (а «would» — для воображаемых ситуаций).",
       "Верное предложение: «If it rains tomorrow, we will stay home.»"
     ],
-    "learning_stage": 5
+    "learning_stage": 4,
+    "learning_phase": 4
   },
   {
     "id": "ru_en_115",
@@ -3335,71 +3506,74 @@
       "Правильный выбор — «must have rained» (должно быть, шёл сильный дождь)."
     ],
     "learning_stage": 6,
-    "card_role": "final_check"
+    "card_role": "final_check",
+    "learning_phase": 6
   },
   {
     "id": "ru_en_stage2_gr_family",
     "topic_id": "family",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
-    "rule_title": "Притяжательный падеж 's и have got",
-    "summary": "Чтобы сказать, кому кто принадлежит или рассказать о составе семьи, используем 's (my sister's name) и конструкцию have / has got.",
-    "pattern": "I have got a ... / My brother's ... / They are my ...",
+    "rule_title": "Притяжательный падеж 's и планы с Present Continuous",
+    "summary": "Чтобы сказать, кому принадлежит вещь или родственник, добавь 's к имени (my sister's bag). А чтобы рассказать о запланированной семейной встрече в будущем, используй am/is/are + глагол-ing и предлог on с днём недели.",
+    "pattern": "my sister's house · my siblings are visiting me on Sunday",
     "examples": [
       {
-        "target": "I have got a younger sister and two cousins.",
-        "translation": "У меня есть младшая сестра и двое двоюродных братьев."
+        "target": "My sibling's room is very cozy.",
+        "translation": "Комната моего брата/сестры очень уютная."
       },
       {
-        "target": "My sister's husband is very friendly.",
-        "translation": "Муж моей сестры очень дружелюбный."
+        "target": "My relatives are visiting us on Sunday.",
+        "translation": "Наши родственники приедут к нам в гости в воскресенье."
       }
     ],
     "audio_text": "I have got a younger sister and two cousins.",
     "hints": [
       "После единственного числа ставим 's: mother's, brother's.",
       "С he/she/it используем has got."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_family",
     "topic_id": "family",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
-    "rule_title": "Как это звучит в речи: Семья",
-    "summary": "Прочитай и послушай живые примеры с новыми словами и правилом — сразу после этого перейдём к практике!",
-    "pattern": "",
+    "rule_title": "Живые фразы темы «Семья»",
+    "summary": "Посмотри, как изученные слова sibling и relative работают вместе с 's и планами на выходные:",
+    "pattern": "sibling · relative · 's · are visiting on Sunday",
     "examples": [
       {
-        "target": "Do you have any siblings, or are you an only child?",
-        "translation": "У тебя есть братья или сёстры, или ты единственный ребёнок?"
+        "target": "I have two siblings — an older brother and a younger sister.",
+        "translation": "У меня двое братьев и сестёр — старший брат и младшая сестра."
       },
       {
-        "target": "All our relatives gather at Grandma's house for New Year.",
-        "translation": "Все наши родственники собираются у бабушки на Новый год."
+        "target": "We visit our relatives every Sunday.",
+        "translation": "Мы навещаем наших родственников каждое воскресенье."
       },
       {
-        "target": "I have got a younger sister and two cousins.",
-        "translation": "У меня есть младшая сестра и двое двоюродных братьев."
+        "target": "My brother's family is visiting us on Sunday.",
+        "translation": "Семья моего брата приедет к нам в воскресенье."
       }
     ],
     "audio_text": "Do you have any siblings, or are you an only child?",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_appearance",
     "topic_id": "appearance",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Описание внешности: to be vs have got",
@@ -3419,14 +3593,15 @@
     "hints": [
       "С прилагательными роста (tall, short) — глагол to be.",
       "С волосами и глазами — have/has got."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_appearance",
     "topic_id": "appearance",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Внешность",
@@ -3449,14 +3624,15 @@
     "audio_text": "Her curly hair bounces whenever she laughs.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_daily_life",
     "topic_id": "daily_life",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Present Simple и предлоги времени at / in / on",
@@ -3476,14 +3652,15 @@
     "hints": [
       "С he/she/it добавляем окончание -s: wakes up, takes.",
       "at 7:00, in the morning, on Sunday."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_daily_life",
     "topic_id": "daily_life",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Повседневная жизнь",
@@ -3506,14 +3683,15 @@
     "audio_text": "I forgot to set my alarm and overslept by forty minutes.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_food",
     "topic_id": "food",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Исчисляемые и неисчисляемые продукты: a / some / any",
@@ -3533,14 +3711,15 @@
     "hints": [
       "В вежливой просьбе (Could you...?) используем some.",
       "В обычном вопросе (Do we need...?) — any."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_food",
     "topic_id": "food",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Еда",
@@ -3563,14 +3742,15 @@
     "audio_text": "I need to stop by the store and pick up some groceries for dinner.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_travel",
     "topic_id": "travel",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Планы на поездку: be going to и Present Continuous",
@@ -3589,14 +3769,15 @@
     "audio_text": "We are flying to Prague in three days!",
     "hints": [
       "in three days = через три дня."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_travel",
     "topic_id": "travel",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Путешествия",
@@ -3619,14 +3800,15 @@
     "audio_text": "Please don't leave your luggage unattended in the terminal.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_grammar",
     "topic_id": "grammar",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Основная грамматика",
@@ -3649,14 +3831,15 @@
     "audio_text": "I am ready for the trip.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_friends",
     "topic_id": "friends",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Фразовые глаголы о дружбе: hang out, catch up, get along",
@@ -3676,14 +3859,15 @@
     "hints": [
       "catch up = наверстать упущенное в общении.",
       "get along = хорошо ладить."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_friends",
     "topic_id": "friends",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Друзья",
@@ -3706,14 +3890,15 @@
     "audio_text": "We usually hang out at a coffee shop after class.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_personality",
     "topic_id": "personality",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Черты характера: be + прилагательное + to-infinitive",
@@ -3733,14 +3918,15 @@
     "hints": [
       "Наречие really ставится перед прилагательным.",
       "easy to talk to = с ним/ней легко общаться."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_personality",
     "topic_id": "personality",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Характер",
@@ -3763,14 +3949,15 @@
     "audio_text": "Nina is super outgoing — she makes new friends wherever she goes.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_clothing",
     "topic_id": "clothing",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
     "rule_title": "wear vs put on и примерка одежды",
@@ -3790,14 +3977,15 @@
     "hints": [
       "put on — процесс надевания; wear — состояние.",
       "try on — примерить."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_clothing",
     "topic_id": "clothing",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Одежда",
@@ -3820,14 +4008,15 @@
     "audio_text": "Roll up your sleeves before you start painting.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_objects",
     "topic_id": "objects",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Предлоги места: in, on, under, next to",
@@ -3847,14 +4036,15 @@
     "hints": [
       "scissors и glasses всегда во множественном числе: They are.",
       "in the drawer = внутри ящика."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_objects",
     "topic_id": "objects",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 1,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Предметы",
@@ -3877,14 +4067,15 @@
     "audio_text": "My battery is at five percent — do you have a phone charger?",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_materials",
     "topic_id": "materials",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Из чего сделан предмет: made of vs made from",
@@ -3903,14 +4094,15 @@
     "audio_text": "This chair is made of solid oak wood.",
     "hints": [
       "made of + материал без артикля (of wood, of wool, of glass)."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_materials",
     "topic_id": "materials",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Материалы",
@@ -3933,14 +4125,15 @@
     "audio_text": "In summer, breathable cotton T-shirts feel much better than synthetics.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_cafe_dining",
     "topic_id": "cafe_dining",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Вежливый заказ в кафе: I'd like / Could I have",
@@ -3959,14 +4152,15 @@
     "audio_text": "I'd like an iced latte with oat milk, please.",
     "hints": [
       "I'd like = I would like (я бы хотел)."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_cafe_dining",
     "topic_id": "cafe_dining",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Кафе и кухня",
@@ -3989,14 +4183,15 @@
     "audio_text": "Two flat whites to take away, please — we're catching a train.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_transport_city",
     "topic_id": "transport_city",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Как объяснить дорогу: повелительное наклонение",
@@ -4015,14 +4210,15 @@
     "audio_text": "Go straight to the crosswalk and turn left.",
     "hints": [
       "get on = сесть в транспорт, get off = выйти из транспорта."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_transport_city",
     "topic_id": "transport_city",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Транспорт и город",
@@ -4045,14 +4241,15 @@
     "audio_text": "Wait for the green light at the crosswalk before crossing.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage2_gr_trips_stays",
     "topic_id": "trips_stays",
     "format": "grammar_card",
     "card_role": "grammar_rule",
-    "learning_stage": 2,
+    "learning_stage": 1,
     "difficulty": 3,
     "prompt_title": "Грамматическое правило",
     "rule_title": "Вежливые просьбы в отеле: Could we / Would it be possible",
@@ -4071,14 +4268,15 @@
     "audio_text": "Our flight lands late, so could we do a self check-in?",
     "hints": [
       "though в середине фразы мягко вводит оговорку «хотя»."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_trips_stays",
     "topic_id": "trips_stays",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 3,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Поездки и жильё",
@@ -4101,14 +4299,15 @@
     "audio_text": "Can we check in early, or leave our bags at reception until two?",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_tenses_verbs",
     "topic_id": "tenses_verbs",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 2,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Времена и глаголы",
@@ -4127,14 +4326,15 @@
     "audio_text": "I usually drink tea in the morning.",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
   },
   {
     "id": "ru_en_stage3_ex_modals_clauses",
     "topic_id": "modals_clauses",
     "format": "grammar_card",
     "card_role": "usage_examples",
-    "learning_stage": 3,
+    "learning_stage": 1,
     "difficulty": 3,
     "prompt_title": "Примеры в контексте",
     "rule_title": "Как это звучит в речи: Модальные и связки",
@@ -4157,6 +4357,35 @@
     "audio_text": "Could you pass me the salt, please?",
     "hints": [
       "Нажми на динамик, чтобы услышать естественную интонацию."
-    ]
+    ],
+    "learning_phase": 0
+  },
+  {
+    "id": "ru_en_family_recall",
+    "topic_id": "family",
+    "format": "standard_quiz",
+    "skill": "grammar",
+    "difficulty": 1,
+    "prompt_title": "Воспроизведение правила",
+    "question": "Выбери правильную форму: «___ relatives are visiting us ___ Sunday» (Родственники моей сестры приедут к нам в воскресенье).",
+    "subtext": "Примени изученное правило притяжательного 's и предлог с днём недели.",
+    "tts_text": "My sister's relatives are visiting us on Sunday.",
+    "options": [
+      "My sister's ... on",
+      "My sisters ... at",
+      "My sister ... in",
+      "Sister of my ... on"
+    ],
+    "correct_index": 0,
+    "explanation_wrong": "Принадлежность передаётся через 's (My sister's), а с днями недели всегда используется предлог on (on Sunday).",
+    "hints": [
+      "Вспомни, как образуется притяжательный падеж с одним человеком и какой предлог нужен перед Sunday.",
+      "Нужны 's (sister's) и предлог on.",
+      "Верный ответ: 'My sister's ... on'."
+    ],
+    "intro_prereq_id": "ru_en_stage2_gr_family",
+    "learning_phase": 3,
+    "learning_stage": 3,
+    "card_role": "recall"
   }
 ]
