@@ -1825,6 +1825,7 @@ html[data-theme="dark"] .pet-side-btn:active {
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .capy-shadow-pad {
@@ -1834,19 +1835,45 @@ html[data-theme="dark"] .pet-side-btn:active {
   height: 22px;
   border-radius: 50%;
   background: rgba(85, 125, 181, 0.14);
+  transform-origin: center center;
+  will-change: transform;
 }
 
-.capy-base-img {
+.capy-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 86%;
+  will-change: transform;
+}
+
+.capy-body-wrap {
   position: relative;
   z-index: 2;
   width: 210px;
   height: 210px;
-  object-fit: contain;
-  transition: transform 220ms var(--ease-bounce);
 }
 
-.capy-compositor.is-petted .capy-base-img {
-  animation: capyBlushSquish 650ms var(--ease-bounce);
+.capy-base-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.capy-face-rig {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
 }
 
 .capy-layer-item {
@@ -1860,68 +1887,6 @@ html[data-theme="dark"] .pet-side-btn:active {
 .capy-layer-item.slot-eyes { z-index: 5; width: 72px; height: 40px; }
 .capy-layer-item.slot-neck { z-index: 4; width: 92px; height: 56px; }
 .capy-layer-item.slot-toy { z-index: 3; width: 64px; height: 64px; }
-
-.capy-heart-float {
-  position: absolute;
-  top: 16%;
-  right: 14%;
-  z-index: 12;
-  width: 34px;
-  height: 34px;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgba(242, 109, 125, 0.35));
-  animation: heartFloatUp 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.capy-pet-bubble {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 12;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-canvas);
-  border: 1px solid var(--brand-border-soft);
-  color: var(--text-primary);
-  font-size: 12.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: var(--shadow-subtle);
-  animation: petBubblePop 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.capy-compositor.is-petted .capy-shadow-pad {
-  transform: scaleX(1.12);
-  background: rgba(242, 164, 144, 0.28);
-  transition: transform 240ms ease, background-color 240ms ease;
-}
-
-@keyframes petBubblePop {
-  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.86); }
-  18% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
-  78% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
-}
-
-@keyframes capyBreathe {
-  0%, 100% { transform: scale(1) translateY(0); }
-  50% { transform: scale(1.025, 0.985) translateY(-3px); }
-}
-
-@keyframes capyBlushSquish {
-  0% { transform: scale(1); }
-  25% { transform: scale(1.1, 0.9) rotate(-3deg); }
-  55% { transform: scale(0.95, 1.06) rotate(3deg); }
-  100% { transform: scale(1); }
-}
-
-@keyframes heartFloatUp {
-  0% { opacity: 0; transform: translateY(10px) scale(0.4); }
-  30% { opacity: 1; transform: translateY(-8px) scale(1.15); }
-  100% { opacity: 0; transform: translateY(-48px) scale(0.9); }
-}
 
 .pet-growth-card {
   padding: 14px 16px;
@@ -2312,31 +2277,6 @@ html[data-theme="dark"] .pet-side-btn:active {
   transform: translateX(18px);
 }
 
-
-/* Zero-flicker dual-layer Remotion WebP overlay */
-.capy-wave-overlay {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 210px;
-  height: 210px;
-  transform: translate(-50%, -50%);
-  object-fit: contain;
-  z-index: 3;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 90ms ease-out;
-}
-
-.capy-compositor.is-remotion-playing .capy-wave-overlay {
-  opacity: 1;
-  transition: opacity 40ms ease-out;
-}
-
-.capy-compositor.is-remotion-playing .capy-base-img {
-  opacity: 0;
-  animation: none;
-}
 
 /* Sad Capybara for limits & error states (calm, zero idle float) */
 .sad-mascot-img {

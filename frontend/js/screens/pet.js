@@ -11,12 +11,63 @@ import { escapeHtml, showToast } from "../vfx.js";
  * - 8 growth stages driven by educational XP & auto-feeding
  * - Shop with live try-on preview before purchase + Storage
  */
+function getStageFaceConfig(stage) {
+  const s = Number(stage || 1);
+  if (s >= 3 && s <= 5) {
+    return { cx: 263.5, cy: 127.5, bx: 279.0, by: 167.5, fur: "#d0864c", eye: "#472620" };
+  }
+  return { cx: 262.5, cy: 127.0, bx: 278.5, by: 166.5, fur: "#d28a51", eye: "#492821" };
+}
+
+function buildCapyFaceRigSvg(stage) {
+  const { cx, cy, bx, by, fur, eye } = getStageFaceConfig(stage);
+  const clipId = `capy-eye-clip-${Number(stage || 1)}`;
+  const blushGradId = `capy-blush-grad-${Number(stage || 1)}`;
+  return `
+    <svg class="capy-face-rig" data-capy-face-rig viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <clipPath id="${clipId}">
+          <circle cx="${cx}" cy="${cy}" r="21.5" />
+        </clipPath>
+        <radialGradient id="${blushGradId}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F67F72" stop-opacity="0.92" />
+          <stop offset="68%" stop-color="#F67F72" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#F67F72" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Warm cheek blush bloom (positioned directly over existing cheek oval) -->
+      <ellipse data-capy-blush cx="${bx}" cy="${by}" rx="31" ry="18" fill="url(#${blushGradId})" opacity="0" />
+
+      <!-- Seamless eyelid curtain clipped to eye socket (matches exact surrounding caramel fur) -->
+      <g clip-path="url(#${clipId})">
+        <rect data-capy-upper-lid x="${cx - 24}" y="${cy - 22}" width="48" height="0" fill="${fur}" opacity="0" />
+        <rect data-capy-lower-lid x="${cx - 24}" y="${cy + 23}" width="48" height="0" fill="${fur}" opacity="0" />
+      </g>
+
+      <!-- Continuous morphing eyelid crease -> joyful happy closed-eye arc -->
+      <path data-capy-eye-arc d="" stroke="${eye}" stroke-width="6.5" stroke-linecap="round" fill="none" opacity="0" />
+
+      <!-- Stage 2: Single small crisp flat-vector heart beside upper-right of head -->
+      <g data-capy-heart opacity="0" transform="translate(392 98) scale(0.95)">
+        <path d="M0 22C0 22 -25 5.6 -25 -10.5C-25 -19.2 -18.2 -25.5 -10.2 -25.5C-5.4 -25.5 -1.8 -22.9 0 -19.6C1.8 -22.9 5.4 -25.5 10.2 -25.5C18.2 -25.5 25 -19.2 25 -10.5C25 5.6 0 22 0 22Z" fill="#F26D7D" />
+        <path d="M-14.2 -13C-12.7 -16.4 -9.8 -18.1 -6.4 -17.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.72" />
+      </g>
+    </svg>
+  `;
+}
+
 export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
   let data = await api.getPet();
 
   let previewItem = null; // Live try-on item before buying!
+  let activeRafId = null;
 
   function render() {
+    if (activeRafId) {
+      cancelAnimationFrame(activeRafId);
+      activeRafId = null;
+    }
     // 1. Locked for Free Users
     if (!data.unlocked) {
       container.innerHTML = `
@@ -146,10 +197,14 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
           </div>
 
           <div class="capy-compositor" id="capy-compositor" role="button" tabindex="0" aria-label="${t("pet_tap_hint")}">
-            <div class="capy-shadow-pad"></div>
-            <img class="capy-base-img" src="${pet.stage_image || "/assets/mascot/capybara_master.png"}" alt="${escapeHtml(pet.name)}" data-safe-mascot />
-            <img class="capy-wave-overlay" src="" alt="" aria-hidden="true" />
-            ${accLayersHtml}
+            <div class="capy-shadow-pad" data-capy-shadow></div>
+            <div class="capy-rig" data-capy-rig>
+              <div class="capy-body-wrap">
+                <img class="capy-base-img" src="${pet.stage_image || "/assets/mascot/capybara_master.png"}" alt="${escapeHtml(pet.name)}" data-safe-mascot decoding="async" />
+                ${buildCapyFaceRigSvg(pet.stage)}
+              </div>
+              ${accLayersHtml}
+            </div>
             ${toyLayersHtml}
           </div>
 
@@ -175,13 +230,64 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
       render();
     });
 
-    // Tap Capybara -> 1) capybara blushes & changes pose/expression + warm chime,
-    // 2) heart floats gently beside her head, 3) returns calmly to neutral stage pose!
+    // Tap Capybara -> seamless single-character 60fps animation (zero image swapping, zero overlap):
+    // Stage 1: Capybara smoothly melts with affection & closes her eye (continuous eyelid descent -> happy arc + warm blush + soft squish)
+    // Stage 2: Small heart gently appears beside her head
+    // Return: Naturally opens her eye and relaxes back to original neutral state
     const comp = container.querySelector("#capy-compositor");
+    const rigEl = comp?.querySelector("[data-capy-rig]");
+    const shadowEl = comp?.querySelector("[data-capy-shadow]");
     const baseImg = comp?.querySelector(".capy-base-img");
-    const waveOverlay = comp?.querySelector(".capy-wave-overlay");
-    let petTimer = null;
-    let heartTimer = null;
+    const faceSvg = comp?.querySelector("[data-capy-face-rig]");
+    const upperLidEl = faceSvg?.querySelector("[data-capy-upper-lid]");
+    const lowerLidEl = faceSvg?.querySelector("[data-capy-lower-lid]");
+    const eyeArcEl = faceSvg?.querySelector("[data-capy-eye-arc]");
+    const blushEl = faceSvg?.querySelector("[data-capy-blush]");
+    const heartEl = faceSvg?.querySelector("[data-capy-heart]");
+
+    const stageCfg = getStageFaceConfig(pet.stage);
+    const neutralSrc = pet.stage_image || "/assets/mascot/capybara_master.png";
+
+    // Preload & decode the stage asset cleanly and sample exact local fur color once ready
+    // so eyelid tone matches the rendered sprite with zero seam or brightness drift.
+    let assetReady = false;
+    function syncExactFurTone(img) {
+      if (!img || !img.naturalWidth || !upperLidEl || !lowerLidEl) return;
+      try {
+        const cvs = document.createElement("canvas");
+        cvs.width = 512;
+        cvs.height = 512;
+        const ctx = cvs.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const px = ctx.getImageData(Math.round(stageCfg.cx), Math.max(0, Math.round(stageCfg.cy - 24)), 1, 1).data;
+        if (px[3] > 230) {
+          const hex = `#${[px[0], px[1], px[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+          upperLidEl.setAttribute("fill", hex);
+          lowerLidEl.setAttribute("fill", hex);
+        }
+      } catch {
+        // Fallback to pre-measured exact per-stage hex already set in SVG
+      }
+    }
+
+    const preImg = new Image();
+    preImg.src = neutralSrc;
+    const readyPromise = (typeof preImg.decode === "function" ? preImg.decode() : Promise.resolve())
+      .catch(() => {})
+      .then(() => {
+        assetReady = true;
+        syncExactFurTone(preImg.naturalWidth ? preImg : baseImg);
+      });
+    if (baseImg?.complete && baseImg.naturalWidth) {
+      assetReady = true;
+      syncExactFurTone(baseImg);
+    } else if (baseImg) {
+      baseImg.addEventListener("load", () => {
+        assetReady = true;
+        syncExactFurTone(baseImg);
+      }, { once: true });
+    }
 
     function playPetChime() {
       if (!state.bootstrap?.user?.tts_enabled) return;
@@ -196,7 +302,7 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now + idx * 0.08);
           gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.08 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.24);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -208,92 +314,246 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
       }
     }
 
-    const neutralSrc = pet.stage_image || "/assets/mascot/capybara_master.png";
-    const waveOnePawSrc = "/assets/moods/good.png";
-    const waveBothSrc = "/assets/moods/ideal.png";
-    const waveRigWebpUrl = "/assets/pet/anim/capy_wave_stage12.webp?v=3";
-    let cachedWaveBlob = null;
-    let activeObjectUrl = null;
-    if (pet.stage <= 2) {
-      fetch(waveRigWebpUrl)
-        .then((r) => (r.ok ? r.blob() : null))
-        .then((b) => {
-          cachedWaveBlob = b;
-        })
-        .catch(() => {});
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+    const easeInOutCubic = (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    const easeOutBack = (t) => {
+      const x = clamp01(t);
+      const c1 = 1.45;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    const TOTAL_MS = 1700;
+    let isAnimating = false;
+
+    function resetPose() {
+      if (rigEl) rigEl.style.transform = "";
+      if (shadowEl) shadowEl.style.transform = "";
+      if (upperLidEl) {
+        upperLidEl.setAttribute("height", "0");
+        upperLidEl.setAttribute("opacity", "0");
+      }
+      if (lowerLidEl) {
+        lowerLidEl.setAttribute("y", String(stageCfg.cy + 23));
+        lowerLidEl.setAttribute("height", "0");
+        lowerLidEl.setAttribute("opacity", "0");
+      }
+      if (eyeArcEl) {
+        eyeArcEl.setAttribute("opacity", "0");
+        eyeArcEl.setAttribute("d", "");
+      }
+      if (blushEl) {
+        blushEl.setAttribute("opacity", "0");
+        blushEl.setAttribute("transform", "");
+      }
+      if (heartEl) {
+        heartEl.setAttribute("opacity", "0");
+        heartEl.setAttribute("transform", "translate(386 102) scale(0.74)");
+      }
     }
-    // Preload crisp 1:1 animation frames in memory so paw-wave plays with zero flicker!
-    [neutralSrc, waveOnePawSrc, waveBothSrc].forEach((src) => {
-      const pre = new Image();
-      pre.src = src;
-    });
 
-    const phrasesRu = ["Умиляется!", "Машет лапкой!", "Уютно~", "Рада тебе!"];
-    const phrasesEn = ["So happy!", "Waving hi!", "Cozy~", "Loves pats!"];
-    let frameTimers = [];
+    function applyFrame(elapsed, reducedMotion) {
+      const { cx, cy, bx, by } = stageCfg;
 
-    comp?.addEventListener("click", async () => {
-      haptic("light");
-      playPetChime();
-
-      frameTimers.forEach((id) => clearTimeout(id));
-      frameTimers = [];
-      if (petTimer) clearTimeout(petTimer);
-      if (heartTimer) clearTimeout(heartTimer);
-
-      comp.querySelectorAll(".capy-pet-bubble").forEach((b) => b.remove());
-      const bubble = document.createElement("div");
-      bubble.className = "capy-pet-bubble";
-      const pool = state.bootstrap.user.ui_language === "ru" ? phrasesRu : phrasesEn;
-      bubble.textContent = pool[Math.floor(Math.random() * pool.length)];
-      comp.appendChild(bubble);
-      setTimeout(() => bubble.remove(), 1650);
-
-      // Dual-layer zero-flicker Remotion animated WebP for stages 1-2:
-      // baseImg NEVER changes src and stays visible right underneath waveOverlay!
-      if (pet.stage <= 2 && waveOverlay && cachedWaveBlob) {
-        if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-        activeObjectUrl = URL.createObjectURL(cachedWaveBlob);
-        waveOverlay.src = activeObjectUrl;
-        try {
-          if (waveOverlay.decode) await waveOverlay.decode();
-        } catch {
-          // ignore decode error
-        }
-        comp.classList.add("is-remotion-playing");
-        petTimer = setTimeout(() => {
-          comp.classList.remove("is-remotion-playing");
-        }, 1780);
+      // ---- 1. Continuous Eye Close (0..320ms), Cozy Hold (320..1240ms), Smooth Open (1240..1580ms) ----
+      let closeP = 0;
+      if (elapsed < 320) {
+        closeP = easeInOutCubic(elapsed / 320);
+      } else if (elapsed < 1240) {
+        closeP = 1;
+      } else if (elapsed < 1580) {
+        closeP = 1 - easeInOutCubic((elapsed - 1240) / 340);
       } else {
-        comp.classList.remove("is-petted");
-        void comp.offsetWidth;
-        comp.classList.add("is-petted");
-
-        if (baseImg) baseImg.src = waveOnePawSrc;
-        frameTimers.push(
-          setTimeout(() => {
-            if (baseImg) baseImg.src = waveBothSrc;
-          }, 340)
-        );
-        heartTimer = setTimeout(() => {
-          const heartWrap = document.createElement("div");
-          heartWrap.className = "capy-heart-float";
-          heartWrap.innerHTML = `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 41C24 41 6 29.5 6 16.5C6 10.5 10.8 6 16.5 6C20 6 22.6 7.9 24 10.2C25.4 7.9 28 6 31.5 6C37.2 6 42 10.5 42 16.5C42 29.5 24 41 24 41Z" fill="#F26D7D"/><path d="M14 14.5C15 12 17.2 10.8 19.5 11" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/></svg>`;
-          comp.appendChild(heartWrap);
-          setTimeout(() => heartWrap.remove(), 1180);
-        }, 240);
-        frameTimers.push(
-          setTimeout(() => {
-            if (baseImg) baseImg.src = waveOnePawSrc;
-          }, 980)
-        );
-        petTimer = setTimeout(() => {
-          comp.classList.remove("is-petted");
-          if (baseImg) baseImg.src = neutralSrc;
-        }, 1260);
+        closeP = 0;
       }
 
+      // Upper eyelid descends smoothly from top of eye (cy - 22) to full cover (cy + 22)
+      // while lower cheek lifts subtly — no double-easing so every intermediate frame is legible.
+      const lidTop = cy - 22;
+      const cover = clamp01(closeP / 0.64);
+      const upperH = 44 * cover;
+      const lowerLift = 9.5 * clamp01((closeP - 0.16) / 0.50);
+
+      if (upperLidEl) {
+        upperLidEl.setAttribute("y", lidTop.toFixed(2));
+        upperLidEl.setAttribute("height", upperH.toFixed(2));
+        upperLidEl.setAttribute("opacity", closeP > 0.005 ? "1" : "0");
+      }
+      if (lowerLidEl) {
+        lowerLidEl.setAttribute("y", (cy + 22 - lowerLift).toFixed(2));
+        lowerLidEl.setAttribute("height", (lowerLift + 2).toFixed(2));
+        lowerLidEl.setAttribute("opacity", lowerLift > 0.05 ? "1" : "0");
+      }
+
+      // Morphing lash crease -> joyful upturned happy arc (⌒) once lid covers pupil
+      if (eyeArcEl) {
+        if (closeP > 0.22) {
+          const arcAlpha = clamp01((closeP - 0.22) / 0.24);
+          const smileT = easeInOutCubic(clamp01((closeP - 0.54) / 0.46));
+          const halfW = 13.5 + 5.0 * clamp01((closeP - 0.22) / 0.42);
+          const x0 = cx - halfW;
+          const x1 = cx + halfW + 0.8;
+          const lidEdgeY = Math.min(cy + 5.2, lidTop + upperH);
+          const yEnd = lidEdgeY * (1 - smileT) + (cy + 5.4) * smileT;
+          // At smileT=0 gentle downward/flat lid edge; at smileT=1 warm upturned Duolingo smile arc!
+          const ctrlY = yEnd + 2.6 * (1 - smileT) - 21.5 * smileT;
+          eyeArcEl.setAttribute(
+            "d",
+            `M ${x0.toFixed(1)} ${yEnd.toFixed(1)} Q ${cx.toFixed(1)} ${ctrlY.toFixed(1)} ${x1.toFixed(1)} ${(yEnd - 1.2 * smileT).toFixed(1)}`
+          );
+          eyeArcEl.setAttribute("opacity", arcAlpha.toFixed(3));
+        } else {
+          eyeArcEl.setAttribute("opacity", "0");
+        }
+      }
+
+      // ---- 2. Warm Rosy Cheek Blush Bloom (60..360ms in, 1220..1580ms out) ----
+      let blushP = 0;
+      if (elapsed >= 60 && elapsed < 360) {
+        blushP = easeOutCubic((elapsed - 60) / 300);
+      } else if (elapsed >= 360 && elapsed < 1220) {
+        blushP = 1;
+      } else if (elapsed >= 1220 && elapsed < 1580) {
+        blushP = 1 - easeInOutCubic((elapsed - 1220) / 360);
+      }
+      if (blushEl) {
+        const bScale = 0.94 + 0.15 * blushP;
+        const bLift = -2.2 * blushP;
+        blushEl.setAttribute("opacity", (0.56 * blushP).toFixed(3));
+        blushEl.setAttribute(
+          "transform",
+          `translate(${bx} ${(by + bLift).toFixed(2)}) scale(${bScale.toFixed(3)}) translate(${-bx} ${-by})`
+        );
+      }
+
+      // ---- 3. Organic Duolingo Squash-and-Stretch & Cozy Lean (rooted to bottom, zero jump) ----
+      if (!reducedMotion && rigEl) {
+        let sx = 1;
+        let sy = 1;
+        let ty = 0;
+        let rot = 0;
+        if (elapsed < 190) {
+          // Soft cushion squish down & affectionate tilt
+          const p = easeOutCubic(elapsed / 190);
+          sx = 1 + 0.042 * p;
+          sy = 1 - 0.044 * p;
+          ty = 2.6 * p;
+          rot = -2.4 * p;
+        } else if (elapsed < 420) {
+          // Gentle settle into warm cozy hold
+          const p = easeInOutCubic((elapsed - 190) / 230);
+          sx = 1.042 - 0.020 * p;
+          sy = 0.956 + 0.022 * p;
+          ty = 2.6 - 1.3 * p;
+          rot = -2.4 + 0.5 * p;
+        } else if (elapsed < 1220) {
+          // Calm cozy hold with barely-there organic softness
+          const holdT = (elapsed - 420) / 800;
+          const micro = Math.sin(holdT * Math.PI);
+          sx = 1.022 + 0.005 * micro;
+          sy = 0.978 - 0.005 * micro;
+          ty = 1.3 + 0.3 * micro;
+          rot = -1.9 - 0.25 * micro;
+        } else if (elapsed < 1560) {
+          // Smooth natural rise with subtle elastic rebound
+          const p = easeInOutCubic((elapsed - 1220) / 340);
+          const rebound = Math.sin(p * Math.PI) * 0.009;
+          sx = 1.022 * (1 - p) + 1.0 * p - rebound;
+          sy = 0.978 * (1 - p) + 1.0 * p + rebound;
+          ty = 1.3 * (1 - p) - 0.5 * Math.sin(p * Math.PI);
+          rot = -1.9 * (1 - p) + 0.35 * Math.sin(p * Math.PI);
+        } else {
+          // Final micro-settle to exact identity
+          const p = easeOutCubic((elapsed - 1560) / (TOTAL_MS - 1560));
+          sx = 1;
+          sy = 1;
+          ty = 0;
+          rot = 0 * p;
+        }
+        rigEl.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+        if (shadowEl) {
+          const shadowScale = 1 + (sx - 1) * 1.35;
+          shadowEl.style.transform = `scaleX(${shadowScale.toFixed(4)})`;
+        }
+      }
+
+      // ---- 4. Stage 2: Small Heart Smoothly Appears Beside Her Head (360..1300ms) ----
+      if (heartEl) {
+        if (elapsed >= 360 && elapsed <= 1300) {
+          const hElapsed = elapsed - 360;
+          const hTotal = 940;
+          const driftP = easeOutCubic(hElapsed / hTotal);
+
+          let hAlpha = 1;
+          let hScale = 1;
+          if (hElapsed < 250) {
+            const pIn = hElapsed / 250;
+            hAlpha = easeOutCubic(pIn);
+            hScale = 0.72 + 0.28 * easeOutBack(pIn);
+          } else if (hElapsed > 680) {
+            const pOut = (hElapsed - 680) / 260;
+            hAlpha = 1 - easeInOutCubic(pOut);
+            hScale = 1.0 - 0.08 * easeInOutCubic(pOut);
+          }
+
+          const hx = 392 + 16 * driftP;
+          const hy = reducedMotion ? 76 : 98 - 40 * driftP;
+          const hRot = reducedMotion ? 4 : -10 + 18 * easeOutCubic(clamp01(hElapsed / 380)) - 5 * driftP;
+          heartEl.setAttribute("opacity", clamp01(hAlpha).toFixed(3));
+          heartEl.setAttribute(
+            "transform",
+            `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${hRot.toFixed(2)}) scale(${hScale.toFixed(3)})`
+          );
+        } else {
+          heartEl.setAttribute("opacity", "0");
+        }
+      }
+    }
+
+    async function triggerPetAnimation() {
+      // Strict non-overlapping guard: ignore repeated taps until current cycle finishes cleanly
+      if (isAnimating) return;
+      isAnimating = true;
+
+      if (!assetReady) {
+        await readyPromise;
+      }
+
+      haptic("light");
+      playPetChime();
       api.interactPet().catch(() => {});
+
+      const reducedMotion =
+        document.documentElement.classList.contains("reduced-motion") ||
+        window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+      const startTs = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTs;
+        if (elapsed >= TOTAL_MS) {
+          resetPose();
+          isAnimating = false;
+          activeRafId = null;
+          return;
+        }
+        applyFrame(elapsed, reducedMotion);
+        activeRafId = requestAnimationFrame(tick);
+      }
+
+      activeRafId = requestAnimationFrame(tick);
+    }
+
+    comp?.addEventListener("click", triggerPetAnimation);
+    comp?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerPetAnimation();
+      }
     });
 
     container.querySelector("[data-open-shop]")?.addEventListener("click", () => openShopOrStorage("shop"));
@@ -461,5 +721,10 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
   }
 
   render();
-  return () => {};
+  return () => {
+    if (activeRafId) {
+      cancelAnimationFrame(activeRafId);
+      activeRafId = null;
+    }
+  };
 }
