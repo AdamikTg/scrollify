@@ -362,6 +362,7 @@ function buildCardMarkup(card, t, easingActive) {
 
   // Format 3: Chat Dialogue ("Продолжи переписку" — Duolingo-energetic live dialogue!)
   if (fmt === "chat_dialogue") {
+    const isRu = document.documentElement.getAttribute("lang") !== "en";
     const msgs = card.messages || [];
     const speakerName = msgs[0]?.name || (isRu ? "Собеседник" : "Friend");
     const avatarKey = card.speaker_avatar || "avatar_1";
