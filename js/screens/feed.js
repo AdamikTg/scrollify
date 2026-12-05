@@ -390,18 +390,18 @@ function buildCardMarkup(card, t, easingActive) {
     `;
   }
 
-  // Format 3: Chat Dialogue ("Продолжи переписку" — Duolingo-energetic live dialogue!)
+  // Format 3: Chat Dialogue (Frameless live messenger hero + compact tactile Duolingo reply buttons)
   if (fmt === "chat_dialogue") {
     const isRu = document.documentElement.getAttribute("lang") !== "en";
     const msgs = card.messages || [];
     const speakerName = msgs[0]?.name || (isRu ? "Собеседник" : "Friend");
     const avatarKey = card.speaker_avatar || "avatar_1";
     const avatarSrc = `./assets/avatars/${avatarKey}.png`;
-    const letters = ["A", "B", "C", "D"];
     const statusOnline = isRu ? "в сети" : "online";
+    const topicTitle = isRu ? (card.topic_title_ru || "") : (card.topic_title_en || "");
+    const stepText = card.learning_stage ? `${topicTitle ? `${topicTitle} · ` : ""}${card.learning_stage}/6` : topicTitle;
     return `
       <div class="edu-card edu-card--chat">
-        ${stageHtml}
         <div class="chat-header">
           <div class="chat-partner-meta">
             <div class="chat-avatar-wrap" data-chat-avatar>
@@ -413,36 +413,38 @@ function buildCardMarkup(card, t, easingActive) {
               <div class="chat-partner-status" data-chat-status>${statusOnline}</div>
             </div>
           </div>
-          <div class="chat-prompt-pill">${escapeHtml(card.prompt_title || (isRu ? "Продолжи диалог" : "Reply naturally"))}</div>
+          ${stepText ? `<span class="chat-step-meta">${escapeHtml(stepText)}</span>` : ""}
         </div>
 
         <div class="chat-thread" data-chat-thread>
           ${msgs
-            .map(
-              (m, i) => `
-            <div class="chat-row chat-row--incoming" style="--msg-delay:${i * 110}ms">
-              <img src="${avatarSrc}" alt="" class="chat-mini-avatar" data-safe-avatar />
+            .map((m, i) => {
+              const isLast = i === msgs.length - 1;
+              return `
+            <div class="chat-row chat-row--incoming ${isLast ? "has-avatar" : "is-grouped"}" style="--msg-delay:${i * 90}ms">
+              ${isLast ? `<img src="${avatarSrc}" alt="" class="chat-mini-avatar" data-safe-avatar />` : `<span class="chat-avatar-spacer" aria-hidden="true"></span>`}
               <div class="chat-bubble chat-bubble--incoming">
                 <div class="chat-bubble-text">${escapeHtml(m.text)}</div>
                 ${m.translation ? `<div class="chat-bubble-trans">${escapeHtml(m.translation)}</div>` : ""}
               </div>
-            </div>`
-            )
+            </div>`;
+            })
             .join("")}
         </div>
 
-        <div class="chat-options" data-chat-options>
-          ${(card.options || [])
-            .map(
-              (opt, idx) => `
-            <button type="button" class="chat-opt-btn" data-mcq-opt="${idx}">
-              <span class="chat-opt-key">${letters[idx] || idx + 1}</span>
-              <span class="chat-opt-label">${escapeHtml(opt)}</span>
-            </button>`
-            )
-            .join("")}
+        <div class="chat-reply-dock">
+          <div class="chat-options" data-chat-options>
+            ${(card.options || [])
+              .map(
+                (opt, idx) => `
+              <button type="button" class="chat-opt-btn" data-mcq-opt="${idx}">
+                <span class="chat-opt-label">${escapeHtml(opt)}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+          ${buildActionIconsHtml(card)}
         </div>
-        ${buildActionIconsHtml(card)}
       </div>
     `;
   }
@@ -743,7 +745,11 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
         thread.scrollTop = thread.scrollHeight;
       }
 
-      const followup = card.followup_reply;
+      const followup =
+        card.followup_reply ||
+        (card.reply_followup
+          ? { text: card.reply_followup, translation: card.reply_followup_translation || "" }
+          : null);
       if (!followup || !thread) {
         setTimeout(() => fireVfx?.(), 240);
         return;

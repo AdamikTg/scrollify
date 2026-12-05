@@ -103,13 +103,17 @@ export const I18N = {
 
     // Materials Map
     map_title: "Карта знаний",
-    st_not_started: "Не изучена",
+    st_locked: "Закрыта",
+    st_not_started: "Закрыта",
     st_available: "Доступна",
-    st_in_progress: "Изучается",
+    st_in_progress: "Текущая",
     st_completed: "Пройдена",
     st_needs_review: "Повторить",
     map_open_topic: "Изучать тему",
     map_cards_count: "карточек",
+    map_locked_title: "Тема пока закрыта",
+    map_locked_go_prereq: "Перейти к теме",
+    map_locked_ok: "Понятно",
 
     // Pet
     pet_locked_title: "Твоя капибара ждёт в Premium",
@@ -274,13 +278,17 @@ export const I18N = {
     btn_close: "Close",
 
     map_title: "Knowledge Map",
-    st_not_started: "Unexplored",
+    st_locked: "Locked",
+    st_not_started: "Locked",
     st_available: "Available",
-    st_in_progress: "In progress",
+    st_in_progress: "Current",
     st_completed: "Completed",
     st_needs_review: "Review",
     map_open_topic: "Study topic",
     map_cards_count: "cards",
+    map_locked_title: "Topic is locked",
+    map_locked_go_prereq: "Go to topic",
+    map_locked_ok: "Got it",
 
     pet_locked_title: "Your capybara awaits in Premium",
     pet_locked_desc: "Virtual Pet is part of Scrollify Premium: name your capybara, grow through 8 stages, dress it up, and collect toys.",

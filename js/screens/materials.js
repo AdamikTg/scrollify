@@ -66,9 +66,10 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
         ? "#8FB0DB"
         : "var(--border-strong)";
 
-      const dashAttr = n.state === "not_started" ? 'stroke-dasharray="7 7"' : "";
+      const isLocked = n.state === "locked" || n.state === "not_started";
+      const dashAttr = isLocked ? 'stroke-dasharray="7 7"' : "";
       const fgWidth = isCompleted || isActive ? 4.2 : isAvailable || isReview ? 3.2 : 2.2;
-      const fgOpacity = isCompleted || isActive ? 0.92 : isAvailable || isReview ? 0.8 : 0.48;
+      const fgOpacity = isCompleted || isActive ? 0.92 : isAvailable || isReview ? 0.8 : 0.42;
 
       return `
         <path d="${d}" fill="none" stroke="var(--map-track-under)" stroke-width="8" stroke-linecap="round" opacity="0.55" />
@@ -93,7 +94,7 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
         <span class="legend-pill"><span class="legend-dot" style="background:#8FB0DB"></span>${t("st_available")}</span>
         <span class="legend-pill"><span class="legend-dot" style="background:var(--success)"></span>${t("st_completed")}</span>
         <span class="legend-pill"><span class="legend-dot" style="background:var(--warning)"></span>${t("st_needs_review")}</span>
-        <span class="legend-pill"><span class="legend-dot" style="background:var(--border-strong)"></span>${t("st_not_started")}</span>
+        <span class="legend-pill"><span class="legend-dot" style="background:var(--border-strong)"></span>${t("st_locked")}</span>
       </div>
 
       <div class="map-canvas-wrap" id="map-canvas-wrap">
@@ -139,30 +140,34 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
                 innerVisual = `<img src="${imgSrc}" alt="" data-topic-img="${n.icon_key}" />`;
               }
 
+              const isLocked = n.state === "locked" || n.state === "not_started" || Boolean(n.is_locked);
               const badgeIconName =
                 n.tier === 0
                   ? null
                   : n.state === "completed"
                   ? "checkBold"
-                  : n.state === "not_started"
+                  : isLocked
                   ? "lockKeyFill"
                   : n.state === "needs_review"
                   ? "arrowsClockwise"
                   : null;
 
               const cornerBadgeHtml = badgeIconName
-                ? `<span class="map-node-badge is-${n.state}" aria-hidden="true">${phIcon(badgeIconName)}</span>`
+                ? `<span class="map-node-badge is-${isLocked ? "locked" : n.state}" aria-hidden="true">${phIcon(badgeIconName)}</span>`
                 : n.tier === 0
                 ? `<span class="map-hub-pct tabular" aria-hidden="true">${overallPct}%</span>`
+                : n.state === "in_progress" && Number(n.progress_pct || 0) > 0
+                ? `<span class="map-node-pct tabular" aria-hidden="true">${Math.round(Number(n.progress_pct))}%</span>`
                 : "";
 
               return `
                 <button
                   type="button"
-                  class="map-node tier-${n.tier} state-${n.state}"
+                  class="map-node tier-${n.tier} state-${isLocked ? "locked" : n.state}"
                   data-topic-id="${n.id}"
+                  data-locked="${isLocked ? "1" : "0"}"
                   style="left:${p.x}px;top:${p.y}px"
-                  aria-label="${escapeHtml(label)} (${t("st_" + n.state)})"
+                  aria-label="${escapeHtml(label)} (${t("st_" + (isLocked ? "locked" : n.state))})"
                 >
                   <span class="map-node-3d">
                     <span class="map-lip" aria-hidden="true"></span>
@@ -270,13 +275,76 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
     })
   );
 
-  // Clicking any topic circle jumps directly into a dedicated vertical scrollable feed for that topic
+  function showLockedTopicSheet(node) {
+    const modal = document.getElementById("modal-root");
+    if (!modal) return;
+    document.body.classList.add("has-sheet-open");
+    const title = isRu ? node.title_ru : node.title_en;
+    const reqText = isRu
+      ? node.unlock_requirement_ru || "Сначала пройди предыдущую тему."
+      : node.unlock_requirement_en || "Complete the prerequisite topic first.";
+    const missing = node.missing_prerequisites || [];
+    const firstUnlockedPrereq = missing
+      .map((m) => nodes.find((n) => n.id === m.id))
+      .find((n) => n && n.state !== "locked" && !n.is_locked);
+
+    const closeSheet = () => {
+      document.body.classList.remove("has-sheet-open");
+      modal.classList.add("is-closing");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("is-closing");
+        modal.innerHTML = "";
+      }, 180);
+    };
+
+    modal.classList.remove("hidden", "is-closing");
+    modal.innerHTML = `
+      <div class="modal-backdrop" data-lock-close></div>
+      <div class="modal-sheet locked-topic-sheet">
+        <div class="modal-handle"></div>
+        <div class="locked-sheet-head">
+          <div class="locked-sheet-emblem">
+            <img src="${topicIllustrationUrl(node.icon_key)}" alt="" />
+            <span class="map-node-badge is-locked">${phIcon("lockKeyFill")}</span>
+          </div>
+          <div class="locked-sheet-kicker">${t("map_locked_title")}</div>
+          <h3 class="locked-sheet-title">${escapeHtml(title)}</h3>
+          <p class="locked-sheet-desc">${escapeHtml(reqText)}</p>
+        </div>
+        <div class="locked-sheet-actions">
+          ${
+            firstUnlockedPrereq
+              ? `<button type="button" class="btn btn-primary btn-full" data-go-prereq="${firstUnlockedPrereq.id}">${t("map_locked_go_prereq")} «${escapeHtml(isRu ? firstUnlockedPrereq.title_ru : firstUnlockedPrereq.title_en)}»</button>`
+              : ""
+          }
+          <button type="button" class="btn btn-secondary btn-full" data-lock-close>${t("map_locked_ok")}</button>
+        </div>
+      </div>
+    `;
+    modal.querySelectorAll("[data-lock-close]").forEach((el) => el.addEventListener("click", closeSheet));
+    modal.querySelector("[data-go-prereq]")?.addEventListener("click", (e) => {
+      const targetId = e.currentTarget.dataset.goPrereq;
+      const targetNode = nodes.find((n) => n.id === targetId);
+      closeSheet();
+      if (targetNode) {
+        onOpenTopic(targetNode.id, isRu ? targetNode.title_ru : targetNode.title_en);
+      }
+    });
+  }
+
+  // Clicking an unlocked topic opens its dedicated feed; locked topics NEVER open and show unlock rules!
   container.querySelectorAll("[data-topic-id]").forEach((nodeBtn) => {
     nodeBtn.addEventListener("click", () => {
       if (moved) return;
-      haptic("selection");
       const node = nodes.find((n) => n.id === nodeBtn.dataset.topicId);
       if (!node) return;
+      if (node.state === "locked" || node.is_locked) {
+        haptic("warning");
+        showLockedTopicSheet(node);
+        return;
+      }
+      haptic("selection");
       const title = isRu ? node.title_ru : node.title_en;
       if (node.tier === 0) {
         onOpenTopic(null, title);
