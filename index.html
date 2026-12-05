@@ -15,20 +15,25 @@
   <!-- Official Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="stylesheet" href="./css/tokens.css?v=21" />
-  <link rel="stylesheet" href="./css/components.css?v=21" />
-  <link rel="stylesheet" href="./css/screens.css?v=21" />
+  <link rel="stylesheet" href="./css/tokens.css?v=22" />
+  <link rel="stylesheet" href="./css/components.css?v=22" />
+  <link rel="stylesheet" href="./css/screens.css?v=22" />
 </head>
 <body>
-  <!-- Animated Brand Splash Screen (Dedicated Welcoming Mascot, NOT App Logo) -->
+  <!-- Animated Brand Splash Screen (60fps Stylized Liquid-Wave Drain Reveal) -->
   <div id="splash-screen" class="splash-screen" role="status" aria-live="polite">
-    <div class="splash-inner">
-      <div class="splash-mascot-wrap">
-        <img src="./assets/mascot/capybara_splash.png" alt="Scrollify Capybara" class="splash-mascot" decoding="sync" />
-        <div class="splash-mascot-shadow" aria-hidden="true"></div>
+    <svg class="splash-liquid-svg" id="splash-liquid-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path id="splash-liquid-path" d="M0 0 H100 V100 H0 Z" fill="#557DB5" />
+    </svg>
+    <div class="splash-content-layer" id="splash-content-layer">
+      <div class="splash-inner" id="splash-inner">
+        <div class="splash-mascot-wrap">
+          <img src="./assets/mascot/capybara_splash.png" alt="Scrollify Capybara" class="splash-mascot" decoding="sync" />
+          <div class="splash-mascot-shadow" id="splash-mascot-shadow" aria-hidden="true"></div>
+        </div>
       </div>
+      <div class="splash-wordmark" id="splash-wordmark">scrollify</div>
     </div>
-    <div class="splash-wordmark">scrollify</div>
   </div>
 
   <!-- Offline / Reconnect Banner -->
@@ -92,7 +97,7 @@
   <!-- Achievement & Notification Toast Host -->
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
-  <script src="./js/pages_config.js?v=1796480589"></script>
-  <script type="module" src="./js/app.js?v=21"></script>
+  <script src="./js/pages_config.js?v=1796480968"></script>
+  <script type="module" src="./js/app.js?v=22"></script>
 </body>
 </html>
