@@ -156,11 +156,6 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
                 ? `<span class="map-hub-pct tabular" aria-hidden="true">${overallPct}%</span>`
                 : "";
 
-              const pulseHtml =
-                n.state === "in_progress"
-                  ? `<span class="map-pulse-halo" aria-hidden="true"></span>`
-                  : "";
-
               return `
                 <button
                   type="button"
@@ -170,10 +165,8 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
                   aria-label="${escapeHtml(label)} (${t("st_" + n.state)})"
                 >
                   <span class="map-node-3d">
-                    ${pulseHtml}
                     <span class="map-lip" aria-hidden="true"></span>
                     <span class="map-cap">
-                      <span class="map-cap-gloss" aria-hidden="true"></span>
                       ${innerVisual}
                     </span>
                     ${cornerBadgeHtml}

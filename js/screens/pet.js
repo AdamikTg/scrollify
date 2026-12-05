@@ -136,30 +136,11 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
 
           <div class="pet-side-actions">
             <button type="button" class="pet-side-btn" data-open-shop aria-label="${t("pet_shop")}">
-              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Shop icon: ZERO dark outlines, exact Tab Bar flat two-tone palette -->
-                <rect x="7" y="16" width="26" height="18" rx="5.5" fill="#A8D8FB"/>
-                <path d="M20 16H27.5C30.5 16 33 18.5 33 21.5V28.5C33 31.5 30.5 34 27.5 34H20V16Z" fill="#4A7AB5"/>
-                <path d="M16 34V25.5C16 23.6 17.6 22 19.5 22H20.5C22.4 22 24 23.6 24 25.5V34H16Z" fill="#FFFFFF"/>
-                <!-- Warm borderless scalloped awning -->
-                <path d="M4.5 15L7.4 7.8C8 6.4 9.3 5.5 10.8 5.5H20V19C18 19 16.5 17.8 15.8 16.3C15.1 17.8 13.6 19 11.7 19C9.8 19 8.3 17.8 7.6 16.3C6.9 17.8 5.8 19 4.8 19C4.1 19 4 16.3 4.5 15Z" fill="#F5A623"/>
-                <path d="M20 5.5H29.2C30.7 5.5 32 6.4 32.6 7.8L35.5 15C36 16.3 35.9 19 35.2 19C34.2 19 33.1 17.8 32.4 16.3C31.7 17.8 30.2 19 28.3 19C26.4 19 24.9 17.8 24.2 16.3C23.5 17.8 22 19 20 19V5.5Z" fill="#DC881B"/>
-                <path d="M12.5 5.5H16.5V16.8C16.5 17.7 15.6 18.4 14.5 18.4C13.4 18.4 12.5 17.7 12.5 16.8V5.5Z" fill="#FFFDF8" opacity="0.92"/>
-                <path d="M23.5 5.5H27.5V16.8C27.5 17.7 26.6 18.4 25.5 18.4C24.4 18.4 23.5 17.7 23.5 16.8V5.5Z" fill="#FFFDF8" opacity="0.82"/>
-              </svg>
+              <img src="./assets/pet/ui/shop_icon.png" alt="" class="pet-side-art" />
               <span>${t("pet_shop")}</span>
             </button>
             <button type="button" class="pet-side-btn" data-open-storage aria-label="${t("pet_storage")}">
-              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Storage chest: ZERO dark outlines, exact two-tone warm amber/gold of tab_saved -->
-                <path d="M6 17.5H20V33H11C8.2 33 6 30.8 6 28V17.5Z" fill="#EE9F27"/>
-                <path d="M20 17.5H34V28C34 30.8 31.8 33 29 33H20V17.5Z" fill="#D5821A"/>
-                <path d="M6 14C6 9.8 9.4 6.5 13.5 6.5H20V18H6V14Z" fill="#F7B342"/>
-                <path d="M20 6.5H26.5C30.6 6.5 34 9.8 34 14V18H20V6.5Z" fill="#E39022"/>
-                <rect x="6" y="16.4" width="28" height="2.8" fill="#B96E14" opacity="0.45"/>
-                <rect x="16.2" y="13.5" width="7.6" height="9" rx="3" fill="#FFFDF8"/>
-                <circle cx="20" cy="18" r="1.7" fill="#D5821A"/>
-              </svg>
+              <img src="./assets/pet/ui/storage_icon.png" alt="" class="pet-side-art" />
               <span>${t("pet_storage")}</span>
             </button>
           </div>
