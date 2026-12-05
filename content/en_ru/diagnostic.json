@@ -1,0 +1,506 @@
+[
+  {
+    "id": "diag_en_ru_01",
+    "difficulty": 1,
+    "skill": "reading",
+    "topic_id": "grammar_cyrillic",
+    "question_en": "Read this Cyrillic sign you'll see across Russian cities. What does it mean?",
+    "prompt_ru": "метро",
+    "tts_text": "метро",
+    "is_listening": false,
+    "options": [
+      "Subway / Metro",
+      "Museum",
+      "Market",
+      "Hospital"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Sound it out letter by letter: м (m) + е (ye) + т (t) + р (r, not p!) + о (o) = 'metro', meaning subway."
+  },
+  {
+    "id": "diag_en_ru_02",
+    "difficulty": 1,
+    "skill": "vocabulary",
+    "topic_id": "family",
+    "question_en": "What does the Russian word «семья» mean?",
+    "prompt_ru": "семья",
+    "tts_text": "семья",
+    "is_listening": false,
+    "options": [
+      "Friend",
+      "Family",
+      "Home",
+      "Neighbor"
+    ],
+    "correct_index": 1,
+    "explanation_en": "«Семья» (syem-YAH) means 'family'. It is a feminine noun because it ends in -я."
+  },
+  {
+    "id": "diag_en_ru_03",
+    "difficulty": 1,
+    "skill": "grammar",
+    "topic_id": "grammar_gender",
+    "question_en": "What grammatical gender is the Russian noun «книга» (book)?",
+    "prompt_ru": "книга",
+    "tts_text": "книга",
+    "is_listening": false,
+    "options": [
+      "Masculine (он)",
+      "Neuter (оно)",
+      "Feminine (она)",
+      "Plural only"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Nouns ending in -а or -я are almost always feminine (она) in Russian, so «книга» is feminine."
+  },
+  {
+    "id": "diag_en_ru_04",
+    "difficulty": 1,
+    "skill": "listening",
+    "topic_id": "food",
+    "question_en": "Listen carefully to the phrase. What is the speaker saying?",
+    "prompt_ru": null,
+    "tts_text": "Спасибо большое!",
+    "is_listening": true,
+    "options": [
+      "Good morning!",
+      "Excuse me!",
+      "See you tomorrow!",
+      "Thank you very much!"
+    ],
+    "correct_index": 3,
+    "explanation_en": "«Спасибо большое!» (spah-SEE-bah bahl-SHOY-ye) is the warm, everyday Russian way to say 'Thank you very much!'."
+  },
+  {
+    "id": "diag_en_ru_05",
+    "difficulty": 1,
+    "skill": "vocabulary",
+    "topic_id": "objects",
+    "question_en": "Which Russian word means 'water'?",
+    "prompt_ru": null,
+    "tts_text": "вода",
+    "is_listening": false,
+    "options": [
+      "вода",
+      "кофе",
+      "книга",
+      "хлеб"
+    ],
+    "correct_index": 0,
+    "explanation_en": "«Вода» (vah-DAH) means 'water'. Notice that Cyrillic В makes a 'v' sound, not 'b'."
+  },
+  {
+    "id": "diag_en_ru_06",
+    "difficulty": 1,
+    "skill": "grammar",
+    "topic_id": "grammar",
+    "question_en": "How do you naturally say 'I have a dog' in Russian?",
+    "prompt_ru": null,
+    "tts_text": "У меня есть собака.",
+    "is_listening": false,
+    "options": [
+      "Я имею собака.",
+      "У меня есть собака.",
+      "Мой есть собака.",
+      "Я есть собака."
+    ],
+    "correct_index": 1,
+    "explanation_en": "Russian expresses 'I have' with the pattern «У меня есть...» (literally 'By me there is...'), followed by the item."
+  },
+  {
+    "id": "diag_en_ru_07",
+    "difficulty": 1,
+    "skill": "reading",
+    "topic_id": "friends",
+    "question_en": "Your friend sends you this message. Pick the most natural reply.",
+    "prompt_ru": "Привет! Как дела?",
+    "tts_text": "Привет! Как дела?",
+    "is_listening": false,
+    "options": [
+      "Принесите счёт.",
+      "Меня зовут метро.",
+      "Хорошо, спасибо! А у тебя?",
+      "До свидания, завтра."
+    ],
+    "correct_index": 2,
+    "explanation_en": "«Привет! Как дела?» means 'Hi! How are you?'. «Хорошо, спасибо! А у тебя?» means 'Good, thanks! And you?'."
+  },
+  {
+    "id": "diag_en_ru_08",
+    "difficulty": 2,
+    "skill": "grammar",
+    "topic_id": "grammar_cases",
+    "question_en": "Choose the right ending to say 'I live in Moscow' (Москва).",
+    "prompt_ru": "Я живу в ___.",
+    "tts_text": "Я живу в Москве.",
+    "is_listening": false,
+    "options": [
+      "Москва",
+      "Москву",
+      "Москвы",
+      "Москве"
+    ],
+    "correct_index": 3,
+    "explanation_en": "To show location after «в» (in), Russian uses the Prepositional case, which changes -а to -е: «Москва» -> «в Москве»."
+  },
+  {
+    "id": "diag_en_ru_09",
+    "difficulty": 2,
+    "skill": "listening",
+    "topic_id": "daily_life",
+    "question_en": "Listen to the sentence about a morning routine. What does the speaker say?",
+    "prompt_ru": null,
+    "tts_text": "Я обычно встаю в семь утра.",
+    "is_listening": true,
+    "options": [
+      "I usually wake up at 7 a.m.",
+      "I leave work at 7 p.m.",
+      "I drink coffee every evening.",
+      "I sleep until noon on Sunday."
+    ],
+    "correct_index": 0,
+    "explanation_en": "«Я обычно встаю в семь утра» breaks down as 'I usually get up at seven in the morning'."
+  },
+  {
+    "id": "diag_en_ru_10",
+    "difficulty": 2,
+    "skill": "vocabulary",
+    "topic_id": "clothing",
+    "question_en": "Which of these words is an item of warm clothing?",
+    "prompt_ru": null,
+    "tts_text": "свитер",
+    "is_listening": false,
+    "options": [
+      "будильник",
+      "свитер",
+      "чемодан",
+      "билет"
+    ],
+    "correct_index": 1,
+    "explanation_en": "«Свитер» (SVEE-tyer) is a cognate meaning 'sweater'. The others are alarm clock, suitcase, and ticket."
+  },
+  {
+    "id": "diag_en_ru_11",
+    "difficulty": 2,
+    "skill": "reading",
+    "topic_id": "food_cafe",
+    "question_en": "Read this short cafe exchange. What does the customer order?",
+    "prompt_ru": "— Вам кофе с молоком?\n— Нет, без молока, пожалуйста.",
+    "tts_text": "Вам кофе с молоком? Нет, без молока, пожалуйста.",
+    "is_listening": false,
+    "options": [
+      "Tea with extra milk",
+      "Coffee with sugar and milk",
+      "Black coffee without milk",
+      "Hot chocolate with cream"
+    ],
+    "correct_index": 2,
+    "explanation_en": "«С молоком» means 'with milk' and «без молока» means 'without milk'."
+  },
+  {
+    "id": "diag_en_ru_12",
+    "difficulty": 2,
+    "skill": "grammar",
+    "topic_id": "daily_verbs",
+    "question_en": "Complete the sentence with the right form of «работать» (to work): 'We work together.'",
+    "prompt_ru": "Мы ___ вместе.",
+    "tts_text": "Мы работаем вместе.",
+    "is_listening": false,
+    "options": [
+      "работаю",
+      "работаешь",
+      "работает",
+      "работаем"
+    ],
+    "correct_index": 3,
+    "explanation_en": "With «мы» (we), regular -ать verbs take the ending -ем: «мы работаем»."
+  },
+  {
+    "id": "diag_en_ru_13",
+    "difficulty": 2,
+    "skill": "listening",
+    "topic_id": "travel_transport",
+    "question_en": "Listen to this announcement. Where would you most likely hear it?",
+    "prompt_ru": null,
+    "tts_text": "Поезд отправляется с третьей платформы.",
+    "is_listening": true,
+    "options": [
+      "At a train station",
+      "Inside a restaurant",
+      "In a clothing store",
+      "At a neighborhood park"
+    ],
+    "correct_index": 0,
+    "explanation_en": "«Поезд» (train) and «платформа» (platform) tell you right away this is a train station announcement: 'The train departs from platform 3.'"
+  },
+  {
+    "id": "diag_en_ru_14",
+    "difficulty": 2,
+    "skill": "vocabulary",
+    "topic_id": "appearance",
+    "question_en": "What does «У него высокий рост и тёмные волосы» describe?",
+    "prompt_ru": "У него высокий рост и тёмные волосы.",
+    "tts_text": "У него высокий рост и тёмные волосы.",
+    "is_listening": false,
+    "options": [
+      "He is short with blond hair.",
+      "He is tall with dark hair.",
+      "He has green eyes and glasses.",
+      "He is wearing a dark coat."
+    ],
+    "correct_index": 1,
+    "explanation_en": "«Высокий рост» means 'tall height' and «тёмные волосы» means 'dark hair'."
+  },
+  {
+    "id": "diag_en_ru_15",
+    "difficulty": 3,
+    "skill": "grammar",
+    "topic_id": "grammar_cases",
+    "question_en": "Choose the right form of «время» (time) after «нет»: 'I have no time today.'",
+    "prompt_ru": "Сегодня у меня совсем нет ___.",
+    "tts_text": "Сегодня у меня совсем нет времени.",
+    "is_listening": false,
+    "options": [
+      "время",
+      "временем",
+      "времени",
+      "времён"
+    ],
+    "correct_index": 2,
+    "explanation_en": "«Нет» always triggers the Genitive case. «Время» is an irregular neuter noun whose Genitive singular is «времени»."
+  },
+  {
+    "id": "diag_en_ru_16",
+    "difficulty": 3,
+    "skill": "vocabulary",
+    "topic_id": "personality",
+    "question_en": "If someone calls your friend «надёжный человек», what compliment are they giving?",
+    "prompt_ru": "надёжный человек",
+    "tts_text": "надёжный человек",
+    "is_listening": false,
+    "options": [
+      "A very talkative person",
+      "An easily distracted person",
+      "A shy, quiet person",
+      "A reliable, dependable person"
+    ],
+    "correct_index": 3,
+    "explanation_en": "«Надёжный» (nah-DYOZH-nyy) comes from the same root as «надежда» (hope) and means 'reliable / trustworthy'."
+  },
+  {
+    "id": "diag_en_ru_17",
+    "difficulty": 3,
+    "skill": "grammar",
+    "topic_id": "travel_transport",
+    "question_en": "Pick the correct verb of motion for traveling by train: 'Tomorrow we are going to Kazan by train.'",
+    "prompt_ru": "Завтра мы ___ в Казань на поезде.",
+    "tts_text": "Завтра мы едем в Казань на поезде.",
+    "is_listening": false,
+    "options": [
+      "едем",
+      "идём",
+      "ходим",
+      "бежим"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Russian separates going on foot («идти / идём») from going by vehicle («ехать / едем»). Because you're taking a train, use «едем»."
+  },
+  {
+    "id": "diag_en_ru_18",
+    "difficulty": 3,
+    "skill": "reading",
+    "topic_id": "materials",
+    "question_en": "Read the sentence and identify the materials mentioned.",
+    "prompt_ru": "Эта чашка сделана из стекла, а стол — из дерева.",
+    "tts_text": "Эта чашка сделана из стекла, а стол — из дерева.",
+    "is_listening": false,
+    "options": [
+      "A wooden cup and a metal table",
+      "A glass cup and a wooden table",
+      "A plastic cup and a stone table",
+      "A ceramic cup and a glass table"
+    ],
+    "correct_index": 1,
+    "explanation_en": "«Из стекла» means 'out of glass' (from «стекло») and «из дерева» means 'out of wood' (from «дерево»)."
+  },
+  {
+    "id": "diag_en_ru_19",
+    "difficulty": 3,
+    "skill": "listening",
+    "topic_id": "clothing",
+    "question_en": "Listen to your friend's message before you head out. What are they recommending?",
+    "prompt_ru": null,
+    "tts_text": "Возьми зонт и тёплую куртку, вечером обещают дождь.",
+    "is_listening": true,
+    "options": [
+      "Bring sunglasses because it will be sunny",
+      "Leave your coat at home because it's warm",
+      "Take an umbrella and a warm jacket because rain is forecast",
+      "Wear running shoes because we're walking far"
+    ],
+    "correct_index": 2,
+    "explanation_en": "«Возьми зонт и тёплую куртку» means 'Take an umbrella and a warm jacket', and «вечером обещают дождь» means 'they're forecasting rain in the evening'."
+  },
+  {
+    "id": "diag_en_ru_20",
+    "difficulty": 3,
+    "skill": "reading",
+    "topic_id": "friends",
+    "question_en": "Your friend sends this text. What are they suggesting?",
+    "prompt_ru": "Извини, я сегодня задержусь на работе. Давай перенесём встречу на пятницу?",
+    "tts_text": "Извини, я сегодня задержусь на работе. Давай перенесём встречу на пятницу?",
+    "is_listening": false,
+    "options": [
+      "Meeting earlier today before work",
+      "Inviting a coworker to join tonight",
+      "Canceling your friendship",
+      "Rescheduling the meetup to Friday because of work"
+    ],
+    "correct_index": 3,
+    "explanation_en": "«Задержусь на работе» means 'I'll be held up at work', and «давай перенесём встречу на пятницу» means 'let's move the meetup to Friday'."
+  },
+  {
+    "id": "diag_en_ru_21",
+    "difficulty": 3,
+    "skill": "vocabulary",
+    "topic_id": "food_cafe",
+    "question_en": "Which phrase politely asks a waiter for the check at a Russian restaurant?",
+    "prompt_ru": null,
+    "tts_text": "Принесите, пожалуйста, счёт.",
+    "is_listening": false,
+    "options": [
+      "Принесите, пожалуйста, счёт.",
+      "Сколько времени сейчас?",
+      "Где здесь выход из метро?",
+      "Мне нужен обратный билет."
+    ],
+    "correct_index": 0,
+    "explanation_en": "«Счёт» (shchyot) means 'bill / check'. Saying «Принесите, пожалуйста, счёт» is polite and natural anywhere."
+  },
+  {
+    "id": "diag_en_ru_22",
+    "difficulty": 4,
+    "skill": "grammar",
+    "topic_id": "daily_verbs",
+    "question_en": "Choose the verb aspect pair that fits: 'He read this book for a long time and yesterday finally finished reading it.'",
+    "prompt_ru": "Он долго ___ эту книгу и вчера наконец ___ её.",
+    "tts_text": "Он долго читал эту книгу и вчера наконец прочитал её.",
+    "is_listening": false,
+    "options": [
+      "прочитал / читал",
+      "читал / прочитал",
+      "читает / читал",
+      "прочитает / читает"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Use imperfective «читал» for an ongoing process ('долго' — for a long time) and perfective «прочитал» for the completed result ('наконец' — finally)."
+  },
+  {
+    "id": "diag_en_ru_23",
+    "difficulty": 4,
+    "skill": "vocabulary",
+    "topic_id": "personality",
+    "question_en": "How do the two similar Russian traits «упрямый» and «упорный» differ in tone?",
+    "prompt_ru": "упрямый / упорный",
+    "tts_text": "упрямый и упорный",
+    "is_listening": false,
+    "options": [
+      "Both mean lazy and careless",
+      "«Упрямый» means generous; «упорный» means quiet",
+      "«Упрямый» means stubborn (often negative); «упорный» means persistent (positive)",
+      "They are exact synonyms with no difference"
+    ],
+    "correct_index": 2,
+    "explanation_en": "«Упрямый» describes stubbornness (refusing to listen), while «упорный» praises steady persistence toward a goal."
+  },
+  {
+    "id": "diag_en_ru_24",
+    "difficulty": 4,
+    "skill": "grammar",
+    "topic_id": "grammar_cases",
+    "question_en": "Complete the sentence using the Instrumental case required by «интересоваться»: 'She is interested in Russian history.'",
+    "prompt_ru": "Она интересуется русской ___ (история).",
+    "tts_text": "Она интересуется русской историей.",
+    "is_listening": false,
+    "options": [
+      "история",
+      "историю",
+      "истории",
+      "историей"
+    ],
+    "correct_index": 3,
+    "explanation_en": "The verb «интересоваться» (to be interested in) always governs the Instrumental case. Feminine -ия nouns take -ией: «историей»."
+  },
+  {
+    "id": "diag_en_ru_25",
+    "difficulty": 4,
+    "skill": "listening",
+    "topic_id": "family",
+    "question_en": "Listen to this speaker talking about their family. Which statement is true?",
+    "prompt_ru": null,
+    "tts_text": "Несмотря на то что мы живём в разных городах, мы стараемся созваниваться каждые выходные.",
+    "is_listening": true,
+    "options": [
+      "They live in different cities, yet try to call each other every weekend.",
+      "They all live in the same apartment and rarely talk.",
+      "They only visit each other once every few years.",
+      "They recently moved abroad together."
+    ],
+    "correct_index": 0,
+    "explanation_en": "«Несмотря на то что» means 'despite the fact that', and «созваниваться каждые выходные» means 'to call each other every weekend'."
+  },
+  {
+    "id": "diag_en_ru_26",
+    "difficulty": 4,
+    "skill": "reading",
+    "topic_id": "travel",
+    "question_en": "Read this airport announcement. What do passengers need to do?",
+    "prompt_ru": "Посадка на рейс заканчивается через десять минут, просьба пройти к выходу номер четыре.",
+    "tts_text": "Посадка на рейс заканчивается через десять минут, просьба пройти к выходу номер четыре.",
+    "is_listening": false,
+    "options": [
+      "Collect their luggage at carousel four",
+      "Head to gate 4 because boarding closes in ten minutes",
+      "Wait four hours due to a flight delay",
+      "Rebook their ticket at desk 10"
+    ],
+    "correct_index": 1,
+    "explanation_en": "«Посадка на рейс» is 'flight boarding', «заканчивается через десять минут» is 'ends in ten minutes', and «выход номер четыре» is 'gate 4'."
+  },
+  {
+    "id": "diag_en_ru_27",
+    "difficulty": 4,
+    "skill": "listening",
+    "topic_id": "materials",
+    "question_en": "Listen to the care tip about a scarf. What warning does the speaker give?",
+    "prompt_ru": null,
+    "tts_text": "Этот шерстяной шарф выглядит очень уютно, но его нельзя стирать в горячей воде.",
+    "is_listening": true,
+    "options": [
+      "The cotton scarf fades in sunlight",
+      "The silk scarf cannot be worn in winter",
+      "The wool scarf must not be washed in hot water",
+      "The jacket zipper is broken"
+    ],
+    "correct_index": 2,
+    "explanation_en": "«Шерстяной шарф» means 'wool scarf', and «его нельзя стирать в горячей воде» means 'you must not wash it in hot water'."
+  },
+  {
+    "id": "diag_en_ru_28",
+    "difficulty": 4,
+    "skill": "reading",
+    "topic_id": "appearance",
+    "question_en": "What does the Russian idiom «вылитый отец» mean in this sentence?",
+    "prompt_ru": "Его младший брат — вылитый отец, тот же взгляд и улыбка.",
+    "tts_text": "Его младший брат — вылитый отец, тот же взгляд и улыбка.",
+    "is_listening": false,
+    "options": [
+      "He disagrees with his father constantly",
+      "He is much taller than his father",
+      "He recently became a father himself",
+      "He is the spitting image of his father"
+    ],
+    "correct_index": 3,
+    "explanation_en": "«Вылитый» (literally 'cast from the same mold') is the classic Russian idiom for 'the spitting image of'."
+  }
+]

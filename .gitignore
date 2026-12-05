@@ -1,0 +1,10 @@
+.env
+scrollify.db
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/cache/tts/
+scripts/cloudflared.exe
+video-studio/node_modules/
+.DS_Store

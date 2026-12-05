@@ -1,0 +1,213 @@
+const tg = window.Telegram?.WebApp || null;
+
+// Support running from GitHub Pages (subpath /<repo>/) paired with any live HTTPS FastAPI backend:
+// Priority: ?api=... URL param -> localStorage -> optional window.__SCROLLIFY_API_BASE__ -> same-origin ""
+const _urlParams = new URLSearchParams(window.location.search);
+if (_urlParams.get("api")) {
+  const rawApi = _urlParams.get("api").trim().replace(/\/+$/, "");
+  if (/^https?:\/\//i.test(rawApi)) {
+    localStorage.setItem("scrollify_api_base", rawApi);
+  }
+}
+
+export function getApiBase() {
+  if (
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost"
+  ) {
+    return "";
+  }
+  const saved = localStorage.getItem("scrollify_api_base");
+  if (saved && /^https?:\/\//i.test(saved)) return saved;
+  return (window.__SCROLLIFY_API_BASE__ || "").replace(/\/+$/, "");
+}
+
+function resolveApiUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${getApiBase()}${path}`;
+}
+
+function normalizeAssetPaths(value) {
+  // Rewrite backend "/assets/..." paths only when hosted on a subpath (e.g. https://user.github.io/scrollify/)
+  const prefix = window.__SCROLLIFY_ASSET_PREFIX__;
+  if (!prefix || value == null) return value;
+  if (typeof value === "string") {
+    return value.startsWith("/assets/") ? `${prefix}${value.slice(1)}` : value;
+  }
+  if (Array.isArray(value)) {
+    return value.map(normalizeAssetPaths);
+  }
+  if (typeof value === "object") {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = normalizeAssetPaths(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+export function initTelegramWebApp() {
+  if (!tg) return;
+  try {
+    tg.ready();
+    tg.expand();
+    if (tg.disableVerticalSwipes) {
+      tg.disableVerticalSwipes();
+    }
+  } catch {
+    // Graceful outside Telegram
+  }
+}
+
+export function syncTelegramChrome(theme) {
+  const color = theme === "dark" ? "#000000" : "#F5F8FC";
+  const meta = document.getElementById("meta-theme-color");
+  if (meta) meta.setAttribute("content", color);
+  if (!tg) return;
+  try {
+    tg.setHeaderColor?.(color);
+    tg.setBackgroundColor?.(color);
+  } catch {
+    // Older clients
+  }
+}
+
+export function haptic(kind = "light") {
+  try {
+    if (tg?.HapticFeedback) {
+      if (kind === "success" || kind === "error" || kind === "warning") {
+        tg.HapticFeedback.notificationOccurred(kind);
+      } else if (kind === "selection") {
+        tg.HapticFeedback.selectionChanged();
+      } else {
+        tg.HapticFeedback.impactOccurred(kind);
+      }
+      return;
+    }
+  } catch {
+    // ignore
+  }
+}
+
+function getHeaders() {
+  const headers = {
+    "Content-Type": "application/json",
+    "X-Timezone-Offset": String(-new Date().getTimezoneOffset()),
+  };
+  if (tg?.initData) {
+    headers["X-Telegram-Init-Data"] = tg.initData;
+  } else {
+    const devUid = new URLSearchParams(window.location.search).get("dev_user") || localStorage.getItem("scrollify_dev_uid") || "900001";
+    headers["X-Dev-User-Id"] = devUid;
+  }
+  return headers;
+}
+
+const offlineBanner = () => document.getElementById("offline-banner");
+
+export function showOfflineBanner(visible) {
+  const el = offlineBanner();
+  if (!el) return;
+  el.classList.toggle("hidden", !visible);
+}
+
+export async function apiRequest(path, options = {}) {
+  const method = options.method || "GET";
+  const body = options.body !== undefined ? JSON.stringify(options.body) : undefined;
+  const maxAttempts = method === "GET" ? 2 : 1;
+
+  let lastErr;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const resp = await fetch(resolveApiUrl(path), {
+        method,
+        headers: { ...getHeaders(), ...(options.headers || {}) },
+        body,
+      });
+      showOfflineBanner(false);
+      if (!resp.ok) {
+        const detail = await resp.json().catch(() => ({}));
+        const err = new Error(detail.detail || `HTTP ${resp.status}`);
+        err.status = resp.status;
+        err.payload = detail;
+        throw err;
+      }
+      if (options.rawResponse) return resp;
+      return normalizeAssetPaths(await resp.json());
+    } catch (err) {
+      lastErr = err;
+      if (err instanceof TypeError || !navigator.onLine) {
+        showOfflineBanner(true);
+        await new Promise((r) => setTimeout(r, 600));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
+export const api = {
+  bootstrap: () => apiRequest("/api/bootstrap"),
+  submitOnboarding: (payload) => apiRequest("/api/onboarding", { method: "POST", body: payload }),
+  markPaywallSeen: () => apiRequest("/api/paywall/seen", { method: "POST" }),
+  submitMood: (mood) => apiRequest("/api/mood", { method: "POST", body: { mood } }),
+
+  diagNext: (answered) => apiRequest("/api/diagnostic/next", { method: "POST", body: { answered } }),
+  diagComplete: (answered) => apiRequest("/api/diagnostic/complete", { method: "POST", body: { answered } }),
+  diagSkip: () => apiRequest("/api/diagnostic/skip", { method: "POST" }),
+  diagLatest: () => apiRequest("/api/diagnostic/latest"),
+
+  getFeed: (topicId = null, limit = 36) => {
+    const qs = new URLSearchParams({ limit: String(limit) });
+    if (topicId) qs.set("topic_id", topicId);
+    return apiRequest(`/api/feed?${qs.toString()}`);
+  },
+  recordSwipe: (payload) => apiRequest("/api/feed/swipe", { method: "POST", body: payload }),
+  requestHint: (material_id, stage) => apiRequest("/api/feed/hint", { method: "POST", body: { material_id, stage } }),
+  submitAnswer: (payload) => apiRequest("/api/feed/answer", { method: "POST", body: payload }),
+
+  getMap: () => apiRequest("/api/materials/map"),
+  getSaved: () => apiRequest("/api/saved"),
+  toggleSave: (material_id) => apiRequest("/api/saved/toggle", { method: "POST", body: { material_id } }),
+
+  getPet: () => apiRequest("/api/pet"),
+  namePet: (name) => apiRequest("/api/pet/name", { method: "POST", body: { name } }),
+  interactPet: () => apiRequest("/api/pet/interact", { method: "POST" }),
+  buyItem: (item_id) => apiRequest("/api/pet/shop/buy", { method: "POST", body: { item_id } }),
+  equipItem: (item_id, equip) => apiRequest("/api/pet/equip", { method: "POST", body: { item_id, equip } }),
+
+  getProfile: () => apiRequest("/api/profile"),
+  updateSettings: (payload) => apiRequest("/api/settings", { method: "PATCH", body: payload }),
+  retakeDiagnostic: () => apiRequest("/api/profile/retake-diagnostic", { method: "POST" }),
+  deleteAccount: () => apiRequest("/api/account", { method: "DELETE" }),
+
+  getSubscription: () => apiRequest("/api/subscription"),
+  createStarsInvoice: () => apiRequest("/api/subscription/create-invoice", { method: "POST" }),
+  sandboxSubscription: (action) => apiRequest("/api/subscription/test-sandbox", { method: "POST", body: { action } }),
+
+  // Gift Reveal & Admin Panel endpoints
+  getPendingGift: () => apiRequest("/api/gifts/pending"),
+  claimGift: (giftId) => apiRequest(`/api/gifts/${giftId}/claim`, { method: "POST" }),
+
+  adminMe: () => apiRequest("/api/admin/me"),
+  adminStats: (period = "7d") => apiRequest(`/api/admin/stats?period=${encodeURIComponent(period)}`),
+  adminUsers: (q = "", offset = 0, limit = 30) => {
+    const qs = new URLSearchParams({ q, offset: String(offset), limit: String(limit) });
+    return apiRequest(`/api/admin/users?${qs.toString()}`);
+  },
+  adminUserDetail: (userId) => apiRequest(`/api/admin/users/${userId}`),
+  adminSendGift: (payload) => apiRequest("/api/admin/gifts", { method: "POST", body: payload }),
+  adminGifts: (limit = 50) => apiRequest(`/api/admin/gifts?limit=${limit}`),
+
+  ttsRaw: (text, lang) => apiRequest("/api/tts", { method: "POST", body: { text, lang }, rawResponse: true }),
+};
+
+export function openTelegramInvoice(invoiceLink, onClosed) {
+  if (tg?.openInvoice && invoiceLink) {
+    tg.openInvoice(invoiceLink, (status) => onClosed?.(status));
+    return true;
+  }
+  return false;
+}

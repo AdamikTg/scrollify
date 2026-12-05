@@ -1,0 +1,506 @@
+[
+  {
+    "id": "diag_ru_en_01",
+    "difficulty": 1,
+    "skill": "vocabulary",
+    "topic_id": "family",
+    "question_ru": "Как переводится слово «aunt»?",
+    "prompt_en": "aunt",
+    "tts_text": "aunt",
+    "is_listening": false,
+    "options": [
+      "Тётя",
+      "Бабушка",
+      "Двоюродная сестра",
+      "Племянница"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "«Aunt» означает «тётя» (сестра мамы или папы). Бабушка — grandmother, а племянница — niece."
+  },
+  {
+    "id": "diag_ru_en_02",
+    "difficulty": 1,
+    "skill": "vocabulary",
+    "topic_id": "clothing",
+    "question_ru": "Что обычно надевают на ноги в холодную или дождливую погоду?",
+    "prompt_en": null,
+    "tts_text": "boots",
+    "is_listening": false,
+    "options": [
+      "Gloves",
+      "Boots",
+      "Scarf",
+      "Belt"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "«Boots» — это ботинки или сапоги. Gloves — перчатки, scarf — шарф, belt — ремень."
+  },
+  {
+    "id": "diag_ru_en_03",
+    "difficulty": 1,
+    "skill": "grammar",
+    "topic_id": "grammar",
+    "question_ru": "Выбери правильный глагол для пропуска:",
+    "prompt_en": "My brother ___ a great cook.",
+    "tts_text": "My brother is a great cook.",
+    "is_listening": false,
+    "options": [
+      "am",
+      "are",
+      "is",
+      "be"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "«My brother» можно заменить на «he» (он), а с he/she/it используется форма глагола to be — «is»."
+  },
+  {
+    "id": "diag_ru_en_04",
+    "difficulty": 1,
+    "skill": "grammar",
+    "topic_id": "grammar",
+    "question_ru": "Какой артикль нужен перед словом «umbrella»?",
+    "prompt_en": "Take ___ umbrella, it is raining.",
+    "tts_text": "Take an umbrella, it is raining.",
+    "is_listening": false,
+    "options": [
+      "a",
+      "an",
+      "the",
+      "артикль не нужен"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "Слово «umbrella» начинается с гласного звука /ʌ/, поэтому перед ним ставим неопределённый артикль «an»."
+  },
+  {
+    "id": "diag_ru_en_05",
+    "difficulty": 1,
+    "skill": "reading",
+    "topic_id": "daily_life",
+    "question_ru": "Прочитай короткую заметку. Во сколько Лиза завтракает?",
+    "prompt_en": "Lisa wakes up at seven. She takes a shower and has breakfast at half past seven.",
+    "tts_text": "Lisa wakes up at seven. She takes a shower and has breakfast at half past seven.",
+    "is_listening": false,
+    "options": [
+      "В 7:00",
+      "В 7:15",
+      "В 7:30",
+      "В 8:30"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "Выражение «half past seven» означает «половина после семи», то есть 7:30."
+  },
+  {
+    "id": "diag_ru_en_06",
+    "difficulty": 1,
+    "skill": "listening",
+    "topic_id": "food",
+    "question_ru": "Послушай фразу и выбери, что хочет выпить говорящий:",
+    "prompt_en": null,
+    "tts_text": "Could I have a cup of green tea, please?",
+    "is_listening": true,
+    "options": [
+      "Чашку чёрного кофе",
+      "Стакан апельсинового сока",
+      "Бутылку холодной воды",
+      "Чашку зелёного чая"
+    ],
+    "correct_index": 3,
+    "explanation_ru": "В аудио прозвучало «a cup of green tea» — чашка зелёного чая."
+  },
+  {
+    "id": "diag_ru_en_07",
+    "difficulty": 1,
+    "skill": "listening",
+    "topic_id": "objects",
+    "question_ru": "Послушай предложение. Где лежат ключи?",
+    "prompt_en": null,
+    "tts_text": "Your keys are on the kitchen table.",
+    "is_listening": true,
+    "options": [
+      "На кухонном столе",
+      "В рюкзаке",
+      "Рядом с дверью",
+      "В кармане куртки"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "Прозвучало «on the kitchen table» — на кухонном столе."
+  },
+  {
+    "id": "diag_ru_en_08",
+    "difficulty": 2,
+    "skill": "vocabulary",
+    "topic_id": "materials",
+    "question_ru": "Каким словом называют мягкий тёплый материал, из которого вяжут свитера?",
+    "prompt_en": "This sweater is made of warm ___.",
+    "tts_text": "This sweater is made of warm wool.",
+    "is_listening": false,
+    "options": [
+      "leather",
+      "wool",
+      "glass",
+      "steel"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "«Wool» — это шерсть. Leather — кожа, glass — стекло, steel — сталь."
+  },
+  {
+    "id": "diag_ru_en_09",
+    "difficulty": 2,
+    "skill": "vocabulary",
+    "topic_id": "personality",
+    "question_ru": "Как по-английски сказать «надёжный» о друге, на которого всегда можно положиться?",
+    "prompt_en": "Sam is very ___ — he never lets his friends down.",
+    "tts_text": "Sam is very reliable — he never lets his friends down.",
+    "is_listening": false,
+    "options": [
+      "stubborn",
+      "shy",
+      "reliable",
+      "moody"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "«Reliable» — надёжный (от глагола rely — полагаться). Stubborn — упрямый, shy — застенчивый, moody — переменчивый в настроении."
+  },
+  {
+    "id": "diag_ru_en_10",
+    "difficulty": 2,
+    "skill": "grammar",
+    "topic_id": "tenses_verbs",
+    "question_ru": "Выбери правильную форму глагола в прошедшем времени:",
+    "prompt_en": "We ___ to Rome last autumn and loved every minute.",
+    "tts_text": "We went to Rome last autumn and loved every minute.",
+    "is_listening": false,
+    "options": [
+      "goed",
+      "gone",
+      "going",
+      "went"
+    ],
+    "correct_index": 3,
+    "explanation_ru": "Глагол «go» неправильный: для Past Simple (указано «last autumn») используется вторая форма — «went»."
+  },
+  {
+    "id": "diag_ru_en_11",
+    "difficulty": 2,
+    "skill": "grammar",
+    "topic_id": "grammar",
+    "question_ru": "Какой вариант правильно сравнивает два предмета?",
+    "prompt_en": "The train is ___ than the bus.",
+    "tts_text": "The train is faster than the bus.",
+    "is_listening": false,
+    "options": [
+      "faster",
+      "more fast",
+      "fastest",
+      "the faster"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "Короткое односложное прилагательное «fast» образует сравнительную степень с помощью суффикса «-er»: faster than."
+  },
+  {
+    "id": "diag_ru_en_12",
+    "difficulty": 2,
+    "skill": "reading",
+    "topic_id": "cafe_dining",
+    "question_ru": "Прочитай сообщение официанта. Что он предлагает гостю?",
+    "prompt_en": "We are out of apple pie today, but our warm chocolate cake just came out of the oven.",
+    "tts_text": "We are out of apple pie today, but our warm chocolate cake just came out of the oven.",
+    "is_listening": false,
+    "options": [
+      "Подождать свежий яблочный пирог",
+      "Попробовать тёплый шоколадный торт",
+      "Заказать десерт на вынос",
+      "Прийти завтра за скидкой"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "«Be out of something» означает «закончиться». Яблочный пирог закончился, поэтому предлагают только что испечённый шоколадный торт."
+  },
+  {
+    "id": "diag_ru_en_13",
+    "difficulty": 2,
+    "skill": "reading",
+    "topic_id": "appearance",
+    "question_ru": "Кого из людей описывает эта фраза?",
+    "prompt_en": "She has shoulder-length curly hair and usually wears round glasses.",
+    "tts_text": "She has shoulder-length curly hair and usually wears round glasses.",
+    "is_listening": false,
+    "options": [
+      "Женщину с короткими прямыми волосами без очков",
+      "Девушку с очень длинной косой и в шляпе",
+      "Девушку с кудрявыми волосами до плеч в круглых очках",
+      "Мужчину с бородой в солнечных очках"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "«Shoulder-length» — до плеч, «curly hair» — кудрявые волосы, «round glasses» — круглые очки."
+  },
+  {
+    "id": "diag_ru_en_14",
+    "difficulty": 2,
+    "skill": "listening",
+    "topic_id": "transport_city",
+    "question_ru": "Послушай объявление на вокзале. Откуда отправляется поезд?",
+    "prompt_en": null,
+    "tts_text": "The express train to Brighton now leaves from platform four instead of platform two.",
+    "is_listening": true,
+    "options": [
+      "С платформы 1",
+      "С платформы 2",
+      "С платформы 3",
+      "С платформы 4"
+    ],
+    "correct_index": 3,
+    "explanation_ru": "Диктор сказал «leaves from platform four instead of platform two» — поезд уходит с четвёртой платформы вместо второй."
+  },
+  {
+    "id": "diag_ru_en_15",
+    "difficulty": 3,
+    "skill": "vocabulary",
+    "topic_id": "friends",
+    "question_ru": "Что означает фразовый глагол «catch up» в дружеском разговоре?",
+    "prompt_en": "Let's grab coffee this weekend and catch up!",
+    "tts_text": "Let's grab coffee this weekend and catch up!",
+    "is_listening": false,
+    "options": [
+      "Обменяться новостями после долгой паузы",
+      "Поспорить из-за старых обид",
+      "Вместе подготовиться к экзамену",
+      "Договориться о возврате долга"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "«Catch up (with someone)» в общении значит наверстать упущенное: поболтать и узнать, что нового произошло у друга."
+  },
+  {
+    "id": "diag_ru_en_16",
+    "difficulty": 3,
+    "skill": "vocabulary",
+    "topic_id": "trips_stays",
+    "question_ru": "Какое слово лучше всего подходит для описания долгой пересадки между рейсами?",
+    "prompt_en": "We have a five-hour ___ in Istanbul before our flight to Lisbon.",
+    "tts_text": "We have a five-hour layover in Istanbul before our flight to Lisbon.",
+    "is_listening": false,
+    "options": [
+      "luggage",
+      "layover",
+      "customs",
+      "departure"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "«Layover» (или stopover) — это пересадка/ожидание между стыковочными рейсами."
+  },
+  {
+    "id": "diag_ru_en_17",
+    "difficulty": 3,
+    "skill": "grammar",
+    "topic_id": "tenses_verbs",
+    "question_ru": "Выбери грамматически точную форму для результата к настоящему моменту:",
+    "prompt_en": "I ___ this jacket for three winters and it still looks brand new.",
+    "tts_text": "I have worn this jacket for three winters and it still looks brand new.",
+    "is_listening": false,
+    "options": [
+      "wear",
+      "am wearing",
+      "have worn",
+      "was wearing"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "Действие началось в прошлом и продолжается до сих пор («for three winters»), поэтому нужен Present Perfect: «have worn»."
+  },
+  {
+    "id": "diag_ru_en_18",
+    "difficulty": 3,
+    "skill": "reading",
+    "topic_id": "clothing",
+    "question_ru": "Прочитай отзыв о покупке. Почему покупатель оставил пальто себе?",
+    "prompt_en": "The sleeves were slightly longer than I expected, yet the wool fabric felt so light and warm that I decided not to return it.",
+    "tts_text": "The sleeves were slightly longer than I expected, yet the wool fabric felt so light and warm that I decided not to return it.",
+    "is_listening": false,
+    "options": [
+      "В магазине отказались оформить возврат",
+      "Оно оказалось намного дешевле аналогов",
+      "Рукава идеально подошли по длине",
+      "Шерстяная ткань оказалась очень лёгкой и тёплой"
+    ],
+    "correct_index": 3,
+    "explanation_ru": "Хотя рукава оказались чуть длиннее ожидаемого («slightly longer»), ткань была настолько лёгкой и тёплой («so light and warm»), что покупатель решил не возвращать вещь."
+  },
+  {
+    "id": "diag_ru_en_19",
+    "difficulty": 3,
+    "skill": "reading",
+    "topic_id": "modals_clauses",
+    "question_ru": "Какой оттенок смысла передаёт модальный глагол в этой реплике?",
+    "prompt_en": "You needn't bring a towel — the guesthouse provides fresh ones every morning.",
+    "tts_text": "You needn't bring a towel — the guesthouse provides fresh ones every morning.",
+    "is_listening": false,
+    "options": [
+      "В этом нет необходимости",
+      "Это строго запрещено правилами",
+      "Тебе обязательно нужно это сделать",
+      "Ты забыл это сделать вчера"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "«Needn't» (как и «don't have to») означает отсутствие необходимости, а не запрет."
+  },
+  {
+    "id": "diag_ru_en_20",
+    "difficulty": 3,
+    "skill": "listening",
+    "topic_id": "daily_life",
+    "question_ru": "Послушай рассказ о привычках. Что человек изменил в своём утре?",
+    "prompt_en": null,
+    "tts_text": "I used to check my phone right after waking up, but now I make coffee and stretch first.",
+    "is_listening": true,
+    "options": [
+      "Стал просыпаться на час позже",
+      "Перестал сразу брать телефон и сначала варит кофе с разминкой",
+      "Отказался от утреннего кофе ради спорта",
+      "Начал отвечать на рабочие письма ещё в кровати"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "Конструкция «used to check» описывает прошлую привычку, от которой человек отказался в пользу кофе и растяжки."
+  },
+  {
+    "id": "diag_ru_en_21",
+    "difficulty": 3,
+    "skill": "listening",
+    "topic_id": "family",
+    "question_ru": "Послушай реплику. На кого похожа младшая сестра говорящего?",
+    "prompt_en": null,
+    "tts_text": "Everyone says my younger sister takes after our dad — she has his exact sense of humor.",
+    "is_listening": true,
+    "options": [
+      "На старшего брата",
+      "На маму внешностью",
+      "На папу чувством юмора",
+      "На бабушку голосом"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "«Take after someone» — пойти характером или чертами в кого-то из родных; в аудио упомянуто папино чувство юмора («our dad ... sense of humor»)."
+  },
+  {
+    "id": "diag_ru_en_22",
+    "difficulty": 4,
+    "skill": "vocabulary",
+    "topic_id": "personality",
+    "question_ru": "Какое прилагательное точнее всего описывает человека с тонким вниманием к деталям и аккуратностью?",
+    "prompt_en": "As a carpenter, he is ___ about every joint and finish.",
+    "tts_text": "As a carpenter, he is meticulous about every joint and finish.",
+    "is_listening": false,
+    "options": [
+      "reckless",
+      "aloof",
+      "mundane",
+      "meticulous"
+    ],
+    "correct_index": 3,
+    "explanation_ru": "«Meticulous» означает дотошный, скрупулёзный, предельно внимательный к деталям. Reckless — безрассудный, aloof — отстранённый, mundane — обыденный."
+  },
+  {
+    "id": "diag_ru_en_23",
+    "difficulty": 4,
+    "skill": "grammar",
+    "topic_id": "modals_clauses",
+    "question_ru": "Выбери верную форму для воображаемой ситуации в прошлом (Third Conditional):",
+    "prompt_en": "If we had booked the cabin earlier, we ___ a much better view of the lake.",
+    "tts_text": "If we had booked the cabin earlier, we would have had a much better view of the lake.",
+    "is_listening": false,
+    "options": [
+      "would have had",
+      "would have",
+      "had had",
+      "will have had"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "В третьем типе условных предложений (нереальное прошлое) в главной части используется «would have + V3»: «would have had»."
+  },
+  {
+    "id": "diag_ru_en_24",
+    "difficulty": 4,
+    "skill": "grammar",
+    "topic_id": "tenses_verbs",
+    "question_ru": "Какой вариант звучит естественно с инверсией после отрицательного наречия?",
+    "prompt_en": "Rarely ___ such genuine hospitality in a busy tourist capital.",
+    "tts_text": "Rarely have I experienced such genuine hospitality in a busy tourist capital.",
+    "is_listening": false,
+    "options": [
+      "I have experienced",
+      "have I experienced",
+      "I experienced",
+      "did I experienced"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "Когда предложение начинается с ограничительного наречия вроде «Rarely», «Seldom» или «Never», срабатывает инверсия: вспомогательный глагол ставится перед подлежащим («have I experienced»)."
+  },
+  {
+    "id": "diag_ru_en_25",
+    "difficulty": 4,
+    "skill": "reading",
+    "topic_id": "materials",
+    "question_ru": "Прочитай отрывок о мебели. В чём главное преимущество массива дуба по мнению автора?",
+    "prompt_en": "While engineered wood keeps costs down initially, solid oak ages gracefully and can be sanded down decades later rather than discarded.",
+    "tts_text": "While engineered wood keeps costs down initially, solid oak ages gracefully and can be sanded down decades later rather than discarded.",
+    "is_listening": false,
+    "options": [
+      "Он стоит дешевле композитной древесины на старте",
+      "Он легче по весу и проще в транспортировке",
+      "Он красиво стареет и поддаётся реставрации спустя десятилетия",
+      "Ему не требуется никакой уход даже на улице"
+    ],
+    "correct_index": 2,
+    "explanation_ru": "Автор подчёркивает, что массив дуба красиво стареет («ages gracefully») и его можно отшлифовать и обновить спустя годы («sanded down decades later») вместо того, чтобы выбросить."
+  },
+  {
+    "id": "diag_ru_en_26",
+    "difficulty": 4,
+    "skill": "reading",
+    "topic_id": "cafe_dining",
+    "question_ru": "Что означает идиома в этом отзыве о небольшом ресторане?",
+    "prompt_en": "The menu looks deceptively simple, yet every dish hits the spot without trying too hard.",
+    "tts_text": "The menu looks deceptively simple, yet every dish hits the spot without trying too hard.",
+    "is_listening": false,
+    "options": [
+      "Блюда выглядят скромно, но кажутся недосоленными",
+      "Порции слишком маленькие для такой цены",
+      "Меню часто меняется, и сложно выбрать",
+      "Каждое блюдо попадает точно в цель и приносит удовольствие"
+    ],
+    "correct_index": 3,
+    "explanation_ru": "Идиома «hit the spot» (особенно про еду и напитки) означает «то, что надо», «идеально утолить вкус/голод»."
+  },
+  {
+    "id": "diag_ru_en_27",
+    "difficulty": 4,
+    "skill": "listening",
+    "topic_id": "friends",
+    "question_ru": "Послушай высказывание о дружбе. Какая главная мысль спикера?",
+    "prompt_en": null,
+    "tts_text": "True friends don't need constant small talk; you can sit in comfortable silence and still feel completely understood.",
+    "is_listening": true,
+    "options": [
+      "С настоящими друзьями комфортно даже просто молчать без светских разговоров",
+      "Чтобы сохранить дружбу, важно созваниваться каждый день",
+      "Долгие паузы в разговоре означают, что людям больше неинтересно",
+      "Лучшие друзья всегда разделяют одни и те же хобби"
+    ],
+    "correct_index": 0,
+    "explanation_ru": "Спикер отмечает, что с близкими друзьями не нужен постоянный «small talk» — можно спокойно помолчать («comfortable silence») и всё равно чувствовать взаимопонимание."
+  },
+  {
+    "id": "diag_ru_en_28",
+    "difficulty": 4,
+    "skill": "listening",
+    "topic_id": "travel",
+    "question_ru": "Послушай совет путешественника. Что он рекомендует делать в новом городе?",
+    "prompt_en": null,
+    "tts_text": "Instead of cramming ten landmarks into a single afternoon, pick one neighborhood and wander off the beaten track.",
+    "is_listening": true,
+    "options": [
+      "Успеть обойти все главные памятники за один день с гидом",
+      "Выбрать один район и погулять вдали от туристических троп",
+      "Пользоваться только метро, чтобы сэкономить время",
+      "Заранее расписать каждый час поездки по минутам"
+    ],
+    "correct_index": 1,
+    "explanation_ru": "«Wander off the beaten track» означает свернуть с протоптанных туристических маршрутов, не пытаясь втиснуть («cramming») десять достопримечательностей в один день."
+  }
+]

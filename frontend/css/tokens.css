@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Scrollify Design System Tokens (Single Source of Truth)
+   Aligned with DESIGN.md, Промпт.md, Apple Fluid Interfaces, Opal & Muse.
+   Ready for future SwiftUI Asset Catalog parity.
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --brand-primary: #557DB5;
+  --brand-primary-hover: #466CA3;
+  --brand-primary-active: #3A5C8E;
+  --brand-tint-8: rgba(85, 125, 181, 0.08);
+  --brand-tint-12: rgba(85, 125, 181, 0.12);
+  --brand-tint-18: rgba(85, 125, 181, 0.18);
+  --brand-border-soft: rgba(85, 125, 181, 0.30);
+
+  /* Mascot & Semantic Accents */
+  --capy-caramel: #C68B59;
+  --capy-chestnut: #A36A3E;
+  --capy-cream: #F5E2CC;
+  --capy-espresso: #2B1E17;
+  --capy-blush: #F2A490;
+
+  --orange-accent: #F08A24;
+  --orange-tint: rgba(240, 138, 36, 0.14);
+  --success: #2EA043;
+  --success-deep: #218034;
+  --success-soft: #E8F8EC;
+  --success-wave: #D3F5DC;
+  --error: #D94646;
+  --error-soft: #FDECEC;
+  --warning: #E59A24;
+  --warning-soft: #FFF5E2;
+
+  /* Light Theme Surfaces & Ink (Strictly from Промпт.md) */
+  --bg-canvas: #F5F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EDF3FA;
+  --bg-surface-hover: #E7EFF9;
+  --bg-elevated: #FFFFFF;
+
+  --text-primary: #000000;
+  --text-secondary: #536073;
+  --text-tertiary: #7D899B;
+  --text-on-brand: #FFFFFF;
+
+  /* Light Theme Primary & Secondary Buttons */
+  --btn-primary-bg: #557DB5;
+  --btn-primary-text: #FFFFFF;
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: #000000;
+  --btn-secondary-border: rgba(0, 0, 0, 0.10);
+
+  /* Hairlines & Ambient Elevation (Anti-AI-Slop: crisp 1px borders, zero heavy shadows) */
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --shadow-subtle: 0 2px 10px rgba(15, 29, 52, 0.04);
+  --shadow-float: 0 4px 18px rgba(15, 29, 52, 0.07);
+  --scrim: rgba(12, 20, 34, 0.42);
+
+  /* Muse Floating Capsule Tab Bar (Light) */
+  --tabbar-bg: rgba(255, 255, 255, 0.90);
+  --tabbar-border: rgba(0, 0, 0, 0.06);
+  --tabbar-shadow: 0 4px 16px rgba(15, 29, 52, 0.07);
+  --tabbar-active-pill: rgba(85, 125, 181, 0.13);
+  --tabbar-label: #5D6A7D;
+  --tabbar-label-active: #000000;
+
+  /* Typography
+     - Body & small UI: Inter Regular 400
+     - Headings: Native SF Pro Display on Apple OSes via -apple-system / BlinkMacSystemFont
+       (100% legal per Apple EULA) with Plus Jakarta Sans + Inter fallback on Android/Web */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* Type Scale */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 21px;
+  --text-xl: 26px;
+  --text-2xl: 32px;
+  --text-hero-word: clamp(32px, 8.8vw, 44px);
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Safe Area & Chrome Dimensions */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar-height: 64px;
+  --tabbar-bottom-gap: 14px;
+  --tabbar-clearance: calc(var(--tabbar-height) + var(--tabbar-bottom-gap) + var(--safe-bottom) + 12px);
+  --app-max-width: 460px;
+
+  /* Apple Fluid Interfaces Motion Curves */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --dur-press: 95ms;
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 460ms;
+}
+
+/* Dark Theme (Strictly from Промпт.md: #000000 bg, #FFFFFF text, white buttons with black text) */
+html[data-theme="dark"] {
+  --bg-canvas: #000000;
+  --bg-surface: #121417;
+  --bg-surface-subtle: #1A1E24;
+  --bg-surface-hover: #232932;
+  --bg-elevated: #171A20;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1ABB9;
+  --text-tertiary: #6F7A8A;
+  --text-on-brand: #FFFFFF;
+
+  /* Preserving white buttons with high-contrast black text in dark theme as required */
+  --btn-primary-bg: #557DB5;
+  --btn-primary-text: #FFFFFF;
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: #000000;
+  --btn-secondary-border: rgba(255, 255, 255, 0.16);
+
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 6px 24px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(0, 0, 0, 0.72);
+
+  --success-soft: rgba(46, 160, 67, 0.18);
+  --success-wave: #153520;
+  --error-soft: rgba(217, 70, 70, 0.20);
+  --warning-soft: rgba(229, 154, 36, 0.18);
+
+  /* Muse Floating Capsule Tab Bar (Dark / Opal-inspired) */
+  --tabbar-bg: rgba(22, 24, 29, 0.88);
+  --tabbar-border: rgba(255, 255, 255, 0.10);
+  --tabbar-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  --tabbar-active-pill: rgba(255, 255, 255, 0.12);
+  --tabbar-label: #8E99A8;
+  --tabbar-label-active: #FFFFFF;
+}
+
+/* Smooth cross-fade across surfaces during Light <-> Dark theme toggle (zero DOM flash) */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .app-shell,
+html.theme-transitioning .surface-card,
+html.theme-transitioning .profile-hero,
+html.theme-transitioning .ach-card,
+html.theme-transitioning .stat-tile,
+html.theme-transitioning .settings-group,
+html.theme-transitioning .settings-row,
+html.theme-transitioning .muse-tabbar,
+html.theme-transitioning .btn,
+html.theme-transitioning .edu-card,
+html.theme-transitioning .pet-stage-card,
+html.theme-transitioning .pet-growth-card {
+  transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease, box-shadow 260ms ease !important;
+}
+
+/* Reduced Motion Support (System preference + In-app Settings toggle) */
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 120ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-transparency: reduce) {
+  .muse-tabbar,
+  .subfeed-pill,
+  .map-title-chip,
+  .map-ctrl-btn,
+  .pet-side-btn {
+    background: var(--bg-surface) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-hairline: rgba(0, 0, 0, 0.24);
+    --border-strong: rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="dark"] {
+    --border-hairline: rgba(255, 255, 255, 0.28);
+    --border-strong: rgba(255, 255, 255, 0.5);
+  }
+}
+
+*, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .muse-tabbar,
+  .subfeed-pill,
+  .map-title-chip,
+  .map-ctrl-btn,
+  .pet-side-btn {
+    background: var(--bg-surface) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-hairline: rgba(0, 0, 0, 0.24);
+    --border-strong: rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="dark"] {
+    --border-hairline: rgba(255, 255, 255, 0.28);
+    --border-strong: rgba(255, 255, 255, 0.5);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+h1, h2, h3, .display-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}

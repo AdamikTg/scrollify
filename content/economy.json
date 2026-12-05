@@ -1,0 +1,516 @@
+{
+  "version": "1.0.0",
+  "subscription": {
+    "price_stars": 50,
+    "duration_days": 30,
+    "currency": "XTR",
+    "free_daily_swipe_limit": 20,
+    "free_total_save_limit": 20
+  },
+  "oranges": {
+    "correct_first_try_no_hints": 5,
+    "correct_with_hints": 2,
+    "correct_review_after_cooldown": 1,
+    "streak_bonus_every": 5,
+    "streak_bonus_oranges": 5,
+    "diagnostic_completion_bonus": 15,
+    "daily_max_oranges": 120,
+    "review_reward_cooldown_hours": 12
+  },
+  "pet": {
+    "max_accessories": 3,
+    "max_toys": 2,
+    "xp_per_task_first_try": 15,
+    "xp_per_task_assisted": 8,
+    "xp_per_review": 4,
+    "sleepy_after_hours": 36,
+    "sad_after_hours": 96,
+    "stages": [
+      {
+        "stage": 1,
+        "min_xp": 0,
+        "name_ru": "Малыш-капибара",
+        "name_en": "Baby Capy",
+        "scale": 0.72,
+        "image": "/assets/pet/stages/stage_1.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.72
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.76
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.76
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.86
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.86
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "min_xp": 45,
+        "name_ru": "Любопытный детёныш",
+        "name_en": "Curious Pup",
+        "scale": 0.78,
+        "image": "/assets/pet/stages/stage_2.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.75
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.79
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.79
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.88
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.88
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "min_xp": 120,
+        "name_ru": "Игривый исследователь",
+        "name_en": "Playful Explorer",
+        "scale": 0.83,
+        "image": "/assets/pet/stages/stage_3.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.78
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.8200000000000001
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.8200000000000001
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.9
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.9
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "min_xp": 240,
+        "name_ru": "Юный ученик",
+        "name_en": "Young Learner",
+        "scale": 0.88,
+        "image": "/assets/pet/stages/stage_4.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.8099999999999999
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.85
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.85
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.9199999999999999
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.9199999999999999
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "min_xp": 400,
+        "name_ru": "Подросток-капибара",
+        "name_en": "Teen Capy",
+        "scale": 0.92,
+        "image": "/assets/pet/stages/stage_5.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.84
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.88
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.88
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.94
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.94
+          }
+        }
+      },
+      {
+        "stage": 6,
+        "min_xp": 620,
+        "name_ru": "Уверенный путник",
+        "name_en": "Confident Traveler",
+        "scale": 0.95,
+        "image": "/assets/pet/stages/stage_6.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.87
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.91
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.91
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.96
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.96
+          }
+        }
+      },
+      {
+        "stage": 7,
+        "min_xp": 900,
+        "name_ru": "Мудрый наставник",
+        "name_en": "Wise Companion",
+        "scale": 0.98,
+        "image": "/assets/pet/stages/stage_7.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.8999999999999999
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.94
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.94
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 0.98
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 0.98
+          }
+        }
+      },
+      {
+        "stage": 8,
+        "min_xp": 1250,
+        "name_ru": "Взрослый мастер-капибара",
+        "name_en": "Grand Master Capy",
+        "scale": 1.0,
+        "image": "/assets/pet/stages/stage_8.png",
+        "anchors": {
+          "head": {
+            "x": 47,
+            "y": 11,
+            "scale": 0.9299999999999999
+          },
+          "eyes": {
+            "x": 46,
+            "y": 29,
+            "scale": 0.97
+          },
+          "neck": {
+            "x": 48,
+            "y": 50,
+            "scale": 0.97
+          },
+          "toy_left": {
+            "x": 17,
+            "y": 76,
+            "scale": 1.0
+          },
+          "toy_right": {
+            "x": 83,
+            "y": 76,
+            "scale": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "shop": [
+    {
+      "id": "acc_yuzu_hat",
+      "type": "accessory",
+      "slot": "head",
+      "price": 20,
+      "name_ru": "Апельсинка на голове",
+      "name_en": "Yuzu Crown",
+      "description_ru": "Классика спа-капибар — свежий мандарин с листочком.",
+      "description_en": "The classic capybara spa tangerine with a fresh leaf.",
+      "image": "/assets/pet/items/acc_yuzu_hat.png"
+    },
+    {
+      "id": "acc_bucket_hat",
+      "type": "accessory",
+      "slot": "head",
+      "price": 35,
+      "name_ru": "Голубая панама",
+      "name_en": "Sky Bucket Hat",
+      "description_ru": "Уютная панама в фирменном цвете Scrollify.",
+      "description_en": "A breezy bucket hat in signature Scrollify blue.",
+      "image": "/assets/pet/items/acc_bucket_hat.png"
+    },
+    {
+      "id": "acc_grad_cap",
+      "type": "accessory",
+      "slot": "head",
+      "price": 60,
+      "name_ru": "Шапочка выпускника",
+      "name_en": "Scholar Cap",
+      "description_ru": "Для настоящих знатоков иностранных языков.",
+      "description_en": "For dedicated language scholars.",
+      "image": "/assets/pet/items/acc_grad_cap.png"
+    },
+    {
+      "id": "acc_sun_glasses",
+      "type": "accessory",
+      "slot": "eyes",
+      "price": 30,
+      "name_ru": "Солнцезащитные очки",
+      "name_en": "Chill Sunglasses",
+      "description_ru": "Спокойный летний стиль на каждый день.",
+      "description_en": "Effortless poolside cool.",
+      "image": "/assets/pet/items/acc_sun_glasses.png"
+    },
+    {
+      "id": "acc_round_glasses",
+      "type": "accessory",
+      "slot": "eyes",
+      "price": 40,
+      "name_ru": "Очки умника",
+      "name_en": "Reading Glasses",
+      "description_ru": "Тонкая круглая оправа для чтения в ленте.",
+      "description_en": "Minimal round frames for sharp focus.",
+      "image": "/assets/pet/items/acc_round_glasses.png"
+    },
+    {
+      "id": "acc_blue_scarf",
+      "type": "accessory",
+      "slot": "neck",
+      "price": 25,
+      "name_ru": "Вязаный шарф",
+      "name_en": "Cozy Blue Scarf",
+      "description_ru": "Мягкий шарфик, чтобы учиться с комфортом.",
+      "description_en": "Soft knit scarf for cozy study sessions.",
+      "image": "/assets/pet/items/acc_blue_scarf.png"
+    },
+    {
+      "id": "acc_bowtie",
+      "type": "accessory",
+      "slot": "neck",
+      "price": 45,
+      "name_ru": "Элегантная бабочка",
+      "name_en": "Smart Bowtie",
+      "description_ru": "Торжественный акцент для важных достижений.",
+      "description_en": "A sharp bow tie for milestone days.",
+      "image": "/assets/pet/items/acc_bowtie.png"
+    },
+    {
+      "id": "toy_rubber_duck",
+      "type": "toy",
+      "slot": "toy",
+      "price": 25,
+      "name_ru": "Резиновая уточка",
+      "name_en": "Rubber Duck",
+      "description_ru": "Лучший друг капибары для водных процедур.",
+      "description_en": "A capybara's favorite pool companion.",
+      "image": "/assets/pet/items/toy_rubber_duck.png"
+    },
+    {
+      "id": "toy_orange_ball",
+      "type": "toy",
+      "slot": "toy",
+      "price": 30,
+      "name_ru": "Апельсиновый мяч",
+      "name_en": "Orange Beach Ball",
+      "description_ru": "Яркий мягкий мяч для весёлых перерывов.",
+      "description_en": "Bright beach ball for playful breaks.",
+      "image": "/assets/pet/items/toy_orange_ball.png"
+    },
+    {
+      "id": "toy_mini_book",
+      "type": "toy",
+      "slot": "toy",
+      "price": 40,
+      "name_ru": "Карманный словарик",
+      "name_en": "Pocket Dictionary",
+      "description_ru": "Любимая книжка с новыми словами.",
+      "description_en": "A cozy companion notebook of new words.",
+      "image": "/assets/pet/items/toy_mini_book.png"
+    },
+    {
+      "id": "toy_paper_boat",
+      "type": "toy",
+      "slot": "toy",
+      "price": 50,
+      "name_ru": "Голубой кораблик",
+      "name_en": "Blue Paper Boat",
+      "description_ru": "Напоминает о путешествиях и новых странах.",
+      "description_en": "A miniature boat inspired by world travel.",
+      "image": "/assets/pet/items/toy_paper_boat.png"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "novice",
+      "title_ru": "Новичок",
+      "title_en": "First Steps",
+      "description_ru": "10 пролистываний ленты",
+      "description_en": "10 feed swipes completed",
+      "metric": "total_swipes",
+      "target": 10,
+      "image": "/assets/achievements/novice.png"
+    },
+    {
+      "id": "scroller",
+      "title_ru": "Скроллер",
+      "title_en": "Scroller",
+      "description_ru": "100 пролистываний ленты",
+      "description_en": "100 feed swipes completed",
+      "metric": "total_swipes",
+      "target": 100,
+      "image": "/assets/achievements/scroller.png"
+    },
+    {
+      "id": "checkpoint",
+      "title_ru": "Чекпоинт",
+      "title_en": "Checkpoint",
+      "description_ru": "10 уникальных сохранений",
+      "description_en": "10 unique materials saved",
+      "metric": "total_unique_saves",
+      "target": 10,
+      "image": "/assets/achievements/checkpoint.png"
+    },
+    {
+      "id": "bookworm",
+      "title_ru": "Заучка",
+      "title_en": "Bookworm",
+      "description_ru": "100 уникальных сохранений",
+      "description_en": "100 unique materials saved",
+      "metric": "total_unique_saves",
+      "target": 100,
+      "image": "/assets/achievements/bookworm.png"
+    },
+    {
+      "id": "caring_owner",
+      "title_ru": "Заботливый хозяин",
+      "title_en": "Caring Owner",
+      "description_ru": "10 кормлений капибары",
+      "description_en": "Feed your capybara 10 times",
+      "metric": "pet_feeds",
+      "target": 10,
+      "image": "/assets/achievements/caring_owner.png"
+    },
+    {
+      "id": "flawless",
+      "title_ru": "Безупречно",
+      "title_en": "Flawless",
+      "description_ru": "10 правильных ответов подряд",
+      "description_en": "10 correct answers in a row",
+      "metric": "max_streak",
+      "target": 10,
+      "image": "/assets/achievements/flawless.png"
+    },
+    {
+      "id": "word_expert",
+      "title_ru": "Знаток",
+      "title_en": "Word Expert",
+      "description_ru": "50 освоенных слов",
+      "description_en": "50 mastered words",
+      "metric": "mastered_words",
+      "target": 50,
+      "image": "/assets/achievements/word_expert.png"
+    },
+    {
+      "id": "language_master",
+      "title_ru": "Мастер языка",
+      "title_en": "Language Master",
+      "description_ru": "10 закреплённых грамматических тем",
+      "description_en": "10 mastered grammar topics",
+      "metric": "mastered_grammar",
+      "target": 10,
+      "image": "/assets/achievements/language_master.png"
+    }
+  ]
+}

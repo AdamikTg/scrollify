@@ -1,0 +1,3343 @@
+[
+  {
+    "id": "en_ru_001",
+    "direction": "en_ru",
+    "topic_id": "grammar_cyrillic",
+    "skill": "reading",
+    "difficulty": 1,
+    "format": "grammar_card",
+    "prompt_title": "Cyrillic Essentials",
+    "rule_title": "Cyrillic 'False Friends' (В, Н, Р, С, У, Х)",
+    "summary": "Six Russian letters look just like English letters, yet make completely different sounds. Once you learn these six, hundreds of Russian signs and cognates become readable overnight.",
+    "pattern": "В = V | Н = N | Р = R | С = S | У = OO | Х = KH",
+    "examples": [
+      {
+        "target": "ресторан",
+        "translation": "restaurant",
+        "note": "Р sounds like 'r' and С sounds like 's' — pronounced ryes-tah-RAHN."
+      },
+      {
+        "target": "метро",
+        "translation": "metro / subway",
+        "note": "М, Е, Т look familiar, and Р is 'r' — pronounced mye-TRO."
+      },
+      {
+        "target": "хорошо",
+        "translation": "good / well",
+        "note": "Х sounds like the 'ch' in Scottish 'loch' — pronounced khah-rah-SHO."
+      }
+    ],
+    "tts_text": "Ресторан, метро, хорошо.",
+    "explanation_wrong": "Keep an eye on those six look-alike letters: В is V, Н is N, Р is R, С is S, У is OO, and Х is KH.",
+    "hints": [
+      "Don't read Cyrillic letters with English instincts — six common letters switch sounds.",
+      "Remember Р = R (rolled), С = S (always soft 's', never 'k'), and В = V.",
+      "Full set to memorize: В=V, Н=N, Р=R, С=S, У=OO, Х=KH — test them on «ресторан» (restaurant)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_002",
+    "direction": "en_ru",
+    "topic_id": "grammar_cyrillic",
+    "skill": "reading",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New greeting",
+    "target_text": "Привет",
+    "translation": "Hi / Hello (informal)",
+    "transcription": "pree-VYET",
+    "example_target": "Привет! Рад тебя видеть.",
+    "example_translation": "Hi! Glad to see you.",
+    "tts_text": "Привет!",
+    "word_key": "privet",
+    "explanation_wrong": "«Привет» (pree-VYET) is the warm, everyday greeting for friends and peers. Remember Cyrillic П = P, Р = R, В = V.",
+    "hints": [
+      "Spot the Cyrillic false friends inside this everyday greeting.",
+      "П is 'p', Р is 'r', И is 'ee', В is 'v', Е is 'ye', Т is 't'.",
+      "«Привет» (pree-VYET) means 'Hi!' — use it casually with friends, classmates, and family."
+    ],
+    "intro_prereq_id": "en_ru_001"
+  },
+  {
+    "id": "en_ru_003",
+    "direction": "en_ru",
+    "topic_id": "grammar_cyrillic",
+    "skill": "reading",
+    "difficulty": 1,
+    "format": "standard_quiz",
+    "prompt_title": "Cyrillic Reading",
+    "question": "You spot this sign on a cozy street in Moscow. What place is it?",
+    "subtext": "РЕСТОРАН",
+    "options": [
+      "Pharmacy",
+      "Restaurant",
+      "Post office",
+      "Train station"
+    ],
+    "correct_index": 1,
+    "tts_text": "ресторан",
+    "explanation_wrong": "Read each Cyrillic letter carefully: Р(r)-Е(ye)-С(s)-Т(t)-О(o)-Р(r)-А(a)-Н(n) spells «ресторан» — 'restaurant'!",
+    "hints": [
+      "Sound it out slowly — this is a familiar international word wearing a Cyrillic mask.",
+      "Remember the false friends: Р = R, С = S, and Н = N.",
+      "Р-Е-С-Т-О-Р-А-Н reads 'restoran', which means 'Restaurant'."
+    ],
+    "intro_prereq_id": "en_ru_001",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_004",
+    "direction": "en_ru",
+    "topic_id": "grammar_cyrillic",
+    "skill": "listening",
+    "difficulty": 1,
+    "format": "standard_quiz",
+    "prompt_title": "Listen & Read",
+    "question": "Tap the audio icon and pick the Cyrillic spelling of what you hear ('Thank you').",
+    "subtext": "Listen carefully to the opening 's-p-a...' sound",
+    "options": [
+      "Привет",
+      "Пожалуйста",
+      "Спасибо",
+      "Свобода"
+    ],
+    "correct_index": 2,
+    "tts_text": "Спасибо",
+    "explanation_wrong": "«Спасибо» (spah-SEE-bah) means 'Thank you'. Notice С = S, П = P, and Б = B (while unstressed final О softens to 'ah').",
+    "hints": [
+      "Listen for the syllable stress right in the middle: '...-SEE-...'.",
+      "The word starts with С (S) + П (P) and contains Б (B), not В (V).",
+      "The correct spelling is «Спасибо» (spah-SEE-bah), meaning 'Thank you'."
+    ],
+    "intro_prereq_id": "en_ru_001",
+    "is_listening": true
+  },
+  {
+    "id": "en_ru_005",
+    "direction": "en_ru",
+    "topic_id": "grammar_cyrillic",
+    "skill": "reading",
+    "difficulty": 1,
+    "format": "two_columns",
+    "prompt_title": "Decode the Cyrillic Signs",
+    "pairs": [
+      {
+        "left": "Subway",
+        "right": "метро"
+      },
+      {
+        "left": "Park",
+        "right": "парк"
+      },
+      {
+        "left": "Sport",
+        "right": "спорт"
+      },
+      {
+        "left": "Theater",
+        "right": "театр"
+      }
+    ],
+    "tts_text": "Метро, парк, спорт, театр.",
+    "explanation_wrong": "All four are cognates: метро (metro/subway), парк (park), спорт (sport), and театр (theater). Watch out for П = P, Р = R, and С = S.",
+    "hints": [
+      "Every Russian word here sounds almost identical to its English twin.",
+      "Remember that П looks like a doorway and sounds like 'P', while Р sounds like 'R'.",
+      "Matches: Subway -> метро, Park -> парк, Sport -> спорт, Theater -> театр."
+    ],
+    "intro_prereq_id": "en_ru_001"
+  },
+  {
+    "id": "en_ru_006",
+    "direction": "en_ru",
+    "topic_id": "grammar_gender",
+    "skill": "grammar",
+    "difficulty": 1,
+    "format": "grammar_card",
+    "prompt_title": "Russian Grammar Tip",
+    "rule_title": "The 3 Noun Genders (он / она / оно)",
+    "summary": "Every Russian noun has a grammatical gender — masculine, feminine, or neuter — and you can usually spot it instantly just by checking the very last letter of the word.",
+    "pattern": "Consonant / -й -> он (m.) | -а / -я -> она (f.) | -о / -е -> оно (n.)",
+    "examples": [
+      {
+        "target": "дом — он",
+        "translation": "house — masculine",
+        "note": "Ends in consonant м, so «дом» is masculine."
+      },
+      {
+        "target": "книга — она",
+        "translation": "book — feminine",
+        "note": "Ends in -а, so «книга» is feminine."
+      },
+      {
+        "target": "окно — оно",
+        "translation": "window — neuter",
+        "note": "Ends in -о, so «окно» is neuter."
+      }
+    ],
+    "tts_text": "Дом, книга, окно.",
+    "explanation_wrong": "Check the final letter first: consonant = masculine (он), -а/-я = feminine (она), -о/-е = neuter (оно).",
+    "hints": [
+      "Unlike English, Russian assigns every object — even a table or window — one of three genders.",
+      "Look solely at the ending letter: consonant (m.), -а/-я (f.), or -о/-е (n.).",
+      "Summary: дом (consonant -> он), книга (-а -> она), окно (-о -> оно)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_007",
+    "direction": "en_ru",
+    "topic_id": "grammar_gender",
+    "skill": "grammar",
+    "difficulty": 1,
+    "format": "standard_quiz",
+    "prompt_title": "Noun Gender Check",
+    "question": "Which pronoun replaces the noun «окно» (window)?",
+    "subtext": "Look at the final letter of «окно»",
+    "options": [
+      "он (masculine)",
+      "она (feminine)",
+      "оно (neuter)",
+      "они (plural)"
+    ],
+    "correct_index": 2,
+    "tts_text": "окно — оно",
+    "explanation_wrong": "«Окно» ends in -о, which is the signature ending of neuter nouns in Russian, so it takes «оно».",
+    "hints": [
+      "Focus on the last letter of the word «окно».",
+      "Words ending in -о or -е belong to the third Russian gender.",
+      "Because «окно» ends in -о, it is neuter and pairs with «оно»."
+    ],
+    "intro_prereq_id": "en_ru_006",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_008",
+    "direction": "en_ru",
+    "topic_id": "grammar_gender",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Match the Possessive",
+    "question": "Pick the noun that correctly pairs with feminine «моя» ('my').",
+    "subtext": "моя ___",
+    "options": [
+      "дом",
+      "окно",
+      "брат",
+      "книга"
+    ],
+    "correct_index": 3,
+    "tts_text": "моя книга",
+    "explanation_wrong": "«Моя» is the feminine form of 'my', so it matches feminine nouns ending in -а or -я, like «книга» (моя книга). «Дом» and «брат» take «мой», and «окно» takes «моё».",
+    "hints": [
+      "Possessive words like 'my' change endings to match the noun's gender: мой / моя / моё.",
+      "«Моя» ends in -я, so look for a feminine noun ending in -а or -я.",
+      "Only «книга» (book) ends in -а, making «моя книга» the right match."
+    ],
+    "intro_prereq_id": "en_ru_006",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_009",
+    "direction": "en_ru",
+    "topic_id": "grammar_gender",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "two_columns",
+    "prompt_title": "Pair 'My' by Gender",
+    "pairs": [
+      {
+        "left": "мой (masculine)",
+        "right": "телефон"
+      },
+      {
+        "left": "моя (feminine)",
+        "right": "семья"
+      },
+      {
+        "left": "моё (neuter)",
+        "right": "пальто"
+      },
+      {
+        "left": "мои (plural)",
+        "right": "ключи"
+      }
+    ],
+    "tts_text": "Мой телефон, моя семья, моё пальто, мои ключи.",
+    "explanation_wrong": "Match endings: consonant «телефон» -> мой; -я «семья» -> моя; -о «пальто» -> моё; plural «ключи» -> мои.",
+    "hints": [
+      "Check the last letter of each Russian noun to spot its gender or plural form.",
+      "«Пальто» (coat) ends in -о (neuter), and «ключи» (keys) ends in -и (plural).",
+      "Pairs: мой телефон, моя семья, моё пальто, мои ключи."
+    ],
+    "intro_prereq_id": "en_ru_006"
+  },
+  {
+    "id": "en_ru_010",
+    "direction": "en_ru",
+    "topic_id": "grammar_gender",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "standard_quiz",
+    "prompt_title": "Tricky Gender Exceptions",
+    "question": "Even though «папа» (dad) ends in -а, how do you say 'my dad'?",
+    "subtext": "Natural biological gender beats the spelling rule!",
+    "options": [
+      "мой папа",
+      "моя папа",
+      "моё папа",
+      "мои папа"
+    ],
+    "correct_index": 0,
+    "tts_text": "мой папа",
+    "explanation_wrong": "Words for male relatives like «папа» (dad), «дедушка» (grandpa), and «дядя» (uncle) end in -а/-я, yet stay grammatically masculine because they refer to men: «мой папа».",
+    "hints": [
+      "Ask yourself who «папа» refers to — meaning overrides the final letter here.",
+      "Male family words ending in -а/-я (папа, дедушка, дядя) take masculine modifiers.",
+      "Use masculine «мой»: «мой папа» ('my dad')."
+    ],
+    "intro_prereq_id": "en_ru_006",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_011",
+    "direction": "en_ru",
+    "topic_id": "grammar",
+    "skill": "grammar",
+    "difficulty": 1,
+    "format": "grammar_card",
+    "prompt_title": "Key Pattern",
+    "rule_title": "No 'a', 'the', or 'is' in Russian",
+    "summary": "Russian skips articles ('a', 'an', 'the') completely and drops the present-tense verb 'am / is / are'. You link two ideas directly — often with a dash in writing when both are nouns.",
+    "pattern": "[Subject] + [Noun / Adjective]  (no 'is', no 'a/the')",
+    "examples": [
+      {
+        "target": "Я студент.",
+        "translation": "I am a student.",
+        "note": "Literally just 'I student' — short and direct!"
+      },
+      {
+        "target": "Она врач.",
+        "translation": "She is a doctor.",
+        "note": "No 'is' and no 'a' needed."
+      },
+      {
+        "target": "Это мой брат.",
+        "translation": "This is my brother.",
+        "note": "«Это» covers 'this is / that is / it is'."
+      }
+    ],
+    "tts_text": "Я студент. Она врач. Это мой брат.",
+    "explanation_wrong": "Avoid inserting «есть» for 'is' in simple descriptions like 'I am a student' — just say «Я студент».",
+    "hints": [
+      "English needs 'am/is/are' and 'a/the', while Russian leaves them out in the present tense.",
+      "Start introductions with «Это...» ('This is...') or a pronoun + noun directly.",
+      "Examples: «Я студент» (I'm a student), «Это мой брат» (This is my brother)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_012",
+    "direction": "en_ru",
+    "topic_id": "grammar",
+    "skill": "grammar",
+    "difficulty": 1,
+    "format": "grammar_card",
+    "prompt_title": "Essential Construction",
+    "rule_title": "Saying 'I have': У меня есть...",
+    "summary": "Instead of using a verb like 'I have', Russian literally says 'By me there is...': «У меня есть...». Simply place whatever you own right after «есть» in its normal dictionary form.",
+    "pattern": "У меня есть + [thing]  |  У тебя есть + [thing]?",
+    "examples": [
+      {
+        "target": "У меня есть собака.",
+        "translation": "I have a dog.",
+        "note": "Literally: 'By me there is a dog.'"
+      },
+      {
+        "target": "У тебя есть брат?",
+        "translation": "Do you have a brother?",
+        "note": "Just raise your intonation at the end to ask a question!"
+      },
+      {
+        "target": "У нас есть билеты.",
+        "translation": "We have tickets.",
+        "note": "«У нас» = 'by us' (we have)."
+      }
+    ],
+    "tts_text": "У меня есть собака. У тебя есть брат?",
+    "explanation_wrong": "Russian speakers don't say «Я имею собаку» for everyday possession — always reach for «У меня есть...».",
+    "hints": [
+      "Think of Russian possession as 'at my place / by me there exists...'.",
+      "«У меня есть» = I have; «У тебя есть» = you have; «У нас есть» = we have.",
+      "Keep the possessed noun in its base form: «У меня есть собака»."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_013",
+    "direction": "en_ru",
+    "topic_id": "grammar",
+    "skill": "grammar",
+    "difficulty": 1,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "I have a good friend.",
+    "correct_tokens": [
+      "У",
+      "меня",
+      "есть",
+      "хороший",
+      "друг"
+    ],
+    "distractor_tokens": [
+      "хорошая",
+      "я"
+    ],
+    "tts_text": "У меня есть хороший друг.",
+    "explanation_wrong": "Use «У меня есть» for 'I have', then masculine «хороший» to match masculine «друг» (friend): «У меня есть хороший друг».",
+    "hints": [
+      "Start with the three-word Russian construction for 'I have'.",
+      "«Друг» (friend) is masculine, so pick «хороший», not feminine «хорошая».",
+      "Full sentence: «У меня есть хороший друг»."
+    ],
+    "intro_prereq_id": "en_ru_012"
+  },
+  {
+    "id": "en_ru_014",
+    "direction": "en_ru",
+    "topic_id": "grammar_cases",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "grammar_card",
+    "prompt_title": "Russian Cases Made Simple",
+    "rule_title": "Prepositional Case: Where? (в / на + -е)",
+    "summary": "Whenever you answer 'Where?' after «в» (in) or «на» (on / at), Russian shifts the noun into the Prepositional case. For most nouns, that simply means adding or changing the ending to -е.",
+    "pattern": "в / на + noun -> ending -е  (Москва -> в Москве, стол -> на столе)",
+    "examples": [
+      {
+        "target": "Я живу в Москве.",
+        "translation": "I live in Moscow.",
+        "note": "Москва loses -а and takes -е -> в Москве."
+      },
+      {
+        "target": "Книга на столе.",
+        "translation": "The book is on the table.",
+        "note": "Стол adds -е -> на столе."
+      },
+      {
+        "target": "Он сейчас на работе.",
+        "translation": "He is at work right now.",
+        "note": "Работа -> на работе."
+      }
+    ],
+    "tts_text": "Я живу в Москве. Книга на столе. Он сейчас на работе.",
+    "explanation_wrong": "After «в» or «на» describing static location ('where?'), switch the noun ending to -е (except indeclinable loanwords like «в кафе» or «в метро»).",
+    "hints": [
+      "Russian cases tell you a noun's role in the sentence without extra English words.",
+      "Static location ('in Moscow', 'on the table') usually swaps the noun ending to -е.",
+      "Remember the pattern: Москва -> в Москве, стол -> на столе, работа -> на работе."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_015",
+    "direction": "en_ru",
+    "topic_id": "grammar_cases",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "grammar_card",
+    "prompt_title": "Russian Cases Made Simple",
+    "rule_title": "Accusative Case: Direct Objects (-а -> -у)",
+    "summary": "When a noun receives an action directly (drinking water, reading a book, seeing mom), it enters the Accusative case. Good news: masculine objects and neuter nouns don't change at all — only feminine -а/-я nouns shift to -у/-ю!",
+    "pattern": "Feminine -а -> -у, -я -> -ю  |  Inanimate m. & n. stay unchanged",
+    "examples": [
+      {
+        "target": "Я читаю книгу.",
+        "translation": "I am reading a book.",
+        "note": "Книга (-а) changes to книгу (-у)."
+      },
+      {
+        "target": "Я пью воду.",
+        "translation": "I am drinking water.",
+        "note": "Вода (-а) changes to воду (-у)."
+      },
+      {
+        "target": "Я вижу телефон.",
+        "translation": "I see the phone.",
+        "note": "Inanimate masculine «телефон» stays identical!"
+      }
+    ],
+    "tts_text": "Я читаю книгу. Я пью воду. Я вижу телефон.",
+    "explanation_wrong": "For direct objects, change feminine -а to -у (вода -> воду, книга -> книгу), while inanimate masculine nouns like «телефон» stay unchanged.",
+    "hints": [
+      "The Accusative case marks the person or thing directly affected by the verb.",
+      "Inanimate masculine and neuter nouns are easy — keep them as-is! Focus on feminine -а -> -у.",
+      "Examples: «Я читаю книгу», «Я пью воду», «Я вижу телефон»."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_016",
+    "direction": "en_ru",
+    "topic_id": "grammar_cases",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Case Practice",
+    "question": "Fill in the right form of «Москва» to say 'I live in Moscow.'",
+    "subtext": "Я живу в ___.",
+    "options": [
+      "Москва",
+      "Москве",
+      "Москву",
+      "Москвой"
+    ],
+    "correct_index": 1,
+    "tts_text": "Я живу в Москве.",
+    "explanation_wrong": "Because «в» here answers 'Where do I live?', «Москва» takes the Prepositional -е ending: «в Москве». («В Москву» would mean traveling *to* Moscow.)",
+    "hints": [
+      "Ask yourself: is this sentence about location ('where?') or motion ('where to?')?",
+      "Static location after «в» takes the Prepositional ending -е.",
+      "Replace -а with -е: «Я живу в Москве»."
+    ],
+    "intro_prereq_id": "en_ru_014",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_017",
+    "direction": "en_ru",
+    "topic_id": "grammar_cases",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "grammar_card",
+    "prompt_title": "Russian Cases Made Simple",
+    "rule_title": "Genitive Case with «Нет» & «Без»",
+    "summary": "Whenever something is missing — after «нет» (there is no / don't have) or «без» (without) — Russian requires the Genitive case. Masculine and neuter nouns take -а/-я, while feminine nouns shift to -ы/-и.",
+    "pattern": "нет / без + Genitive: m./n. -> -а/-я  |  f. -а/-я -> -ы/-и",
+    "examples": [
+      {
+        "target": "Чай без сахара.",
+        "translation": "Tea without sugar.",
+        "note": "Сахар (m.) adds -а -> без сахара."
+      },
+      {
+        "target": "Кофе без молока.",
+        "translation": "Coffee without milk.",
+        "note": "Молоко (n.) shifts -о to -а -> без молока."
+      },
+      {
+        "target": "У меня нет машины.",
+        "translation": "I don't have a car.",
+        "note": "Машина (f.) shifts -а to -ы -> нет машины."
+      }
+    ],
+    "tts_text": "Чай без сахара. Кофе без молока. У меня нет машины.",
+    "explanation_wrong": "After «нет» or «без», never keep the base noun: add -а to masculine/neuter nouns (сахара, молока) and change feminine -а to -ы/-и (машины).",
+    "hints": [
+      "Think of «нет» and «без» as magnets that always pull the next noun into Genitive.",
+      "Masculine/neuter nouns take -а (сахар -> сахара, молоко -> молока); feminine -а becomes -ы/-и.",
+      "Remember these cafe classics: «без сахара», «без молока», «нет машины»."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_018",
+    "direction": "en_ru",
+    "topic_id": "grammar_cases",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "standard_quiz",
+    "prompt_title": "Genitive Challenge",
+    "question": "How do you say 'I don't have time' using «время» (time)?",
+    "subtext": "У меня нет ___.",
+    "options": [
+      "время",
+      "времена",
+      "времени",
+      "временем"
+    ],
+    "correct_index": 2,
+    "tts_text": "У меня нет времени.",
+    "explanation_wrong": "«Нет» always triggers the Genitive case. «Время» belongs to a small special group of -мя nouns whose Genitive singular is «времени»: «У меня нет времени».",
+    "hints": [
+      "Remember that «нет» forces the noun into the Genitive case.",
+      "«Время» is an irregular neuter noun that expands with -ен- before its case ending.",
+      "The fixed everyday phrase is «У меня нет времени» ('I have no time')."
+    ],
+    "intro_prereq_id": "en_ru_017",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_019",
+    "direction": "en_ru",
+    "topic_id": "grammar_cases",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "We don't have sugar or milk.",
+    "correct_tokens": [
+      "У",
+      "нас",
+      "нет",
+      "сахара",
+      "и",
+      "молока"
+    ],
+    "distractor_tokens": [
+      "сахар",
+      "молоко"
+    ],
+    "tts_text": "У нас нет сахара и молока.",
+    "explanation_wrong": "Both nouns follow «нет», so BOTH must take the Genitive -а ending: «сахара» and «молока». Also note Russian often uses «и» between two absent items after «нет».",
+    "hints": [
+      "Start with «У нас нет» ('We don't have').",
+      "Watch the endings on 'sugar' and 'milk' — «нет» requires Genitive on both!",
+      "Full sentence: «У нас нет сахара и молока»."
+    ],
+    "intro_prereq_id": "en_ru_017"
+  },
+  {
+    "id": "en_ru_020",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Семья",
+    "translation": "Family",
+    "transcription": "syem-YAH",
+    "example_target": "У меня большая и дружная семья.",
+    "example_translation": "I have a big and close-knit family.",
+    "tts_text": "Семья",
+    "word_key": "semya",
+    "explanation_wrong": "«Семья» (syem-YAH) means 'family'. The soft sign «ь» creates a crisp 'y' glide before «я».",
+    "hints": [
+      "Notice the soft sign «ь» right before «я» — it separates the consonant and adds a clear 'y' glide.",
+      "Because «семья» ends in -я, it is feminine: «моя семья».",
+      "«Семья» (syem-YAH) = 'family'."
+    ],
+    "intro_prereq_id": "en_ru_006"
+  },
+  {
+    "id": "en_ru_021",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Сестра",
+    "translation": "Sister",
+    "transcription": "syest-RAH",
+    "example_target": "Моя младшая сестра учится в школе.",
+    "example_translation": "My younger sister goes to school.",
+    "tts_text": "Сестра",
+    "word_key": "sestra",
+    "explanation_wrong": "«Сестра» (syest-RAH) means 'sister'. Notice how close it is to English 'sister', with stress on the final syllable!",
+    "hints": [
+      "Sound out the consonants: С(s)-Т(t)-Р(r) — it shares ancient roots with English!",
+      "Put the vocal stress on the last syllable: syest-RAH.",
+      "«Сестра» (syest-RAH) means 'sister' (feminine -> «моя сестра»)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_022",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Родители",
+    "translation": "Parents",
+    "transcription": "rah-DEE-tye-lee",
+    "example_target": "Мои родители живут в Казани.",
+    "example_translation": "My parents live in Kazan.",
+    "tts_text": "Родители",
+    "word_key": "roditeli",
+    "explanation_wrong": "«Родители» (rah-DEE-tye-lee) means 'parents'. It is plural, so it pairs with «мои» (мои родители).",
+    "hints": [
+      "The root «род-» means 'birth / kin' — think of the people who brought you into the world.",
+      "The unstressed first «о» sounds like 'ah', and the stress sits on -ДИ-.",
+      "«Родители» (rah-DEE-tye-lee) means 'parents'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_023",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "Name what you see",
+    "image_key": "happy_family",
+    "options": [
+      "работа",
+      "семья",
+      "школа",
+      "поездка"
+    ],
+    "correct_index": 1,
+    "tts_text": "семья",
+    "explanation_wrong": "The illustration shows a happy family — «семья» (syem-YAH). The other choices mean work, school, and trip.",
+    "hints": [
+      "Look at the warm group of parents and kids smiling together.",
+      "It's a feminine Russian word ending in -ья.",
+      "The answer is «семья» (syem-YAH) — 'family'."
+    ],
+    "intro_prereq_id": "en_ru_020"
+  },
+  {
+    "id": "en_ru_024",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "two_columns",
+    "prompt_title": "Match the Family Members",
+    "pairs": [
+      {
+        "left": "Mom",
+        "right": "мама"
+      },
+      {
+        "left": "Dad",
+        "right": "папа"
+      },
+      {
+        "left": "Brother",
+        "right": "брат"
+      },
+      {
+        "left": "Sister",
+        "right": "сестра"
+      }
+    ],
+    "tts_text": "Мама, папа, брат, сестра.",
+    "explanation_wrong": "Immediate family words are close cousins to English: мама (mom), папа (dad), брат (brother), сестра (sister).",
+    "hints": [
+      "All four Russian words look or sound surprisingly close to English!",
+      "«Брат» starts with Б (B) and Р (R) -> 'brother'.",
+      "Pairs: Mom -> мама, Dad -> папа, Brother -> брат, Sister -> сестра."
+    ],
+    "intro_prereq_id": "en_ru_021"
+  },
+  {
+    "id": "en_ru_025",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "reading",
+    "difficulty": 2,
+    "format": "chat_dialogue",
+    "prompt_title": "Continue the chat",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Dasha",
+        "text": "Привет! У тебя большая семья?",
+        "translation": "Hi! Do you have a big family?"
+      },
+      {
+        "sender": "friend",
+        "name": "Dasha",
+        "text": "У тебя есть братья или сёстры?",
+        "translation": "Do you have any brothers or sisters?"
+      }
+    ],
+    "options": [
+      "Нет, я сейчас в кафе.",
+      "Да, у меня есть младшая сестра.",
+      "Спасибо, кофе очень вкусный.",
+      "Мой поезд в семь вечера."
+    ],
+    "correct_index": 1,
+    "tts_text": "Привет! У тебя большая семья? У тебя есть братья или сёстры?",
+    "explanation_wrong": "Dasha is asking whether you have siblings, so «Да, у меня есть младшая сестра» ('Yes, I have a younger sister') answers her question naturally.",
+    "hints": [
+      "Dasha is asking about your siblings — look for a reply using «У меня есть...».",
+      "Spot the word «сестра» (sister) in the choices.",
+      "Pick «Да, у меня есть младшая сестра» ('Yes, I have a younger sister')."
+    ],
+    "intro_prereq_id": "en_ru_021"
+  },
+  {
+    "id": "en_ru_026",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "listening",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Listening Check",
+    "question": "Listen to the audio sentence. Where do the speaker's parents live?",
+    "subtext": "Tap the speaker icon to hear the full Russian sentence",
+    "options": [
+      "In Moscow",
+      "In Sochi",
+      "In Kazan",
+      "In Vladivostok"
+    ],
+    "correct_index": 2,
+    "tts_text": "Мои родители живут в Казани.",
+    "explanation_wrong": "The audio says «Мои родители живут в Казани» ('My parents live in Kazan'). Notice «Казань» becomes «в Казани» in the Prepositional case.",
+    "hints": [
+      "Listen carefully to the city name at the very end of the sentence.",
+      "«Мои родители живут в...» means 'My parents live in...'.",
+      "You heard «в Казани» — 'in Kazan'."
+    ],
+    "intro_prereq_id": "en_ru_022",
+    "is_listening": true
+  },
+  {
+    "id": "en_ru_027",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "My sister lives in Petersburg.",
+    "correct_tokens": [
+      "Моя",
+      "сестра",
+      "живёт",
+      "в",
+      "Петербурге"
+    ],
+    "distractor_tokens": [
+      "Мой",
+      "Петербург"
+    ],
+    "tts_text": "Моя сестра живёт в Петербурге.",
+    "explanation_wrong": "«Сестра» is feminine so it takes «Моя», the verb for he/she is «живёт», and location after «в» requires Prepositional -е: «в Петербурге».",
+    "hints": [
+      "Check gender first: «сестра» ends in -а, so pick feminine «Моя».",
+      "After «в» (in), the city name needs the Prepositional -е ending.",
+      "Correct order: «Моя сестра живёт в Петербурге»."
+    ],
+    "intro_prereq_id": "en_ru_014"
+  },
+  {
+    "id": "en_ru_028",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "two_columns",
+    "prompt_title": "Match Extended Family",
+    "pairs": [
+      {
+        "left": "Grandmother",
+        "right": "бабушка"
+      },
+      {
+        "left": "Grandfather",
+        "right": "дедушка"
+      },
+      {
+        "left": "Aunt",
+        "right": "тётя"
+      },
+      {
+        "left": "Uncle",
+        "right": "дядя"
+      }
+    ],
+    "tts_text": "Бабушка, дедушка, тётя, дядя.",
+    "explanation_wrong": "Meet the extended family: бабушка (grandmother), дедушка (grandfather), тётя (aunt), and дядя (uncle). Remember «дедушка» and «дядя» are grammatically masculine!",
+    "hints": [
+      "You might already know «бабушка» — it's famous worldwide!",
+      "«Дедушка» pairs with «бабушка», while «тётя» and «дядя» are short two-syllable words.",
+      "Pairs: Grandmother -> бабушка, Grandfather -> дедушка, Aunt -> тётя, Uncle -> дядя."
+    ],
+    "intro_prereq_id": "en_ru_020"
+  },
+  {
+    "id": "en_ru_029",
+    "direction": "en_ru",
+    "topic_id": "family",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Reply to your friend",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Artem",
+        "text": "Какие планы на воскресенье? Пойдём в кино днём?",
+        "translation": "What are your plans for Sunday? Want to catch a movie in the afternoon?"
+      },
+      {
+        "sender": "friend",
+        "name": "Artem",
+        "text": "Или ты снова занят с родными?",
+        "translation": "Or are you busy with your family again?"
+      }
+    ],
+    "options": [
+      "В воскресенье мы обычно собираемся всей семьёй у бабушки, давай лучше в субботу!",
+      "Я забыл выключить будильник вчера утром.",
+      "Этот свитер совсем не подходит по размеру.",
+      "На следующей станции пересадка на другую линию."
+    ],
+    "correct_index": 0,
+    "tts_text": "Какие планы на воскресенье? Пойдём в кино днём? Или ты снова занят с родными?",
+    "explanation_wrong": "«Собираемся всей семьёй у бабушки» ('we get together as a whole family at grandma's') is an authentic Russian idiom for Sunday family gatherings, and politely suggests Saturday instead.",
+    "hints": [
+      "Artem asks about Sunday plans and mentions «родные» (relatives / family).",
+      "Look for the reply mentioning Sunday («воскресенье») and «всей семьёй» (the whole family).",
+      "Choose «В воскресенье мы обычно собираемся всей семьёй у бабушки, давай лучше в субботу!»."
+    ],
+    "intro_prereq_id": "en_ru_020"
+  },
+  {
+    "id": "en_ru_030",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Друг",
+    "translation": "Friend (male)",
+    "transcription": "drook",
+    "example_target": "Артём — мой лучший друг.",
+    "example_translation": "Artem is my best friend.",
+    "tts_text": "Друг",
+    "word_key": "drug",
+    "explanation_wrong": "«Друг» (pronounced 'drook' because final г softens to 'k' in Russian!) means a male friend. For a female friend, Russians say «подруга».",
+    "hints": [
+      "At the end of a Russian word, voiced «г» devoices and sounds like a crisp 'k'.",
+      "Use «друг» for a male friend and «подруга» for a female friend; plural is «друзья».",
+      "«Друг» (drook) means 'friend'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_031",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New verb",
+    "target_text": "Встречаться",
+    "translation": "To meet up / hang out",
+    "transcription": "vstrye-CHAT-syah",
+    "example_target": "Мы часто встречаемся в пятницу после работы.",
+    "example_translation": "We often meet up on Friday after work.",
+    "tts_text": "Встречаться",
+    "word_key": "vstrechatsya",
+    "explanation_wrong": "«Встречаться» (vstrye-CHAT-syah) means 'to meet up with each other'. Notice the -ся ending, which signals a mutual action ('each other').",
+    "hints": [
+      "The ending «-ся» makes this verb mutual — two or more people meeting each other.",
+      "Focus on the rhythmic middle stress: vstrye-CHAT-syah.",
+      "«Встречаться» means 'to meet up' (and can also mean 'to date' in context!)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_032",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "word_intro",
+    "prompt_title": "New verb",
+    "target_text": "Доверять",
+    "translation": "To trust",
+    "transcription": "dah-vye-RYAT",
+    "example_target": "Я полностью доверяю своим друзьям.",
+    "example_translation": "I completely trust my friends.",
+    "tts_text": "Доверять",
+    "word_key": "doveryat",
+    "explanation_wrong": "«Доверять» (dah-vye-RYAT) means 'to trust'. Its root «вер-» also appears in «вера» (faith/belief). It takes the Dative case for the person you trust.",
+    "hints": [
+      "Spot the root «вер-» inside — it means 'faith' or 'belief'.",
+      "When you trust someone in Russian, the person goes into the Dative case (кому? другу).",
+      "«Доверять» (dah-vye-RYAT) means 'to trust'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_033",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "What's in the picture?",
+    "image_key": "friends_cafe",
+    "options": [
+      "паспорт",
+      "будильник",
+      "друзья",
+      "погода"
+    ],
+    "correct_index": 2,
+    "tts_text": "друзья",
+    "explanation_wrong": "The scene shows friends chatting over coffee — «друзья» (drooz-YAH), the irregular plural of «друг».",
+    "hints": [
+      "Notice the people relaxing and laughing together at a cafe table.",
+      "Remember the plural of «друг» ends in -зья.",
+      "The right word is «друзья» (friends)."
+    ],
+    "intro_prereq_id": "en_ru_030"
+  },
+  {
+    "id": "en_ru_034",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "reading",
+    "difficulty": 1,
+    "format": "chat_dialogue",
+    "prompt_title": "Continue the chat",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Katya",
+        "text": "Привет! Давно не виделись. Как дела?",
+        "translation": "Hi! Long time no see. How are things?"
+      }
+    ],
+    "options": [
+      "Мне нужен билет на поезд.",
+      "Книга лежит на столе.",
+      "Вчера был сильный дождь.",
+      "Привет! Всё отлично, спасибо! А у тебя?"
+    ],
+    "correct_index": 3,
+    "tts_text": "Привет! Давно не виделись. Как дела?",
+    "explanation_wrong": "«Как дела?» means 'How are you / How are things?'. Returning the greeting with «Привет! Всё отлично, спасибо! А у тебя?» ('Hi! Everything's great, thanks! And you?') is warm and natural.",
+    "hints": [
+      "Katya opens with «Привет!» and asks «Как дела?» ('How are you?').",
+      "Look for a friendly greeting back that also asks how she's doing («А у тебя?»).",
+      "Choose «Привет! Всё отлично, спасибо! А у тебя?»."
+    ],
+    "intro_prereq_id": "en_ru_002"
+  },
+  {
+    "id": "en_ru_035",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "reading",
+    "difficulty": 3,
+    "format": "chat_dialogue",
+    "prompt_title": "Make plans with a friend",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Maxim",
+        "text": "Привет! Мы идём сегодня в новое кафе?",
+        "translation": "Hey! Are we going to the new cafe today?"
+      },
+      {
+        "sender": "friend",
+        "name": "Maxim",
+        "text": "Во сколько мы встречаемся?",
+        "translation": "What time are we meeting up?"
+      }
+    ],
+    "options": [
+      "Давай в семь вечера у метро!",
+      "У меня есть зелёная куртка.",
+      "Он очень спокойный человек.",
+      "Я не пью молоко по утрам."
+    ],
+    "correct_index": 0,
+    "tts_text": "Привет! Мы идём сегодня в новое кафе? Во сколько мы встречаемся?",
+    "explanation_wrong": "«Во сколько?» means 'At what time?'. «Давай в семь вечера у метро!» ('Let's meet at 7 p.m. by the metro!') gives both time and meeting spot naturally.",
+    "hints": [
+      "Maxim asks «Во сколько...?» — he wants a specific time to meet.",
+      "«Давай...» is the go-to Russian word for 'Let's...'.",
+      "Pick «Давай в семь вечера у метро!» ('Let's do 7 p.m. by the subway!')."
+    ],
+    "intro_prereq_id": "en_ru_031"
+  },
+  {
+    "id": "en_ru_036",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Irregular Plurals",
+    "question": "What is the correct Russian plural of «друг» (friend)?",
+    "subtext": "Careful — «друг» doesn't follow the regular -и/-ы plural rule!",
+    "options": [
+      "други",
+      "друзья",
+      "другы",
+      "друга"
+    ],
+    "correct_index": 1,
+    "tts_text": "друг — друзья",
+    "explanation_wrong": "«Друг» has a famous irregular plural: «друзья» (drooz-YAH), where г shifts to з followed by -ья (just like «брат» -> «братья»).",
+    "hints": [
+      "This plural changes the consonant г to з before the ending.",
+      "It ends in -ья, pronounced drooz-YAH.",
+      "The plural of «друг» is «друзья»."
+    ],
+    "intro_prereq_id": "en_ru_030",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_037",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "I really trust my best friend.",
+    "correct_tokens": [
+      "Я",
+      "очень",
+      "доверяю",
+      "лучшему",
+      "другу"
+    ],
+    "distractor_tokens": [
+      "друг",
+      "лучший"
+    ],
+    "tts_text": "Я очень доверяю лучшему другу.",
+    "explanation_wrong": "«Доверять» (to trust) uses the Dative case ('to whom?'), changing «лучший друг» to «лучшему другу»: «Я очень доверяю лучшему другу».",
+    "hints": [
+      "Begin with «Я очень доверяю...» ('I really trust...').",
+      "After «доверяю», both adjective and noun take Dative endings (-ему / -у).",
+      "Full sentence: «Я очень доверяю лучшему другу»."
+    ],
+    "intro_prereq_id": "en_ru_032"
+  },
+  {
+    "id": "en_ru_038",
+    "direction": "en_ru",
+    "topic_id": "friends",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Keep the conversation going",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Anya",
+        "text": "Вы с Димой дружите ещё со школы, правда?",
+        "translation": "You and Dima have been friends since school, right?"
+      },
+      {
+        "sender": "friend",
+        "name": "Anya",
+        "text": "Как вам удаётся оставаться такими близкими друзьями столько лет?",
+        "translation": "How do you manage to stay such close friends for so many years?"
+      }
+    ],
+    "options": [
+      "Я положил ключи в передний карман рюкзака.",
+      "Билеты на ночной поезд уже почти распроданы.",
+      "Мы всегда поддерживаем друг друга и честно говорим обо всём.",
+      "В этом кафе отличный яблочный пирог с корицей."
+    ],
+    "correct_index": 2,
+    "tts_text": "Вы с Димой дружите ещё со школы, правда? Как вам удаётся оставаться такими близкими друзьями столько лет?",
+    "explanation_wrong": "«Мы всегда поддерживаем друг друга» ('We always support each other') directly answers Anya's question about lasting friendship. Note the handy reciprocal phrase «друг друга» ('each other').",
+    "hints": [
+      "Anya asks what keeps a long-term friendship strong.",
+      "Look for the Russian expression «друг друга» ('each other') and «поддерживаем» ('support').",
+      "Select «Мы всегда поддерживаем друг друга и честно говорим обо всём.»."
+    ],
+    "intro_prereq_id": "en_ru_032"
+  },
+  {
+    "id": "en_ru_039",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Глаза",
+    "translation": "Eyes",
+    "transcription": "glah-ZAH",
+    "example_target": "У неё красивые зелёные глаза.",
+    "example_translation": "She has beautiful green eyes.",
+    "tts_text": "Глаза",
+    "word_key": "glaza",
+    "explanation_wrong": "«Глаза» (glah-ZAH) is the plural word for 'eyes' (singular: «глаз»). Notice the stressed -а plural ending!",
+    "hints": [
+      "Picture 'looking through glass' to remember the sound of «глаза»!",
+      "One eye is «глаз», and two eyes take an irregular stressed -а ending: «глаза».",
+      "«Глаза» (glah-ZAH) means 'eyes'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_040",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New adjective",
+    "target_text": "Высокий",
+    "translation": "Tall / High",
+    "transcription": "vy-SO-keey",
+    "example_target": "Мой старший брат очень высокий.",
+    "example_translation": "My older brother is very tall.",
+    "tts_text": "Высокий",
+    "word_key": "vysokiy",
+    "explanation_wrong": "«Высокий» (vy-SO-keey) describes both tall people and high buildings. For a woman, change the ending to feminine: «высокая».",
+    "hints": [
+      "This adjective works for people ('tall') and places ('high mountains').",
+      "Adjectives change by gender: высокий (m.), высокая (f.), высокое (n.), высокие (pl.).",
+      "«Высокий» (vy-SO-keey) means 'tall / high'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_041",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "word_intro",
+    "prompt_title": "New adjective",
+    "target_text": "Кудрявый",
+    "translation": "Curly / Curly-haired",
+    "transcription": "kood-RYAH-vyy",
+    "example_target": "У моей подруги длинные кудрявые волосы.",
+    "example_translation": "My friend has long curly hair.",
+    "tts_text": "Кудрявый",
+    "word_key": "kudryavyy",
+    "explanation_wrong": "«Кудрявый» (kood-RYAH-vyy) means 'curly'. Since «волосы» (hair) is plural in Russian, you'll most often say «кудрявые волосы».",
+    "hints": [
+      "Russian treats «волосы» (hair) as a plural word, unlike uncountable English 'hair'.",
+      "Stress falls clearly on the middle syllable: kood-RYAH-vyy.",
+      "«Кудрявый» means 'curly' (plural: «кудрявые волосы»)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_042",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "two_columns",
+    "prompt_title": "Match Appearance Words",
+    "pairs": [
+      {
+        "left": "Eyes",
+        "right": "глаза"
+      },
+      {
+        "left": "Hair",
+        "right": "волосы"
+      },
+      {
+        "left": "Smile",
+        "right": "улыбка"
+      },
+      {
+        "left": "Beard",
+        "right": "борода"
+      }
+    ],
+    "tts_text": "Глаза, волосы, улыбка, борода.",
+    "explanation_wrong": "Keep these four handy for describing people: глаза (eyes), волосы (hair), улыбка (smile), and борода (beard).",
+    "hints": [
+      "Notice «борода» shares its b-r-d consonant skeleton with English 'beard'!",
+      "«Глаза» is eyes, and «волосы» (plural!) is hair.",
+      "Pairs: Eyes -> глаза, Hair -> волосы, Smile -> улыбка, Beard -> борода."
+    ],
+    "intro_prereq_id": "en_ru_039"
+  },
+  {
+    "id": "en_ru_043",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Adjective Agreement",
+    "question": "Complete 'She has green eyes' so the noun matches plural «зелёные».",
+    "subtext": "У неё зелёные ___.",
+    "options": [
+      "улыбка",
+      "борода",
+      "глаз",
+      "глаза"
+    ],
+    "correct_index": 3,
+    "tts_text": "У неё зелёные глаза.",
+    "explanation_wrong": "«Зелёные» has the plural adjective ending -ые, so it needs the plural noun «глаза» ('eyes'), not singular «глаз».",
+    "hints": [
+      "Look at the adjective ending: «зелёные» (-ые) is plural!",
+      "«Улыбка» and «борода» are singular feminine, and «глаз» is only one eye.",
+      "Pick plural «глаза»: «У неё зелёные глаза» ('She has green eyes')."
+    ],
+    "intro_prereq_id": "en_ru_039",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_044",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "reading",
+    "difficulty": 3,
+    "format": "chat_dialogue",
+    "prompt_title": "Describe someone in chat",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Sasha",
+        "text": "Я уже на вокзале, но не вижу твоего брата.",
+        "translation": "I'm already at the station, but I don't see your brother."
+      },
+      {
+        "sender": "friend",
+        "name": "Sasha",
+        "text": "Как он выглядит?",
+        "translation": "What does he look like?"
+      }
+    ],
+    "options": [
+      "Он высокий, с тёмными волосами и в очках.",
+      "Он любит пиццу и горячий чай.",
+      "У него нет билета на автобус.",
+      "Он работает с понедельника по пятницу."
+    ],
+    "correct_index": 0,
+    "tts_text": "Я уже на вокзале, но не вижу твоего брата. Как он выглядит?",
+    "explanation_wrong": "«Как он выглядит?» means 'What does he look like?'. Replying «Он высокий, с тёмными волосами и в очках» ('He's tall, with dark hair and glasses') helps Sasha spot him right away.",
+    "hints": [
+      "Sasha is trying to recognize your brother in a crowd — she needs physical features.",
+      "Spot «высокий» (tall), «волосами» (hair), and «в очках» (wearing glasses).",
+      "Choose «Он высокий, с тёмными волосами и в очках.»."
+    ],
+    "intro_prereq_id": "en_ru_040"
+  },
+  {
+    "id": "en_ru_045",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "listening",
+    "difficulty": 3,
+    "format": "standard_quiz",
+    "prompt_title": "Listen & Picture",
+    "question": "Listen to the Russian description. Which person matches what you heard?",
+    "subtext": "Tap play and listen for hair texture and facial expression",
+    "options": [
+      "A tall man with a short beard",
+      "A woman with long curly hair and a kind smile",
+      "A child wearing a wool hat and glasses",
+      "A man with short blond hair and blue eyes"
+    ],
+    "correct_index": 1,
+    "tts_text": "У неё длинные кудрявые волосы и добрая улыбка.",
+    "explanation_wrong": "You heard «У неё длинные кудрявые волосы и добрая улыбка» — 'She has long curly hair and a kind smile'.",
+    "hints": [
+      "Start with the opening pronoun: «У неё...» means 'She has...'.",
+      "Listen for «кудрявые волосы» (curly hair) and «добрая улыбка» (kind smile).",
+      "The matching option is 'A woman with long curly hair and a kind smile'."
+    ],
+    "intro_prereq_id": "en_ru_041",
+    "is_listening": true
+  },
+  {
+    "id": "en_ru_046",
+    "direction": "en_ru",
+    "topic_id": "appearance",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "He looks a lot like his older brother.",
+    "correct_tokens": [
+      "Он",
+      "очень",
+      "похож",
+      "на",
+      "старшего",
+      "брата"
+    ],
+    "distractor_tokens": [
+      "старший",
+      "брат"
+    ],
+    "tts_text": "Он очень похож на старшего брата.",
+    "explanation_wrong": "«Похож на» ('looks like / resembles') takes the Accusative case, and for animate masculine people like «старший брат», Accusative takes the -его / -а endings: «на старшего брата».",
+    "hints": [
+      "The key idiom for 'looks like' is «похож на» (for a man) or «похожа на» (for a woman).",
+      "Because «брат» is an animate masculine noun, it changes after «на» to «старшего брата».",
+      "Full sentence: «Он очень похож на старшего брата»."
+    ],
+    "intro_prereq_id": "en_ru_015"
+  },
+  {
+    "id": "en_ru_047",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New adjective",
+    "target_text": "Добрый",
+    "translation": "Kind / Good-hearted",
+    "transcription": "DOB-ryy",
+    "example_target": "У нас очень добрый и внимательный сосед.",
+    "example_translation": "We have a very kind and attentive neighbor.",
+    "tts_text": "Добрый",
+    "word_key": "dobryy",
+    "explanation_wrong": "«Добрый» (DOB-ryy) means 'kind' — and it's also the word inside «Доброе утро!» (Good morning!) and «Добрый день!» (Good afternoon!).",
+    "hints": [
+      "You also hear this warm root in «Доброе утро!» (Good morning!).",
+      "Feminine form is «добрая» (e.g., «добрая улыбка» — kind smile).",
+      "«Добрый» (DOB-ryy) means 'kind'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_048",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New adjective",
+    "target_text": "Спокойный",
+    "translation": "Calm / Peaceful",
+    "transcription": "spah-KOY-nyy",
+    "example_target": "Даже в сложной ситуации она остаётся спокойной.",
+    "example_translation": "Even in a tough situation she stays calm.",
+    "tts_text": "Спокойный",
+    "word_key": "spokoynyy",
+    "explanation_wrong": "«Спокойный» (spah-KOY-nyy) means 'calm'. Its root «покой» (peace/rest) also appears in «Спокойной ночи!» ('Good night!').",
+    "hints": [
+      "Recognize this word from the bedtime phrase «Спокойной ночи!» ('Peaceful night / Good night').",
+      "Stress hits the middle syllable: spah-KOY-nyy.",
+      "«Спокойный» means 'calm / peaceful'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_049",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "word_intro",
+    "prompt_title": "New adjective",
+    "target_text": "Надёжный",
+    "translation": "Reliable / Dependable",
+    "transcription": "nah-DYOZH-nyy",
+    "example_target": "Илья — надёжный друг, на него всегда можно положиться.",
+    "example_translation": "Ilya is a reliable friend — you can always count on him.",
+    "tts_text": "Надёжный",
+    "word_key": "nadyozhnyy",
+    "explanation_wrong": "«Надёжный» (nah-DYOZH-nyy) describes someone or something you can trust and rely on. Remember «ё» is ALWAYS stressed in Russian!",
+    "hints": [
+      "Spot the letter «ё» — in Russian, «ё» always carries the word's main stress.",
+      "It shares its root with «надежда» (hope / trust).",
+      "«Надёжный» (nah-DYOZH-nyy) means 'reliable / dependable'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_050",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "two_columns",
+    "prompt_title": "Match Character Traits",
+    "pairs": [
+      {
+        "left": "Kind",
+        "right": "добрый"
+      },
+      {
+        "left": "Cheerful / Funny",
+        "right": "весёлый"
+      },
+      {
+        "left": "Honest",
+        "right": "честный"
+      },
+      {
+        "left": "Modest / Shy",
+        "right": "скромный"
+      }
+    ],
+    "tts_text": "Добрый, весёлый, честный, скромный.",
+    "explanation_wrong": "Four classic Russian character adjectives: добрый (kind), весёлый (cheerful), честный (honest — note silent «т»!), and скромный (modest/shy).",
+    "hints": [
+      "Start with «добрый» (kind) which you already saw.",
+      "In «честный» (honest), the letter «т» is silent (pronounced CHYES-nyy) and comes from «честь» (honor).",
+      "Pairs: Kind -> добрый, Cheerful -> весёлый, Honest -> честный, Modest -> скромный."
+    ],
+    "intro_prereq_id": "en_ru_047"
+  },
+  {
+    "id": "en_ru_051",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Pick the Opposite",
+    "question": "Which Russian adjective is the opposite of «спокойный» (calm)?",
+    "subtext": "спокойный <-> ???",
+    "options": [
+      "высокий",
+      "тёплый",
+      "нервный",
+      "добрый"
+    ],
+    "correct_index": 2,
+    "tts_text": "спокойный и нервный",
+    "explanation_wrong": "«Нервный» (NYERV-nyy) is an easy cognate meaning 'nervous / anxious', the direct contrast to «спокойный» (calm).",
+    "hints": [
+      "One of the options is an international cognate that sounds almost like English.",
+      "Eliminate «высокий» (tall), «тёплый» (warm), and «добрый» (kind).",
+      "«Нервный» means 'nervous', the opposite of «спокойный» (calm)."
+    ],
+    "intro_prereq_id": "en_ru_048",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_052",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Share your impression",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Lena",
+        "text": "Ну как тебе ваш новый коллега в команде?",
+        "translation": "So how do you like your new teammate?"
+      },
+      {
+        "sender": "friend",
+        "name": "Lena",
+        "text": "Какой он по характеру?",
+        "translation": "What's his personality like?"
+      }
+    ],
+    "options": [
+      "Станция метро находится прямо за углом.",
+      "Я предпочитаю зелёный чай без сахара.",
+      "На улице сегодня довольно прохладно.",
+      "Очень надёжный и спокойный, с ним легко работать."
+    ],
+    "correct_index": 3,
+    "tts_text": "Ну как тебе ваш новый коллега в команде? Какой он по характеру?",
+    "explanation_wrong": "«Какой он по характеру?» asks about someone's personality. «Очень надёжный и спокойный, с ним легко работать» ('Very reliable and calm, easy to work with') fits naturally.",
+    "hints": [
+      "«По характеру» means 'in terms of character / personality'.",
+      "Look for personality adjectives like «надёжный» (reliable) and «спокойный» (calm).",
+      "Pick «Очень надёжный и спокойный, с ним легко работать.»."
+    ],
+    "intro_prereq_id": "en_ru_049"
+  },
+  {
+    "id": "en_ru_053",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "listening",
+    "difficulty": 3,
+    "format": "standard_quiz",
+    "prompt_title": "Listening Check",
+    "question": "Listen to the sentence about Oleg. Which quality does it highlight?",
+    "subtext": "Listen for the clue in the second half of the sentence",
+    "options": [
+      "Responsive and always ready to help",
+      "Forgetful about appointments",
+      "Quiet and prefers working alone",
+      "Strict and overly serious"
+    ],
+    "correct_index": 0,
+    "tts_text": "Олег очень отзывчивый человек — он всегда готов помочь.",
+    "explanation_wrong": "«Отзывчивый» means 'responsive / empathetic / helpful', and the second half confirms it: «он всегда готов помочь» ('he is always ready to help').",
+    "hints": [
+      "Even if «отзывчивый» is new, listen closely to the explanation right after the dash.",
+      "«Всегда готов помочь» means 'always ready to help'.",
+      "The right answer is 'Responsive and always ready to help'."
+    ],
+    "intro_prereq_id": "en_ru_047",
+    "is_listening": true
+  },
+  {
+    "id": "en_ru_054",
+    "direction": "en_ru",
+    "topic_id": "personality",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "standard_quiz",
+    "prompt_title": "Subtle Russian Nuance",
+    "question": "Both «упрямый» and «упорный» describe strong willpower. Which one is a positive compliment meaning 'persistent / determined'?",
+    "subtext": "Он ___ спортсмен и тренируется каждый день.",
+    "options": [
+      "упрямый",
+      "упорный",
+      "усталый",
+      "угрюмый"
+    ],
+    "correct_index": 1,
+    "tts_text": "Он упорный спортсмен и тренируется каждый день.",
+    "explanation_wrong": "«Упорный» praises steady determination ('persistent'), whereas «упрямый» means 'stubborn / hard-headed'. «Усталый» is 'tired' and «угрюмый» is 'gloomy'.",
+    "hints": [
+      "Narrow it down to the two look-alike willpower words: «упрямый» vs. «упорный».",
+      "«Упрямый» has a stubborn, obstinate feel; the other comes from «упор» (steady effort/support).",
+      "Choose «упорный» — 'He is a persistent athlete and trains every day.'"
+    ],
+    "intro_prereq_id": null,
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_055",
+    "direction": "en_ru",
+    "topic_id": "daily_life",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "In the morning I drink coffee.",
+    "correct_tokens": [
+      "Утром",
+      "я",
+      "пью",
+      "кофе"
+    ],
+    "distractor_tokens": [
+      "утро",
+      "пьёшь"
+    ],
+    "tts_text": "Утром я пью кофе.",
+    "explanation_wrong": "«Утром» means 'in the morning' (literally 'by morning'), and the «я» form of 'to drink' is «пью»: «Утром я пью кофе».",
+    "hints": [
+      "Russian turns times of day into 'in the...' with an -ом ending: «утро» -> «утром».",
+      "Match the verb to «я» (I): «я пью», not «ты пьёшь».",
+      "Correct sentence: «Утром я пью кофе»."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_056",
+    "direction": "en_ru",
+    "topic_id": "daily_life",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Будильник",
+    "translation": "Alarm clock",
+    "transcription": "boo-DEEL-neek",
+    "example_target": "Мой будильник звонит ровно в семь утра.",
+    "example_translation": "My alarm clock rings at exactly seven in the morning.",
+    "tts_text": "Будильник",
+    "word_key": "budilnik",
+    "explanation_wrong": "«Будильник» (boo-DEEL-neek) literally means 'the waker-upper', from the verb «будить» (to wake someone up).",
+    "hints": [
+      "Look at the root «буд-» — it means 'to wake up'.",
+      "The suffix «-ник» often names a device or tool that does a job.",
+      "«Будильник» (boo-DEEL-neek) means 'alarm clock'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_057",
+    "direction": "en_ru",
+    "topic_id": "daily_life",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "What's in the picture?",
+    "image_key": "alarm_clock",
+    "options": [
+      "будильник",
+      "рюкзак",
+      "телефон",
+      "билет"
+    ],
+    "correct_index": 0,
+    "tts_text": "будильник",
+    "explanation_wrong": "That ringing morning gadget is «будильник» (boo-DEEL-neek), meaning 'alarm clock'.",
+    "hints": [
+      "Think of what wakes you up every morning.",
+      "It begins with «буд-» (to wake up) and ends in «-ник».",
+      "The right word is «будильник» (alarm clock)."
+    ],
+    "intro_prereq_id": "en_ru_056"
+  },
+  {
+    "id": "en_ru_058",
+    "direction": "en_ru",
+    "topic_id": "daily_life",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "two_columns",
+    "prompt_title": "Match Daily Routine Words",
+    "pairs": [
+      {
+        "left": "Morning",
+        "right": "утро"
+      },
+      {
+        "left": "Evening",
+        "right": "вечер"
+      },
+      {
+        "left": "Work",
+        "right": "работа"
+      },
+      {
+        "left": "Sleep",
+        "right": "сон"
+      }
+    ],
+    "tts_text": "Утро, вечер, работа, сон.",
+    "explanation_wrong": "Core daily rhythm words: утро (morning), вечер (evening), работа (work — origin of the word 'robot'!), and сон (sleep / dream).",
+    "hints": [
+      "Fun fact: the English word 'robot' actually comes from the Slavic root «работа» (work)!",
+      "«Утро» (morning) appears in «Доброе утро!», and «сон» is short and sweet for 'sleep'.",
+      "Pairs: Morning -> утро, Evening -> вечер, Work -> работа, Sleep -> сон."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_059",
+    "direction": "en_ru",
+    "topic_id": "daily_life",
+    "skill": "listening",
+    "difficulty": 2,
+    "format": "image_guess_input",
+    "prompt_title": "Listen & type the Russian word",
+    "image_key": "dog_park",
+    "accepted_answers": [
+      "собака",
+      "sobaka"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. sobaka)",
+    "tts_text": "собака",
+    "explanation_wrong": "A dog in Russian is «собака» (sah-BAH-kah). Notice the unstressed first «о» sounds like 'ah', even though it is spelled with «о»!",
+    "hints": [
+      "Look at the friendly pet walking in the park — tap audio to hear its Russian name.",
+      "It has three syllables and starts with С (S), ending in feminine -а.",
+      "The word is «собака» (Latin: sobaka)."
+    ],
+    "intro_prereq_id": "en_ru_012"
+  },
+  {
+    "id": "en_ru_060",
+    "direction": "en_ru",
+    "topic_id": "daily_life",
+    "skill": "listening",
+    "difficulty": 3,
+    "format": "chat_dialogue",
+    "prompt_title": "Reply to your friend",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Dima",
+        "text": "Привет! Ты сегодня рано онлайн.",
+        "translation": "Hey! You're online early today."
+      },
+      {
+        "sender": "friend",
+        "name": "Dima",
+        "text": "Во сколько ты обычно просыпаешься в будни?",
+        "translation": "What time do you usually wake up on weekdays?"
+      }
+    ],
+    "options": [
+      "Эта бутылка сделана из толстого стекла.",
+      "Обычно в семь утра, сразу после будильника.",
+      "У него очень смешная и добрая собака.",
+      "Билеты на самолёт лучше купить заранее."
+    ],
+    "correct_index": 1,
+    "tts_text": "Привет! Ты сегодня рано онлайн. Во сколько ты обычно просыпаешься в будни?",
+    "explanation_wrong": "Dima asks what time you usually wake up («Во сколько ты обычно просыпаешься?»). «Обычно в семь утра, сразу после будильника» ('Usually at 7 a.m., right after the alarm') answers clearly.",
+    "hints": [
+      "Listen or read for «Во сколько» ('at what time') and «просыпаешься» ('wake up').",
+      "Look for a time of day («в семь утра») and «будильник» (alarm clock).",
+      "Choose «Обычно в семь утра, сразу после будильника.»."
+    ],
+    "intro_prereq_id": "en_ru_056"
+  },
+  {
+    "id": "en_ru_061",
+    "direction": "en_ru",
+    "topic_id": "daily_verbs",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "grammar_card",
+    "prompt_title": "Russian Grammar Tip",
+    "rule_title": "Present Tense Verb Endings (-ать verbs)",
+    "summary": "Russian verbs drop their dictionary ending (-ть) and add a personal ending that shows who is doing the action. Learn this single -ать pattern and you unlock hundreds of daily verbs like работать, читать, отдыхать, and гулять!",
+    "pattern": "я -ю | ты -ешь | он/она -ет | мы -ем | вы -ете | они -ют",
+    "examples": [
+      {
+        "target": "Я работаю дома.",
+        "translation": "I work at home.",
+        "note": "Работать -> работа- + -ю = работаю."
+      },
+      {
+        "target": "Ты читаешь книгу?",
+        "translation": "Are you reading a book?",
+        "note": "Читать -> чита- + -ешь = читаешь."
+      },
+      {
+        "target": "Мы отдыхаем в парке.",
+        "translation": "We are relaxing in the park.",
+        "note": "Отдыхать -> отдыха- + -ем = отдыхаем."
+      }
+    ],
+    "tts_text": "Я работаю дома. Ты читаешь книгу? Мы отдыхаем в парке.",
+    "explanation_wrong": "Notice Russian uses ONE present tense for both 'I work' and 'I am working': «Я работаю» covers both!",
+    "hints": [
+      "Russian doesn't split 'I work' and 'I am working' — one present form handles both.",
+      "Drop -ть from regular -ать verbs and attach: -ю, -ешь, -ет, -ем, -ете, -ют.",
+      "Example: работать -> я работаю, ты работаешь, он работает, мы работаем."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_062",
+    "direction": "en_ru",
+    "topic_id": "daily_verbs",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New verb",
+    "target_text": "Отдыхать",
+    "translation": "To rest / To relax",
+    "transcription": "aht-dy-KHAT",
+    "example_target": "В выходные я люблю спокойно отдыхать дома.",
+    "example_translation": "On weekends I love to relax calmly at home.",
+    "tts_text": "Отдыхать",
+    "word_key": "otdykhat",
+    "explanation_wrong": "«Отдыхать» (aht-dy-KHAT) means 'to rest / take a break / vacation'. Its root «дых-» means 'breath' — literally 'to catch your breath'!",
+    "hints": [
+      "Its root «дых-» means 'breathing' — relaxing is literally catching your breath!",
+      "It conjugates smoothly like «работать»: я отдыхаю, мы отдыхаем.",
+      "«Отдыхать» (aht-dy-KHAT) means 'to rest / relax'."
+    ],
+    "intro_prereq_id": "en_ru_061"
+  },
+  {
+    "id": "en_ru_063",
+    "direction": "en_ru",
+    "topic_id": "daily_verbs",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "two_columns",
+    "prompt_title": "Match Everyday Verbs",
+    "pairs": [
+      {
+        "left": "To work",
+        "right": "работать"
+      },
+      {
+        "left": "To read",
+        "right": "читать"
+      },
+      {
+        "left": "To rest",
+        "right": "отдыхать"
+      },
+      {
+        "left": "To go for a walk",
+        "right": "гулять"
+      }
+    ],
+    "tts_text": "Работать, читать, отдыхать, гулять.",
+    "explanation_wrong": "All four end in -ать/-ять and follow the same regular conjugation: работать (work), читать (read), отдыхать (rest), гулять (stroll/hang out).",
+    "hints": [
+      "Connect «работать» to 'работа' (work) and «отдыхать» to catching your breath.",
+      "«Гулять» is a favorite Russian verb for strolling outdoors or hanging out with friends.",
+      "Pairs: To work -> работать, To read -> читать, To rest -> отдыхать, To go for a walk -> гулять."
+    ],
+    "intro_prereq_id": "en_ru_062"
+  },
+  {
+    "id": "en_ru_064",
+    "direction": "en_ru",
+    "topic_id": "daily_verbs",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "grammar_card",
+    "prompt_title": "Advanced Russian Superpower",
+    "rule_title": "Verb Aspect: Process vs. Completed Result",
+    "summary": "Most Russian verbs come in pairs! The Imperfective (НСВ) paints an ongoing process, habit, or duration ('was reading for hours'), while the Perfective (СВ) snaps a photo of a single finished result ('finished reading it').",
+    "pattern": "Process / Habit (НСВ): читать, делать  |  Finished Result (СВ): прочитать, сделать",
+    "examples": [
+      {
+        "target": "Я долго читал эту книгу.",
+        "translation": "I read this book for a long time (process).",
+        "note": "«Долго» (for a long time) signals ongoing process -> imperfective «читал»."
+      },
+      {
+        "target": "Вчера я наконец прочитал её.",
+        "translation": "Yesterday I finally finished reading it (result).",
+        "note": "«Наконец» (finally) signals completion -> perfective «прочитал»."
+      },
+      {
+        "target": "Он уже сделал домашнюю работу.",
+        "translation": "He has already done his homework.",
+        "note": "Prefix «с-» turns «делать» into completed «сделать»."
+      }
+    ],
+    "tts_text": "Я долго читал эту книгу. Вчера я наконец прочитал её.",
+    "explanation_wrong": "Look for time clues: «долго / обычно / каждый день» pair with Imperfective (читал), while «наконец / уже / сразу» pair with Perfective (прочитал).",
+    "hints": [
+      "Think video clip (Imperfective process) vs. checkmark (Perfective finished result).",
+      "Prefixes like про-, с-, or при- often turn a process verb into its completed twin.",
+      "Pair to remember: читать / прочитать (read / finish reading), делать / сделать (do / finish doing)."
+    ],
+    "intro_prereq_id": "en_ru_061"
+  },
+  {
+    "id": "en_ru_065",
+    "direction": "en_ru",
+    "topic_id": "daily_verbs",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "standard_quiz",
+    "prompt_title": "Aspect Precision",
+    "question": "Pick the verb form that emphasizes finishing the book completely: 'Yesterday I finally finished reading this book.'",
+    "subtext": "Вчера я наконец ___ эту книгу.",
+    "options": [
+      "читал",
+      "читаю",
+      "прочитал",
+      "читать"
+    ],
+    "correct_index": 2,
+    "tts_text": "Вчера я наконец прочитал эту книгу.",
+    "explanation_wrong": "«Наконец» ('finally') highlights a completed milestone, so Russian uses the perfective past «прочитал» rather than the ongoing process verb «читал».",
+    "hints": [
+      "Spot the clue word «наконец» ('finally') — it points to a completed result!",
+      "«Читал» describes the ongoing activity of reading; you want the prefixed perfective twin.",
+      "Choose «прочитал»: «Вчера я наконец прочитал эту книгу.»."
+    ],
+    "intro_prereq_id": "en_ru_064",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_066",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Куртка",
+    "translation": "Jacket",
+    "transcription": "KOORT-kah",
+    "example_target": "Сегодня прохладно, возьми тёплую куртку.",
+    "example_translation": "It's chilly today, take a warm jacket.",
+    "tts_text": "Куртка",
+    "word_key": "kurtka",
+    "explanation_wrong": "«Куртка» (KOORT-kah) means an everyday zip-up or winter jacket (whereas a long dress coat is «пальто»).",
+    "hints": [
+      "Stress is on the first syllable: KOORT-kah.",
+      "Ends in -а, so it is feminine: «тёплая куртка» (Accusative: «тёплую куртку»).",
+      "«Куртка» means 'jacket'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_067",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Свитер",
+    "translation": "Sweater",
+    "transcription": "SVEE-tyer",
+    "example_target": "Этот шерстяной свитер очень мягкий и тёплый.",
+    "example_translation": "This wool sweater is very soft and warm.",
+    "tts_text": "Свитер",
+    "word_key": "sviter",
+    "explanation_wrong": "«Свитер» (SVEE-tyer) is an easy English borrowing meaning 'sweater', and it's masculine because it ends in consonant «р».",
+    "hints": [
+      "Read the Cyrillic letters aloud — it's borrowed directly from English!",
+      "С(s)-В(v)-И(ee)-Т(t)-Е(ye)-Р(r) = SVEE-tyer.",
+      "«Свитер» means 'sweater' (masculine -> «тёплый свитер»)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_068",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "Pick the Russian word",
+    "image_key": "jacket_coat",
+    "options": [
+      "пицца",
+      "зонт",
+      "книга",
+      "куртка"
+    ],
+    "correct_index": 3,
+    "tts_text": "куртка",
+    "explanation_wrong": "The outerwear shown in the picture is «куртка» (KOORT-kah) — 'jacket'.",
+    "hints": [
+      "What outer layer do you wear when stepping outside in chilly weather?",
+      "It's a feminine word starting with К (K) and ending in -ка.",
+      "Select «куртка» ('jacket')."
+    ],
+    "intro_prereq_id": "en_ru_066"
+  },
+  {
+    "id": "en_ru_069",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "Name what you see",
+    "image_key": "sweater_wool",
+    "options": [
+      "свитер",
+      "стул",
+      "паспорт",
+      "поезд"
+    ],
+    "correct_index": 0,
+    "tts_text": "свитер",
+    "explanation_wrong": "The cozy knitted top is «свитер» (SVEE-tyer) — 'sweater'.",
+    "hints": [
+      "Look at the warm knitted garment — its Russian name sounds just like English!",
+      "Look for С-В-И-Т-Е-Р.",
+      "The answer is «свитер» ('sweater')."
+    ],
+    "intro_prereq_id": "en_ru_067"
+  },
+  {
+    "id": "en_ru_070",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "image_guess_input",
+    "prompt_title": "Type the Russian word for 'jacket'",
+    "image_key": "jacket_coat",
+    "accepted_answers": [
+      "куртка",
+      "kurtka",
+      "пальто",
+      "palto"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. kurtka)",
+    "tts_text": "куртка",
+    "explanation_wrong": "In Russian, a jacket is «куртка» (KOORT-kah) — and a coat is «пальто» (pahl-TO). Both are useful daily words!",
+    "hints": [
+      "Think back to the outerwear word you just practiced (starts with К / K).",
+      "Two syllables: KOORT-kah (spelled к-у-р-т-к-а).",
+      "Type «куртка» (or «kurtka» in Latin letters)."
+    ],
+    "intro_prereq_id": "en_ru_066"
+  },
+  {
+    "id": "en_ru_071",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "two_columns",
+    "prompt_title": "Match Wardrobe Essentials",
+    "pairs": [
+      {
+        "left": "Jacket",
+        "right": "куртка"
+      },
+      {
+        "left": "Sweater",
+        "right": "свитер"
+      },
+      {
+        "left": "Footwear / Shoes",
+        "right": "обувь"
+      },
+      {
+        "left": "Winter hat / Beanie",
+        "right": "шапка"
+      }
+    ],
+    "tts_text": "Куртка, свитер, обувь, шапка.",
+    "explanation_wrong": "Essential Russian cold-weather clothing: куртка (jacket), свитер (sweater), обувь (footwear/shoes — always singular feminine in Russian!), and шапка (hat/beanie).",
+    "hints": [
+      "Match «куртка» and «свитер» first to narrow the last two down.",
+      "«Шапка» (SHAHP-kah) is the classic cozy Russian hat!",
+      "Pairs: Jacket -> куртка, Sweater -> свитер, Footwear -> обувь, Winter hat -> шапка."
+    ],
+    "intro_prereq_id": "en_ru_067"
+  },
+  {
+    "id": "en_ru_072",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Continue the chat",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Olya",
+        "text": "Ты уже выходишь из дома?",
+        "translation": "Are you heading out of the house already?"
+      },
+      {
+        "sender": "friend",
+        "name": "Olya",
+        "text": "На улице сегодня сильный ветер и всего плюс три!",
+        "translation": "There's a strong wind outside today and it's only +3°C!"
+      }
+    ],
+    "options": [
+      "Спасибо за предупреждение! Тогда надену тёплую куртку и шарф.",
+      "Мои родители приедут в гости на следующей неделе.",
+      "Этот стул сделан из натурального дерева.",
+      "Мы заказали две большие пиццы на ужин."
+    ],
+    "correct_index": 0,
+    "tts_text": "Ты уже выходишь из дома? На улице сегодня сильный ветер и всего плюс три!",
+    "explanation_wrong": "Olya warns you about cold, windy weather, so replying «Спасибо за предупреждение! Тогда надену тёплую куртку и шарф» ('Thanks for the heads-up! Then I'll put on a warm jacket and scarf') fits perfectly.",
+    "hints": [
+      "Olya is warning you about cold weather («сильный ветер», «плюс три»).",
+      "Look for warm clothing words like «куртка» (jacket) and «шарф» (scarf).",
+      "Choose «Спасибо за предупреждение! Тогда надену тёплую куртку и шарф.»."
+    ],
+    "intro_prereq_id": "en_ru_066"
+  },
+  {
+    "id": "en_ru_073",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "standard_quiz",
+    "prompt_title": "Famous Russian Distinction",
+    "question": "Russian has two verbs for 'to put on / dress': «надеть» (put on an item of clothing) vs. «одеть» (dress a person). Which fits 'I put on a sweater'?",
+    "subtext": "Я хочу ___ тёплый свитер.",
+    "options": [
+      "одеть",
+      "надеть",
+      "носить дома",
+      "снимать"
+    ],
+    "correct_index": 1,
+    "tts_text": "Я хочу надеть тёплый свитер.",
+    "explanation_wrong": "Even native Russians love the mnemonic «Одеть Надежду, надеть одежду» ('Dress Nadezhda, put on clothes')! Use «надеть» with an article of clothing like «свитер».",
+    "hints": [
+      "Remember the famous rhyme: «одеть» a person, «надеть» a piece of clothing.",
+      "Here the direct object is «тёплый свитер» — a garment, not a person.",
+      "Pick «надеть»: «Я хочу надеть тёплый свитер.»."
+    ],
+    "intro_prereq_id": "en_ru_067",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_074",
+    "direction": "en_ru",
+    "topic_id": "clothing",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Russian Sentence",
+    "source_sentence": "Yesterday I bought a warm wool sweater.",
+    "correct_tokens": [
+      "Вчера",
+      "я",
+      "купил",
+      "тёплый",
+      "шерстяной",
+      "свитер"
+    ],
+    "distractor_tokens": [
+      "тёплая",
+      "покупал"
+    ],
+    "tts_text": "Вчера я купил тёплый шерстяной свитер.",
+    "explanation_wrong": "A completed one-time purchase uses perfective «купил», and inanimate masculine «свитер» keeps both adjectives masculine: «тёплый шерстяной свитер».",
+    "hints": [
+      "Start with the time word «Вчера» ('Yesterday') followed by «я купил» (completed purchase).",
+      "«Свитер» is masculine, so use «тёплый» (not feminine «тёплая») and «шерстяной» (wool).",
+      "Full sentence: «Вчера я купил тёплый шерстяной свитер»."
+    ],
+    "intro_prereq_id": "en_ru_067"
+  },
+  {
+    "id": "en_ru_075",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Книга",
+    "translation": "Book",
+    "transcription": "KNEE-gah",
+    "example_target": "Эта книга настолько интересная, что я читаю её каждый вечер.",
+    "example_translation": "This book is so interesting that I read it every evening.",
+    "tts_text": "Книга",
+    "word_key": "kniga",
+    "explanation_wrong": "«Книга» (KNEE-gah) means 'book'. Remember both «к» and «н» are pronounced clearly right at the start (unlike silent 'k' in English 'knee')!",
+    "hints": [
+      "Don't silence the initial К! Pronounce both К and Н crisply: KNEE-gah.",
+      "Ends in -а (feminine), so 'I'm reading a book' becomes «Я читаю книгу».",
+      "«Книга» (KNEE-gah) means 'book'."
+    ],
+    "intro_prereq_id": "en_ru_006"
+  },
+  {
+    "id": "en_ru_076",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "listening",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "Listen & learn",
+    "target_text": "Рюкзак",
+    "translation": "Backpack / Rucksack",
+    "transcription": "ryook-ZAHK",
+    "example_target": "Мой ноутбук и наушники всегда лежат в рюкзаке.",
+    "example_translation": "My laptop and headphones are always in my backpack.",
+    "tts_text": "Рюкзак",
+    "word_key": "ryukzak",
+    "explanation_wrong": "«Рюкзак» (ryook-ZAHK) comes from German 'Rucksack' and means 'backpack'. Notice the unique Cyrillic letter «ю» makes a 'yoo' sound!",
+    "hints": [
+      "Tap audio to hear how the letter «ю» sounds like 'yoo' after Р.",
+      "Recognize its cousin word 'rucksack'!",
+      "«Рюкзак» (ryook-ZAHK) means 'backpack'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_077",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Зонт",
+    "translation": "Umbrella",
+    "transcription": "zohnt",
+    "example_target": "Не забудь взять зонт — на небе уже тёмные тучи.",
+    "example_translation": "Don't forget to take an umbrella — there are already dark clouds in the sky.",
+    "tts_text": "Зонт",
+    "word_key": "zont",
+    "explanation_wrong": "«Зонт» (zohnt) — or the affectionate everyday form «зонтик» (ZOHN-teek) — means 'umbrella'. Note Cyrillic «З» looks like the number 3 and sounds like 'Z'!",
+    "hints": [
+      "Fun letter tip: Cyrillic «З» looks like the digit 3 and sounds just like English 'Z'.",
+      "Russians also fondly call a folding umbrella «зонтик».",
+      "«Зонт» (zohnt) means 'umbrella'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_078",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "What's in the picture?",
+    "image_key": "backpack",
+    "options": [
+      "свитер",
+      "рюкзак",
+      "стакан",
+      "билет"
+    ],
+    "correct_index": 1,
+    "tts_text": "рюкзак",
+    "explanation_wrong": "A backpack is «рюкзак» (ryook-ZAHK). Look for that signature letter «ю» right after «р»!",
+    "hints": [
+      "Think of the travel and school bag you wear on your shoulders.",
+      "It sounds just like 'rucksack' in Cyrillic.",
+      "Pick «рюкзак» ('backpack')."
+    ],
+    "intro_prereq_id": "en_ru_076"
+  },
+  {
+    "id": "en_ru_079",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "Pick the word for the book",
+    "image_key": "glasses_book",
+    "options": [
+      "вода",
+      "куртка",
+      "книга",
+      "поезд"
+    ],
+    "correct_index": 2,
+    "tts_text": "книга",
+    "explanation_wrong": "«Книга» (KNEE-gah) is 'book'. The other three options mean water, jacket, and train.",
+    "hints": [
+      "Focus on the book resting in the picture.",
+      "It begins with КН- and ends in feminine -а.",
+      "The answer is «книга» ('book')."
+    ],
+    "intro_prereq_id": "en_ru_075"
+  },
+  {
+    "id": "en_ru_080",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "listening",
+    "difficulty": 2,
+    "format": "image_guess_input",
+    "prompt_title": "Listen & type the Russian word",
+    "image_key": "umbrella_rain",
+    "accepted_answers": [
+      "зонт",
+      "zont",
+      "зонтик",
+      "zontik"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. zont)",
+    "tts_text": "зонт",
+    "explanation_wrong": "An umbrella is «зонт» (zohnt) or «зонтик» (ZOHN-teek) — both forms are completely natural in everyday Russian.",
+    "hints": [
+      "What keeps you dry in the rain? Tap audio to hear the crisp one-syllable Russian word.",
+      "Four letters starting with З (Z): З-О-Н-Т.",
+      "Type «зонт» (or «zont» / «зонтик»)."
+    ],
+    "intro_prereq_id": "en_ru_077"
+  },
+  {
+    "id": "en_ru_081",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "image_guess_input",
+    "prompt_title": "Type the Russian word for 'glasses'",
+    "image_key": "glasses_book",
+    "accepted_answers": [
+      "очки",
+      "ochki"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. ochki)",
+    "tts_text": "очки",
+    "explanation_wrong": "Eyeglasses in Russian are «очки» (ahch-KEE) — always plural, just like English 'glasses'! The root «оч-» is an old poetic word for 'eyes'.",
+    "hints": [
+      "Look at the eyewear sitting next to the book — just like English, Russian uses a plural noun.",
+      "Starts with О (pronounced 'ah'), followed by ч-к-и: ahch-KEE.",
+      "Type «очки» (or «ochki» in Latin letters)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_082",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "two_columns",
+    "prompt_title": "Match Pocket & Desk Items",
+    "pairs": [
+      {
+        "left": "Book",
+        "right": "книга"
+      },
+      {
+        "left": "Keys",
+        "right": "ключи"
+      },
+      {
+        "left": "Phone",
+        "right": "телефон"
+      },
+      {
+        "left": "Glasses",
+        "right": "очки"
+      }
+    ],
+    "tts_text": "Книга, ключи, телефон, очки.",
+    "explanation_wrong": "Four items you check before leaving home: книга (book), ключи (keys — plural!), телефон (phone), and очки (glasses).",
+    "hints": [
+      "«Телефон» is an instant phonetic cognate for 'telephone / phone'!",
+      "«Ключи» (klyoo-CHEE) means 'keys' and «очки» (ahch-KEE) means 'glasses'.",
+      "Pairs: Book -> книга, Keys -> ключи, Phone -> телефон, Glasses -> очки."
+    ],
+    "intro_prereq_id": "en_ru_075"
+  },
+  {
+    "id": "en_ru_083",
+    "direction": "en_ru",
+    "topic_id": "objects",
+    "skill": "reading",
+    "difficulty": 3,
+    "format": "chat_dialogue",
+    "prompt_title": "Help a friend find something",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Ilya",
+        "text": "Слушай, я никак не могу найти свой рюкзак!",
+        "translation": "Hey, I just can't find my backpack anywhere!"
+      },
+      {
+        "sender": "friend",
+        "name": "Ilya",
+        "text": "Ты случайно не видел, где он?",
+        "translation": "Have you happened to see where it is?"
+      }
+    ],
+    "options": [
+      "Сегодня отличный солнечный день для прогулки.",
+      "Давай закажем чай с лимоном и десерт.",
+      "Он стоит в коридоре, прямо рядом с зонтом.",
+      "Моя младшая сестра очень любит читать."
+    ],
+    "correct_index": 2,
+    "tts_text": "Слушай, я никак не могу найти свой рюкзак! Ты случайно не видел, где он?",
+    "explanation_wrong": "Ilya is looking for his backpack («рюкзак»), so telling him «Он стоит в коридоре, прямо рядом с зонтом» ('It's standing in the hallway, right next to the umbrella') solves his search!",
+    "hints": [
+      "Ilya asks «где он?» ('where is it?') about his masculine «рюкзак».",
+      "Look for a location reply using «в коридоре» (in the hallway) and «рядом с зонтом» (next to the umbrella).",
+      "Select «Он стоит в коридоре, прямо рядом с зонтом.»."
+    ],
+    "intro_prereq_id": "en_ru_076"
+  },
+  {
+    "id": "en_ru_084",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Дерево",
+    "translation": "Wood / Tree",
+    "transcription": "DYE-rye-vah",
+    "example_target": "Этот уютный стол сделан из светлого дерева.",
+    "example_translation": "This cozy table is made of light wood.",
+    "tts_text": "Дерево",
+    "word_key": "derevo",
+    "explanation_wrong": "«Дерево» (DYE-rye-vah) is a handy double-duty word: it means both 'tree' and the material 'wood'! Its adjective is «деревянный» (wooden).",
+    "hints": [
+      "One Russian noun covers both the living tree and the timber material!",
+      "Ends in -о (neuter: «оно»), with stress on the first syllable: DYE-rye-vah.",
+      "«Дерево» means 'wood / tree' (adjective: «деревянный»)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_085",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Стекло",
+    "translation": "Glass (material)",
+    "transcription": "styek-LO",
+    "example_target": "Бутылка из прозрачного стекла лучше сохраняет вкус воды.",
+    "example_translation": "A clear glass bottle preserves the taste of water better.",
+    "tts_text": "Стекло",
+    "word_key": "steklo",
+    "explanation_wrong": "«Стекло» (styek-LO) means the material 'glass' (whereas a drinking glass is «стакан»). Its adjective is «стеклянный».",
+    "hints": [
+      "Don't confuse the material «стекло» with a drinking glass («стакан»)!",
+      "Ends in stressed -о (neuter): styek-LO.",
+      "«Стекло» means 'glass' (adjective: «стеклянный»)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_086",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Answer your friend's question",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Nastya",
+        "text": "Какой классный у тебя новый свитер!",
+        "translation": "What a great new sweater you have!"
+      },
+      {
+        "sender": "friend",
+        "name": "Nastya",
+        "text": "Из чего он сделан? Выглядит очень мягким.",
+        "translation": "What is it made of? It looks super soft."
+      }
+    ],
+    "options": [
+      "Я обычно встаю без пятнадцати восемь.",
+      "Мой поезд приходит на главный вокзал утром.",
+      "Мы встречаемся с друзьями возле парка.",
+      "Из натуральной шерсти — в нём совсем не холодно зимой!"
+    ],
+    "correct_index": 3,
+    "tts_text": "Какой классный у тебя новый свитер! Из чего он сделан? Выглядит очень мягким.",
+    "explanation_wrong": "«Из чего он сделан?» asks 'What is it made of?'. Replying «Из натуральной шерсти» ('Of natural wool') answers directly using «из» + Genitive.",
+    "hints": [
+      "«Из чего он сделан?» means 'What is it made out of?'.",
+      "Look for a reply beginning with «Из...» ('Out of...') naming a fabric like «шерсть» (wool).",
+      "Choose «Из натуральной шерсти — в нём совсем не холодно зимой!»."
+    ],
+    "intro_prereq_id": "en_ru_067"
+  },
+  {
+    "id": "en_ru_087",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "image_guess_mcq",
+    "prompt_title": "Name what you see",
+    "image_key": "wooden_chair",
+    "options": [
+      "деревянный стул",
+      "стеклянная бутылка",
+      "тёплая куртка",
+      "кожаный рюкзак"
+    ],
+    "correct_index": 0,
+    "tts_text": "деревянный стул",
+    "explanation_wrong": "«Деревянный стул» means 'wooden chair' — «деревянный» comes from «дерево» (wood) and «стул» means 'chair'.",
+    "hints": [
+      "Notice both the material (wood) and the piece of furniture (chair).",
+      "Look for the adjective built from «дерево» -> «деревянный».",
+      "Pick «деревянный стул» ('wooden chair')."
+    ],
+    "intro_prereq_id": "en_ru_084"
+  },
+  {
+    "id": "en_ru_088",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "image_guess_mcq",
+    "prompt_title": "What's in the picture?",
+    "image_key": "glass_bottle",
+    "options": [
+      "деревянный стол",
+      "стеклянная бутылка",
+      "бумажная книга",
+      "шерстяной свитер"
+    ],
+    "correct_index": 1,
+    "tts_text": "стеклянная бутылка",
+    "explanation_wrong": "«Стеклянная бутылка» means 'glass bottle' — feminine «стеклянная» (from «стекло») matches feminine «бутылка» (bottle)!",
+    "hints": [
+      "Spot the clear material «стекло» (glass) turned into an adjective.",
+      "«Бутылка» sounds a lot like 'bottle' and is feminine (-а).",
+      "Choose «стеклянная бутылка» ('glass bottle')."
+    ],
+    "intro_prereq_id": "en_ru_085"
+  },
+  {
+    "id": "en_ru_089",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "image_guess_input",
+    "prompt_title": "Type the Russian word for 'chair'",
+    "image_key": "wooden_chair",
+    "accepted_answers": [
+      "стул",
+      "stul"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. stul)",
+    "tts_text": "стул",
+    "explanation_wrong": "A chair is «стул» (stool) — careful not to mix it up with «стол» (stohl), which means 'table'! One vowel changes the whole piece of furniture.",
+    "hints": [
+      "Think of the English word 'stool' — Russian uses the same sound for any chair!",
+      "Four letters: С-Т-У-Л (unlike «стол», table, which has an О).",
+      "Type «стул» (or «stul» in Latin letters)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_090",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "two_columns",
+    "prompt_title": "Match the Materials",
+    "pairs": [
+      {
+        "left": "Wood",
+        "right": "дерево"
+      },
+      {
+        "left": "Glass",
+        "right": "стекло"
+      },
+      {
+        "left": "Metal",
+        "right": "металл"
+      },
+      {
+        "left": "Cotton",
+        "right": "хлопок"
+      }
+    ],
+    "tts_text": "Дерево, стекло, металл, хлопок.",
+    "explanation_wrong": "Handy material nouns for shopping and descriptions: дерево (wood), стекло (glass), металл (metal — spelled with double л!), and хлопок (cotton).",
+    "hints": [
+      "«Металл» is an instant cognate — just notice the double «лл» at the end.",
+      "You already know «дерево» (wood) and «стекло» (glass), leaving «хлопок» for cotton.",
+      "Pairs: Wood -> дерево, Glass -> стекло, Metal -> металл, Cotton -> хлопок."
+    ],
+    "intro_prereq_id": "en_ru_085"
+  },
+  {
+    "id": "en_ru_091",
+    "direction": "en_ru",
+    "topic_id": "materials",
+    "skill": "grammar",
+    "difficulty": 4,
+    "format": "standard_quiz",
+    "prompt_title": "Describing Materials",
+    "question": "After «из» ('made of'), Russian uses the Genitive case. Complete: 'This scarf is made of wool' (шерсть).",
+    "subtext": "Этот шарф сделан из ___.",
+    "options": [
+      "шерсть",
+      "шерстью",
+      "шерсти",
+      "шерстяной"
+    ],
+    "correct_index": 2,
+    "tts_text": "Этот шарф сделан из шерсти.",
+    "explanation_wrong": "«Из» ('made of / out of') always triggers the Genitive case. Feminine nouns ending in a soft sign «-ь» like «шерсть» change to «-и»: «из шерсти».",
+    "hints": [
+      "Preposition «из» ('made of') requires a noun in the Genitive case, not an adjective.",
+      "Feminine nouns ending in «-ь» (like «шерсть») change «-ь» to «-и» in Genitive.",
+      "Select «шерсти»: «Этот шарф сделан из шерсти.»."
+    ],
+    "intro_prereq_id": "en_ru_017",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_092",
+    "direction": "en_ru",
+    "topic_id": "food",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Кофе",
+    "translation": "Coffee",
+    "transcription": "KO-fye",
+    "example_target": "Утром я всегда пью горячий чёрный кофе.",
+    "example_translation": "In the morning I always drink hot black coffee.",
+    "tts_text": "Кофе",
+    "word_key": "kofe",
+    "explanation_wrong": "«Кофе» (KO-fye) is a fun Russian quirk: it never changes endings for cases AND is traditionally masculine («чёрный кофе», «вкусный кофе») even though it ends in -е!",
+    "hints": [
+      "Easy to read and remember — it sounds almost identical to 'coffee'!",
+      "Grammar bonus: «кофе» is traditionally masculine («горячий кофе») and never declines.",
+      "«Кофе» (KO-fye) means 'coffee'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_093",
+    "direction": "en_ru",
+    "topic_id": "food",
+    "skill": "reading",
+    "difficulty": 1,
+    "format": "chat_dialogue",
+    "prompt_title": "Continue the chat",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Igor",
+        "text": "Ты, наверное, устал после дороги!",
+        "translation": "You're probably tired after the trip!"
+      },
+      {
+        "sender": "friend",
+        "name": "Igor",
+        "text": "Что будешь пить — чай, кофе или воду?",
+        "translation": "What would you like to drink — tea, coffee, or water?"
+      }
+    ],
+    "options": [
+      "Просто стакан холодной воды, пожалуйста.",
+      "Моя семья живёт недалеко от парка.",
+      "Завтра мы едем в аэропорт на такси.",
+      "У меня новый деревянный стол в комнате."
+    ],
+    "correct_index": 0,
+    "tts_text": "Ты, наверное, устал после дороги! Что будешь пить — чай, кофе или воду?",
+    "explanation_wrong": "Igor offers tea, coffee, or water («чай, кофе или воду»), so «Просто стакан холодной воды, пожалуйста» ('Just a glass of cold water, please') is polite and natural.",
+    "hints": [
+      "Igor asks «Что будешь пить?» ('What will you drink?').",
+      "Look for a drink word like «воды» (of water) and polite «пожалуйста» (please).",
+      "Choose «Просто стакан холодной воды, пожалуйста.»."
+    ],
+    "intro_prereq_id": "en_ru_092"
+  },
+  {
+    "id": "en_ru_094",
+    "direction": "en_ru",
+    "topic_id": "food",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "Pick the word for the hot drink",
+    "image_key": "apple_coffee",
+    "options": [
+      "суп",
+      "кофе",
+      "хлеб",
+      "сыр"
+    ],
+    "correct_index": 1,
+    "tts_text": "кофе",
+    "explanation_wrong": "The steaming mug holds «кофе» (KO-fye). The other words are soup (суп), bread (хлеб), and cheese (сыр).",
+    "hints": [
+      "Focus on the warm beverage next to the apple.",
+      "Its Russian spelling starts with К-О-Ф-Е.",
+      "The answer is «кофе» ('coffee')."
+    ],
+    "intro_prereq_id": "en_ru_092"
+  },
+  {
+    "id": "en_ru_095",
+    "direction": "en_ru",
+    "topic_id": "food",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "image_guess_mcq",
+    "prompt_title": "What's in the picture?",
+    "image_key": "pizza_pasta",
+    "options": [
+      "яблоко",
+      "молоко",
+      "пицца",
+      "вода"
+    ],
+    "correct_index": 2,
+    "tts_text": "пицца",
+    "explanation_wrong": "«Пицца» (PEET-tsah) is an easy international cognate! Note the Cyrillic letter «ц» always makes a crisp 'ts' sound.",
+    "hints": [
+      "Read the choices aloud — one is an international favorite!",
+      "Cyrillic «ц» makes a 'ts' sound, so «пицца» reads 'peet-tsah'.",
+      "Pick «пицца» ('pizza')."
+    ],
+    "intro_prereq_id": "en_ru_001"
+  },
+  {
+    "id": "en_ru_096",
+    "direction": "en_ru",
+    "topic_id": "food",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "image_guess_input",
+    "prompt_title": "Type the Russian word for 'apple'",
+    "image_key": "apple_coffee",
+    "accepted_answers": [
+      "яблоко",
+      "yabloko"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. yabloko)",
+    "tts_text": "яблоко",
+    "explanation_wrong": "«Яблоко» (YAHB-lah-kah) means 'apple'. It ends in -о, making it neuter («зелёное яблоко» — green apple).",
+    "hints": [
+      "Focus on the crisp fruit beside the coffee cup.",
+      "Starts with Я ('ya') and ends in neuter -о: YAHB-lah-kah.",
+      "Type «яблоко» (or «yabloko» in Latin letters)."
+    ],
+    "intro_prereq_id": "en_ru_006"
+  },
+  {
+    "id": "en_ru_097",
+    "direction": "en_ru",
+    "topic_id": "food",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "two_columns",
+    "prompt_title": "Match Kitchen Basics",
+    "pairs": [
+      {
+        "left": "Bread",
+        "right": "хлеб"
+      },
+      {
+        "left": "Cheese",
+        "right": "сыр"
+      },
+      {
+        "left": "Tea",
+        "right": "чай"
+      },
+      {
+        "left": "Soup",
+        "right": "суп"
+      }
+    ],
+    "tts_text": "Хлеб, сыр, чай, суп.",
+    "explanation_wrong": "Four staples of every Russian table: хлеб (bread), сыр (cheese), чай (tea — just like 'chai'!), and суп (soup).",
+    "hints": [
+      "«Суп» sounds identical to 'soup', and «чай» is where English got 'chai'!",
+      "«Хлеб» (khlyep) is bread, leaving short «сыр» (syr) for cheese.",
+      "Pairs: Bread -> хлеб, Cheese -> сыр, Tea -> чай, Soup -> суп."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_098",
+    "direction": "en_ru",
+    "topic_id": "food_cafe",
+    "skill": "listening",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "Listen & learn",
+    "target_text": "Счёт",
+    "translation": "Bill / Check (at a cafe)",
+    "transcription": "shchyot",
+    "example_target": "Извините, принесите, пожалуйста, счёт.",
+    "example_translation": "Excuse me, could you please bring the bill?",
+    "tts_text": "Счёт",
+    "word_key": "schyot",
+    "explanation_wrong": "«Счёт» is spelled с-ч-ё-т, yet pronounced smoothly as one syllable «shchyot»! Learning it by ear saves you every time you finish a meal in Russia.",
+    "hints": [
+      "Tap audio carefully! In Russian, the cluster «сч» blends into a soft 'shch' sound.",
+      "The letter «ё» makes the vowel 'yo', giving one crisp syllable: shchyot.",
+      "«Счёт» means 'bill / check' (and also 'score' or 'bank account'!)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_099",
+    "direction": "en_ru",
+    "topic_id": "food_cafe",
+    "skill": "listening",
+    "difficulty": 2,
+    "format": "chat_dialogue",
+    "prompt_title": "Order at the coffee shop",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Barista",
+        "text": "Доброе утро! Что для вас приготовить?",
+        "translation": "Good morning! What can I make for you?"
+      },
+      {
+        "sender": "friend",
+        "name": "Barista",
+        "text": "Вам кофе с молоком или без?",
+        "translation": "Would you like your coffee with milk or without?"
+      }
+    ],
+    "options": [
+      "Он очень высокий и носит очки.",
+      "У меня нет времени сегодня вечером.",
+      "Нам нужен билет туда и обратно.",
+      "С молоком, пожалуйста, и без сахара."
+    ],
+    "correct_index": 3,
+    "tts_text": "Доброе утро! Вам кофе с молоком или без?",
+    "explanation_wrong": "«С молоком или без?» means 'With milk or without?'. Answering «С молоком, пожалуйста, и без сахара» ('With milk, please, and without sugar') sounds like a local regular!",
+    "hints": [
+      "Listen or read the barista's choice: «с молоком или без?» ('with milk or without?').",
+      "Look for a reply mentioning «молоко» (milk) and «сахар» (sugar).",
+      "Choose «С молоком, пожалуйста, и без сахара.»."
+    ],
+    "intro_prereq_id": "en_ru_092"
+  },
+  {
+    "id": "en_ru_100",
+    "direction": "en_ru",
+    "topic_id": "food_cafe",
+    "skill": "listening",
+    "difficulty": 2,
+    "format": "standard_quiz",
+    "prompt_title": "Listening Check",
+    "question": "Tap Listen to hear a diner speaking to a waiter. What are they asking for?",
+    "subtext": "Listen closely to the final word",
+    "options": [
+      "The bill / check",
+      "An extra chair",
+      "The Wi-Fi password",
+      "A glass of juice"
+    ],
+    "correct_index": 0,
+    "tts_text": "Принесите, пожалуйста, счёт!",
+    "explanation_wrong": "«Принесите, пожалуйста, счёт!» means 'Please bring the bill!'. That soft 'shchyot' at the end is your audio cue.",
+    "hints": [
+      "«Принесите, пожалуйста...» means 'Please bring...'.",
+      "Listen for the short word «счёт» (shchyot) right at the end.",
+      "The speaker is asking for 'The bill / check'."
+    ],
+    "intro_prereq_id": "en_ru_098",
+    "is_listening": true
+  },
+  {
+    "id": "en_ru_101",
+    "direction": "en_ru",
+    "topic_id": "food_cafe",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "sentence_builder",
+    "prompt_title": "Order Politely in Russian",
+    "source_sentence": "Tea without sugar for me, please.",
+    "correct_tokens": [
+      "Мне,",
+      "пожалуйста,",
+      "чай",
+      "без",
+      "сахара"
+    ],
+    "distractor_tokens": [
+      "сахар",
+      "я"
+    ],
+    "tts_text": "Мне, пожалуйста, чай без сахара.",
+    "explanation_wrong": "To order politely in Russian cafes, start with «Мне, пожалуйста...» ('For me, please...'), and remember «без» (without) requires Genitive «сахара», not «сахар».",
+    "hints": [
+      "Russians order using Dative «Мне, пожалуйста...» ('To/for me, please...'), not «Я».",
+      "After «без» (without), masculine «сахар» takes a Genitive -а ending -> «сахара».",
+      "Full order: «Мне, пожалуйста, чай без сахара»."
+    ],
+    "intro_prereq_id": "en_ru_017"
+  },
+  {
+    "id": "en_ru_102",
+    "direction": "en_ru",
+    "topic_id": "food_cafe",
+    "skill": "reading",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Share a food recommendation",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Masha",
+        "text": "Ты уже успел сходить в то новое бистро рядом с парком?",
+        "translation": "Have you managed to visit that new bistro near the park yet?"
+      },
+      {
+        "sender": "friend",
+        "name": "Masha",
+        "text": "Как тебе их борщ? Стоит попробовать?",
+        "translation": "How was their borscht? Is it worth trying?"
+      }
+    ],
+    "options": [
+      "Я забыл паспорт дома перед вылетом.",
+      "Очень вкусный, особенно со сметаной и свежим хлебом!",
+      "Этот шарф связан из мягкого хлопка.",
+      "У моего соседа двое весёлых детей."
+    ],
+    "correct_index": 1,
+    "tts_text": "Ты уже успел сходить в то новое бистро рядом с парком? Как тебе их борщ? Стоит попробовать?",
+    "explanation_wrong": "«Вкусный» means 'delicious', and Russian borscht is famously served «со сметаной» ('with sour cream') and fresh bread («свежим хлебом»)!",
+    "hints": [
+      "Masha is asking for your verdict on their borscht («Как тебе их борщ?»).",
+      "Look for «вкусный» (delicious) and classic soup toppings like «сметана» (sour cream) and «хлеб» (bread).",
+      "Choose «Очень вкусный, особенно со сметаной и свежим хлебом!»."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_103",
+    "direction": "en_ru",
+    "topic_id": "food_cafe",
+    "skill": "listening",
+    "difficulty": 4,
+    "format": "standard_quiz",
+    "prompt_title": "Cafe Listening",
+    "question": "Listen to the guest speaking to the restaurant host. What are they requesting?",
+    "subtext": "Listen for the seating location and group size",
+    "options": [
+      "A quiet corner booth for four people",
+      "Takeout containers for two salads",
+      "A table by the window for two people",
+      "A breakfast reservation for tomorrow morning"
+    ],
+    "correct_index": 2,
+    "tts_text": "У вас есть столик у окна на двоих?",
+    "explanation_wrong": "«Столик» is a restaurant table, «у окна» means 'by the window' (Genitive of «окно»), and «на двоих» means 'for two'.",
+    "hints": [
+      "Break down the three chunks: «столик» (table) + «у окна» (by the ...) + «на двоих» (for ...).",
+      "Remember «окно» means 'window' and «два / двоих» means 'two'.",
+      "The guest is asking for 'A table by the window for two people'."
+    ],
+    "intro_prereq_id": "en_ru_017",
+    "is_listening": true
+  },
+  {
+    "id": "en_ru_104",
+    "direction": "en_ru",
+    "topic_id": "travel",
+    "skill": "vocabulary",
+    "difficulty": 1,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Паспорт",
+    "translation": "Passport",
+    "transcription": "PAHS-pahrt",
+    "example_target": "Проверь, пожалуйста, паспорт и посадочный талон.",
+    "example_translation": "Please check your passport and boarding pass.",
+    "tts_text": "Паспорт",
+    "word_key": "pasport",
+    "explanation_wrong": "«Паспорт» (PAHS-pahrt) is an effortless cognate — just watch Cyrillic П = P, С = S, Р = R! Notice the stress stays on the first syllable.",
+    "hints": [
+      "Sound out the Cyrillic letters — you already know this essential travel document!",
+      "Spelled with only ONE «с»: П-А-С-П-О-Р-Т.",
+      "«Паспорт» (PAHS-pahrt) means 'passport'."
+    ],
+    "intro_prereq_id": "en_ru_001"
+  },
+  {
+    "id": "en_ru_105",
+    "direction": "en_ru",
+    "topic_id": "travel",
+    "skill": "grammar",
+    "difficulty": 2,
+    "format": "sentence_builder",
+    "prompt_title": "Build the Travel Question",
+    "source_sentence": "Where can I buy a ticket?",
+    "correct_tokens": [
+      "Где",
+      "можно",
+      "купить",
+      "билет"
+    ],
+    "distractor_tokens": [
+      "куда",
+      "билета"
+    ],
+    "tts_text": "Где можно купить билет?",
+    "explanation_wrong": "«Где можно + infinitive?» is one of the most useful travel formulas in Russian ('Where can one / Where can I...?'). «Билет» stays unchanged in Accusative: «Где можно купить билет?».",
+    "hints": [
+      "Start with «Где» ('Where?', for location) — «куда» means 'where to?'.",
+      "Follow «Где можно» with the dictionary verb «купить» (to buy) and base masculine «билет».",
+      "Full question: «Где можно купить билет»."
+    ],
+    "intro_prereq_id": "en_ru_015"
+  },
+  {
+    "id": "en_ru_106",
+    "direction": "en_ru",
+    "topic_id": "travel",
+    "skill": "listening",
+    "difficulty": 1,
+    "format": "image_guess_input",
+    "prompt_title": "Listen & type the Russian word for 'passport'",
+    "image_key": "passport_plane",
+    "accepted_answers": [
+      "паспорт",
+      "pasport"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. pasport)",
+    "tts_text": "паспорт",
+    "explanation_wrong": "«Паспорт» (PAHS-pahrt) means 'passport' — remember Russian spells it with a single «с»!",
+    "hints": [
+      "Look at the official travel booklet next to the airplane.",
+      "Seven letters in Cyrillic: П-А-С-П-О-Р-Т (only one S!).",
+      "Type «паспорт» (or «pasport» in Latin letters)."
+    ],
+    "intro_prereq_id": "en_ru_104"
+  },
+  {
+    "id": "en_ru_107",
+    "direction": "en_ru",
+    "topic_id": "travel",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "image_guess_mcq",
+    "prompt_title": "Pick the word for the luggage",
+    "image_key": "suitcase_train",
+    "options": [
+      "будильник",
+      "свитер",
+      "стакан",
+      "чемодан"
+    ],
+    "correct_index": 3,
+    "tts_text": "чемодан",
+    "explanation_wrong": "«Чемодан» (chye-mah-DAHN) means 'suitcase' — a wonderful Persian-origin word Russians use on every trip!",
+    "hints": [
+      "Look at the travel bag packed for the train journey.",
+      "Eliminate alarm clock (будильник), sweater (свитер), and drinking glass (стакан).",
+      "Choose «чемодан» (chye-mah-DAHN) — 'suitcase'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_108",
+    "direction": "en_ru",
+    "topic_id": "travel",
+    "skill": "listening",
+    "difficulty": 3,
+    "format": "chat_dialogue",
+    "prompt_title": "Reply before leaving for the airport",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Nikita",
+        "text": "Такси до аэропорта приедет через пять минут!",
+        "translation": "The taxi to the airport will be here in five minutes!"
+      },
+      {
+        "sender": "friend",
+        "name": "Nikita",
+        "text": "Ты точно взял паспорт и билеты?",
+        "translation": "Did you definitely grab your passport and tickets?"
+      }
+    ],
+    "options": [
+      "Да, не переживай, всё уже лежит в рюкзаке!",
+      "У неё зелёные глаза и кудрявые волосы.",
+      "Мне, пожалуйста, чашку чая без молока.",
+      "Вчера я наконец дочитал эту книгу."
+    ],
+    "correct_index": 0,
+    "tts_text": "Такси до аэропорта приедет через пять минут! Ты точно взял паспорт и билеты?",
+    "explanation_wrong": "Nikita is double-checking your travel documents before the taxi arrives. «Да, не переживай, всё уже лежит в рюкзаке!» ('Yes, don't worry, everything is already in my backpack!') reassures him right away.",
+    "hints": [
+      "Nikita asks «Ты точно взял паспорт и билеты?» ('Did you definitely take your passport and tickets?').",
+      "Look for a reassuring «Да, не переживай...» ('Yes, don't worry...') mentioning your «рюкзак» (backpack).",
+      "Choose «Да, не переживай, всё уже лежит в рюкзаке!»."
+    ],
+    "intro_prereq_id": "en_ru_104"
+  },
+  {
+    "id": "en_ru_109",
+    "direction": "en_ru",
+    "topic_id": "travel",
+    "skill": "vocabulary",
+    "difficulty": 3,
+    "format": "two_columns",
+    "prompt_title": "Match Travel Essentials",
+    "pairs": [
+      {
+        "left": "Airport",
+        "right": "аэропорт"
+      },
+      {
+        "left": "Hotel",
+        "right": "отель"
+      },
+      {
+        "left": "Suitcase",
+        "right": "чемодан"
+      },
+      {
+        "left": "Map",
+        "right": "карта"
+      }
+    ],
+    "tts_text": "Аэропорт, отель, чемодан, карта.",
+    "explanation_wrong": "Travel vocabulary win: аэропорт (airport), отель (hotel — silent H!), чемодан (suitcase), and карта (map — and also 'bank card'!).",
+    "hints": [
+      "Notice «аэропорт» and «отель» sound right at home in English.",
+      "«Карта» means both 'city map' and 'credit card', and you just met «чемодан» (suitcase).",
+      "Pairs: Airport -> аэропорт, Hotel -> отель, Suitcase -> чемодан, Map -> карта."
+    ],
+    "intro_prereq_id": "en_ru_104"
+  },
+  {
+    "id": "en_ru_110",
+    "direction": "en_ru",
+    "topic_id": "travel_transport",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "word_intro",
+    "prompt_title": "New word",
+    "target_text": "Поезд",
+    "translation": "Train",
+    "transcription": "PO-yezt",
+    "example_target": "Скоростной поезд до Петербурга идёт четыре часа.",
+    "example_translation": "The high-speed train to Petersburg takes four hours.",
+    "tts_text": "Поезд",
+    "word_key": "poezd",
+    "explanation_wrong": "«Поезд» (PO-yezt) means 'train'. Because final voiced consonants soften in Russian, «зд» at the end sounds like 'st'.",
+    "hints": [
+      "Spot the travel root «езд-» (to ride/drive) inside — same family as «поездка» (trip)!",
+      "Put stress right on the first syllable: PO-yezt.",
+      "«Поезд» means 'train'."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_111",
+    "direction": "en_ru",
+    "topic_id": "travel_transport",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "image_guess_input",
+    "prompt_title": "Type the Russian word for 'bicycle'",
+    "image_key": "bicycle",
+    "accepted_answers": [
+      "велосипед",
+      "velosiped"
+    ],
+    "placeholder": "Type in Cyrillic (or Latin, e.g. velosiped)",
+    "tts_text": "велосипед",
+    "explanation_wrong": "Russian calls a bicycle «велосипед» (vye-lah-see-PYET) — directly related to the classic word 'velocipede'!",
+    "hints": [
+      "Think of the vintage English word 'velocipede' — Russian kept it as its everyday word for bike!",
+      "Stress is on the last syllable: vye-lah-see-PYET (ends in -д, sounding like 't').",
+      "Type «велосипед» (or «velosiped» in Latin letters)."
+    ],
+    "intro_prereq_id": null
+  },
+  {
+    "id": "en_ru_112",
+    "direction": "en_ru",
+    "topic_id": "travel_transport",
+    "skill": "vocabulary",
+    "difficulty": 2,
+    "format": "two_columns",
+    "prompt_title": "Match Ways to Get Around",
+    "pairs": [
+      {
+        "left": "Train",
+        "right": "поезд"
+      },
+      {
+        "left": "Airplane",
+        "right": "самолёт"
+      },
+      {
+        "left": "Bus",
+        "right": "автобус"
+      },
+      {
+        "left": "Subway",
+        "right": "метро"
+      }
+    ],
+    "tts_text": "Поезд, самолёт, автобус, метро.",
+    "explanation_wrong": "Fun etymology: «самолёт» literally means 'self-flier' (сам = self + лёт = flight)! The others are поезд (train), автобус (bus), and метро (subway).",
+    "hints": [
+      "«Автобус» (bus) and «метро» (subway) are quick cognates.",
+      "«Самолёт» combines «сам» (self) + «лёт» (fly) -> airplane!",
+      "Pairs: Train -> поезд, Airplane -> самолёт, Bus -> автобус, Subway -> метро."
+    ],
+    "intro_prereq_id": "en_ru_110"
+  },
+  {
+    "id": "en_ru_113",
+    "direction": "en_ru",
+    "topic_id": "travel_transport",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "standard_quiz",
+    "prompt_title": "Verbs of Motion",
+    "question": "Russian uses «идти» for going on foot and «ехать» for going by vehicle. Complete: 'We are going to Sochi by train.'",
+    "subtext": "Мы ___ в Сочи на поезде.",
+    "options": [
+      "идём",
+      "едем",
+      "ходим",
+      "стоим"
+    ],
+    "correct_index": 1,
+    "tts_text": "Мы едем в Сочи на поезде.",
+    "explanation_wrong": "Whenever you travel by train, car, bus, or bike, use «ехать» («мы едем»). Using «идём» would comically mean you're walking all the way to Sochi on foot!",
+    "hints": [
+      "Check how they are traveling: «на поезде» ('by train') = by vehicle!",
+      "«Идём» and «ходим» are strictly on foot; pick the «мы» form of «ехать».",
+      "Choose «едем»: «Мы едем в Сочи на поезде.»."
+    ],
+    "intro_prereq_id": "en_ru_110",
+    "is_listening": false
+  },
+  {
+    "id": "en_ru_114",
+    "direction": "en_ru",
+    "topic_id": "travel_transport",
+    "skill": "grammar",
+    "difficulty": 3,
+    "format": "sentence_builder",
+    "prompt_title": "Ask for Directions",
+    "source_sentence": "How do I get to the train station?",
+    "correct_tokens": [
+      "Как",
+      "добраться",
+      "до",
+      "вокзала"
+    ],
+    "distractor_tokens": [
+      "вокзал",
+      "где"
+    ],
+    "tts_text": "Как добраться до вокзала?",
+    "explanation_wrong": "«Как добраться до + Genitive?» is the natural Russian phrase for 'How do I get to...?'. Because «до» ('up to / as far as') takes Genitive, «вокзал» becomes «вокзала».",
+    "hints": [
+      "Start with «Как добраться» ('How to reach / get to...').",
+      "The preposition «до» always triggers the Genitive case on «вокзал» -> «вокзала».",
+      "Full phrase: «Как добраться до вокзала»."
+    ],
+    "intro_prereq_id": "en_ru_017"
+  },
+  {
+    "id": "en_ru_115",
+    "direction": "en_ru",
+    "topic_id": "travel_transport",
+    "skill": "listening",
+    "difficulty": 4,
+    "format": "chat_dialogue",
+    "prompt_title": "Navigate the Moscow Metro",
+    "messages": [
+      {
+        "sender": "friend",
+        "name": "Pavel",
+        "text": "Ты уже спустился в метро? Как доехать до нашей встречи?",
+        "translation": "Are you down in the metro already? Do you know how to reach our meetup?"
+      },
+      {
+        "sender": "friend",
+        "name": "Pavel",
+        "text": "Не забудь, тебе нужна коричневая Кольцевая линия!",
+        "translation": "Don't forget, you need the brown Circle Line!"
+      }
+    ],
+    "options": [
+      "Эта деревянная мебель прекрасно вписалась в комнату.",
+      "Мой старший брат работает архитектором в Казани.",
+      "Отлично, как раз на следующей станции пересадка на Кольцевую — буду через 15 минут!",
+      "Мне больше нравится зелёный чай с мёдом и лимоном."
+    ],
+    "correct_index": 2,
+    "tts_text": "Ты уже спустился в метро? Не забудь, тебе нужна коричневая Кольцевая линия!",
+    "explanation_wrong": "«Пересадка» means 'transfer / line change' in Russian transit, and «Кольцевая» is Moscow's famous Circle Line — so «на следующей станции пересадка на Кольцевую» ('transfer to the Circle Line is at the very next station') is authentic commuter Russian!",
+    "hints": [
+      "Pavel reminds you to take «Кольцевая линия» (the Circle Line).",
+      "Look for transit vocabulary: «на следующей станции» (at the next station) and «пересадка» (transfer).",
+      "Choose «Отлично, как раз на следующей станции пересадка на Кольцевую — буду через 15 минут!»."
+    ],
+    "intro_prereq_id": "en_ru_110"
+  }
+]
