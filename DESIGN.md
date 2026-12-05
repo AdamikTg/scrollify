@@ -443,7 +443,7 @@ Grounded in Apple WWDC *Designing Fluid Interfaces*, Opal's tactile precision, a
 
 | State | Design Behavior |
 | :--- | :--- |
-| **App Splash** | Solid `#557DB5` Scrollify Cobalt screen with the existing pool-float mascot icon (`112×112`, `border-radius: 28px`) centered in the middle and lowercase white `scrollify` (`Inter Regular 400`, `28px`, `#FFFFFF`) anchored at the bottom (`bottom: calc(36px + var(--safe-bottom))`). No pulsing rings. Smooth `~2.5s` pacing runs in parallel with `refreshBootstrap()` and core UI/topic/pet asset preloading, then fades out smoothly (`420ms`) with zero hang after loading finishes. |
+| **App Splash** | Solid `#557DB5` Scrollify Cobalt screen with a dedicated full-character welcoming Capybara mascot artwork (`assets/mascot/capybara_splash.png`, `184×184px`, transparent PNG — **never** the app icon logo!) centered in the middle and lowercase white `scrollify` (`Inter Regular 400`, `28px`, `#FFFFFF`) anchored separately at the bottom (`bottom: calc(36px + var(--safe-bottom))`). No pulsing rings. Smooth `~2.5s` pacing runs in parallel with `refreshBootstrap()` and core UI/topic/pet asset preloading, then fades out smoothly (`420ms`) with zero hang after loading finishes. |
 | **Content Loading** | Calm tonal skeleton shimmer (`--sc-surface-subtle`, `1.4s` soft sweep) shown only if network fetch exceeds `180ms`. |
 | **Empty Saved (`Сохранённое`)** | Centered `capybara_saved_empty` illustration (`160px`), calm heading (`"Пока нет сохранённых карточек"`), 1-line explanation of the bookmark icon in the Feed, and a clean `"Перейти в ленту"` button. |
 | **Inline Error & Retry** | Soft error pill card with plain-language message and direct `"Повторить"` button — never raw HTTP codes or blank screens. |
