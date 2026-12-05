@@ -24,11 +24,13 @@
   --orange-accent: #F08A24;
   --orange-tint: rgba(240, 138, 36, 0.14);
   --success: #2EA043;
-  --success-deep: #218034;
+  --success-deep: #156C2C;
   --success-soft: #E8F8EC;
-  --success-wave: #D3F5DC;
+  --success-wave: #DCF7E3;
   --error: #D94646;
   --error-soft: #FDECEC;
+  --error-wave: #FDE8E8;
+  --error-text: #B42323;
   --warning: #E59A24;
   --warning-soft: #FFF5E2;
 
@@ -144,8 +146,11 @@ html[data-theme="dark"] {
   --scrim: rgba(0, 0, 0, 0.72);
 
   --success-soft: rgba(46, 160, 67, 0.18);
-  --success-wave: #153520;
+  --success-wave: #122B1B;
+  --success-deep: #62E884;
   --error-soft: rgba(217, 70, 70, 0.20);
+  --error-wave: #2E1417;
+  --error-text: #FF858B;
   --warning-soft: rgba(229, 154, 36, 0.18);
 
   /* Muse Floating Capsule Tab Bar (Dark / Opal-inspired) */

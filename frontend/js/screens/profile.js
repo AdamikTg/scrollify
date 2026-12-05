@@ -1,5 +1,5 @@
 import { api, haptic } from "../api.js";
-import { attachSafeImgFallback } from "../icons.js";
+import { attachSafeImgFallback, phIcon } from "../icons.js";
 import { escapeHtml, showToast } from "../vfx.js";
 import { openAdminPanel } from "./admin.js";
 
@@ -75,8 +75,9 @@ export async function renderProfileScreen({
       <div class="ach-grid">
         ${previewAchievements.map(renderAchCard).join("")}
       </div>
-      <button type="button" class="btn btn-secondary btn-full" style="margin-top:10px;min-height:44px" data-open-all-ach>
-        ${t("profile_see_more_ach")} (${achievements.length}) ›
+      <button type="button" class="btn btn-secondary btn-full" style="margin-top:10px;min-height:44px;gap:6px" data-open-all-ach>
+        <span>${t("profile_see_more_ach")} (${achievements.length})</span>
+        ${phIcon("caretRight")}
       </button>
 
       <!-- Learning Statistics -->
@@ -129,7 +130,11 @@ export async function renderProfileScreen({
               limits.is_premium ? `${t("set_sub_active")} ${subDate}` : t("set_sub_free")
             }</div>
           </div>
-          <span style="color:var(--brand-primary);font-size:13px;font-weight:500">${limits.is_premium ? "Premium" : "50 ⭐ ›"}</span>
+          <span style="color:var(--brand-primary);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px">${
+            limits.is_premium
+              ? "Premium"
+              : `<span>50</span>${phIcon("starFill")}${phIcon("caretRight")}`
+          }</span>
         </button>
 
         <div class="settings-row">
@@ -144,24 +149,24 @@ export async function renderProfileScreen({
 
         <button type="button" class="settings-row" data-retake-diag>
           <div class="settings-row-title">${t("set_retake_diag")}</div>
-          <span style="color:var(--text-tertiary)">›</span>
+          <span style="color:var(--text-tertiary);display:inline-flex">${phIcon("caretRight")}</span>
         </button>
 
         ${
           u.is_admin
             ? `<button type="button" class="settings-row adm-entry-row" data-open-admin>
                  <div>
-                   <div class="settings-row-title" style="color:var(--brand-primary);font-weight:600">🛡 ${t("admin_btn")}</div>
+                   <div class="settings-row-title" style="color:var(--brand-primary);font-weight:600;display:inline-flex;align-items:center;gap:6px">${phIcon("shieldCheckFill")}<span>${t("admin_btn")}</span></div>
                    <div class="settings-row-sub">${t("admin_btn_sub")}</div>
                  </div>
-                 <span style="color:var(--brand-primary);font-weight:600">›</span>
+                 <span style="color:var(--brand-primary);display:inline-flex">${phIcon("caretRight")}</span>
                </button>`
             : ""
         }
 
         <button type="button" class="settings-row" data-delete-account>
           <div class="settings-row-title" style="color:var(--error)">${t("set_delete_acc")}</div>
-          <span style="color:var(--error)">›</span>
+          <span style="color:var(--error);display:inline-flex">${phIcon("caretRight")}</span>
         </button>
       </div>
     </div>
@@ -183,7 +188,7 @@ export async function renderProfileScreen({
     flowRoot.innerHTML = `
       <div class="flow-frame">
         <div class="flow-topbar" style="justify-content:space-between;margin-bottom:14px">
-          <button type="button" class="btn-ghost" data-close-ach-menu>← ${t("btn_back")}</button>
+          <button type="button" class="btn-ghost" style="display:inline-flex;align-items:center;gap:6px" data-close-ach-menu>${phIcon("arrowLeft")}<span>${t("btn_back")}</span></button>
           <span class="tabular" style="font-size:13px;color:var(--text-secondary)">${unlockedCount}/${achievements.length}</span>
         </div>
         <h1 class="flow-heading" style="margin-bottom:14px">${t("profile_all_ach")}</h1>

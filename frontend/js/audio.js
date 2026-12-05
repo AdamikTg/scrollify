@@ -2,6 +2,63 @@ import { api, haptic } from "./api.js";
 
 let currentAudio = null;
 const memoryCache = new Map();
+const sfxCache = new Map();
+const sfxPending = new Map();
+
+async function loadAnswerSfxBuffer(kind) {
+  if (sfxCache.has(kind)) return sfxCache.get(kind);
+  if (sfxPending.has(kind)) return sfxPending.get(kind);
+
+  const p = (async () => {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
+      const resp = await fetch(`/assets/sounds/${kind}.mp3`, { cache: "force-cache" });
+      if (!resp.ok) return null;
+      const arr = await resp.arrayBuffer();
+      const buf = await audioCtx.decodeAudioData(arr);
+      sfxCache.set(kind, buf);
+      return buf;
+    } catch {
+      return null;
+    } finally {
+      sfxPending.delete(kind);
+    }
+  })();
+
+  sfxPending.set(kind, p);
+  return p;
+}
+
+export function playAnswerSfx(isCorrect) {
+  const kind = isCorrect ? "correct" : "wrong";
+  (async () => {
+    try {
+      const buf = await loadAnswerSfxBuffer(kind);
+      if (buf && audioCtx && audioCtx.state === "running") {
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const gain = audioCtx.createGain();
+        gain.gain.value = isCorrect ? 0.78 : 0.70;
+        src.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start(0);
+        return;
+      }
+    } catch {
+      // Fallback to HTMLAudioElement
+    }
+    try {
+      const audio = new Audio(`/assets/sounds/${kind}.mp3`);
+      audio.volume = isCorrect ? 0.78 : 0.70;
+      audio.play().catch(() => {});
+    } catch {
+      // Ignore browser autoplay block
+    }
+  })();
+}
 
 export async function speakText(text, lang = "en", triggerBtn = null) {
   if (!text) return;
