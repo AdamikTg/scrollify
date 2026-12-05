@@ -135,7 +135,12 @@
       "Майя спрашивает, свободен ли ты в воскресенье или занят с семьёй.",
       "Ищи реплику, где упоминаются планы на воскресенье и члены семьи.",
       "Подходит вариант «Sorry, my siblings are visiting me for dinner on Sunday!» — «Извини, ко мне в воскресенье придут братья и сёстры на ужин!»."
-    ]
+    ],
+    "speaker_avatar": "avatar_1",
+    "followup_reply": {
+      "text": "Aww, family dinner sounds lovely! Let's do next Saturday instead!",
+      "translation": "Ой, семейный ужин — это здорово! Давай тогда в следующую субботу!"
+    }
   },
   {
     "id": "ru_en_006",
@@ -337,7 +342,12 @@
       "Алекс зовёт тебя увидеться после работы — нужна дружеская реакция на приглашение.",
       "Ищи вариант, который начинается с одобрения и предлагает время встречи.",
       "Верный ответ: «Sounds great! Let's meet near the cinema at six.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_2",
+    "followup_reply": {
+      "text": "Awesome, see you at six by the entrance!",
+      "translation": "Супер, увидимся в шесть у входа!"
+    }
   },
   {
     "id": "ru_en_014",
@@ -375,7 +385,12 @@
       "Хлоя спрашивает, когда ты свободен, чтобы наконец увидеться.",
       "Ищи ответ с конкретным днём и знакомой фразой «catch up».",
       "Правильный выбор: «Thursday evening works for me — I'd love to catch up!»"
-    ]
+    ],
+    "speaker_avatar": "avatar_3",
+    "followup_reply": {
+      "text": "Yay! Thursday it is — I'll book our favorite table!",
+      "translation": "Ура! Значит в четверг — я забронирую наш любимый столик!"
+    }
   },
   {
     "id": "ru_en_015",
@@ -527,7 +542,12 @@
       "Друг интересуется характером нового коллеги.",
       "Ищи вариант, где описывается, легко ли с ним общаться.",
       "Верная реплика: «He's really outgoing and easy to talk to — we already had lunch together!»"
-    ]
+    ],
+    "speaker_avatar": "avatar_5",
+    "followup_reply": {
+      "text": "That's great to hear! Introduce me to him tomorrow!",
+      "translation": "Здорово слышать! Познакомь нас завтра!"
+    }
   },
   {
     "id": "ru_en_021",
@@ -714,7 +734,12 @@
       "Обрати внимание на ловушку: «What does she look like?» — про внешность, а не про вкусы.",
       "Нужен ответ с приметами, по которым Анну легко узнать в толпе.",
       "Правильный вариант: «She's tall, has red hair and freckles, and is wearing a green scarf.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_5",
+    "followup_reply": {
+      "text": "Oh, I see her right by the window! Thanks a lot!",
+      "translation": "О, я уже вижу её прямо у окна! Большое спасибо!"
+    }
   },
   {
     "id": "ru_en_028",
@@ -927,7 +952,12 @@
       "Катя жалуется, что куртка тесновата в плечах.",
       "Ищи совет примерить другой размер — там есть фраза «try on».",
       "Верный ответ: «Try on a size up and see if the sleeves are still okay.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_1",
+    "followup_reply": {
+      "text": "Good call — I'll grab the medium size right now!",
+      "translation": "Хорошая идея — сейчас возьму размер побольше!"
+    }
   },
   {
     "id": "ru_en_036",
@@ -1184,7 +1214,12 @@
       "Друг жалуется на утренние пробки и уточняет, где ты сейчас.",
       "Ищи реплику про дорогу на работу («commute») и скорое прибытие.",
       "Правильный ответ: «My commute took twice as long, I'll be there in five minutes.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_2",
+    "followup_reply": {
+      "text": "No rush at all, I saved you a cup of coffee!",
+      "translation": "Не торопись, я оставил тебе чашку кофе!"
+    }
   },
   {
     "id": "ru_en_045",
@@ -1386,7 +1421,12 @@
       "Бен ищет ножницы, чтобы открыть коробку.",
       "Ищи вариант, который указывает, где они лежат (со словом «drawer»).",
       "Правильный ответ: «They're usually in the second desk drawer on the right.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_8",
+    "followup_reply": {
+      "text": "Found them right away, you're a lifesaver!",
+      "translation": "Сразу нашёл, ты просто спаситель!"
+    }
   },
   {
     "id": "ru_en_053",
@@ -1763,7 +1803,12 @@
       "Ольга в магазине и спрашивает, что ещё докупить из еды.",
       "Ищи ответ со списком продуктов и вежливой просьбой «Could you grab...».",
       "Верный ответ: «Could you grab a loaf of bread and some fresh tomatoes?»"
-    ]
+    ],
+    "speaker_avatar": "avatar_3",
+    "followup_reply": {
+      "text": "Got it! Adding fresh bread and tomatoes to the basket.",
+      "translation": "Понял! Кладу свежий хлеб и помидоры в корзину."
+    }
   },
   {
     "id": "ru_en_068",
@@ -1897,7 +1942,12 @@
       "Эмма спрашивает, купить ли тебе кофе в пекарне.",
       "Ищи благодарный ответ с конкретным заказом напитка.",
       "Правильный ответ: «Yes please! An iced latte with oat milk takeaway would be amazing.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_6",
+    "followup_reply": {
+      "text": "Coming right up — one iced oat latte on the way!",
+      "translation": "Уже беру — один айс-латте на овсяном молоке в пути!"
+    }
   },
   {
     "id": "ru_en_073",
@@ -2109,7 +2159,12 @@
       "Дэниел спрашивает про план поездки в Прагу.",
       "Ищи вариант, где упоминаются первый и второй день путешествия.",
       "Верный ответ: «Yes, I mapped out the Old Town for day one and left day two flexible for wandering.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_7",
+    "followup_reply": {
+      "text": "Perfect balance! Can't wait to explore Prague together!",
+      "translation": "Идеальный баланс! Не терпится исследовать Прагу вместе!"
+    }
   },
   {
     "id": "ru_en_081",
@@ -2272,7 +2327,12 @@
       "Друг стоит у выхода из метро и просит подсказать дорогу.",
       "Ищи понятные ориентиры: «go straight» (прямо) и «turn left» (налево).",
       "Правильный ответ: «Go straight to the crosswalk, turn left, and you'll see it in two minutes.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_8",
+    "followup_reply": {
+      "text": "Super clear directions, I can already spot the sign!",
+      "translation": "Очень понятный маршрут, я уже вижу вывеску!"
+    }
   },
   {
     "id": "ru_en_087",
@@ -2411,7 +2471,12 @@
       "Хозяйка квартиры спрашивает о времени приезда, чтобы организовать передачу ключей.",
       "Ищи вариант с временем прилёта и вопросом про «check-in».",
       "Верный ответ: «Our flight lands around nine, so could we do a self check-in around ten?»"
-    ]
+    ],
+    "speaker_avatar": "avatar_6",
+    "followup_reply": {
+      "text": "Of course! I'll send you the smart-lock code before your flight.",
+      "translation": "Конечно! Пришлю вам код от умного замка перед вылетом."
+    }
   },
   {
     "id": "ru_en_092",
@@ -2470,7 +2535,12 @@
       "Сравни тон: резкое требование «move me right now!» звучит грубо, а два других варианта вообще не про номер.",
       "Ищи мягкую вежливую конструкцию «would it be possible to...».",
       "Правильный выбор: «The room is lovely, thank you, though the street noise is quite loud — would it be possible to switch to a courtyard-facing room?»"
-    ]
+    ],
+    "speaker_avatar": "avatar_7",
+    "followup_reply": {
+      "text": "We'd be happy to move you to a quiet courtyard room right away.",
+      "translation": "Мы с радостью прямо сейчас переселим вас в тихий номер с видом во двор."
+    }
   },
   {
     "id": "ru_en_094",
@@ -2890,7 +2960,12 @@
       "Обрати внимание на «last night» — это завершённое прошлое, значит нужен Past Simple.",
       "После «didn't» нельзя ставить «went», а «yesterday» не сочетается с Present Continuous.",
       "Грамматически безупречный вариант: «Yes, I did! The band played for two hours and sounded incredible.»"
-    ]
+    ],
+    "speaker_avatar": "avatar_6",
+    "followup_reply": {
+      "text": "Whoa, now I'm jealous! Next time I'm definitely coming with you!",
+      "translation": "Вау, теперь я завидую! В следующий раз точно пойду с тобой!"
+    }
   },
   {
     "id": "ru_en_108",
@@ -3066,7 +3141,12 @@
       "Будь осторожен с логикой «Would you mind...?»: «mind» означает «возражать».",
       "Если ты согласен помочь, нужно ответить «совсем не возражаю» — «Not at all!».",
       "Правильный ответ: «Not at all, take your time!» — «Нисколько, не торопись!»."
-    ]
+    ],
+    "speaker_avatar": "avatar_2",
+    "followup_reply": {
+      "text": "Thanks so much! I'll be right back in two minutes.",
+      "translation": "Огромное спасибо! Вернусь буквально через две минуты."
+    }
   },
   {
     "id": "ru_en_114",

@@ -107,9 +107,11 @@ def build_pages_bundle(api_base: str) -> Path:
                .replace('`/assets/', '`./assets/')
         )
         if p.name == "index.html":
+            import time
+            bust = int(time.time())
             new = new.replace(
                 '<script type="module" src="./js/app.js',
-                '<script src="./js/pages_config.js"></script>\n  <script type="module" src="./js/app.js',
+                f'<script src="./js/pages_config.js?v={bust}"></script>\n  <script type="module" src="./js/app.js',
             )
         if new != txt:
             p.write_text(new, encoding="utf-8")

@@ -1,13 +1,11 @@
 const tg = window.Telegram?.WebApp || null;
 
 // Support running from GitHub Pages (subpath /<repo>/) paired with any live HTTPS FastAPI backend:
-// Priority: ?api=... URL param -> localStorage -> optional window.__SCROLLIFY_API_BASE__ -> same-origin ""
+// Priority: explicit ?api=... URL param -> freshly deployed window.__SCROLLIFY_API_BASE__ -> localStorage fallback -> same-origin ""
 const _urlParams = new URLSearchParams(window.location.search);
-if (_urlParams.get("api")) {
-  const rawApi = _urlParams.get("api").trim().replace(/\/+$/, "");
-  if (/^https?:\/\//i.test(rawApi)) {
-    localStorage.setItem("scrollify_api_base", rawApi);
-  }
+const _explicitApiParam = (_urlParams.get("api") || "").trim().replace(/\/+$/, "");
+if (_explicitApiParam && /^https?:\/\//i.test(_explicitApiParam)) {
+  localStorage.setItem("scrollify_api_base", _explicitApiParam);
 }
 
 export function getApiBase() {
@@ -17,9 +15,16 @@ export function getApiBase() {
   ) {
     return "";
   }
-  const saved = localStorage.getItem("scrollify_api_base");
+  if (_explicitApiParam && /^https?:\/\//i.test(_explicitApiParam)) {
+    return _explicitApiParam;
+  }
+  const deployed = (window.__SCROLLIFY_API_BASE__ || "").trim().replace(/\/+$/, "");
+  if (deployed && /^https?:\/\//i.test(deployed)) {
+    return deployed;
+  }
+  const saved = (localStorage.getItem("scrollify_api_base") || "").trim().replace(/\/+$/, "");
   if (saved && /^https?:\/\//i.test(saved)) return saved;
-  return (window.__SCROLLIFY_API_BASE__ || "").replace(/\/+$/, "");
+  return "";
 }
 
 function resolveApiUrl(path) {

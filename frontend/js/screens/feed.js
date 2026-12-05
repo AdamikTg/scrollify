@@ -1,6 +1,6 @@
 import { api, haptic } from "../api.js";
 import { speakText } from "../audio.js";
-import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl } from "../icons.js";
+import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js";
 import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js";
 
 /**
@@ -51,7 +51,7 @@ export async function renderFeedScreen({
     ${
       headerLabel
         ? `<div class="subfeed-bar">
-             <button type="button" class="subfeed-pill" data-subfeed-back>← ${escapeHtml(headerLabel)}</button>
+             <button type="button" class="subfeed-pill" data-subfeed-back style="display:inline-flex;align-items:center;gap:6px">${phIcon("arrowLeft")}<span>${escapeHtml(headerLabel)}</span></button>
              <div style="display:flex;align-items:center;gap:6px;pointer-events:auto">
                <button type="button" class="subfeed-pill" style="padding:0 10px" data-subfeed-prev aria-label="Предыдущая">↑</button>
                <span class="subfeed-pill tabular" data-subfeed-counter>${currentIndex + 1}/${cards.length}</span>
@@ -360,29 +360,52 @@ function buildCardMarkup(card, t, easingActive) {
     `;
   }
 
-  // Format 3: Chat Dialogue ("Продолжи переписку" — natural title, never "Мессенджер")
+  // Format 3: Chat Dialogue ("Продолжи переписку" — Duolingo-energetic live dialogue!)
   if (fmt === "chat_dialogue") {
+    const msgs = card.messages || [];
+    const speakerName = msgs[0]?.name || (isRu ? "Собеседник" : "Friend");
+    const avatarKey = card.speaker_avatar || "avatar_1";
+    const avatarSrc = `/assets/avatars/${avatarKey}.png`;
+    const letters = ["A", "B", "C", "D"];
+    const statusOnline = isRu ? "в сети" : "online";
     return `
-      <div class="edu-card">
-        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+      <div class="edu-card edu-card--chat">
+        <div class="chat-header">
+          <div class="chat-partner-meta">
+            <div class="chat-avatar-wrap" data-chat-avatar>
+              <img src="${avatarSrc}" alt="${escapeHtml(speakerName)}" class="chat-avatar-img" data-safe-avatar />
+              <span class="chat-online-dot" aria-hidden="true"></span>
+            </div>
+            <div class="chat-partner-info">
+              <div class="chat-partner-name">${escapeHtml(speakerName)}</div>
+              <div class="chat-partner-status" data-chat-status>${statusOnline}</div>
+            </div>
+          </div>
+          <div class="chat-prompt-pill">${escapeHtml(card.prompt_title || (isRu ? "Продолжи диалог" : "Reply naturally"))}</div>
+        </div>
+
         <div class="chat-thread" data-chat-thread>
-          ${(card.messages || [])
+          ${msgs
             .map(
-              (m) => `
-            <div class="chat-bubble">
-              ${m.name ? `<div class="chat-bubble-sender">${escapeHtml(m.name)}</div>` : ""}
-              <div>${escapeHtml(m.text)}</div>
-              ${m.translation ? `<div class="chat-bubble-trans">${escapeHtml(m.translation)}</div>` : ""}
+              (m, i) => `
+            <div class="chat-row chat-row--incoming" style="--msg-delay:${i * 110}ms">
+              <img src="${avatarSrc}" alt="" class="chat-mini-avatar" data-safe-avatar />
+              <div class="chat-bubble chat-bubble--incoming">
+                <div class="chat-bubble-text">${escapeHtml(m.text)}</div>
+                ${m.translation ? `<div class="chat-bubble-trans">${escapeHtml(m.translation)}</div>` : ""}
+              </div>
             </div>`
             )
             .join("")}
         </div>
-        <div class="option-stack" style="margin-bottom:4px">
+
+        <div class="chat-options" data-chat-options>
           ${(card.options || [])
             .map(
               (opt, idx) => `
-            <button type="button" class="choice-card" data-mcq-opt="${idx}">
-              <div class="choice-title">${escapeHtml(opt)}</div>
+            <button type="button" class="chat-opt-btn" data-mcq-opt="${idx}">
+              <span class="chat-opt-key">${letters[idx] || idx + 1}</span>
+              <span class="chat-opt-label">${escapeHtml(opt)}</span>
             </button>`
             )
             .join("")}
@@ -590,7 +613,7 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
     }
   });
 
-  async function finalizeAnswer(payload) {
+  async function finalizeAnswer(payload, { deferVfx = false } = {}) {
     attempts += 1;
     const res = await api.submitAnswer({
       material_id: card.id,
@@ -612,37 +635,122 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
       );
     }
 
-    triggerAnswerVFX({
-      isCorrect: res.is_correct,
-      tier: res.celebration_tier,
-      streak: res.current_streak,
-      reward: res.reward,
-      explanation: res.explanation_wrong,
-      correctDisplay: res.correct_display,
-      t,
-      onContinue: () => {
-        if (res.is_correct) onNext();
-      },
-    });
+    const fireVfx = () => {
+      triggerAnswerVFX({
+        isCorrect: res.is_correct,
+        tier: res.celebration_tier,
+        streak: res.current_streak,
+        reward: res.reward,
+        explanation: res.explanation_wrong,
+        correctDisplay: res.correct_display,
+        t,
+        onContinue: () => {
+          if (res.is_correct) onNext();
+        },
+      });
+    };
+
+    if (deferVfx) {
+      return { ...res, _fireVfx: fireVfx };
+    }
+    fireVfx();
     return res;
   }
+
+  // Fallback for speaker avatars
+  slide.querySelectorAll("[data-safe-avatar]").forEach((el) => attachSafeImgFallback(el, "mascot"));
 
   // MCQ (standard_quiz, chat_dialogue, image_guess_mcq)
   slide.querySelectorAll("[data-mcq-opt]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       if (solved) return;
       const idx = Number(btn.dataset.mcqOpt);
-      const res = await finalizeAnswer({ selected_index: idx });
+      const isChat = card.format === "chat_dialogue";
+      const res = await finalizeAnswer({ selected_index: idx }, { deferVfx: isChat });
+      const fireVfx = res._fireVfx;
+
       btn.classList.add(res.is_correct ? "is-correct" : "is-wrong");
-      if (res.is_correct && card.format === "chat_dialogue") {
-        const thread = slide.querySelector("[data-chat-thread]");
-        if (thread) {
-          const reply = document.createElement("div");
-          reply.className = "chat-bubble chat-bubble--reply";
-          reply.textContent = card.options[idx];
-          thread.appendChild(reply);
-        }
+      if (!isChat) return;
+
+      const isRuUi = state.bootstrap.user.ui_language === "ru";
+      const avatarEl = slide.querySelector("[data-chat-avatar]");
+      const statusEl = slide.querySelector("[data-chat-status]");
+      const thread = slide.querySelector("[data-chat-thread]");
+
+      if (!res.is_correct) {
+        avatarEl?.classList.remove("is-wobble");
+        void avatarEl?.offsetWidth;
+        avatarEl?.classList.add("is-wobble");
+        fireVfx?.();
+        return;
       }
+
+      // Dim non-selected answer options smoothly once solved
+      slide.querySelectorAll("[data-mcq-opt]").forEach((other) => {
+        other.disabled = true;
+        if (other !== btn) other.classList.add("is-dimmed");
+      });
+
+      const avatarSrc = `/assets/avatars/${card.speaker_avatar || "avatar_1"}.png`;
+
+      // 1) User's chosen reply glides smoothly into the conversation thread
+      if (thread) {
+        const userRow = document.createElement("div");
+        userRow.className = "chat-row chat-row--user is-entering";
+        userRow.innerHTML = `
+          <div class="chat-bubble chat-bubble--reply">
+            <div class="chat-bubble-text">${escapeHtml(card.options[idx])}</div>
+            <span class="chat-reply-check">${phIcon("checkBold")}</span>
+          </div>`;
+        thread.appendChild(userRow);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      const followup = card.followup_reply;
+      if (!followup || !thread) {
+        setTimeout(() => fireVfx?.(), 240);
+        return;
+      }
+
+      // 2) Short animated typing indicator from partner
+      setTimeout(() => {
+        if (statusEl) {
+          statusEl.textContent = isRuUi ? "печатает..." : "typing...";
+          statusEl.classList.add("is-typing");
+        }
+        const typingRow = document.createElement("div");
+        typingRow.className = "chat-row chat-row--incoming is-entering";
+        typingRow.dataset.chatTyping = "1";
+        typingRow.innerHTML = `
+          <img src="${avatarSrc}" alt="" class="chat-mini-avatar" />
+          <div class="chat-bubble chat-bubble--typing" aria-label="typing">
+            <span></span><span></span><span></span>
+          </div>`;
+        thread.appendChild(typingRow);
+        thread.scrollTop = thread.scrollHeight;
+
+        // 3) Partner sends lively follow-up reply bubble -> then result panel glides up
+        setTimeout(() => {
+          typingRow.remove();
+          if (statusEl) {
+            statusEl.textContent = isRuUi ? "в сети" : "online";
+            statusEl.classList.remove("is-typing");
+          }
+          avatarEl?.classList.add("is-happy");
+          const replyRow = document.createElement("div");
+          replyRow.className = "chat-row chat-row--incoming is-entering";
+          replyRow.innerHTML = `
+            <img src="${avatarSrc}" alt="" class="chat-mini-avatar" />
+            <div class="chat-bubble chat-bubble--incoming chat-bubble--followup">
+              <div class="chat-bubble-text">${escapeHtml(followup.text)}</div>
+              ${followup.translation ? `<div class="chat-bubble-trans">${escapeHtml(followup.translation)}</div>` : ""}
+            </div>`;
+          thread.appendChild(replyRow);
+          thread.scrollTop = thread.scrollHeight;
+
+          setTimeout(() => fireVfx?.(), 300);
+        }, 460);
+      }, 180);
     });
   });
 

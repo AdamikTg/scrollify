@@ -764,7 +764,12 @@
       "Spot the word «сестра» (sister) in the choices.",
       "Pick «Да, у меня есть младшая сестра» ('Yes, I have a younger sister')."
     ],
-    "intro_prereq_id": "en_ru_021"
+    "intro_prereq_id": "en_ru_021",
+    "speaker_avatar": "avatar_1",
+    "followup_reply": {
+      "text": "Как здорово! Сколько ей лет?",
+      "translation": "How nice! How old is she?"
+    }
   },
   {
     "id": "en_ru_026",
@@ -893,7 +898,12 @@
       "Look for the reply mentioning Sunday («воскресенье») and «всей семьёй» (the whole family).",
       "Choose «В воскресенье мы обычно собираемся всей семьёй у бабушки, давай лучше в субботу!»."
     ],
-    "intro_prereq_id": "en_ru_020"
+    "intro_prereq_id": "en_ru_020",
+    "speaker_avatar": "avatar_2",
+    "followup_reply": {
+      "text": "Отлично, тогда давай в субботу днём пойдём в кино!",
+      "translation": "Great, then let's go to the movies Saturday afternoon!"
+    }
   },
   {
     "id": "en_ru_030",
@@ -1019,7 +1029,12 @@
       "Look for a friendly greeting back that also asks how she's doing («А у тебя?»).",
       "Choose «Привет! Всё отлично, спасибо! А у тебя?»."
     ],
-    "intro_prereq_id": "en_ru_002"
+    "intro_prereq_id": "en_ru_002",
+    "speaker_avatar": "avatar_1",
+    "followup_reply": {
+      "text": "У меня тоже всё супер! Давай выпьем кофе на неделе?",
+      "translation": "Everything's great with me too! Want to grab coffee this week?"
+    }
   },
   {
     "id": "en_ru_035",
@@ -1057,7 +1072,12 @@
       "«Давай...» is the go-to Russian word for 'Let's...'.",
       "Pick «Давай в семь вечера у метро!» ('Let's do 7 p.m. by the subway!')."
     ],
-    "intro_prereq_id": "en_ru_031"
+    "intro_prereq_id": "en_ru_031",
+    "speaker_avatar": "avatar_5",
+    "followup_reply": {
+      "text": "Договорились! Буду ждать тебя у выхода из метро.",
+      "translation": "Deal! I'll be waiting for you by the metro exit."
+    }
   },
   {
     "id": "en_ru_036",
@@ -1151,7 +1171,12 @@
       "Look for the Russian expression «друг друга» ('each other') and «поддерживаем» ('support').",
       "Select «Мы всегда поддерживаем друг друга и честно говорим обо всём.»."
     ],
-    "intro_prereq_id": "en_ru_032"
+    "intro_prereq_id": "en_ru_032",
+    "speaker_avatar": "avatar_6",
+    "followup_reply": {
+      "text": "Это правда редкая и очень тёплая дружба!",
+      "translation": "That really is a rare and wonderful friendship!"
+    }
   },
   {
     "id": "en_ru_039",
@@ -1320,7 +1345,12 @@
       "Spot «высокий» (tall), «волосами» (hair), and «в очках» (wearing glasses).",
       "Choose «Он высокий, с тёмными волосами и в очках.»."
     ],
-    "intro_prereq_id": "en_ru_040"
+    "intro_prereq_id": "en_ru_040",
+    "speaker_avatar": "avatar_8",
+    "followup_reply": {
+      "text": "А, точно! Я сразу его узнал, спасибо!",
+      "translation": "Oh right! I recognized him right away, thanks!"
+    }
   },
   {
     "id": "en_ru_045",
@@ -1546,7 +1576,12 @@
       "Look for personality adjectives like «надёжный» (reliable) and «спокойный» (calm).",
       "Pick «Очень надёжный и спокойный, с ним легко работать.»."
     ],
-    "intro_prereq_id": "en_ru_049"
+    "intro_prereq_id": "en_ru_049",
+    "speaker_avatar": "avatar_3",
+    "followup_reply": {
+      "text": "Звучит отлично — с такими людьми приятно в одной команде!",
+      "translation": "Sounds great — it's a pleasure having people like that on a team!"
+    }
   },
   {
     "id": "en_ru_053",
@@ -1772,7 +1807,12 @@
       "Look for a time of day («в семь утра») and «будильник» (alarm clock).",
       "Choose «Обычно в семь утра, сразу после будильника.»."
     ],
-    "intro_prereq_id": "en_ru_056"
+    "intro_prereq_id": "en_ru_056",
+    "speaker_avatar": "avatar_2",
+    "followup_reply": {
+      "text": "Ничего себе, настоящий жаворонок!",
+      "translation": "Wow, a true early bird!"
+    }
   },
   {
     "id": "en_ru_061",
@@ -2125,7 +2165,12 @@
       "Look for warm clothing words like «куртка» (jacket) and «шарф» (scarf).",
       "Choose «Спасибо за предупреждение! Тогда надену тёплую куртку и шарф.»."
     ],
-    "intro_prereq_id": "en_ru_066"
+    "intro_prereq_id": "en_ru_066",
+    "speaker_avatar": "avatar_6",
+    "followup_reply": {
+      "text": "Правильно, и шарф не забудь — ветер сегодня ледяной!",
+      "translation": "Good call, and don't forget a scarf — the wind is freezing today!"
+    }
   },
   {
     "id": "en_ru_073",
@@ -2422,7 +2467,12 @@
       "Look for a location reply using «в коридоре» (in the hallway) and «рядом с зонтом» (next to the umbrella).",
       "Select «Он стоит в коридоре, прямо рядом с зонтом.»."
     ],
-    "intro_prereq_id": "en_ru_076"
+    "intro_prereq_id": "en_ru_076",
+    "speaker_avatar": "avatar_7",
+    "followup_reply": {
+      "text": "Точно, вот он! Спасибо, что подсказал!",
+      "translation": "Right, there it is! Thanks for letting me know!"
+    }
   },
   {
     "id": "en_ru_084",
@@ -2506,7 +2556,12 @@
       "Look for a reply beginning with «Из...» ('Out of...') naming a fabric like «шерсть» (wool).",
       "Choose «Из натуральной шерсти — в нём совсем не холодно зимой!»."
     ],
-    "intro_prereq_id": "en_ru_067"
+    "intro_prereq_id": "en_ru_067",
+    "speaker_avatar": "avatar_1",
+    "followup_reply": {
+      "text": "Класс, надо и себе такой тёплый шарф присмотреть!",
+      "translation": "Nice, I should get myself a warm scarf like that too!"
+    }
   },
   {
     "id": "en_ru_087",
@@ -2702,7 +2757,12 @@
       "Look for a drink word like «воды» (of water) and polite «пожалуйста» (please).",
       "Choose «Просто стакан холодной воды, пожалуйста.»."
     ],
-    "intro_prereq_id": "en_ru_092"
+    "intro_prereq_id": "en_ru_092",
+    "speaker_avatar": "avatar_5",
+    "followup_reply": {
+      "text": "Сейчас принесу свежую холодную воду!",
+      "translation": "I'll bring you some fresh cold water right away!"
+    }
   },
   {
     "id": "en_ru_094",
@@ -2871,7 +2931,12 @@
       "Look for a reply mentioning «молоко» (milk) and «сахар» (sugar).",
       "Choose «С молоком, пожалуйста, и без сахара.»."
     ],
-    "intro_prereq_id": "en_ru_092"
+    "intro_prereq_id": "en_ru_092",
+    "speaker_avatar": "avatar_4",
+    "followup_reply": {
+      "text": "Отлично, будет готово через пару минут!",
+      "translation": "Great, it will be ready in a couple of minutes!"
+    }
   },
   {
     "id": "en_ru_100",
@@ -2965,7 +3030,12 @@
       "Look for «вкусный» (delicious) and classic soup toppings like «сметана» (sour cream) and «хлеб» (bread).",
       "Choose «Очень вкусный, особенно со сметаной и свежим хлебом!»."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "speaker_avatar": "avatar_3",
+    "followup_reply": {
+      "text": "Звучит аппетитно! Обязательно закажу его сегодня!",
+      "translation": "Sounds delicious! I'll definitely order it today!"
+    }
   },
   {
     "id": "en_ru_103",
@@ -3129,7 +3199,12 @@
       "Look for a reassuring «Да, не переживай...» ('Yes, don't worry...') mentioning your «рюкзак» (backpack).",
       "Choose «Да, не переживай, всё уже лежит в рюкзаке!»."
     ],
-    "intro_prereq_id": "en_ru_104"
+    "intro_prereq_id": "en_ru_104",
+    "speaker_avatar": "avatar_2",
+    "followup_reply": {
+      "text": "Отлично, тогда выезжаем в аэропорт!",
+      "translation": "Awesome, then let's head to the airport!"
+    }
   },
   {
     "id": "en_ru_109",
@@ -3338,6 +3413,11 @@
       "Look for transit vocabulary: «на следующей станции» (at the next station) and «пересадка» (transfer).",
       "Choose «Отлично, как раз на следующей станции пересадка на Кольцевую — буду через 15 минут!»."
     ],
-    "intro_prereq_id": "en_ru_110"
+    "intro_prereq_id": "en_ru_110",
+    "speaker_avatar": "avatar_5",
+    "followup_reply": {
+      "text": "Супер, удачной дороги! Напиши, как приедешь.",
+      "translation": "Great, have a smooth ride! Text me when you arrive."
+    }
   }
 ]
