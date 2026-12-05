@@ -68,12 +68,15 @@ function hideSplash() {
 
   const W = Math.max(320, window.innerWidth || 390);
   const H = Math.max(480, window.innerHeight || 844);
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
   // Measure live resting geometry before switching into draining transform control
   const mascotRect = innerEl?.getBoundingClientRect() || { top: H * 0.36, height: 184 };
   const wmRect = wordmarkEl?.getBoundingClientRect() || { top: H * 0.90, height: 40 };
 
+  // Update path to full-viewport coordinates synchronously in the exact same tick as viewBox
+  // so there is NEVER a 1-frame flash when transitioning from 0..100 viewBox to 0..W x 0..H!
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  pathEl.setAttribute("d", `M 0 -56 L ${W} -56 L ${W} ${H + 260} L 0 ${H + 260} Z`);
   splash.classList.add("is-draining");
 
   // Smooth C1 pickup ramp: zero velocity jump when the moving liquid wave catches an element
@@ -91,7 +94,7 @@ function hideSplash() {
     return sine * 0.62 + grav * 0.38;
   };
 
-  const DURATION_MS = 1580;
+  const DURATION_MS = 860;
   const startY = -56;
   const endY = H + 240;
   const mascotPickupY = mascotRect.top - 44;
@@ -101,17 +104,17 @@ function hideSplash() {
 
   return new Promise((resolve) => {
     function renderDrainFrame(now) {
-      const elapsed = now - startTs;
+      const elapsed = Math.max(0, now - startTs);
       const t = Math.min(1, elapsed / DURATION_MS);
       const p = easeLiquid(t);
       const waterY = startY + (endY - startY) * p;
 
       // Soft, stylized organic wave amplitude swells smoothly mid-drain and relaxes cleanly
       const env = Math.sin(Math.min(1, t * 1.08) * Math.PI);
-      const amp1 = 28 * (0.28 + 0.72 * env);
-      const amp2 = 10 * (0.22 + 0.78 * env);
-      const phase1 = t * Math.PI * 2.35 + 0.4;
-      const phase2 = t * Math.PI * 3.70 - 0.8;
+      const amp1 = 26 * (0.28 + 0.72 * env);
+      const amp2 = 9 * (0.22 + 0.78 * env);
+      const phase1 = t * Math.PI * 2.25 + 0.4;
+      const phase2 = t * Math.PI * 3.55 - 0.8;
 
       const wavePts = [];
       for (let i = 0; i <= SEGMENTS; i++) {
@@ -172,7 +175,8 @@ function hideSplash() {
       }
     }
 
-    requestAnimationFrame(renderDrainFrame);
+    // Paint frame 0 synchronously so there is zero 1-frame gap before the first rAF tick
+    renderDrainFrame(startTs);
   });
 }
 
@@ -415,10 +419,10 @@ async function boot() {
     window.location.reload();
   });
 
-  const splashPacing = new Promise((resolve) => setTimeout(resolve, 1550));
+  const splashPacing = new Promise((resolve) => setTimeout(resolve, 420));
   const preloadPromise = Promise.race([
     preloadCoreAssets(),
-    new Promise((resolve) => setTimeout(resolve, 1550)),
+    new Promise((resolve) => setTimeout(resolve, 420)),
   ]);
   await refreshBootstrap();
 
