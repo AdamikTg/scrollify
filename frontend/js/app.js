@@ -37,11 +37,143 @@ function applyNavLabels(lang) {
   });
 }
 
+let splashDraining = false;
+
 function hideSplash() {
   const splash = document.getElementById("splash-screen");
-  if (!splash) return;
-  splash.classList.add("is-leaving");
-  setTimeout(() => splash.remove(), 440);
+  if (!splash || splashDraining) return Promise.resolve();
+  splashDraining = true;
+
+  const svg = document.getElementById("splash-liquid-svg");
+  const pathEl = document.getElementById("splash-liquid-path");
+  const contentLayer = document.getElementById("splash-content-layer");
+  const innerEl = document.getElementById("splash-inner");
+  const wordmarkEl = document.getElementById("splash-wordmark");
+
+  const reducedMotion =
+    document.documentElement.classList.contains("reduced-motion") ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+  if (!svg || !pathEl || !contentLayer || reducedMotion) {
+    splash.classList.add("is-draining");
+    splash.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+    splash.style.transform = "translate3d(0, 100%, 0)";
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        splash.remove();
+        resolve();
+      }, 400);
+    });
+  }
+
+  const W = Math.max(320, window.innerWidth || 390);
+  const H = Math.max(480, window.innerHeight || 844);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  // Measure live resting geometry before switching into draining transform control
+  const mascotRect = innerEl?.getBoundingClientRect() || { top: H * 0.36, height: 184 };
+  const wmRect = wordmarkEl?.getBoundingClientRect() || { top: H * 0.90, height: 40 };
+
+  splash.classList.add("is-draining");
+
+  // Smooth C1 pickup ramp: zero velocity jump when the moving liquid wave catches an element
+  const softRamp = (d, k) => {
+    if (d <= 0) return 0;
+    if (d >= k) return d - k * 0.5;
+    return (d * d) / (2 * k);
+  };
+
+  // Velvety gravity-assisted drain curve: smooth surface-tension start, steady organic flow, clean exit
+  const easeLiquid = (t) => {
+    const x = t < 0 ? 0 : t > 1 ? 1 : t;
+    const sine = 0.5 - 0.5 * Math.cos(Math.PI * x);
+    const grav = Math.pow(x, 1.55);
+    return sine * 0.62 + grav * 0.38;
+  };
+
+  const DURATION_MS = 1580;
+  const startY = -56;
+  const endY = H + 240;
+  const mascotPickupY = mascotRect.top - 44;
+  const wmPickupY = wmRect.top - 58;
+  const SEGMENTS = 24;
+  const startTs = performance.now();
+
+  return new Promise((resolve) => {
+    function renderDrainFrame(now) {
+      const elapsed = now - startTs;
+      const t = Math.min(1, elapsed / DURATION_MS);
+      const p = easeLiquid(t);
+      const waterY = startY + (endY - startY) * p;
+
+      // Soft, stylized organic wave amplitude swells smoothly mid-drain and relaxes cleanly
+      const env = Math.sin(Math.min(1, t * 1.08) * Math.PI);
+      const amp1 = 28 * (0.28 + 0.72 * env);
+      const amp2 = 10 * (0.22 + 0.78 * env);
+      const phase1 = t * Math.PI * 2.35 + 0.4;
+      const phase2 = t * Math.PI * 3.70 - 0.8;
+
+      const wavePts = [];
+      for (let i = 0; i <= SEGMENTS; i++) {
+        const u = i / SEGMENTS;
+        const x = u * W;
+        const y =
+          waterY +
+          amp1 * Math.sin(u * Math.PI * 1.95 + phase1) +
+          amp2 * Math.sin(u * Math.PI * 3.85 - phase2);
+        wavePts.push([x, y]);
+      }
+
+      // Build smooth quadratic SVG path for the draining solid #557DB5 liquid body
+      let d = `M 0 ${wavePts[0][1].toFixed(1)}`;
+      for (let i = 0; i < SEGMENTS; i++) {
+        const [x0, y0] = wavePts[i];
+        const [x1, y1] = wavePts[i + 1];
+        const mx = ((x0 + x1) * 0.5).toFixed(1);
+        const my = ((y0 + y1) * 0.5).toFixed(1);
+        d += ` Q ${x0.toFixed(1)} ${y0.toFixed(1)} ${mx} ${my}`;
+      }
+      const lastPt = wavePts[SEGMENTS];
+      d += ` L ${W} ${lastPt[1].toFixed(1)} L ${W} ${(H + 260).toFixed(0)} L 0 ${(H + 260).toFixed(0)} Z`;
+      pathEl.setAttribute("d", d);
+
+      // Sync clip-path on foreground layer so mascot & wordmark stay seamlessly inside the blue liquid
+      const polyPts = wavePts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`);
+      polyPts.push(`${W}px ${H + 260}px`, `0px ${H + 260}px`);
+      contentLayer.style.clipPath = `polygon(${polyPts.join(",")})`;
+
+      // Compute gentle local wave slope at center for natural buoyant tilt as items ride the flow
+      const midL = wavePts[Math.floor(SEGMENTS * 0.42)][1];
+      const midR = wavePts[Math.ceil(SEGMENTS * 0.58)][1];
+      const slopeDeg = Math.max(-5.5, Math.min(5.5, ((midR - midL) / (W * 0.16)) * 18));
+
+      // 1. Wave reaches mascot -> scoops it smoothly downward with subtle buoyant tilt (zero opacity fade!)
+      const mascotCarry = softRamp(waterY - mascotPickupY, 64) * 1.14;
+      if (innerEl) {
+        const carryFactor = Math.min(1, mascotCarry / 140);
+        const mScale = 1 - 0.035 * carryFactor;
+        const mRot = slopeDeg * 0.85 * carryFactor;
+        innerEl.style.transform = `translate3d(0, ${(-22 + mascotCarry).toFixed(2)}px, 0) rotate(${mRot.toFixed(2)}deg) scale(${mScale.toFixed(4)})`;
+      }
+
+      // 2. Wave reaches "scrollify" wordmark -> sweeps it smoothly downward off-screen together with the liquid
+      const wmCarry = softRamp(waterY - wmPickupY, 54) * 1.16;
+      if (wordmarkEl) {
+        const wmFactor = Math.min(1, wmCarry / 90);
+        const wmRot = slopeDeg * 0.4 * wmFactor;
+        wordmarkEl.style.transform = `translate3d(0, ${wmCarry.toFixed(2)}px, 0) rotate(${wmRot.toFixed(2)}deg)`;
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(renderDrainFrame);
+      } else {
+        splash.remove();
+        resolve();
+      }
+    }
+
+    requestAnimationFrame(renderDrainFrame);
+  });
 }
 
 function preloadCoreAssets() {
@@ -98,10 +230,10 @@ function moveTabSlider(tab, instant = false) {
   }
 }
 
-function enterMainShell() {
+async function enterMainShell() {
   document.getElementById("flow-root")?.classList.add("hidden");
   document.getElementById("app-shell")?.classList.remove("hidden");
-  switchTab(state.activeTab, true);
+  await switchTab(state.activeTab, true);
   requestAnimationFrame(() => moveTabSlider(state.activeTab, true));
 }
 
@@ -283,16 +415,12 @@ async function boot() {
     window.location.reload();
   });
 
-  const splashPacing = new Promise((resolve) => setTimeout(resolve, 2450));
+  const splashPacing = new Promise((resolve) => setTimeout(resolve, 1550));
   const preloadPromise = Promise.race([
     preloadCoreAssets(),
-    new Promise((resolve) => setTimeout(resolve, 2450)),
+    new Promise((resolve) => setTimeout(resolve, 1550)),
   ]);
-  await Promise.all([refreshBootstrap(), preloadPromise, splashPacing]);
-  requestAnimationFrame(() => hideSplash());
-
-  const u = state.bootstrap.user;
-  const limits = state.bootstrap.limits;
+  await refreshBootstrap();
 
   async function continuePostGift() {
     const curUser = state.bootstrap.user;
@@ -310,7 +438,7 @@ async function boot() {
             onFinish: async () => {
               await refreshBootstrap();
               if (state.bootstrap.limits.is_premium || state.bootstrap.user.paywall_seen) {
-                enterMainShell();
+                await enterMainShell();
               } else {
                 openPaywallOverlay();
               }
@@ -330,7 +458,7 @@ async function boot() {
           if (!state.bootstrap.user.paywall_seen && !state.bootstrap.limits.is_premium) {
             openPaywallOverlay();
           } else {
-            enterMainShell();
+            await enterMainShell();
           }
         },
       });
@@ -349,17 +477,17 @@ async function boot() {
         state,
         onDone: async () => {
           await refreshBootstrap();
-          enterMainShell();
+          await enterMainShell();
         },
       });
       return;
     }
 
-    // Step 5: Main App Shell
-    enterMainShell();
+    // Step 5: Main App Shell (fully rendered behind splash before liquid drains!)
+    await enterMainShell();
   }
 
-  // Show full-screen Gift Unboxing animation immediately upon opening if an unclaimed gift awaits!
+  // Mount initial live UI right behind the #557DB5 liquid splash so draining cleanly uncovers it!
   if (state.bootstrap.pending_gift) {
     runGiftRevealFlow({
       gift: state.bootstrap.pending_gift,
@@ -368,10 +496,14 @@ async function boot() {
         await continuePostGift();
       },
     });
-    return;
+  } else {
+    await continuePostGift();
   }
 
-  await continuePostGift();
+  // Wait for smooth welcoming beat + asset preload + 2 paint frames, then drain the blue liquid!
+  await Promise.all([preloadPromise, splashPacing]);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await hideSplash();
 }
 
 boot().catch((err) => {
