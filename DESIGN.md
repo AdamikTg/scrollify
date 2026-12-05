@@ -443,7 +443,7 @@ Grounded in Apple WWDC *Designing Fluid Interfaces*, Opal's tactile precision, a
 
 | State | Design Behavior |
 | :--- | :--- |
-| **App Splash** | Clean brand canvas showing top-down pool-float logo (`96px`) + lowercase `Scrollify` wordmark with a subtle gentle ripple (`1.4s` breathing pulse). Dismisses immediately once real auth + initial payload resolves (**zero artificial delay**). |
+| **App Splash** | Solid `#557DB5` Scrollify Cobalt screen with the existing pool-float mascot icon (`112×112`, `border-radius: 28px`) centered in the middle and lowercase white `scrollify` (`Inter Regular 400`, `28px`, `#FFFFFF`) anchored at the bottom (`bottom: calc(36px + var(--safe-bottom))`). No pulsing rings. Smooth `~2.5s` pacing runs in parallel with `refreshBootstrap()` and core UI/topic/pet asset preloading, then fades out smoothly (`420ms`) with zero hang after loading finishes. |
 | **Content Loading** | Calm tonal skeleton shimmer (`--sc-surface-subtle`, `1.4s` soft sweep) shown only if network fetch exceeds `180ms`. |
 | **Empty Saved (`Сохранённое`)** | Centered `capybara_saved_empty` illustration (`160px`), calm heading (`"Пока нет сохранённых карточек"`), 1-line explanation of the bookmark icon in the Feed, and a clean `"Перейти в ленту"` button. |
 | **Inline Error & Retry** | Soft error pill card with plain-language message and direct `"Повторить"` button — never raw HTTP codes or blank screens. |
@@ -471,3 +471,42 @@ Every Scrollify web token maps 1:1 to a native iOS SwiftUI equivalent so future 
 | Gesture / Flick Spring | `gestureMomentum` (`damping 0.78, response 0.38`) | `.spring(response: 0.38, dampingFraction: 0.78)` |
 | Press Micro-Interaction | `:active { transform: scale(0.97); }` | Custom `ButtonStyle` (`scaleEffect(configuration.isPressed ? 0.97 : 1.0)`) |
 | Safe Areas | `env(safe-area-inset-bottom)` | Native `.safeAreaInset(edge: .bottom)` |
+
+---
+
+## 18. Duolingo-Aligned Tactile Matte System, 6-Stage Curriculum & Zero-Idle-Animation Standard
+
+### 18.1 Tactile Pseudo-3D Geometry & Matte Finish Rules
+Inspired by Duolingo's tactile mobile learning controls while staying strictly inside Scrollify's cobalt/light/dark palette (`#557DB5`, `#F5F8FC`, `#000000`):
+- **Matte Flat-Vector Surfaces Only:** Never apply glossy inner glass streaks (`.map-cap-gloss`), neon outer halos, or harsh metallic gradients on buttons or map nodes. Depth comes strictly from a crisp top cap (`border: 2–3px`) paired with a solid, darker extruded bottom lip (`3.5–9px`).
+- **Component Lip & Radius Matrix:**
+  | Component | Border Radius | Rest Bottom Lip | Active Press Travel | Light Lip Color | Dark Lip Color |
+  | :--- | :---: | :---: | :---: | :---: | :---: |
+  | Primary Tactile CTA / Chat Option | `14–16px` | `3.5–4px` | `translateY(2.5–3px)` (`90–110ms`) | Darker surface / `#36547F` | `#0B0E13` / `#284066` |
+  | Word-Bank Tile (`.word-token`) | `14px` | `3px` | `translateY(2.5px)` | `#C8D6E8` | `#0B0E13` |
+  | Pets Shop & Storage Side Buttons | `20px` | `4px` | `translateY(3px)` | `#BCCCE0` | `#0D121A` |
+  | Materials Topic Nodes (Tier 0 / 1 / 2) | `50%` | `9px / 7px / 6px` (`4px` locked) | `translateY(var(--node-depth))` (`95ms`) | Semantic lip (`#36547F`, `#1F7A31`, `#BF6814`, `#B5C1D2`) | `#3A5985`, `#1E6D40`, `#9C530D`, `#0D1117` |
+
+### 18.2 Zero-Idle-Animation Policy
+- **Icons, buttons, badges, topic circles, and mascots remain completely still at rest.**
+- Forbidden at rest: pulsing rings (`.map-pulse-halo`, `.splash-ripple`), idle bobbing (`.swipe-cue`), idle breathing/floating on Pet/Empty mascots, or brightness/opacity strobing.
+- Motion occurs **only in direct response to user interaction or active playback** (button `:active` depress, petting tap squish + floating heart + wave, answer celebration burst, active TTS speaker wave, brief typing dots inside live chat dialogue).
+
+### 18.3 Illustration Craft & Cohesion Standard
+- **Unified Iconography:** Functional UI controls use **Phosphor SVG** (`icons.js`), while educational topic circles (`Материалы`), Pets side buttons (`Магазин` / `Склад`), chat partner avatars, and achievement badges use **cohesive matte cartoon illustrations** with rounded silhouettes, clean alpha transparency, and consistent warm/cobalt color balance — never programmatic multi-circle geometric placeholders.
+- **Pets Side Buttons:** Custom studio-illustrated Duolingo-style `shop_icon.png` (cobalt awning boutique) and `storage_icon.png` (caramel treasure chest) rendered at `36×36px` inside `72×68px` tactile matte buttons (`border-radius: 20px`, `4px` bottom lip).
+
+### 18.4 Structured 6-Stage Topic Progression & Live Materials Sync
+Every topic in both `ru_en` and `en_ru` follows a strict 6-stage pedagogical arc enforced server-side in `adaptive.py` and surfaced cleanly via a compact single-line 6-dot strip (`.edu-stage-strip`) inside each feed card:
+1. **Stage 1 — Новые слова / New Words (`word_intro`):** Vocabulary, transcription, tap-to-reveal translation, pronunciation, contextual example.
+2. **Stage 2 — Грамматика / Grammar Rule (`grammar_card`):** Short rule explanation and structural pattern.
+3. **Stage 3 — Примеры в контексте / Usage Examples (`grammar_card`, `card_role: "usage_examples"`):** Practical dialogue & sentence usage patterns before testing.
+4. **Stage 4 — Простая тренировка / Basic Practice (`two_columns`, `image_guess_mcq`, introductory `standard_quiz`):** Low-friction recognition & matching.
+5. **Stage 5 — Интерактивная практика / Interactive Practice (`chat_dialogue`, `sentence_builder`, `image_guess_input`):** Live contextual conversation & active production.
+6. **Stage 6 — Итоговая проверка / Final Check (`card_role: "final_check"`):** Topic mastery verification.
+
+**Synchronization Rules:**
+- Users always study Stages `1–3` before encountering graded tasks (`4–6`) for a topic.
+- Repeated mistakes (`wrong_count >= 2`) automatically resurface the relevant Stage 1/2 teaching refresher plus the struggling task **before** Stage 6.
+- Main Feed walks sequentially topic-by-topic (`in_progress` → `needs_review` → recommended `weak_topics` → unlocked `available`) and updates Materials live (`available` → `in_progress` → `completed` when `>= 75%` of graded topic tasks are mastered, advancing Main Feed cleanly to Stage 1 of the next topic).
+

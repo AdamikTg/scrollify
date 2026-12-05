@@ -93,12 +93,18 @@ async def get_feed(
         topic_id=topic_id,
         limit=limit,
     )
-    # Restore last saved position if opening main feed without topic filter; wrap cleanly if at end
-    saved_pos = (
-        user.feed_position_ru_en if direction == "ru_en" else user.feed_position_en_ru
-    )
-    if topic_id or saved_pos >= max(0, len(cards) - 1):
-        saved_pos = 0
+    # Because build_adaptive_feed always places the next unstudied/unmastered step at index 0,
+    # only resume to last_card_id if it is still near the head of the active topic.
+    saved_pos = 0
+    if not topic_id and cards:
+        last_card_id = (
+            user.feed_last_card_ru_en if direction == "ru_en" else user.feed_last_card_en_ru
+        )
+        if last_card_id:
+            for idx, c in enumerate(cards[:8]):
+                if c.get("id") == last_card_id and not c.get("is_mastered"):
+                    saved_pos = idx
+                    break
 
     await db.commit()
     return {
@@ -148,6 +154,15 @@ async def record_swipe(
     else:
         user.feed_position_en_ru = max(0, body.position_index)
         user.feed_last_card_en_ru = body.to_material_id
+
+    # Mark departed card as seen if the user studied it and swiped onward (e.g., card #0 word_intro)
+    if body.from_material_id:
+        from_mat = store.material(direction, body.from_material_id)
+        if from_mat:
+            from_prog = await _get_or_create_progress(db, user, direction, from_mat)
+            if from_prog.seen_count == 0:
+                from_prog.seen_count = 1
+                from_prog.last_seen_at = utcnow()
 
     # Mark destination card as seen (viewing does NOT mark mastered!)
     mat = store.material(direction, body.to_material_id)

@@ -34,7 +34,8 @@
       "Remember Р = R (rolled), С = S (always soft 's', never 'k'), and В = V.",
       "Full set to memorize: В=V, Н=N, Р=R, С=S, У=OO, Х=KH — test them on «ресторан» (restaurant)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_002",
@@ -57,7 +58,8 @@
       "П is 'p', Р is 'r', И is 'ee', В is 'v', Е is 'ye', Т is 't'.",
       "«Привет» (pree-VYET) means 'Hi!' — use it casually with friends, classmates, and family."
     ],
-    "intro_prereq_id": "en_ru_001"
+    "intro_prereq_id": "en_ru_001",
+    "learning_stage": 1
   },
   {
     "id": "en_ru_003",
@@ -84,7 +86,8 @@
       "Р-Е-С-Т-О-Р-А-Н reads 'restoran', which means 'Restaurant'."
     ],
     "intro_prereq_id": "en_ru_001",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_004",
@@ -111,7 +114,9 @@
       "The correct spelling is «Спасибо» (spah-SEE-bah), meaning 'Thank you'."
     ],
     "intro_prereq_id": "en_ru_001",
-    "is_listening": true
+    "is_listening": true,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_005",
@@ -146,7 +151,8 @@
       "Remember that П looks like a doorway and sounds like 'P', while Р sounds like 'R'.",
       "Matches: Subway -> метро, Park -> парк, Sport -> спорт, Theater -> театр."
     ],
-    "intro_prereq_id": "en_ru_001"
+    "intro_prereq_id": "en_ru_001",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_006",
@@ -183,7 +189,8 @@
       "Look solely at the ending letter: consonant (m.), -а/-я (f.), or -о/-е (n.).",
       "Summary: дом (consonant -> он), книга (-а -> она), окно (-о -> оно)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_007",
@@ -210,7 +217,8 @@
       "Because «окно» ends in -о, it is neuter and pairs with «оно»."
     ],
     "intro_prereq_id": "en_ru_006",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_008",
@@ -237,7 +245,8 @@
       "Only «книга» (book) ends in -а, making «моя книга» the right match."
     ],
     "intro_prereq_id": "en_ru_006",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_009",
@@ -272,7 +281,8 @@
       "«Пальто» (coat) ends in -о (neuter), and «ключи» (keys) ends in -и (plural).",
       "Pairs: мой телефон, моя семья, моё пальто, мои ключи."
     ],
-    "intro_prereq_id": "en_ru_006"
+    "intro_prereq_id": "en_ru_006",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_010",
@@ -299,7 +309,9 @@
       "Use masculine «мой»: «мой папа» ('my dad')."
     ],
     "intro_prereq_id": "en_ru_006",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_011",
@@ -336,7 +348,8 @@
       "Start introductions with «Это...» ('This is...') or a pronoun + noun directly.",
       "Examples: «Я студент» (I'm a student), «Это мой брат» (This is my brother)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_012",
@@ -373,7 +386,8 @@
       "«У меня есть» = I have; «У тебя есть» = you have; «У нас есть» = we have.",
       "Keep the possessed noun in its base form: «У меня есть собака»."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_013",
@@ -402,7 +416,9 @@
       "«Друг» (friend) is masculine, so pick «хороший», not feminine «хорошая».",
       "Full sentence: «У меня есть хороший друг»."
     ],
-    "intro_prereq_id": "en_ru_012"
+    "intro_prereq_id": "en_ru_012",
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_014",
@@ -439,7 +455,8 @@
       "Static location ('in Moscow', 'on the table') usually swaps the noun ending to -е.",
       "Remember the pattern: Москва -> в Москве, стол -> на столе, работа -> на работе."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_015",
@@ -476,7 +493,8 @@
       "Inanimate masculine and neuter nouns are easy — keep them as-is! Focus on feminine -а -> -у.",
       "Examples: «Я читаю книгу», «Я пью воду», «Я вижу телефон»."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_016",
@@ -503,7 +521,8 @@
       "Replace -а with -е: «Я живу в Москве»."
     ],
     "intro_prereq_id": "en_ru_014",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_017",
@@ -540,7 +559,8 @@
       "Masculine/neuter nouns take -а (сахар -> сахара, молоко -> молока); feminine -а becomes -ы/-и.",
       "Remember these cafe classics: «без сахара», «без молока», «нет машины»."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_018",
@@ -567,7 +587,9 @@
       "The fixed everyday phrase is «У меня нет времени» ('I have no time')."
     ],
     "intro_prereq_id": "en_ru_017",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_019",
@@ -597,7 +619,8 @@
       "Watch the endings on 'sugar' and 'milk' — «нет» requires Genitive on both!",
       "Full sentence: «У нас нет сахара и молока»."
     ],
-    "intro_prereq_id": "en_ru_017"
+    "intro_prereq_id": "en_ru_017",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_020",
@@ -620,7 +643,8 @@
       "Because «семья» ends in -я, it is feminine: «моя семья».",
       "«Семья» (syem-YAH) = 'family'."
     ],
-    "intro_prereq_id": "en_ru_006"
+    "intro_prereq_id": "en_ru_006",
+    "learning_stage": 1
   },
   {
     "id": "en_ru_021",
@@ -643,7 +667,8 @@
       "Put the vocal stress on the last syllable: syest-RAH.",
       "«Сестра» (syest-RAH) means 'sister' (feminine -> «моя сестра»)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_022",
@@ -666,7 +691,8 @@
       "The unstressed first «о» sounds like 'ah', and the stress sits on -ДИ-.",
       "«Родители» (rah-DEE-tye-lee) means 'parents'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_023",
@@ -691,7 +717,8 @@
       "It's a feminine Russian word ending in -ья.",
       "The answer is «семья» (syem-YAH) — 'family'."
     ],
-    "intro_prereq_id": "en_ru_020"
+    "intro_prereq_id": "en_ru_020",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_024",
@@ -726,7 +753,8 @@
       "«Брат» starts with Б (B) and Р (R) -> 'brother'.",
       "Pairs: Mom -> мама, Dad -> папа, Brother -> брат, Sister -> сестра."
     ],
-    "intro_prereq_id": "en_ru_021"
+    "intro_prereq_id": "en_ru_021",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_025",
@@ -769,7 +797,8 @@
     "followup_reply": {
       "text": "Как здорово! Сколько ей лет?",
       "translation": "How nice! How old is she?"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_026",
@@ -796,7 +825,9 @@
       "You heard «в Казани» — 'in Kazan'."
     ],
     "intro_prereq_id": "en_ru_022",
-    "is_listening": true
+    "is_listening": true,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_027",
@@ -825,7 +856,8 @@
       "After «в» (in), the city name needs the Prepositional -е ending.",
       "Correct order: «Моя сестра живёт в Петербурге»."
     ],
-    "intro_prereq_id": "en_ru_014"
+    "intro_prereq_id": "en_ru_014",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_028",
@@ -860,7 +892,8 @@
       "«Дедушка» pairs with «бабушка», while «тётя» and «дядя» are short two-syllable words.",
       "Pairs: Grandmother -> бабушка, Grandfather -> дедушка, Aunt -> тётя, Uncle -> дядя."
     ],
-    "intro_prereq_id": "en_ru_020"
+    "intro_prereq_id": "en_ru_020",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_029",
@@ -903,7 +936,8 @@
     "followup_reply": {
       "text": "Отлично, тогда давай в субботу днём пойдём в кино!",
       "translation": "Great, then let's go to the movies Saturday afternoon!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_030",
@@ -926,7 +960,8 @@
       "Use «друг» for a male friend and «подруга» for a female friend; plural is «друзья».",
       "«Друг» (drook) means 'friend'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_031",
@@ -949,7 +984,8 @@
       "Focus on the rhythmic middle stress: vstrye-CHAT-syah.",
       "«Встречаться» means 'to meet up' (and can also mean 'to date' in context!)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_032",
@@ -972,7 +1008,8 @@
       "When you trust someone in Russian, the person goes into the Dative case (кому? другу).",
       "«Доверять» (dah-vye-RYAT) means 'to trust'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_033",
@@ -997,7 +1034,8 @@
       "Remember the plural of «друг» ends in -зья.",
       "The right word is «друзья» (friends)."
     ],
-    "intro_prereq_id": "en_ru_030"
+    "intro_prereq_id": "en_ru_030",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_034",
@@ -1034,7 +1072,8 @@
     "followup_reply": {
       "text": "У меня тоже всё супер! Давай выпьем кофе на неделе?",
       "translation": "Everything's great with me too! Want to grab coffee this week?"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_035",
@@ -1077,7 +1116,8 @@
     "followup_reply": {
       "text": "Договорились! Буду ждать тебя у выхода из метро.",
       "translation": "Deal! I'll be waiting for you by the metro exit."
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_036",
@@ -1104,7 +1144,9 @@
       "The plural of «друг» is «друзья»."
     ],
     "intro_prereq_id": "en_ru_030",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_037",
@@ -1133,7 +1175,8 @@
       "After «доверяю», both adjective and noun take Dative endings (-ему / -у).",
       "Full sentence: «Я очень доверяю лучшему другу»."
     ],
-    "intro_prereq_id": "en_ru_032"
+    "intro_prereq_id": "en_ru_032",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_038",
@@ -1176,7 +1219,8 @@
     "followup_reply": {
       "text": "Это правда редкая и очень тёплая дружба!",
       "translation": "That really is a rare and wonderful friendship!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_039",
@@ -1199,7 +1243,8 @@
       "One eye is «глаз», and two eyes take an irregular stressed -а ending: «глаза».",
       "«Глаза» (glah-ZAH) means 'eyes'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_040",
@@ -1222,7 +1267,8 @@
       "Adjectives change by gender: высокий (m.), высокая (f.), высокое (n.), высокие (pl.).",
       "«Высокий» (vy-SO-keey) means 'tall / high'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_041",
@@ -1245,7 +1291,8 @@
       "Stress falls clearly on the middle syllable: kood-RYAH-vyy.",
       "«Кудрявый» means 'curly' (plural: «кудрявые волосы»)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_042",
@@ -1280,7 +1327,8 @@
       "«Глаза» is eyes, and «волосы» (plural!) is hair.",
       "Pairs: Eyes -> глаза, Hair -> волосы, Smile -> улыбка, Beard -> борода."
     ],
-    "intro_prereq_id": "en_ru_039"
+    "intro_prereq_id": "en_ru_039",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_043",
@@ -1307,7 +1355,8 @@
       "Pick plural «глаза»: «У неё зелёные глаза» ('She has green eyes')."
     ],
     "intro_prereq_id": "en_ru_039",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_044",
@@ -1350,7 +1399,8 @@
     "followup_reply": {
       "text": "А, точно! Я сразу его узнал, спасибо!",
       "translation": "Oh right! I recognized him right away, thanks!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_045",
@@ -1377,7 +1427,9 @@
       "The matching option is 'A woman with long curly hair and a kind smile'."
     ],
     "intro_prereq_id": "en_ru_041",
-    "is_listening": true
+    "is_listening": true,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_046",
@@ -1407,7 +1459,8 @@
       "Because «брат» is an animate masculine noun, it changes after «на» to «старшего брата».",
       "Full sentence: «Он очень похож на старшего брата»."
     ],
-    "intro_prereq_id": "en_ru_015"
+    "intro_prereq_id": "en_ru_015",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_047",
@@ -1430,7 +1483,8 @@
       "Feminine form is «добрая» (e.g., «добрая улыбка» — kind smile).",
       "«Добрый» (DOB-ryy) means 'kind'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_048",
@@ -1453,7 +1507,8 @@
       "Stress hits the middle syllable: spah-KOY-nyy.",
       "«Спокойный» means 'calm / peaceful'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_049",
@@ -1476,7 +1531,8 @@
       "It shares its root with «надежда» (hope / trust).",
       "«Надёжный» (nah-DYOZH-nyy) means 'reliable / dependable'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_050",
@@ -1511,7 +1567,8 @@
       "In «честный» (honest), the letter «т» is silent (pronounced CHYES-nyy) and comes from «честь» (honor).",
       "Pairs: Kind -> добрый, Cheerful -> весёлый, Honest -> честный, Modest -> скромный."
     ],
-    "intro_prereq_id": "en_ru_047"
+    "intro_prereq_id": "en_ru_047",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_051",
@@ -1538,7 +1595,8 @@
       "«Нервный» means 'nervous', the opposite of «спокойный» (calm)."
     ],
     "intro_prereq_id": "en_ru_048",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_052",
@@ -1581,7 +1639,8 @@
     "followup_reply": {
       "text": "Звучит отлично — с такими людьми приятно в одной команде!",
       "translation": "Sounds great — it's a pleasure having people like that on a team!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_053",
@@ -1608,7 +1667,8 @@
       "The right answer is 'Responsive and always ready to help'."
     ],
     "intro_prereq_id": "en_ru_047",
-    "is_listening": true
+    "is_listening": true,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_054",
@@ -1635,7 +1695,9 @@
       "Choose «упорный» — 'He is a persistent athlete and trains every day.'"
     ],
     "intro_prereq_id": null,
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_055",
@@ -1663,7 +1725,8 @@
       "Match the verb to «я» (I): «я пью», not «ты пьёшь».",
       "Correct sentence: «Утром я пью кофе»."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 5
   },
   {
     "id": "en_ru_056",
@@ -1686,7 +1749,8 @@
       "The suffix «-ник» often names a device or tool that does a job.",
       "«Будильник» (boo-DEEL-neek) means 'alarm clock'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_057",
@@ -1711,7 +1775,8 @@
       "It begins with «буд-» (to wake up) and ends in «-ник».",
       "The right word is «будильник» (alarm clock)."
     ],
-    "intro_prereq_id": "en_ru_056"
+    "intro_prereq_id": "en_ru_056",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_058",
@@ -1746,7 +1811,8 @@
       "«Утро» (morning) appears in «Доброе утро!», and «сон» is short and sweet for 'sleep'.",
       "Pairs: Morning -> утро, Evening -> вечер, Work -> работа, Sleep -> сон."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_059",
@@ -1769,7 +1835,8 @@
       "It has three syllables and starts with С (S), ending in feminine -а.",
       "The word is «собака» (Latin: sobaka)."
     ],
-    "intro_prereq_id": "en_ru_012"
+    "intro_prereq_id": "en_ru_012",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_060",
@@ -1812,7 +1879,9 @@
     "followup_reply": {
       "text": "Ничего себе, настоящий жаворонок!",
       "translation": "Wow, a true early bird!"
-    }
+    },
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_061",
@@ -1849,7 +1918,8 @@
       "Drop -ть from regular -ать verbs and attach: -ю, -ешь, -ет, -ем, -ете, -ют.",
       "Example: работать -> я работаю, ты работаешь, он работает, мы работаем."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 2
   },
   {
     "id": "en_ru_062",
@@ -1872,7 +1942,8 @@
       "It conjugates smoothly like «работать»: я отдыхаю, мы отдыхаем.",
       "«Отдыхать» (aht-dy-KHAT) means 'to rest / relax'."
     ],
-    "intro_prereq_id": "en_ru_061"
+    "intro_prereq_id": "en_ru_061",
+    "learning_stage": 1
   },
   {
     "id": "en_ru_063",
@@ -1907,7 +1978,8 @@
       "«Гулять» is a favorite Russian verb for strolling outdoors or hanging out with friends.",
       "Pairs: To work -> работать, To read -> читать, To rest -> отдыхать, To go for a walk -> гулять."
     ],
-    "intro_prereq_id": "en_ru_062"
+    "intro_prereq_id": "en_ru_062",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_064",
@@ -1944,7 +2016,8 @@
       "Prefixes like про-, с-, or при- often turn a process verb into its completed twin.",
       "Pair to remember: читать / прочитать (read / finish reading), делать / сделать (do / finish doing)."
     ],
-    "intro_prereq_id": "en_ru_061"
+    "intro_prereq_id": "en_ru_061",
+    "learning_stage": 2
   },
   {
     "id": "en_ru_065",
@@ -1971,7 +2044,9 @@
       "Choose «прочитал»: «Вчера я наконец прочитал эту книгу.»."
     ],
     "intro_prereq_id": "en_ru_064",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_066",
@@ -1994,7 +2069,8 @@
       "Ends in -а, so it is feminine: «тёплая куртка» (Accusative: «тёплую куртку»).",
       "«Куртка» means 'jacket'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_067",
@@ -2017,7 +2093,8 @@
       "С(s)-В(v)-И(ee)-Т(t)-Е(ye)-Р(r) = SVEE-tyer.",
       "«Свитер» means 'sweater' (masculine -> «тёплый свитер»)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_068",
@@ -2042,7 +2119,8 @@
       "It's a feminine word starting with К (K) and ending in -ка.",
       "Select «куртка» ('jacket')."
     ],
-    "intro_prereq_id": "en_ru_066"
+    "intro_prereq_id": "en_ru_066",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_069",
@@ -2067,7 +2145,8 @@
       "Look for С-В-И-Т-Е-Р.",
       "The answer is «свитер» ('sweater')."
     ],
-    "intro_prereq_id": "en_ru_067"
+    "intro_prereq_id": "en_ru_067",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_070",
@@ -2092,7 +2171,8 @@
       "Two syllables: KOORT-kah (spelled к-у-р-т-к-а).",
       "Type «куртка» (or «kurtka» in Latin letters)."
     ],
-    "intro_prereq_id": "en_ru_066"
+    "intro_prereq_id": "en_ru_066",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_071",
@@ -2127,7 +2207,8 @@
       "«Шапка» (SHAHP-kah) is the classic cozy Russian hat!",
       "Pairs: Jacket -> куртка, Sweater -> свитер, Footwear -> обувь, Winter hat -> шапка."
     ],
-    "intro_prereq_id": "en_ru_067"
+    "intro_prereq_id": "en_ru_067",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_072",
@@ -2170,7 +2251,8 @@
     "followup_reply": {
       "text": "Правильно, и шарф не забудь — ветер сегодня ледяной!",
       "translation": "Good call, and don't forget a scarf — the wind is freezing today!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_073",
@@ -2197,7 +2279,9 @@
       "Pick «надеть»: «Я хочу надеть тёплый свитер.»."
     ],
     "intro_prereq_id": "en_ru_067",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_074",
@@ -2227,7 +2311,8 @@
       "«Свитер» is masculine, so use «тёплый» (not feminine «тёплая») and «шерстяной» (wool).",
       "Full sentence: «Вчера я купил тёплый шерстяной свитер»."
     ],
-    "intro_prereq_id": "en_ru_067"
+    "intro_prereq_id": "en_ru_067",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_075",
@@ -2250,7 +2335,8 @@
       "Ends in -а (feminine), so 'I'm reading a book' becomes «Я читаю книгу».",
       "«Книга» (KNEE-gah) means 'book'."
     ],
-    "intro_prereq_id": "en_ru_006"
+    "intro_prereq_id": "en_ru_006",
+    "learning_stage": 1
   },
   {
     "id": "en_ru_076",
@@ -2273,7 +2359,8 @@
       "Recognize its cousin word 'rucksack'!",
       "«Рюкзак» (ryook-ZAHK) means 'backpack'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_077",
@@ -2296,7 +2383,8 @@
       "Russians also fondly call a folding umbrella «зонтик».",
       "«Зонт» (zohnt) means 'umbrella'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_078",
@@ -2321,7 +2409,8 @@
       "It sounds just like 'rucksack' in Cyrillic.",
       "Pick «рюкзак» ('backpack')."
     ],
-    "intro_prereq_id": "en_ru_076"
+    "intro_prereq_id": "en_ru_076",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_079",
@@ -2346,7 +2435,8 @@
       "It begins with КН- and ends in feminine -а.",
       "The answer is «книга» ('book')."
     ],
-    "intro_prereq_id": "en_ru_075"
+    "intro_prereq_id": "en_ru_075",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_080",
@@ -2371,7 +2461,8 @@
       "Four letters starting with З (Z): З-О-Н-Т.",
       "Type «зонт» (or «zont» / «зонтик»)."
     ],
-    "intro_prereq_id": "en_ru_077"
+    "intro_prereq_id": "en_ru_077",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_081",
@@ -2394,7 +2485,8 @@
       "Starts with О (pronounced 'ah'), followed by ч-к-и: ahch-KEE.",
       "Type «очки» (or «ochki» in Latin letters)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 5
   },
   {
     "id": "en_ru_082",
@@ -2429,7 +2521,8 @@
       "«Ключи» (klyoo-CHEE) means 'keys' and «очки» (ahch-KEE) means 'glasses'.",
       "Pairs: Book -> книга, Keys -> ключи, Phone -> телефон, Glasses -> очки."
     ],
-    "intro_prereq_id": "en_ru_075"
+    "intro_prereq_id": "en_ru_075",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_083",
@@ -2472,7 +2565,9 @@
     "followup_reply": {
       "text": "Точно, вот он! Спасибо, что подсказал!",
       "translation": "Right, there it is! Thanks for letting me know!"
-    }
+    },
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_084",
@@ -2495,7 +2590,8 @@
       "Ends in -о (neuter: «оно»), with stress on the first syllable: DYE-rye-vah.",
       "«Дерево» means 'wood / tree' (adjective: «деревянный»)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_085",
@@ -2518,7 +2614,8 @@
       "Ends in stressed -о (neuter): styek-LO.",
       "«Стекло» means 'glass' (adjective: «стеклянный»)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_086",
@@ -2561,7 +2658,8 @@
     "followup_reply": {
       "text": "Класс, надо и себе такой тёплый шарф присмотреть!",
       "translation": "Nice, I should get myself a warm scarf like that too!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_087",
@@ -2586,7 +2684,8 @@
       "Look for the adjective built from «дерево» -> «деревянный».",
       "Pick «деревянный стул» ('wooden chair')."
     ],
-    "intro_prereq_id": "en_ru_084"
+    "intro_prereq_id": "en_ru_084",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_088",
@@ -2611,7 +2710,8 @@
       "«Бутылка» sounds a lot like 'bottle' and is feminine (-а).",
       "Choose «стеклянная бутылка» ('glass bottle')."
     ],
-    "intro_prereq_id": "en_ru_085"
+    "intro_prereq_id": "en_ru_085",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_089",
@@ -2634,7 +2734,8 @@
       "Four letters: С-Т-У-Л (unlike «стол», table, which has an О).",
       "Type «стул» (or «stul» in Latin letters)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 5
   },
   {
     "id": "en_ru_090",
@@ -2669,7 +2770,8 @@
       "You already know «дерево» (wood) and «стекло» (glass), leaving «хлопок» for cotton.",
       "Pairs: Wood -> дерево, Glass -> стекло, Metal -> металл, Cotton -> хлопок."
     ],
-    "intro_prereq_id": "en_ru_085"
+    "intro_prereq_id": "en_ru_085",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_091",
@@ -2696,7 +2798,9 @@
       "Select «шерсти»: «Этот шарф сделан из шерсти.»."
     ],
     "intro_prereq_id": "en_ru_017",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_092",
@@ -2719,7 +2823,8 @@
       "Grammar bonus: «кофе» is traditionally masculine («горячий кофе») and never declines.",
       "«Кофе» (KO-fye) means 'coffee'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_093",
@@ -2762,7 +2867,8 @@
     "followup_reply": {
       "text": "Сейчас принесу свежую холодную воду!",
       "translation": "I'll bring you some fresh cold water right away!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_094",
@@ -2787,7 +2893,8 @@
       "Its Russian spelling starts with К-О-Ф-Е.",
       "The answer is «кофе» ('coffee')."
     ],
-    "intro_prereq_id": "en_ru_092"
+    "intro_prereq_id": "en_ru_092",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_095",
@@ -2812,7 +2919,8 @@
       "Cyrillic «ц» makes a 'ts' sound, so «пицца» reads 'peet-tsah'.",
       "Pick «пицца» ('pizza')."
     ],
-    "intro_prereq_id": "en_ru_001"
+    "intro_prereq_id": "en_ru_001",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_096",
@@ -2835,7 +2943,8 @@
       "Starts with Я ('ya') and ends in neuter -о: YAHB-lah-kah.",
       "Type «яблоко» (or «yabloko» in Latin letters)."
     ],
-    "intro_prereq_id": "en_ru_006"
+    "intro_prereq_id": "en_ru_006",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_097",
@@ -2870,7 +2979,9 @@
       "«Хлеб» (khlyep) is bread, leaving short «сыр» (syr) for cheese.",
       "Pairs: Bread -> хлеб, Cheese -> сыр, Tea -> чай, Soup -> суп."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_098",
@@ -2893,7 +3004,8 @@
       "The letter «ё» makes the vowel 'yo', giving one crisp syllable: shchyot.",
       "«Счёт» means 'bill / check' (and also 'score' or 'bank account'!)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_099",
@@ -2936,7 +3048,8 @@
     "followup_reply": {
       "text": "Отлично, будет готово через пару минут!",
       "translation": "Great, it will be ready in a couple of minutes!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_100",
@@ -2963,7 +3076,8 @@
       "The speaker is asking for 'The bill / check'."
     ],
     "intro_prereq_id": "en_ru_098",
-    "is_listening": true
+    "is_listening": true,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_101",
@@ -2992,7 +3106,8 @@
       "After «без» (without), masculine «сахар» takes a Genitive -а ending -> «сахара».",
       "Full order: «Мне, пожалуйста, чай без сахара»."
     ],
-    "intro_prereq_id": "en_ru_017"
+    "intro_prereq_id": "en_ru_017",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_102",
@@ -3035,7 +3150,8 @@
     "followup_reply": {
       "text": "Звучит аппетитно! Обязательно закажу его сегодня!",
       "translation": "Sounds delicious! I'll definitely order it today!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_103",
@@ -3062,7 +3178,9 @@
       "The guest is asking for 'A table by the window for two people'."
     ],
     "intro_prereq_id": "en_ru_017",
-    "is_listening": true
+    "is_listening": true,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_104",
@@ -3085,7 +3203,8 @@
       "Spelled with only ONE «с»: П-А-С-П-О-Р-Т.",
       "«Паспорт» (PAHS-pahrt) means 'passport'."
     ],
-    "intro_prereq_id": "en_ru_001"
+    "intro_prereq_id": "en_ru_001",
+    "learning_stage": 1
   },
   {
     "id": "en_ru_105",
@@ -3113,7 +3232,8 @@
       "Follow «Где можно» with the dictionary verb «купить» (to buy) and base masculine «билет».",
       "Full question: «Где можно купить билет»."
     ],
-    "intro_prereq_id": "en_ru_015"
+    "intro_prereq_id": "en_ru_015",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_106",
@@ -3136,7 +3256,8 @@
       "Seven letters in Cyrillic: П-А-С-П-О-Р-Т (only one S!).",
       "Type «паспорт» (or «pasport» in Latin letters)."
     ],
-    "intro_prereq_id": "en_ru_104"
+    "intro_prereq_id": "en_ru_104",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_107",
@@ -3161,7 +3282,8 @@
       "Eliminate alarm clock (будильник), sweater (свитер), and drinking glass (стакан).",
       "Choose «чемодан» (chye-mah-DAHN) — 'suitcase'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 4
   },
   {
     "id": "en_ru_108",
@@ -3204,7 +3326,8 @@
     "followup_reply": {
       "text": "Отлично, тогда выезжаем в аэропорт!",
       "translation": "Awesome, then let's head to the airport!"
-    }
+    },
+    "learning_stage": 5
   },
   {
     "id": "en_ru_109",
@@ -3239,7 +3362,9 @@
       "«Карта» means both 'city map' and 'credit card', and you just met «чемодан» (suitcase).",
       "Pairs: Airport -> аэропорт, Hotel -> отель, Suitcase -> чемодан, Map -> карта."
     ],
-    "intro_prereq_id": "en_ru_104"
+    "intro_prereq_id": "en_ru_104",
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_110",
@@ -3262,7 +3387,8 @@
       "Put stress right on the first syllable: PO-yezt.",
       "«Поезд» means 'train'."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 1
   },
   {
     "id": "en_ru_111",
@@ -3285,7 +3411,8 @@
       "Stress is on the last syllable: vye-lah-see-PYET (ends in -д, sounding like 't').",
       "Type «велосипед» (or «velosiped» in Latin letters)."
     ],
-    "intro_prereq_id": null
+    "intro_prereq_id": null,
+    "learning_stage": 5
   },
   {
     "id": "en_ru_112",
@@ -3320,7 +3447,8 @@
       "«Самолёт» combines «сам» (self) + «лёт» (fly) -> airplane!",
       "Pairs: Train -> поезд, Airplane -> самолёт, Bus -> автобус, Subway -> метро."
     ],
-    "intro_prereq_id": "en_ru_110"
+    "intro_prereq_id": "en_ru_110",
+    "learning_stage": 4
   },
   {
     "id": "en_ru_113",
@@ -3347,7 +3475,9 @@
       "Choose «едем»: «Мы едем в Сочи на поезде.»."
     ],
     "intro_prereq_id": "en_ru_110",
-    "is_listening": false
+    "is_listening": false,
+    "learning_stage": 6,
+    "card_role": "final_check"
   },
   {
     "id": "en_ru_114",
@@ -3375,7 +3505,8 @@
       "The preposition «до» always triggers the Genitive case on «вокзал» -> «вокзала».",
       "Full phrase: «Как добраться до вокзала»."
     ],
-    "intro_prereq_id": "en_ru_017"
+    "intro_prereq_id": "en_ru_017",
+    "learning_stage": 5
   },
   {
     "id": "en_ru_115",
@@ -3418,6 +3549,842 @@
     "followup_reply": {
       "text": "Супер, удачной дороги! Напиши, как приедешь.",
       "translation": "Great, have a smooth ride! Text me when you arrive."
-    }
+    },
+    "learning_stage": 5
+  },
+  {
+    "id": "en_ru_stage2_gr_family",
+    "topic_id": "family",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 1,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "У меня есть... (Saying who you have in your family)",
+    "summary": "In Russian, 'I have' is expressed with «У меня есть + nominative». Remember Russian nouns change endings by gender (младший брат vs младшая сестра).",
+    "pattern": "У меня есть + [прилагательное + существительное]",
+    "examples": [
+      {
+        "target": "У меня есть младшая сестра и старший брат.",
+        "translation": "I have a younger sister and an older brother."
+      },
+      {
+        "target": "В воскресенье мы собираемся всей семьёй.",
+        "translation": "On Sunday we gather with the whole family."
+      }
+    ],
+    "audio_text": "У меня есть младшая сестра и старший брат.",
+    "hints": [
+      "Use «есть» when stating existence: У меня есть сестра."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_family",
+    "topic_id": "family",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Family",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "У меня большая и дружная семья.",
+        "translation": "I have a big and close-knit family."
+      },
+      {
+        "target": "Моя младшая сестра учится в школе.",
+        "translation": "My younger sister goes to school."
+      },
+      {
+        "target": "У меня есть младшая сестра и старший брат.",
+        "translation": "I have a younger sister and an older brother."
+      }
+    ],
+    "audio_text": "У меня большая и дружная семья.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_appearance",
+    "topic_id": "appearance",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 2,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Внешность: с + Творительный падеж (with dark hair)",
+    "summary": "To describe hair or eyes, pair «с» with the Instrumental case (с тёмными волосами, с голубыми глазами), and use «в очках» for wearing glasses.",
+    "pattern": "Он/Она + [высокий/ая], с + [Творительный], в + [одежда/очки]",
+    "examples": [
+      {
+        "target": "Он высокий, с тёмными волосами и в очках.",
+        "translation": "He is tall, with dark hair and wearing glasses."
+      },
+      {
+        "target": "У неё светлые волосы и добрая улыбка.",
+        "translation": "She has fair hair and a kind smile."
+      }
+    ],
+    "audio_text": "Он высокий, с тёмными волосами и в очках.",
+    "hints": [
+      "«в очках» = wearing glasses (Prepositional plural)."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_appearance",
+    "topic_id": "appearance",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Appearance",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "У неё красивые зелёные глаза.",
+        "translation": "She has beautiful green eyes."
+      },
+      {
+        "target": "Мой старший брат очень высокий.",
+        "translation": "My older brother is very tall."
+      },
+      {
+        "target": "Он высокий, с тёмными волосами и в очках.",
+        "translation": "He is tall, with dark hair and wearing glasses."
+      }
+    ],
+    "audio_text": "У неё красивые зелёные глаза.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_daily_life",
+    "topic_id": "daily_life",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 1,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Время и распорядок дня: в + час, по + будням",
+    "summary": "Use «в» for exact clock time (в семь утра) and «по + Dative plural» for recurring days (по будням = on weekdays).",
+    "pattern": "Обычно я + [глагол] + в [время] + по будням",
+    "examples": [
+      {
+        "target": "Обычно я просыпаюсь в семь утра по будням.",
+        "translation": "I usually wake up at seven in the morning on weekdays."
+      },
+      {
+        "target": "Утром я пью кофе и иду на работу.",
+        "translation": "In the morning I drink coffee and go to work."
+      }
+    ],
+    "audio_text": "Обычно я просыпаюсь в семь утра по будням.",
+    "hints": [
+      "«в семь утра» = at 7 a.m."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_daily_life",
+    "topic_id": "daily_life",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Daily Life",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Мой будильник звонит ровно в семь утра.",
+        "translation": "My alarm clock rings at exactly seven in the morning."
+      },
+      {
+        "target": "Обычно я просыпаюсь в семь утра по будням.",
+        "translation": "I usually wake up at seven in the morning on weekdays."
+      },
+      {
+        "target": "Утром я пью кофе и иду на работу.",
+        "translation": "In the morning I drink coffee and go to work."
+      }
+    ],
+    "audio_text": "Мой будильник звонит ровно в семь утра.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_food",
+    "topic_id": "food",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 1,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "С и Без в еде и напитках (With & Without)",
+    "summary": "Pair «с» with Instrumental (со сметаной, с молоком) and «без» with Genitive (без сахара, без молока).",
+    "pattern": "с + [Творительный] / без + [Родительный]",
+    "examples": [
+      {
+        "target": "Борщ особенно вкусный со сметаной и свежим хлебом!",
+        "translation": "Borscht is especially delicious with sour cream and fresh bread!"
+      },
+      {
+        "target": "Мне стакан холодной воды, пожалуйста.",
+        "translation": "A glass of cold water for me, please."
+      }
+    ],
+    "audio_text": "Борщ особенно вкусный со сметаной и свежим хлебом!",
+    "hints": [
+      "«с» becomes «со» before difficult clusters like сметаной."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_food",
+    "topic_id": "food",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Food & Dining",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Утром я всегда пью горячий чёрный кофе.",
+        "translation": "In the morning I always drink hot black coffee."
+      },
+      {
+        "target": "Борщ особенно вкусный со сметаной и свежим хлебом!",
+        "translation": "Borscht is especially delicious with sour cream and fresh bread!"
+      },
+      {
+        "target": "Мне стакан холодной воды, пожалуйста.",
+        "translation": "A glass of cold water for me, please."
+      }
+    ],
+    "audio_text": "Утром я всегда пью горячий чёрный кофе.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_travel",
+    "topic_id": "travel",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 2,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Куда? (Direction with Accusative) vs Где? (Location)",
+    "summary": "Movement toward a destination uses «в / на + Accusative» (в аэропорт, на вокзал), while location uses Prepositional (в рюкзаке).",
+    "pattern": "ехать в + [Винительный] / лежать в + [Предложный]",
+    "examples": [
+      {
+        "target": "Паспорт и билеты уже лежат в рюкзаке.",
+        "translation": "The passport and tickets are already in the backpack."
+      },
+      {
+        "target": "Мы выезжаем в аэропорт через час.",
+        "translation": "We are heading to the airport in an hour."
+      }
+    ],
+    "audio_text": "Паспорт и билеты уже лежат в рюкзаке.",
+    "hints": [
+      "Movement (куда?) -> в аэропорт; static place (где?) -> в рюкзаке."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_travel",
+    "topic_id": "travel",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Travel",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Проверь, пожалуйста, паспорт и посадочный талон.",
+        "translation": "Please check your passport and boarding pass."
+      },
+      {
+        "target": "Паспорт и билеты уже лежат в рюкзаке.",
+        "translation": "The passport and tickets are already in the backpack."
+      },
+      {
+        "target": "Мы выезжаем в аэропорт через час.",
+        "translation": "We are heading to the airport in an hour."
+      }
+    ],
+    "audio_text": "Проверь, пожалуйста, паспорт и посадочный талон.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_grammar",
+    "topic_id": "grammar",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Core Grammar",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Я студент.",
+        "translation": "I am a student.",
+        "note": "Literally just 'I student' — short and direct!"
+      },
+      {
+        "target": "Она врач.",
+        "translation": "She is a doctor.",
+        "note": "No 'is' and no 'a' needed."
+      },
+      {
+        "target": "Это мой брат.",
+        "translation": "This is my brother.",
+        "note": "«Это» covers 'this is / that is / it is'."
+      }
+    ],
+    "audio_text": "Я студент.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_friends",
+    "topic_id": "friends",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 1,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Давай + будущее время (Suggesting plans with friends)",
+    "summary": "Use «Давай + 1st-person plural verb» to suggest doing something together cleanly and naturally, just like English 'Let's...'.",
+    "pattern": "Давай + встретимся / пойдём + во сколько / где",
+    "examples": [
+      {
+        "target": "Давай встретимся в семь вечера у метро!",
+        "translation": "Let's meet at seven in the evening by the metro!"
+      },
+      {
+        "target": "Мы всегда поддерживаем друг друга.",
+        "translation": "We always support each other."
+      }
+    ],
+    "audio_text": "Давай встретимся в семь вечера у метро!",
+    "hints": [
+      "«друг друга» means 'each other'."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_friends",
+    "topic_id": "friends",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Friends",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Артём — мой лучший друг.",
+        "translation": "Artem is my best friend."
+      },
+      {
+        "target": "Мы часто встречаемся в пятницу после работы.",
+        "translation": "We often meet up on Friday after work."
+      },
+      {
+        "target": "Давай встретимся в семь вечера у метро!",
+        "translation": "Let's meet at seven in the evening by the metro!"
+      }
+    ],
+    "audio_text": "Артём — мой лучший друг.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_personality",
+    "topic_id": "personality",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 2,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Какой он по характеру? (Describing character)",
+    "summary": "Russian adjectives match the person's gender: надёжный / надёжная, спокойный / спокойная. Add «с ним/ней легко...» to express how someone feels to work with.",
+    "pattern": "Он очень + [прилагательное], с ним легко + [инфинитив]",
+    "examples": [
+      {
+        "target": "Он очень надёжный и спокойный.",
+        "translation": "He is very reliable and calm."
+      },
+      {
+        "target": "С ним легко работать в одной команде.",
+        "translation": "He is easy to work with on the same team."
+      }
+    ],
+    "audio_text": "Он очень надёжный и спокойный.",
+    "hints": [
+      "Masculine adjectives often end in -ый/-ий, feminine in -ая/-яя."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_personality",
+    "topic_id": "personality",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Personality",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "У нас очень добрый и внимательный сосед.",
+        "translation": "We have a very kind and attentive neighbor."
+      },
+      {
+        "target": "Даже в сложной ситуации она остаётся спокойной.",
+        "translation": "Even in a tough situation she stays calm."
+      },
+      {
+        "target": "Он очень надёжный и спокойный.",
+        "translation": "He is very reliable and calm."
+      }
+    ],
+    "audio_text": "У нас очень добрый и внимательный сосед.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_clothing",
+    "topic_id": "clothing",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 2,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Надеть vs Носить (Put on vs Wear)",
+    "summary": "Use «надеть» for putting an item on yourself right now (надену куртку — Accusative), and «носить» for habitually wearing something.",
+    "pattern": "Сегодня холодно, поэтому я надену + [Винительный]",
+    "examples": [
+      {
+        "target": "Сегодня сильный ветер, я надену тёплую куртку и шапку.",
+        "translation": "There is a strong wind today, I'll put on a warm jacket and hat."
+      },
+      {
+        "target": "Осенью я часто ношу удобный шарф.",
+        "translation": "In autumn I often wear a comfortable scarf."
+      }
+    ],
+    "audio_text": "Сегодня сильный ветер, я надену тёплую куртку и шапку.",
+    "hints": [
+      "Feminine -а becomes -у in Accusative: куртка → куртку."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_clothing",
+    "topic_id": "clothing",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Clothing",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Сегодня прохладно, возьми тёплую куртку.",
+        "translation": "It's chilly today, take a warm jacket."
+      },
+      {
+        "target": "Этот шерстяной свитер очень мягкий и тёплый.",
+        "translation": "This wool sweater is very soft and warm."
+      },
+      {
+        "target": "Сегодня сильный ветер, я надену тёплую куртку и шапку.",
+        "translation": "There is a strong wind today, I'll put on a warm jacket and hat."
+      }
+    ],
+    "audio_text": "Сегодня прохладно, возьми тёплую куртку.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_objects",
+    "topic_id": "objects",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 1,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Где лежит предмет? Предложный падеж (в коридоре, на столе)",
+    "summary": "To answer «Где?» (Where?), Russian uses «в / на + Prepositional case», usually ending in -е (коридор → в коридоре, стол → на столе).",
+    "pattern": "Он стоит / лежит + в / на + [Предложный -е]",
+    "examples": [
+      {
+        "target": "Рюкзак стоит в коридоре, рядом с зонтом.",
+        "translation": "The backpack is standing in the hallway, right next to the umbrella."
+      },
+      {
+        "target": "Книга лежит на столе.",
+        "translation": "The book is lying on the table."
+      }
+    ],
+    "audio_text": "Рюкзак стоит в коридоре, рядом с зонтом.",
+    "hints": [
+      "«рядом с + Instrumental» = right next to."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_objects",
+    "topic_id": "objects",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Everyday Objects",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Эта книга настолько интересная, что я читаю её каждый вечер.",
+        "translation": "This book is so interesting that I read it every evening."
+      },
+      {
+        "target": "Мой ноутбук и наушники всегда лежат в рюкзаке.",
+        "translation": "My laptop and headphones are always in my backpack."
+      },
+      {
+        "target": "Рюкзак стоит в коридоре, рядом с зонтом.",
+        "translation": "The backpack is standing in the hallway, right next to the umbrella."
+      }
+    ],
+    "audio_text": "Эта книга настолько интересная, что я читаю её каждый вечер.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_materials",
+    "topic_id": "materials",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 3,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Из чего сделано? Из + Родительный падеж",
+    "summary": "To say what something is made of, use «из + Genitive case»: из шерсти (of wool), из дерева (of wood), из стекла (of glass).",
+    "pattern": "Сделан(о) из + [Родительный падеж]",
+    "examples": [
+      {
+        "target": "Этот шарф сделан из натуральной шерсти.",
+        "translation": "This scarf is made of natural wool."
+      },
+      {
+        "target": "Стул сделан из прочного дерева.",
+        "translation": "The chair is made of sturdy wood."
+      }
+    ],
+    "audio_text": "Этот шарф сделан из натуральной шерсти.",
+    "hints": [
+      "дерево → из дерева, стекло → из стекла, шерсть → из шерсти."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_materials",
+    "topic_id": "materials",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 3,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Materials",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Этот уютный стол сделан из светлого дерева.",
+        "translation": "This cozy table is made of light wood."
+      },
+      {
+        "target": "Бутылка из прозрачного стекла лучше сохраняет вкус воды.",
+        "translation": "A clear glass bottle preserves the taste of water better."
+      },
+      {
+        "target": "Этот шарф сделан из натуральной шерсти.",
+        "translation": "This scarf is made of natural wool."
+      }
+    ],
+    "audio_text": "Этот уютный стол сделан из светлого дерева.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_daily_verbs",
+    "topic_id": "daily_verbs",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Daily Verbs",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "В выходные я люблю спокойно отдыхать дома.",
+        "translation": "On weekends I love to relax calmly at home."
+      },
+      {
+        "target": "Я работаю дома.",
+        "translation": "I work at home.",
+        "note": "Работать -> работа- + -ю = работаю."
+      },
+      {
+        "target": "Ты читаешь книгу?",
+        "translation": "Are you reading a book?",
+        "note": "Читать -> чита- + -ешь = читаешь."
+      }
+    ],
+    "audio_text": "В выходные я люблю спокойно отдыхать дома.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_food_cafe",
+    "topic_id": "food_cafe",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 2,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Заказ в кафе: Можно мне... / С молоком, без сахара",
+    "summary": "Ordering politely in Russian uses «Можно мне...» or direct noun + «пожалуйста», with «с + Instrumental» and «без + Genitive» for modifiers.",
+    "pattern": "Мне кофе с молоком и без сахара, пожалуйста.",
+    "examples": [
+      {
+        "target": "Вам кофе с молоком или без?",
+        "translation": "Would you like your coffee with milk or without?"
+      },
+      {
+        "target": "С молоком, пожалуйста, и без сахара.",
+        "translation": "With milk, please, and without sugar."
+      }
+    ],
+    "audio_text": "Вам кофе с молоком или без?",
+    "hints": [
+      "молоко → с молоком; сахар → без сахара."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_food_cafe",
+    "topic_id": "food_cafe",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Cafe & Ordering",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Извините, принесите, пожалуйста, счёт.",
+        "translation": "Excuse me, could you please bring the bill?"
+      },
+      {
+        "target": "Вам кофе с молоком или без?",
+        "translation": "Would you like your coffee with milk or without?"
+      },
+      {
+        "target": "С молоком, пожалуйста, и без сахара.",
+        "translation": "With milk, please, and without sugar."
+      }
+    ],
+    "audio_text": "Извините, принесите, пожалуйста, счёт.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage2_gr_travel_transport",
+    "topic_id": "travel_transport",
+    "format": "grammar_card",
+    "card_role": "grammar_rule",
+    "learning_stage": 2,
+    "difficulty": 2,
+    "prompt_title": "Grammar Rule",
+    "rule_title": "Навигация в метро: пересадка на + Винительный",
+    "summary": "For metro transfers use «пересадка на + Accusative» (на Кольцевую линию), and «нужен / нужна / нужно» agreeing with the noun's gender.",
+    "pattern": "Тебе нужна + [линия] / На следующей станции пересадка на + [Винительный]",
+    "examples": [
+      {
+        "target": "Тебе нужна коричневая Кольцевая линия.",
+        "translation": "You need the brown Circle line."
+      },
+      {
+        "target": "На следующей станции пересадка на Кольцевую.",
+        "translation": "At the next station there is a transfer to the Circle line."
+      }
+    ],
+    "audio_text": "Тебе нужна коричневая Кольцевая линия.",
+    "hints": [
+      "линия is feminine, so use «нужна»."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_travel_transport",
+    "topic_id": "travel_transport",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: City & Transport",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Скоростной поезд до Петербурга идёт четыре часа.",
+        "translation": "The high-speed train to Petersburg takes four hours."
+      },
+      {
+        "target": "Тебе нужна коричневая Кольцевая линия.",
+        "translation": "You need the brown Circle line."
+      },
+      {
+        "target": "На следующей станции пересадка на Кольцевую.",
+        "translation": "At the next station there is a transfer to the Circle line."
+      }
+    ],
+    "audio_text": "Скоростной поезд до Петербурга идёт четыре часа.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_grammar_cyrillic",
+    "topic_id": "grammar_cyrillic",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Cyrillic & Sounds",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Привет! Рад тебя видеть.",
+        "translation": "Hi! Glad to see you."
+      },
+      {
+        "target": "ресторан",
+        "translation": "restaurant",
+        "note": "Р sounds like 'r' and С sounds like 's' — pronounced ryes-tah-RAHN."
+      },
+      {
+        "target": "метро",
+        "translation": "metro / subway",
+        "note": "М, Е, Т look familiar, and Р is 'r' — pronounced mye-TRO."
+      }
+    ],
+    "audio_text": "Привет! Рад тебя видеть.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_grammar_gender",
+    "topic_id": "grammar_gender",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 1,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Noun Gender",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "дом — он",
+        "translation": "house — masculine",
+        "note": "Ends in consonant м, so «дом» is masculine."
+      },
+      {
+        "target": "книга — она",
+        "translation": "book — feminine",
+        "note": "Ends in -а, so «книга» is feminine."
+      },
+      {
+        "target": "окно — оно",
+        "translation": "window — neuter",
+        "note": "Ends in -о, so «окно» is neuter."
+      }
+    ],
+    "audio_text": "дом — он",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
+  },
+  {
+    "id": "en_ru_stage3_ex_grammar_cases",
+    "topic_id": "grammar_cases",
+    "format": "grammar_card",
+    "card_role": "usage_examples",
+    "learning_stage": 3,
+    "difficulty": 2,
+    "prompt_title": "Usage in Context",
+    "rule_title": "How it sounds in context: Russian Cases",
+    "summary": "Read and listen to natural examples combining your new vocabulary and grammar before practicing!",
+    "pattern": "",
+    "examples": [
+      {
+        "target": "Я живу в Москве.",
+        "translation": "I live in Moscow.",
+        "note": "Москва loses -а and takes -е -> в Москве."
+      },
+      {
+        "target": "Книга на столе.",
+        "translation": "The book is on the table.",
+        "note": "Стол adds -е -> на столе."
+      },
+      {
+        "target": "Он сейчас на работе.",
+        "translation": "He is at work right now.",
+        "note": "Работа -> на работе."
+      }
+    ],
+    "audio_text": "Я живу в Москве.",
+    "hints": [
+      "Tap the speaker icon to hear natural pronunciation."
+    ]
   }
 ]

@@ -2,21 +2,21 @@
    Scrollify Core Components: Splash, Muse Tab Bar, Buttons, Modals, VFX
    ========================================================================== */
 
-/* ---- Splash Screen (Duolingo/Opal restraint, zero artificial hang) ---- */
+/* ---- Splash Screen (Centered mascot, bottom white Inter 400 "scrollify", ~2.5s smooth pacing) ---- */
 .splash-screen {
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: var(--bg-canvas);
+  background: #557DB5;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 320ms var(--ease-spring), transform 360ms var(--ease-spring);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .splash-screen.is-leaving {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   pointer-events: none;
 }
 
@@ -24,52 +24,46 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  transform: translateY(-18px);
 }
 
 .splash-logo-wrap {
   position: relative;
-  width: 108px;
-  height: 108px;
+  width: 112px;
+  height: 112px;
 }
 
 .splash-logo {
-  width: 108px;
-  height: 108px;
-  border-radius: 26px;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgba(85, 125, 181, 0.24);
-  animation: splashFloat 1.4s var(--ease-spring) forwards;
-}
-
-.splash-ripple {
-  position: absolute;
-  inset: -8px;
-  border-radius: 32px;
-  border: 2px solid var(--brand-tint-18);
-  animation: splashPulse 1.5s var(--ease-spring) infinite;
+  box-shadow: 0 14px 32px rgba(24, 42, 72, 0.24);
+  animation: splashFloat 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .splash-wordmark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(36px + var(--safe-bottom));
+  text-align: center;
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 28px;
   letter-spacing: -0.025em;
-  color: var(--text-primary);
+  color: #FFFFFF;
   opacity: 0;
-  transform: translateY(8px);
-  animation: fadeUpIn 420ms var(--ease-spring) 140ms forwards;
+  transform: translateY(10px);
+  animation: fadeUpIn 720ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
 }
 
 @keyframes splashFloat {
-  0% { transform: scale(0.82) translateY(10px); opacity: 0; }
-  65% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+  0% { transform: scale(0.84) translateY(14px); opacity: 0; }
+  38% { transform: scale(1.02) translateY(-3px); opacity: 1; }
+  72% { transform: scale(1) translateY(0); opacity: 1; }
   100% { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-@keyframes splashPulse {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  100% { transform: scale(1.16); opacity: 0; }
 }
 
 @keyframes fadeUpIn {

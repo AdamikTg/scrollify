@@ -41,7 +41,38 @@ function hideSplash() {
   const splash = document.getElementById("splash-screen");
   if (!splash) return;
   splash.classList.add("is-leaving");
-  setTimeout(() => splash.remove(), 380);
+  setTimeout(() => splash.remove(), 440);
+}
+
+function preloadCoreAssets() {
+  const urls = [
+    "/assets/nav/tab_feed.png",
+    "/assets/nav/tab_materials.png",
+    "/assets/nav/tab_pet.png",
+    "/assets/nav/tab_saved.png",
+    "/assets/nav/tab_profile.png",
+    "/assets/pet/ui/shop_icon.png",
+    "/assets/pet/ui/storage_icon.png",
+    "/assets/pet/items/orange_currency.png",
+    "/assets/mascot/capybara_master.png",
+    "/assets/cards/happy_family.png",
+    "/assets/cards/friends_cafe.png",
+    "/assets/cards/glasses_book.png",
+    "/assets/cards/alarm_clock.png",
+    "/assets/cards/apple_coffee.png",
+    "/assets/cards/passport_plane.png",
+  ];
+  return Promise.all(
+    urls.map(
+      (src) =>
+        new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+          img.src = src;
+        })
+    )
+  );
 }
 
 async function refreshBootstrap() {
@@ -252,8 +283,12 @@ async function boot() {
     window.location.reload();
   });
 
-  await refreshBootstrap();
-  // Brief, natural fade-out with zero artificial loading delay
+  const splashPacing = new Promise((resolve) => setTimeout(resolve, 2450));
+  const preloadPromise = Promise.race([
+    preloadCoreAssets(),
+    new Promise((resolve) => setTimeout(resolve, 2450)),
+  ]);
+  await Promise.all([refreshBootstrap(), preloadPromise, splashPacing]);
   requestAnimationFrame(() => hideSplash());
 
   const u = state.bootstrap.user;

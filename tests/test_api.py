@@ -243,3 +243,107 @@ async def test_pet_auto_feed_oranges_anti_abuse_shop_slots_and_delete(test_env):
     # Account deletion
     del_res = (await client.delete("/api/account", headers=headers)).json()
     assert del_res["deleted"] is True
+
+
+@pytest.mark.asyncio
+async def test_six_stage_topic_progression_and_materials_sync(test_env):
+    """
+    Programmatically verify the 6-stage learning progression inside each topic
+    and direct synchronization between Main Feed and Materials topic states:
+      1. New words -> 2. Grammar rules -> 3. Usage examples ->
+      4. Basic practice -> 5. Interactive practice -> 6. Final check.
+    """
+    client, _ = test_env
+    headers = {"X-Dev-User-Id": "4004"}
+    await client.post("/api/subscription/test-sandbox", headers=headers, json={"action": "activate"})
+
+    # 1. Inspect initial Main Feed for a fresh user
+    feed1 = (await client.get("/api/feed?limit=40", headers=headers)).json()
+    cards = feed1["cards"]
+    assert len(cards) >= 10
+    first_topic = cards[0]["topic_id"]
+
+    # Collect contiguous cards belonging to the active first topic
+    topic_block = []
+    for c in cards:
+        if c["topic_id"] != first_topic:
+            break
+        topic_block.append(c)
+
+    stages = [c["learning_stage"] for c in topic_block]
+    # Must stay monotonically non-decreasing (1 -> 2 -> 3 -> 4 -> 5 -> 6)
+    assert stages == sorted(stages), f"Stages out of pedagogical order: {stages}"
+    # Must teach material (1, 2, 3) BEFORE graded practice (4, 5, 6)
+    assert stages[0] == 1
+    assert set(stages) >= {1, 2, 3, 4, 5, 6}, f"Missing stages in topic {first_topic}: {set(stages)}"
+    first_practice_idx = next(i for i, s in enumerate(stages) if s >= 4)
+    assert all(s <= 3 for s in stages[:first_practice_idx])
+    assert stages[-1] == 6
+
+    # 2. Swipe through teaching cards (Stages 1..3) -> Materials marks topic in_progress
+    teaching_cards = [c for c in topic_block if c["learning_stage"] <= 3]
+    for i, tc in enumerate(teaching_cards):
+        next_id = topic_block[min(i + 1, len(topic_block) - 1)]["id"]
+        await client.post(
+            "/api/feed/swipe",
+            headers=headers,
+            json={"from_material_id": tc["id"], "to_material_id": next_id, "position_index": i + 1},
+        )
+
+    map_mid = (await client.get("/api/materials/map", headers=headers)).json()
+    node_mid = next(n for n in map_mid["nodes"] if n["id"] == first_topic)
+    assert node_mid["state"] == "in_progress"
+    assert node_mid["progress_pct"] > 0
+    assert node_mid["current_stage"] >= 4
+
+    # 3. Make 2 mistakes on a Stage 4/5 graded card -> verify mistake & refresher resurface before Stage 6
+    graded_cards = [c for c in topic_block if c["learning_stage"] >= 4]
+    mcq_card = next(
+        c for c in graded_cards if c["format"] in ("standard_quiz", "chat_dialogue", "image_guess_mcq")
+    )
+    wrong_idx = 0 if mcq_card["correct_index"] != 0 else 1
+    for _ in range(2):
+        r_wrong = (
+            await client.post(
+                "/api/feed/answer",
+                headers=headers,
+                json={"material_id": mcq_card["id"], "selected_index": wrong_idx},
+            )
+        ).json()
+        assert r_wrong["is_correct"] is False
+
+    feed_remediate = (await client.get(f"/api/feed?topic_id={first_topic}&limit=30", headers=headers)).json()["cards"]
+    ids_rem = [c["id"] for c in feed_remediate]
+    assert mcq_card["id"] in ids_rem
+    final_cards = [c for c in feed_remediate if c["learning_stage"] == 6]
+    if final_cards:
+        assert ids_rem.index(mcq_card["id"]) < ids_rem.index(final_cards[0]["id"])
+    # Teaching refresher (Stage 1 or 2) must appear before the struggling card
+    assert feed_remediate[0]["learning_stage"] in (1, 2)
+
+    # 4. Master all graded cards of the topic -> Materials flips to completed & Feed advances to next topic
+    for gc in graded_cards:
+        fmt = gc["format"]
+        if fmt in ("standard_quiz", "chat_dialogue", "image_guess_mcq"):
+            payload = {"material_id": gc["id"], "selected_index": gc["correct_index"]}
+        elif fmt == "image_guess_input":
+            payload = {"material_id": gc["id"], "text_answer": gc["accepted_answers"][0]}
+        elif fmt == "sentence_builder":
+            payload = {"material_id": gc["id"], "tokens_answer": gc["correct_tokens"]}
+        elif fmt == "two_columns":
+            payload = {"material_id": gc["id"], "matched_pairs": [[p["left"], p["right"]] for p in gc["pairs"]]}
+        else:
+            continue
+        ans = (await client.post("/api/feed/answer", headers=headers, json=payload)).json()
+        assert ans["is_correct"] is True, f"Failed answering {gc['id']} ({fmt}): {ans}"
+
+    map_done = (await client.get("/api/materials/map", headers=headers)).json()
+    node_done = next(n for n in map_done["nodes"] if n["id"] == first_topic)
+    assert node_done["state"] == "completed", f"Expected completed, got {node_done}"
+    assert node_done["progress_pct"] >= 80
+
+    # Main feed now leads with the next uncompleted topic, starting cleanly at Stage 1!
+    feed_next = (await client.get("/api/feed?limit=40", headers=headers)).json()
+    assert feed_next["cards"][0]["topic_id"] != first_topic
+    assert feed_next["cards"][0]["learning_stage"] == 1
+

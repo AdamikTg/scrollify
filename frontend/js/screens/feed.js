@@ -310,13 +310,42 @@ function buildActionIconsHtml(card) {
   `;
 }
 
+function buildStageStripHtml(card) {
+  const stage = Number(card.learning_stage || 0);
+  if (!stage) return "";
+  const isRu = document.documentElement.getAttribute("lang") !== "en";
+  const topicTitle = isRu ? (card.topic_title_ru || "") : (card.topic_title_en || "");
+  const stageLabel = isRu ? (card.stage_label_ru || "") : (card.stage_label_en || "");
+  const stepWord = isRu ? "Шаг" : "Step";
+  const dots = [1, 2, 3, 4, 5, 6]
+    .map((n) => `<span class="stage-dot ${n < stage ? "is-done" : n === stage ? "is-current" : ""}"></span>`)
+    .join("");
+  const roleClass =
+    card.card_role === "final_check"
+      ? " is-final"
+      : card.card_role === "usage_examples"
+      ? " is-examples"
+      : "";
+  return `
+    <div class="edu-stage-strip${roleClass}">
+      <div class="edu-stage-meta">
+        ${topicTitle ? `<span class="edu-stage-topic">${escapeHtml(topicTitle)}</span><span class="edu-stage-sep">·</span>` : ""}
+        <span class="edu-stage-step">${stepWord} ${stage}/6${stageLabel ? ` · ${escapeHtml(stageLabel)}` : ""}</span>
+      </div>
+      <div class="edu-stage-dots" aria-hidden="true">${dots}</div>
+    </div>
+  `;
+}
+
 function buildCardMarkup(card, t, easingActive) {
   const fmt = card.format;
+  const stageHtml = buildStageStripHtml(card);
 
   // Format 1: Pure New Word Intro Card (Clean empty top space, large word, blurred translation tap-to-reveal, 3 bottom icons)
   if (fmt === "word_intro") {
     return `
       <div class="edu-card edu-card--word">
+        ${stageHtml}
         <div class="word-hero">${escapeHtml(card.target_text)}</div>
         ${card.transcription ? `<div class="word-transcription">${escapeHtml(card.transcription)}</div>` : ""}
         <button type="button" class="word-translation-wrap" data-reveal-wrap>
@@ -336,10 +365,11 @@ function buildCardMarkup(card, t, easingActive) {
     `;
   }
 
-  // Format 2: Grammar Explainer Card
+  // Format 2: Grammar Explainer & Usage Examples Card (Stages 2 & 3)
   if (fmt === "grammar_card") {
     return `
-      <div class="edu-card">
+      <div class="edu-card${card.card_role === "usage_examples" ? " edu-card--examples" : ""}">
+        ${stageHtml}
         <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
         <h2 class="task-question">${escapeHtml(card.rule_title)}</h2>
         <div style="font-size:14.5px;color:var(--text-secondary);line-height:1.5">${escapeHtml(card.summary)}</div>
@@ -371,6 +401,7 @@ function buildCardMarkup(card, t, easingActive) {
     const statusOnline = isRu ? "в сети" : "online";
     return `
       <div class="edu-card edu-card--chat">
+        ${stageHtml}
         <div class="chat-header">
           <div class="chat-partner-meta">
             <div class="chat-avatar-wrap" data-chat-avatar>
@@ -425,6 +456,7 @@ function buildCardMarkup(card, t, easingActive) {
       .sort((a, b) => ((a.idx * 7 + 3) % 11) - ((b.idx * 7 + 3) % 11));
     return `
       <div class="edu-card">
+        ${stageHtml}
         <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
         <div class="match-grid">
           <div class="match-col">
@@ -447,6 +479,7 @@ function buildCardMarkup(card, t, easingActive) {
   if (fmt === "image_guess_mcq") {
     return `
       <div class="edu-card">
+        ${stageHtml}
         <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
         <div class="guess-art-box">
           <img class="guess-art-img" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
@@ -470,6 +503,7 @@ function buildCardMarkup(card, t, easingActive) {
   if (fmt === "image_guess_input") {
     return `
       <div class="edu-card">
+        ${stageHtml}
         <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
         <div class="guess-art-box">
           <img class="guess-art-img" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
@@ -493,6 +527,7 @@ function buildCardMarkup(card, t, easingActive) {
       : "Нажимай на слова ниже, чтобы собрать фразу";
     return `
       <div class="edu-card">
+        ${stageHtml}
         <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
         <h2 class="task-question">${escapeHtml(card.source_sentence)}</h2>
         <div class="sb-stage" data-sentence-drop>
@@ -510,9 +545,10 @@ function buildCardMarkup(card, t, easingActive) {
     `;
   }
 
-  // Format 8: Standard Quiz
+  // Format 8: Standard Quiz (also used for Stage 6 Final Check)
   return `
-    <div class="edu-card">
+    <div class="edu-card${card.card_role === "final_check" ? " edu-card--final" : ""}">
+      ${stageHtml}
       <div class="task-kicker">${escapeHtml(card.prompt_title || "")}${easingActive ? ` · ${t("easing_banner")}` : ""}</div>
       <h2 class="task-question">${escapeHtml(card.question)}</h2>
       ${card.subtext ? `<div style="font-size:14px;color:var(--text-secondary);margin-bottom:14px">${escapeHtml(card.subtext)}</div>` : ""}
