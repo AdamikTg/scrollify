@@ -2,123 +2,62 @@ import { api, haptic } from "./api.js";
 
 let currentAudio = null;
 const memoryCache = new Map();
+const sfxCache = new Map();
+const sfxPending = new Map();
 
-// Global Sound Effects engine state
-let sfxEnabled = true;
-const SFX_NAMES = [
-  "correct",
-  "wrong",
-  "oranges",
-  "achievement",
-  "topic_complete",
-  "pet_tap",
-  "gift",
-  "purchase",
-  "topic_unlock",
-];
-const sfxBufferCache = new Map();
-const sfxFetching = new Map();
-let audioCtx = null;
-let sfxCompressor = null;
-
-function ensureAudioCtx() {
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return null;
-  if (!audioCtx) audioCtx = new Ctx();
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
-  }
-  if (!sfxCompressor) {
-    sfxCompressor = audioCtx.createDynamicsCompressor();
-    sfxCompressor.threshold.value = -6;
-    sfxCompressor.ratio.value = 8;
-    sfxCompressor.connect(audioCtx.destination);
-  }
-  return audioCtx;
-}
-
-export function setSfxEnabled(enabled) {
-  sfxEnabled = enabled !== false;
-}
-
-export function isSfxEnabled() {
-  return sfxEnabled;
-}
-
-function sfxUrlFor(name) {
-  return `./assets/sounds/${name}.mp3`;
-}
-
-async function loadSfxBuffer(name) {
-  if (sfxBufferCache.has(name)) return sfxBufferCache.get(name);
-  if (sfxFetching.has(name)) return sfxFetching.get(name);
+async function loadAnswerSfxBuffer(kind) {
+  if (sfxCache.has(kind)) return sfxCache.get(kind);
+  if (sfxPending.has(kind)) return sfxPending.get(kind);
 
   const p = (async () => {
     try {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return null;
-      const resp = await fetch(sfxUrlFor(name), { cache: "force-cache" });
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
+      const resp = await fetch(`./assets/sounds/${kind}.mp3`, { cache: "force-cache" });
       if (!resp.ok) return null;
       const arr = await resp.arrayBuffer();
-      const decoded = await ctx.decodeAudioData(arr);
-      sfxBufferCache.set(name, decoded);
-      return decoded;
+      const buf = await audioCtx.decodeAudioData(arr);
+      sfxCache.set(kind, buf);
+      return buf;
     } catch {
       return null;
     } finally {
-      sfxFetching.delete(name);
+      sfxPending.delete(kind);
     }
   })();
 
-  sfxFetching.set(name, p);
+  sfxPending.set(kind, p);
   return p;
 }
 
-export function preloadSfx() {
-  if (!sfxEnabled) return;
-  SFX_NAMES.forEach((name) => {
-    loadSfxBuffer(name).catch(() => {});
-  });
-}
-
-export function playSfx(name, { delayMs = 0, gain = 0.78 } = {}) {
-  if (!sfxEnabled || !name) return;
-
-  const trigger = async () => {
-    if (!sfxEnabled) return;
+export function playAnswerSfx(isCorrect) {
+  const kind = isCorrect ? "correct" : "wrong";
+  (async () => {
     try {
-      const ctx = ensureAudioCtx();
-      if (ctx) {
-        const buf = await loadSfxBuffer(name);
-        if (buf && ctx.state === "running") {
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          const g = ctx.createGain();
-          g.gain.value = gain;
-          src.connect(g);
-          g.connect(sfxCompressor || ctx.destination);
-          src.start(0);
-          return;
-        }
+      const buf = await loadAnswerSfxBuffer(kind);
+      if (buf && audioCtx && audioCtx.state === "running") {
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const gain = audioCtx.createGain();
+        gain.gain.value = isCorrect ? 0.78 : 0.70;
+        src.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start(0);
+        return;
       }
     } catch {
-      // Fall through to HTMLAudio fallback
+      // Fallback to HTMLAudioElement
     }
-
     try {
-      const el = new Audio(sfxUrlFor(name));
-      el.volume = Math.min(1, Math.max(0, gain));
-      el.play().catch(() => {});
+      const audio = new Audio(`./assets/sounds/${kind}.mp3`);
+      audio.volume = isCorrect ? 0.78 : 0.70;
+      audio.play().catch(() => {});
     } catch {
-      // Autoplay restriction before gesture — safely ignore
+      // Ignore browser autoplay block
     }
-  };
-
-  if (delayMs > 0) {
-    setTimeout(trigger, delayMs);
-  } else {
-    trigger();
-  }
+  })();
 }
 
 export async function speakText(text, lang = "en", triggerBtn = null) {
@@ -172,23 +111,27 @@ export async function speakText(text, lang = "en", triggerBtn = null) {
   }
 }
 
+let audioCtx = null;
+
 function playBlobUrl(url) {
   return new Promise((resolve) => {
     const audio = new Audio(url);
     audio.volume = 1.0;
     currentAudio = audio;
     try {
-      const ctx = ensureAudioCtx();
-      if (ctx) {
-        const src = ctx.createMediaElementSource(audio);
-        const gain = ctx.createGain();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const src = audioCtx.createMediaElementSource(audio);
+        const gain = audioCtx.createGain();
         gain.gain.value = 1.65;
-        const limiter = ctx.createDynamicsCompressor();
+        const limiter = audioCtx.createDynamicsCompressor();
         limiter.threshold.value = -3;
         limiter.ratio.value = 12;
         src.connect(gain);
         gain.connect(limiter);
-        limiter.connect(ctx.destination);
+        limiter.connect(audioCtx.destination);
       }
     } catch {
       // Fallback to direct 100% volume HTMLAudioElement

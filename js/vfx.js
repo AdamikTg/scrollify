@@ -1,5 +1,6 @@
 import { haptic } from "./api.js";
-import { playSfx } from "./audio.js";
+import { playAnswerSfx } from "./audio.js";
+import { orangeArtHtml, phIcon } from "./icons.js";
 
 /**
  * Duolingo-Inspired Dynamic Celebration VFX Engine:
@@ -24,10 +25,7 @@ export function triggerAnswerVFX({
 
   const reduced = document.documentElement.classList.contains("reduced-motion");
   haptic(isCorrect ? "success" : "error");
-  playSfx(isCorrect ? "correct" : "wrong");
-  if (isCorrect && reward?.oranges_awarded > 0) {
-    playSfx("oranges", { delayMs: 185, gain: 0.68 });
-  }
+  playAnswerSfx(isCorrect);
 
   // 1. Burst Celebration (ONLY on correct answers)
   if (isCorrect && !reduced) {
@@ -75,43 +73,50 @@ export function triggerAnswerVFX({
     setTimeout(() => burst.remove(), 1050);
   }
 
-  // 2. Rising Scalloped Wave Feedback Drawer
+  // 2. Rising Duolingo-Inspired Feedback Drawer with High Contrast & Crisp Phosphor/Original Icons
   const sheet = document.createElement("div");
   sheet.className = "vfx-wave-sheet";
-  const waveFill = isCorrect
-    ? "var(--success-wave)"
-    : "var(--error-soft)";
+  const waveFill = isCorrect ? "var(--success-wave)" : "var(--error-wave)";
 
   const rewardChips = [];
   if (isCorrect && reward?.oranges_awarded > 0) {
-    rewardChips.push(`<span class="vfx-chip">+${reward.oranges_awarded} 🍊</span>`);
+    rewardChips.push(
+      `<span class="vfx-chip is-orange tabular">+${reward.oranges_awarded} ${orangeArtHtml(17)}</span>`
+    );
   }
   if (isCorrect && reward?.fed) {
-    rewardChips.push(`<span class="vfx-chip">🐾 ${t("capy_fed_chip")}</span>`);
+    rewardChips.push(
+      `<span class="vfx-chip is-fed">${phIcon("pawPrintFill")}<span>${escapeHtml(t("capy_fed_chip"))}</span></span>`
+    );
   }
 
   sheet.innerHTML = `
-    <svg class="vfx-wave-svg" viewBox="0 0 390 36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 36 L0 22 Q45 4 98 18 Q155 0 212 16 Q268 -2 328 16 Q362 8 390 22 L390 36 Z" fill="${waveFill}"/>
+    <svg class="vfx-wave-svg" viewBox="0 0 390 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 24 L0 14 Q48 2 98 12 Q155 0 212 11 Q268 -1 328 11 Q364 5 390 14 L390 24 Z" fill="${waveFill}"/>
     </svg>
     <div class="vfx-wave-body ${isCorrect ? "" : "is-error"}">
       <div class="vfx-wave-head">
         <div class="vfx-wave-title">
-          <span>${isCorrect ? "✓" : "✕"}</span>
-          <span>${isCorrect ? t("correct_title") : t("wrong_title")}</span>
+          <span class="vfx-status-badge">${phIcon(isCorrect ? "checkBold" : "xBold")}</span>
+          <span>${escapeHtml(isCorrect ? t("correct_title") : t("wrong_title"))}</span>
         </div>
-        <div class="vfx-reward-chips">${rewardChips.join("")}</div>
+        ${rewardChips.length ? `<div class="vfx-reward-chips">${rewardChips.join("")}</div>` : ""}
       </div>
       ${
         !isCorrect
           ? `<div class="vfx-wave-explain">
-              ${correctDisplay ? `<strong>${t("correct_answer_is")}</strong> ${escapeHtml(correctDisplay)}<br/>` : ""}
-              ${escapeHtml(explanation)}
+              ${
+                correctDisplay
+                  ? `<div class="vfx-explain-answer-label">${escapeHtml(t("correct_answer_is"))}</div>
+                     <div class="vfx-explain-answer-val">${escapeHtml(correctDisplay)}</div>`
+                  : ""
+              }
+              ${explanation ? `<div class="vfx-explain-note">${escapeHtml(explanation)}</div>` : ""}
             </div>`
           : ""
       }
-      <button type="button" class="btn btn-full ${isCorrect ? "btn-primary" : "btn-secondary"}" data-vfx-continue>
-        ${t("btn_continue")}
+      <button type="button" class="vfx-cta-btn ${isCorrect ? "" : "is-error"}" data-vfx-continue>
+        ${escapeHtml(t("btn_continue"))}
       </button>
     </div>
   `;
@@ -130,14 +135,9 @@ export function clearVFX() {
   if (layer) layer.innerHTML = "";
 }
 
-export function showToast({ title, subtitle = "", icon = null, duration = 3600, sound = null }) {
+export function showToast({ title, subtitle = "", icon = null, duration = 3600 }) {
   const root = document.getElementById("toast-root");
   if (!root) return;
-  if (sound) {
-    playSfx(sound);
-  } else if (icon && String(icon).includes("achievements")) {
-    playSfx("achievement");
-  }
   const card = document.createElement("div");
   card.className = "toast-card";
   card.innerHTML = `

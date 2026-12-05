@@ -1,21 +1,13 @@
 import { api, haptic } from "../api.js";
-import { playSfx } from "../audio.js";
-import { attachSafeImgFallback, topicIllustrationUrl } from "../icons.js";
+import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js";
 import { escapeHtml } from "../vfx.js";
 
-const BADGE_SVGS = {
-  completed: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>`,
-  not_started: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>`,
-  needs_review: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5v3.2H9.8"/><path d="M12.5 7.7A4.8 4.8 0 1 0 11.4 11.8"/></svg>`,
-};
-
 /**
- * Duolingo Pseudo-3D Educational Path × Scrollify Radial Constellation
- * - Preserves existing 3-tier hierarchy (Tier 0 central hub -> Tier 1 primary hubs -> Tier 2 subtopics)
- * - Extruded bottom-lip pseudo-3D circular buttons with physical press depression on tap
- * - Distinct states: in_progress (pulsing halo), available (raised luminous), completed (checkmark badge),
- *   needs_review (amber review ring), not_started (matte locked tile + lock badge)
- * - Organic curved SVG paths highlighting completed/in-progress branches
+ * Radial "Кружочки" Topic Tree — Duolingo Tactile Pseudo-3D Upgrade
+ * - Preserves existing 3-tier radial hierarchy (Tier 0 central hub -> Tier 1 primary hubs -> Tier 2 subtopics)
+ * - Duolingo-style extruded bottom-lip circular buttons that depress physically on tap
+ * - Unified Phosphor SVG controls & state badges (completed checkmark, locked padlock, needs_review loop)
+ * - Organic curved SVG route connectors highlighting completed & active branches
  */
 export async function renderMaterialsScreen({ container, state, t, onOpenTopic }) {
   const data = await api.getMap();
@@ -40,30 +32,10 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
     }
   });
 
-  // Detect newly unlocked topics since user's last visit to Materials
-  const seenKey = `scrollify_unlocked_topics_${data.direction || "ru_en"}`;
-  let prevUnlocked = null;
-  try {
-    const raw = localStorage.getItem(seenKey);
-    if (raw) prevUnlocked = new Set(JSON.parse(raw));
-  } catch {
-    prevUnlocked = null;
-  }
-  const unlockedNow = nodes.filter((n) => n.tier > 0 && n.state !== "not_started").map((n) => n.id);
-  const newlyUnlocked = prevUnlocked
-    ? new Set(unlockedNow.filter((id) => !prevUnlocked.has(id)))
-    : new Set();
-  try {
-    localStorage.setItem(seenKey, JSON.stringify(unlockedNow));
-  } catch {
-    // ignore storage quota errors
-  }
-
-  // Overall progress across Tier 1/2 nodes for Tier 0 hub bezel indicator
   const hubNode = nodes.find((n) => n.tier === 0);
   const overallPct = hubNode ? Math.max(0, Math.min(100, Number(hubNode.progress_pct || 0))) : 0;
 
-  // Build organic curved SVG route paths matching parent_id hierarchy
+  // Organic curved SVG route connectors with track base + semantic state highlight
   const pathsSvg = nodes
     .filter((n) => n.parent_id && coords.has(n.parent_id))
     .map((n, idx) => {
@@ -96,7 +68,7 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
 
       const dashAttr = n.state === "not_started" ? 'stroke-dasharray="7 7"' : "";
       const fgWidth = isCompleted || isActive ? 4.2 : isAvailable || isReview ? 3.2 : 2.2;
-      const fgOpacity = isCompleted || isActive ? 0.92 : isAvailable || isReview ? 0.78 : 0.45;
+      const fgOpacity = isCompleted || isActive ? 0.92 : isAvailable || isReview ? 0.8 : 0.48;
 
       return `
         <path d="${d}" fill="none" stroke="var(--map-track-under)" stroke-width="8" stroke-linecap="round" opacity="0.55" />
@@ -110,9 +82,9 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
       <div class="map-header">
         <div class="map-title-chip">${t("map_title")}</div>
         <div class="map-controls">
-          <button type="button" class="map-ctrl-btn" data-zoom="in" aria-label="Zoom in">+</button>
-          <button type="button" class="map-ctrl-btn" data-zoom="out" aria-label="Zoom out">−</button>
-          <button type="button" class="map-ctrl-btn" data-zoom="reset" aria-label="Center">◎</button>
+          <button type="button" class="map-ctrl-btn" data-zoom="in" aria-label="Zoom in">${phIcon("plus")}</button>
+          <button type="button" class="map-ctrl-btn" data-zoom="out" aria-label="Zoom out">${phIcon("minus")}</button>
+          <button type="button" class="map-ctrl-btn" data-zoom="reset" aria-label="Center">${phIcon("crosshair")}</button>
         </div>
       </div>
 
@@ -131,7 +103,6 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
             .map((n) => {
               const p = coords.get(n.id) || { x: CENTER, y: CENTER };
               const label = isRu ? n.title_ru : n.title_en;
-              const isNewUnlock = newlyUnlocked.has(n.id);
               let innerVisual = "";
 
               if (n.tier === 0) {
@@ -168,21 +139,21 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
                 innerVisual = `<img src="${imgSrc}" alt="" data-topic-img="${n.icon_key}" />`;
               }
 
-              const badgeKind =
+              const badgeIconName =
                 n.tier === 0
                   ? null
                   : n.state === "completed"
-                  ? "completed"
+                  ? "checkBold"
                   : n.state === "not_started"
-                  ? "not_started"
+                  ? "lockKeyFill"
                   : n.state === "needs_review"
-                  ? "needs_review"
+                  ? "arrowsClockwise"
                   : null;
 
-              const cornerBadgeHtml = badgeKind
-                ? `<span class="map-node-badge is-${badgeKind}" aria-hidden="true">${BADGE_SVGS[badgeKind]}</span>`
+              const cornerBadgeHtml = badgeIconName
+                ? `<span class="map-node-badge is-${n.state}" aria-hidden="true">${phIcon(badgeIconName)}</span>`
                 : n.tier === 0
-                ? `<span class="map-hub-pct" aria-hidden="true">${overallPct}%</span>`
+                ? `<span class="map-hub-pct tabular" aria-hidden="true">${overallPct}%</span>`
                 : "";
 
               const pulseHtml =
@@ -193,7 +164,7 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
               return `
                 <button
                   type="button"
-                  class="map-node tier-${n.tier} state-${n.state}${isNewUnlock ? " is-newly-unlocked" : ""}"
+                  class="map-node tier-${n.tier} state-${n.state}"
                   data-topic-id="${n.id}"
                   style="left:${p.x}px;top:${p.y}px"
                   aria-label="${escapeHtml(label)} (${t("st_" + n.state)})"
@@ -215,10 +186,6 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
       </div>
     </div>
   `;
-
-  if (newlyUnlocked.size > 0) {
-    playSfx("topic_unlock", { delayMs: 220, gain: 0.65 });
-  }
 
   container.querySelectorAll("[data-topic-img]").forEach((img) => {
     attachSafeImgFallback(img, "topic", img.dataset.topicImg);
@@ -310,7 +277,7 @@ export async function renderMaterialsScreen({ container, state, t, onOpenTopic }
     })
   );
 
-  // Tactile press feedback + open topic feed or info sheet
+  // Clicking any topic circle jumps directly into a dedicated vertical scrollable feed for that topic
   container.querySelectorAll("[data-topic-id]").forEach((nodeBtn) => {
     nodeBtn.addEventListener("click", () => {
       if (moved) return;

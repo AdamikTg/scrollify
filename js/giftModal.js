@@ -1,5 +1,4 @@
 import { api, haptic } from "./api.js";
-import { playSfx } from "./audio.js";
 import { attachSafeImgFallback } from "./icons.js";
 import { escapeHtml, triggerAnswerVFX } from "./vfx.js";
 
@@ -136,7 +135,6 @@ export function runGiftRevealFlow({ gift, onClaimed }) {
     stage?.classList.add("is-opened");
     copyBlock?.classList.add("is-visible");
     haptic("success");
-    playSfx("gift");
   }, 820);
 
   setTimeout(() => {

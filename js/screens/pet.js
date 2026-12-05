@@ -1,5 +1,4 @@
 import { api, haptic } from "../api.js";
-import { playSfx } from "../audio.js";
 import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js";
 import { escapeHtml, showToast } from "../vfx.js";
 
@@ -204,7 +203,28 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
     let heartTimer = null;
 
     function playPetChime() {
-      playSfx("pet_tap");
+      if (!state.bootstrap?.user?.tts_enabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        [523.25, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.26);
+        });
+      } catch {
+        // ignore audio restrictions
+      }
     }
 
     const neutralSrc = pet.stage_image || "./assets/mascot/capybara_master.png";
@@ -248,8 +268,8 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
       comp.appendChild(bubble);
       setTimeout(() => bubble.remove(), 1650);
 
-      // Stage 1-2: dual-layer zero-flicker Remotion SVG-rigged paw-wave WebP.
-      // Stage 3+: calm grounded reaction on the stage artwork itself (zero mismatched photo swaps!).
+      // Dual-layer zero-flicker Remotion animated WebP for stages 1-2:
+      // baseImg NEVER changes src and stays visible right underneath waveOverlay!
       if (pet.stage <= 2 && waveOverlay && cachedWaveBlob) {
         if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
         activeObjectUrl = URL.createObjectURL(cachedWaveBlob);
@@ -264,10 +284,32 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
           comp.classList.remove("is-remotion-playing");
         }, 1780);
       } else {
+        comp.classList.remove("is-petted");
+        void comp.offsetWidth;
         comp.classList.add("is-petted");
+
+        if (baseImg) baseImg.src = waveOnePawSrc;
+        frameTimers.push(
+          setTimeout(() => {
+            if (baseImg) baseImg.src = waveBothSrc;
+          }, 340)
+        );
+        heartTimer = setTimeout(() => {
+          const heartWrap = document.createElement("div");
+          heartWrap.className = "capy-heart-float";
+          heartWrap.innerHTML = `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 41C24 41 6 29.5 6 16.5C6 10.5 10.8 6 16.5 6C20 6 22.6 7.9 24 10.2C25.4 7.9 28 6 31.5 6C37.2 6 42 10.5 42 16.5C42 29.5 24 41 24 41Z" fill="#F26D7D"/><path d="M14 14.5C15 12 17.2 10.8 19.5 11" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/></svg>`;
+          comp.appendChild(heartWrap);
+          setTimeout(() => heartWrap.remove(), 1180);
+        }, 240);
+        frameTimers.push(
+          setTimeout(() => {
+            if (baseImg) baseImg.src = waveOnePawSrc;
+          }, 980)
+        );
         petTimer = setTimeout(() => {
           comp.classList.remove("is-petted");
-        }, 520);
+          if (baseImg) baseImg.src = neutralSrc;
+        }, 1260);
       }
 
       api.interactPet().catch(() => {});
@@ -409,7 +451,6 @@ export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
           haptic("success");
           try {
             data = await api.buyItem(btn.dataset.buyItem);
-            playSfx("purchase");
             state.bootstrap.user.oranges_balance = data.oranges_balance;
             previewItem = null;
             render();

@@ -615,6 +615,30 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   animation: vfxParticleFly 900ms var(--ease-spring) forwards;
 }
 
+.ph-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.ph-ico svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.inline-orange-art {
+  display: inline-block;
+  object-fit: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
 .vfx-wave-sheet {
   position: absolute;
   left: 0;
@@ -622,13 +646,18 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   bottom: 0;
   pointer-events: auto;
   transform: translateY(100%);
-  animation: vfxWaveRise 360ms var(--ease-spring) forwards;
+  animation: vfxWaveRise 340ms var(--ease-spring) forwards;
+  filter: drop-shadow(0 -8px 24px rgba(15, 29, 52, 0.16));
+}
+
+html[data-theme="dark"] .vfx-wave-sheet {
+  filter: drop-shadow(0 -10px 30px rgba(0, 0, 0, 0.58));
 }
 
 .vfx-wave-svg {
   display: block;
   width: 100%;
-  height: 36px;
+  height: 24px;
   margin-bottom: -1px;
 }
 
@@ -637,61 +666,173 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   padding: 6px 20px calc(22px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .vfx-wave-body.is-error {
-  background: var(--error-soft);
+  background: var(--error-wave);
 }
 
 .vfx-wave-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
 }
 
 .vfx-wave-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--success-deep);
 }
 
 .vfx-wave-body.is-error .vfx-wave-title {
-  color: var(--error);
+  color: var(--error-text);
+}
+
+.vfx-status-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2EA043;
+  color: #FFFFFF;
+  font-size: 17px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 0 #1F7A31;
+}
+
+.vfx-wave-body.is-error .vfx-status-badge {
+  background: #E5484D;
+  box-shadow: 0 3px 0 #B52A30;
 }
 
 .vfx-reward-chips {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .vfx-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
+  gap: 6px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.85);
-  color: #000000;
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(21, 108, 44, 0.14);
+  color: #0F1D34;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(15, 29, 52, 0.06);
+}
+
+.vfx-chip.is-orange {
+  color: #9A4D06;
+}
+
+.vfx-chip.is-fed .ph-ico {
+  color: #557DB5;
+  font-size: 15px;
 }
 
 html[data-theme="dark"] .vfx-chip {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .vfx-chip.is-orange {
+  color: #FFBE6B;
+}
+
+html[data-theme="dark"] .vfx-chip.is-fed .ph-ico {
+  color: #8FB4E8;
 }
 
 .vfx-wave-explain {
-  font-size: 14px;
-  line-height: 1.48;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(180, 35, 35, 0.14);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+html[data-theme="dark"] .vfx-wave-explain {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 133, 139, 0.18);
+  color: #F5F7FA;
+}
+
+.vfx-explain-answer-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--error-text);
+}
+
+.vfx-explain-answer-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vfx-explain-note {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Tactile Duolingo-style Continue CTA in result sheet */
+.vfx-cta-btn {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 15px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2EA043;
+  box-shadow: 0 4px 0 #1F7A31;
+  transform: translateY(0);
+  transition: transform 90ms var(--ease-press), box-shadow 90ms var(--ease-press), filter 120ms ease;
+}
+
+.vfx-cta-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1F7A31;
+}
+
+.vfx-cta-btn.is-error {
+  background: #E5484D;
+  box-shadow: 0 4px 0 #B52A30;
+}
+
+.vfx-cta-btn.is-error:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #B52A30;
 }
 
 @keyframes vfxWordPop {

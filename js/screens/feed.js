@@ -1,6 +1,6 @@
 import { api, haptic } from "../api.js";
-import { playSfx, speakText } from "../audio.js";
-import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl } from "../icons.js";
+import { speakText } from "../audio.js";
+import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js";
 import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js";
 
 /**
@@ -51,7 +51,7 @@ export async function renderFeedScreen({
     ${
       headerLabel
         ? `<div class="subfeed-bar">
-             <button type="button" class="subfeed-pill" data-subfeed-back>← ${escapeHtml(headerLabel)}</button>
+             <button type="button" class="subfeed-pill" data-subfeed-back style="display:inline-flex;align-items:center;gap:6px">${phIcon("arrowLeft")}<span>${escapeHtml(headerLabel)}</span></button>
              <div style="display:flex;align-items:center;gap:6px;pointer-events:auto">
                <button type="button" class="subfeed-pill" style="padding:0 10px" data-subfeed-prev aria-label="Предыдущая">↑</button>
                <span class="subfeed-pill tabular" data-subfeed-counter>${currentIndex + 1}/${cards.length}</span>
@@ -132,7 +132,6 @@ export async function renderFeedScreen({
               title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
               subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
               icon: a.image,
-              sound: "achievement",
             })
           );
         }
@@ -361,45 +360,37 @@ function buildCardMarkup(card, t, easingActive) {
     `;
   }
 
-  // Format 3: Living Chat Dialogue (Duolingo tactile 3D replies × Opal smooth message choreography)
+  // Format 3: Chat Dialogue ("Продолжи переписку" — Duolingo-energetic live dialogue!)
   if (fmt === "chat_dialogue") {
     const msgs = card.messages || [];
-    const isRu = document.documentElement.getAttribute("lang") !== "en";
     const speakerName = msgs[0]?.name || (isRu ? "Собеседник" : "Friend");
-    const avatarSrc = card.avatar || "./assets/avatars/char_boy_blue.png";
+    const avatarKey = card.speaker_avatar || "avatar_1";
+    const avatarSrc = `./assets/avatars/${avatarKey}.png`;
     const letters = ["A", "B", "C", "D"];
-
+    const statusOnline = isRu ? "в сети" : "online";
     return `
       <div class="edu-card edu-card--chat">
         <div class="chat-header">
-          <div class="chat-avatar-wrap" data-chat-avatar-wrap>
-            <img class="chat-avatar-img" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(speakerName)}" />
-            <span class="chat-online-dot" aria-hidden="true"></span>
-            <span class="chat-react-badge" data-chat-react aria-hidden="true"></span>
-          </div>
-          <div class="chat-header-meta">
-            <div class="chat-header-row">
-              <span class="chat-header-name">${escapeHtml(speakerName)}</span>
-              <span class="chat-kicker-tag">${escapeHtml(card.prompt_title || "")}</span>
+          <div class="chat-partner-meta">
+            <div class="chat-avatar-wrap" data-chat-avatar>
+              <img src="${avatarSrc}" alt="${escapeHtml(speakerName)}" class="chat-avatar-img" data-safe-avatar />
+              <span class="chat-online-dot" aria-hidden="true"></span>
             </div>
-            <div class="chat-header-status" data-chat-status>
-              <span class="chat-status-pulse" aria-hidden="true"></span>
-              <span>${isRu ? "в сети" : "online"}</span>
+            <div class="chat-partner-info">
+              <div class="chat-partner-name">${escapeHtml(speakerName)}</div>
+              <div class="chat-partner-status" data-chat-status>${statusOnline}</div>
             </div>
           </div>
+          <div class="chat-prompt-pill">${escapeHtml(card.prompt_title || (isRu ? "Продолжи диалог" : "Reply naturally"))}</div>
         </div>
 
         <div class="chat-thread" data-chat-thread>
           ${msgs
             .map(
               (m, i) => `
-            <div class="chat-row chat-row--in chat-msg-enter" style="animation-delay:${i * 150}ms">
-              ${
-                i === msgs.length - 1
-                  ? `<img class="chat-row-avatar" src="${escapeHtml(avatarSrc)}" alt="" aria-hidden="true" />`
-                  : `<span class="chat-row-spacer" aria-hidden="true"></span>`
-              }
-              <div class="chat-bubble chat-bubble--in">
+            <div class="chat-row chat-row--incoming" style="--msg-delay:${i * 110}ms">
+              <img src="${avatarSrc}" alt="" class="chat-mini-avatar" data-safe-avatar />
+              <div class="chat-bubble chat-bubble--incoming">
                 <div class="chat-bubble-text">${escapeHtml(m.text)}</div>
                 ${m.translation ? `<div class="chat-bubble-trans">${escapeHtml(m.translation)}</div>` : ""}
               </div>
@@ -408,13 +399,13 @@ function buildCardMarkup(card, t, easingActive) {
             .join("")}
         </div>
 
-        <div class="chat-options-stack" data-chat-options>
+        <div class="chat-options" data-chat-options>
           ${(card.options || [])
             .map(
               (opt, idx) => `
-            <button type="button" class="chat-choice-card" data-mcq-opt="${idx}">
-              <span class="chat-choice-key">${letters[idx] || idx + 1}</span>
-              <span class="chat-choice-text">${escapeHtml(opt)}</span>
+            <button type="button" class="chat-opt-btn" data-mcq-opt="${idx}">
+              <span class="chat-opt-key">${letters[idx] || idx + 1}</span>
+              <span class="chat-opt-label">${escapeHtml(opt)}</span>
             </button>`
             )
             .join("")}
@@ -614,7 +605,6 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
             title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
             subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
             icon: a.image,
-            sound: "achievement",
           })
         );
       }
@@ -641,7 +631,6 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
           title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
           subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
           icon: a.image,
-          sound: "achievement",
         })
       );
     }
@@ -659,9 +648,6 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
           if (res.is_correct) onNext();
         },
       });
-      if (res.is_correct && res.topic_completed) {
-        playSfx("topic_complete", { delayMs: 280, gain: 0.74 });
-      }
     };
 
     if (deferVfx) {
@@ -671,119 +657,100 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
     return res;
   }
 
+  // Fallback for speaker avatars
+  slide.querySelectorAll("[data-safe-avatar]").forEach((el) => attachSafeImgFallback(el, "mascot"));
+
   // MCQ (standard_quiz, chat_dialogue, image_guess_mcq)
   slide.querySelectorAll("[data-mcq-opt]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       if (solved) return;
       const idx = Number(btn.dataset.mcqOpt);
       const isChat = card.format === "chat_dialogue";
-      const res = await finalizeAnswer(
-        { selected_index: idx },
-        { deferVfx: isChat }
-      );
+      const res = await finalizeAnswer({ selected_index: idx }, { deferVfx: isChat });
       const fireVfx = res._fireVfx;
 
-      if (!isChat) {
-        btn.classList.add(res.is_correct ? "is-correct" : "is-wrong");
-        return;
-      }
+      btn.classList.add(res.is_correct ? "is-correct" : "is-wrong");
+      if (!isChat) return;
 
-      const isRu = state.bootstrap.user.ui_language === "ru";
-      const statusEl = slide.querySelector("[data-chat-status] span:last-child");
-      const reactBadge = slide.querySelector("[data-chat-react]");
+      const isRuUi = state.bootstrap.user.ui_language === "ru";
+      const avatarEl = slide.querySelector("[data-chat-avatar]");
+      const statusEl = slide.querySelector("[data-chat-status]");
       const thread = slide.querySelector("[data-chat-thread]");
-      const reduced = document.documentElement.classList.contains("reduced-motion");
 
       if (!res.is_correct) {
-        haptic("error");
-        btn.classList.remove("is-wrong");
-        void btn.offsetWidth;
-        btn.classList.add("is-wrong");
-        if (reactBadge) {
-          reactBadge.textContent = "🤔";
-          reactBadge.className = "chat-react-badge is-visible is-confused";
-        }
-        if (statusEl) statusEl.textContent = isRu ? "хм, попробуй иначе" : "hmm, try another";
-        setTimeout(() => fireVfx(), reduced ? 20 : 240);
+        avatarEl?.classList.remove("is-wobble");
+        void avatarEl?.offsetWidth;
+        avatarEl?.classList.add("is-wobble");
+        fireVfx?.();
         return;
       }
 
-      // CORRECT ANSWER -> Live Conversation Choreography!
-      haptic("success");
-      btn.classList.add("is-correct");
-      slide.querySelectorAll("[data-mcq-opt]").forEach((b) => {
-        b.disabled = true;
-        if (b !== btn) b.classList.add("is-dimmed");
+      // Dim non-selected answer options smoothly once solved
+      slide.querySelectorAll("[data-mcq-opt]").forEach((other) => {
+        other.disabled = true;
+        if (other !== btn) other.classList.add("is-dimmed");
       });
 
-      const avatarSrc = card.avatar || "./assets/avatars/char_boy_blue.png";
+      const avatarSrc = `./assets/avatars/${card.speaker_avatar || "avatar_1"}.png`;
 
+      // 1) User's chosen reply glides smoothly into the conversation thread
       if (thread) {
-        const fromRect = btn.getBoundingClientRect();
-        const outRow = document.createElement("div");
-        outRow.className = "chat-row chat-row--out";
-        outRow.innerHTML = `
-          <div class="chat-bubble chat-bubble--out">
-            <span>${escapeHtml(card.options[idx])}</span>
-            <span class="chat-read-ticks" aria-hidden="true">✓✓</span>
+        const userRow = document.createElement("div");
+        userRow.className = "chat-row chat-row--user is-entering";
+        userRow.innerHTML = `
+          <div class="chat-bubble chat-bubble--reply">
+            <div class="chat-bubble-text">${escapeHtml(card.options[idx])}</div>
+            <span class="chat-reply-check">${phIcon("checkBold")}</span>
           </div>`;
-        thread.appendChild(outRow);
-
-        const bubbleEl = outRow.querySelector(".chat-bubble--out");
-        if (bubbleEl && !reduced) {
-          const toRect = bubbleEl.getBoundingClientRect();
-          const dx = fromRect.left + fromRect.width / 2 - (toRect.left + toRect.width / 2);
-          const dy = fromRect.top + fromRect.height / 2 - (toRect.top + toRect.height / 2);
-          bubbleEl.style.transition = "none";
-          bubbleEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.94)`;
-          bubbleEl.style.opacity = "0.65";
-          void bubbleEl.offsetWidth;
-          bubbleEl.style.transition =
-            "transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out";
-          bubbleEl.style.transform = "translate3d(0, 0, 0) scale(1)";
-          bubbleEl.style.opacity = "1";
-        }
+        thread.appendChild(userRow);
         thread.scrollTop = thread.scrollHeight;
       }
 
-      // Interlocutor starts typing, then sends follow-up reply + reacts!
       const followup = card.followup_reply;
-      if (thread && followup?.text) {
+      if (!followup || !thread) {
+        setTimeout(() => fireVfx?.(), 240);
+        return;
+      }
+
+      // 2) Short animated typing indicator from partner
+      setTimeout(() => {
+        if (statusEl) {
+          statusEl.textContent = isRuUi ? "печатает..." : "typing...";
+          statusEl.classList.add("is-typing");
+        }
+        const typingRow = document.createElement("div");
+        typingRow.className = "chat-row chat-row--incoming is-entering";
+        typingRow.dataset.chatTyping = "1";
+        typingRow.innerHTML = `
+          <img src="${avatarSrc}" alt="" class="chat-mini-avatar" />
+          <div class="chat-bubble chat-bubble--typing" aria-label="typing">
+            <span></span><span></span><span></span>
+          </div>`;
+        thread.appendChild(typingRow);
+        thread.scrollTop = thread.scrollHeight;
+
+        // 3) Partner sends lively follow-up reply bubble -> then result panel glides up
         setTimeout(() => {
-          if (statusEl) statusEl.textContent = isRu ? "печатает…" : "typing…";
-          const typingRow = document.createElement("div");
-          typingRow.className = "chat-row chat-row--in chat-msg-enter";
-          typingRow.innerHTML = `
-            <img class="chat-row-avatar" src="${escapeHtml(avatarSrc)}" alt="" aria-hidden="true" />
-            <div class="chat-bubble chat-bubble--in chat-bubble--typing" aria-label="typing">
-              <div class="chat-typing-dots"><span></span><span></span><span></span></div>
+          typingRow.remove();
+          if (statusEl) {
+            statusEl.textContent = isRuUi ? "в сети" : "online";
+            statusEl.classList.remove("is-typing");
+          }
+          avatarEl?.classList.add("is-happy");
+          const replyRow = document.createElement("div");
+          replyRow.className = "chat-row chat-row--incoming is-entering";
+          replyRow.innerHTML = `
+            <img src="${avatarSrc}" alt="" class="chat-mini-avatar" />
+            <div class="chat-bubble chat-bubble--incoming chat-bubble--followup">
+              <div class="chat-bubble-text">${escapeHtml(followup.text)}</div>
+              ${followup.translation ? `<div class="chat-bubble-trans">${escapeHtml(followup.translation)}</div>` : ""}
             </div>`;
-          thread.appendChild(typingRow);
+          thread.appendChild(replyRow);
           thread.scrollTop = thread.scrollHeight;
 
-          setTimeout(() => {
-            typingRow.innerHTML = `
-              <img class="chat-row-avatar" src="${escapeHtml(avatarSrc)}" alt="" aria-hidden="true" />
-              <div class="chat-bubble chat-bubble--in chat-msg-enter">
-                <div class="chat-bubble-text">${escapeHtml(followup.text)}</div>
-                ${
-                  followup.translation
-                    ? `<div class="chat-bubble-trans">${escapeHtml(followup.translation)}</div>`
-                    : ""
-                }
-              </div>`;
-            if (statusEl) statusEl.textContent = isRu ? "в сети" : "online";
-            if (reactBadge) {
-              reactBadge.textContent = followup.reaction || "✨";
-              reactBadge.className = "chat-react-badge is-visible is-happy";
-            }
-            thread.scrollTop = thread.scrollHeight;
-            setTimeout(() => fireVfx(), reduced ? 40 : 320);
-          }, reduced ? 40 : 540);
-        }, reduced ? 20 : 280);
-      } else {
-        setTimeout(() => fireVfx(), reduced ? 40 : 380);
-      }
+          setTimeout(() => fireVfx?.(), 300);
+        }, 460);
+      }, 180);
     });
   });
 
