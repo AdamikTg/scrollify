@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796548143";
-import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796548143";
-import { escapeHtml, showToast } from "../vfx.js?v=1796548143";
+import { api, haptic } from "../api.js?v=1796548398";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796548398";
+import { escapeHtml, showToast } from "../vfx.js?v=1796548398";
 
 /**
  * Profile & Settings Screen:
@@ -286,7 +286,7 @@ export async function renderProfileScreen({
   if (u.is_admin) {
     container.querySelector("[data-open-admin]")?.addEventListener("click", async () => {
       haptic("medium");
-      const { openAdminPanel } = await import("./admin.js?v=1796548143");
+      const { openAdminPanel } = await import("./admin.js?v=1796548398");
       openAdminPanel({
         onClose: () => {
           onSettingsChanged?.({});

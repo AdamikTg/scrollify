@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796548143";
-import { playAnswerSfx, speakText } from "../audio.js?v=1796548143";
-import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796548143";
-import { escapeHtml } from "../vfx.js?v=1796548143";
+import { api, haptic } from "../api.js?v=1796548398";
+import { playAnswerSfx, speakText } from "../audio.js?v=1796548398";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796548398";
+import { escapeHtml } from "../vfx.js?v=1796548398";
 
 /**
  * Scrollify 5-Stage Interactive Lesson Player:

@@ -1,17 +1,17 @@
-import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796548143";
-import { createTranslator } from "./i18n.js?v=1796548143";
-import { hydrateTabIcons } from "./icons.js?v=1796548143";
-import { renderFeedScreen } from "./screens/feed.js?v=1796548143";
-import { clearVFX, showSadErrorState } from "./vfx.js?v=1796548143";
+import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796548398";
+import { createTranslator } from "./i18n.js?v=1796548398";
+import { hydrateTabIcons } from "./icons.js?v=1796548398";
+import { renderFeedScreen } from "./screens/feed.js?v=1796548398";
+import { clearVFX, showSadErrorState } from "./vfx.js?v=1796548398";
 
 // Lazy code-split loaders for non-initial screens & overlays (keeps initial Mini App startup ultra-light!)
-const loadGiftModal = () => import("./giftModal.js?v=1796548143");
-const loadLessonPlayer = () => import("./screens/lessonPlayer.js?v=1796548143");
-const loadMaterialsScreen = () => import("./screens/materials.js?v=1796548143");
-const loadOnboarding = () => import("./screens/onboarding.js?v=1796548143");
-const loadPetScreen = () => import("./screens/pet.js?v=1796548143");
-const loadProfileScreen = () => import("./screens/profile.js?v=1796548143");
-const loadSavedScreen = () => import("./screens/saved.js?v=1796548143");
+const loadGiftModal = () => import("./giftModal.js?v=1796548398");
+const loadLessonPlayer = () => import("./screens/lessonPlayer.js?v=1796548398");
+const loadMaterialsScreen = () => import("./screens/materials.js?v=1796548398");
+const loadOnboarding = () => import("./screens/onboarding.js?v=1796548398");
+const loadPetScreen = () => import("./screens/pet.js?v=1796548398");
+const loadProfileScreen = () => import("./screens/profile.js?v=1796548398");
+const loadSavedScreen = () => import("./screens/saved.js?v=1796548398");
 
 const state = {
   bootstrap: null,
