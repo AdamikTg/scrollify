@@ -102,6 +102,14 @@ export async function renderProfileScreen({
           <div class="stat-value tabular">${stats.completed_topics}</div>
           <div class="stat-label">${t("stat_topics")}</div>
         </div>
+        <div class="stat-tile">
+          <div class="stat-value tabular">${stats.completed_lessons || 0}</div>
+          <div class="stat-label">${u.ui_language === "ru" ? "Пройдено уроков" : "Lessons done"}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value tabular">${stats.due_reviews || 0}</div>
+          <div class="stat-label">${u.ui_language === "ru" ? "На повторении" : "Due for review"}</div>
+        </div>
       </div>
 
       <!-- Native iOS Grouped Settings -->

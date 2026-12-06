@@ -6,12 +6,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.models import (
     DailyUsage,
+    LearningMistake,
+    LessonProgress,
     MaterialProgress,
     PetInventory,
     PetState,
     RewardLedger,
     User,
     UserAchievement,
+    UserGrammarMastery,
+    UserWordMastery,
     utcnow,
 )
 from backend.app.services.content_loader import get_content_store
@@ -317,13 +321,64 @@ async def get_achievements_overview(db: AsyncSession, user: User) -> tuple[list[
         or 0
     )
 
+    # Combine legacy feed mastery with structured Curriculum + SRS mastery so Profile is always accurate
+    curr_mastered_words = int(
+        (
+            await db.scalar(
+                select(func.count(UserWordMastery.id)).where(
+                    UserWordMastery.user_id == user.id,
+                    UserWordMastery.mastery_score >= 70,
+                )
+            )
+        )
+        or 0
+    )
+    curr_mastered_grammar = int(
+        (
+            await db.scalar(
+                select(func.count(UserGrammarMastery.id)).where(
+                    UserGrammarMastery.user_id == user.id,
+                    UserGrammarMastery.mastery_score >= 70,
+                )
+            )
+        )
+        or 0
+    )
+    curr_completed_lessons = int(
+        (
+            await db.scalar(
+                select(func.count(LessonProgress.id)).where(
+                    LessonProgress.user_id == user.id,
+                    LessonProgress.direction == user.direction,
+                    LessonProgress.status == "completed",
+                )
+            )
+        )
+        or 0
+    )
+    unresolved_mistakes = int(
+        (
+            await db.scalar(
+                select(func.count(LearningMistake.id)).where(
+                    LearningMistake.user_id == user.id,
+                    LearningMistake.direction == user.direction,
+                    LearningMistake.resolved.is_(False),
+                )
+            )
+        )
+        or 0
+    )
+
+    total_mastered_words = mastered_words + curr_mastered_words
+    total_mastered_grammar = mastered_grammar + curr_mastered_grammar
+
     metrics = {
         "total_swipes": user.total_swipes,
         "total_unique_saves": user.total_unique_saves,
         "pet_feeds": pet.feed_count,
         "max_streak": user.max_streak,
-        "mastered_words": mastered_words,
-        "mastered_grammar": mastered_grammar,
+        "mastered_words": total_mastered_words,
+        "mastered_grammar": total_mastered_grammar,
     }
 
     items = []
@@ -341,20 +396,28 @@ async def get_achievements_overview(db: AsyncSession, user: User) -> tuple[list[
             }
         )
 
-    # Count completed topics across user's active direction via single source of truth (Materials map states)
+    # Count completed topics across user's active direction from structured curriculum path + legacy map
     from backend.app.services.adaptive import compute_topic_map_states
+    from backend.app.services.curriculum_engine import build_learning_path
 
     map_nodes = await compute_topic_map_states(db, user, user.direction)
-    completed_topics = sum(
+    legacy_completed_topics = sum(
         1 for n in map_nodes if n.get("tier", 1) > 0 and n.get("state") == "completed"
     )
+    curr_path = await build_learning_path(db, user, user.direction)
+    curr_summary = curr_path.get("adaptive_summary", {})
+    completed_topics = max(legacy_completed_topics, int(curr_summary.get("completed_topics", 0)))
 
     stats = {
-        "mastered_words": mastered_words,
-        "mastered_materials": mastered_all,
-        "mastered_grammar": mastered_grammar,
+        "mastered_words": total_mastered_words,
+        "mastered_materials": mastered_all + curr_mastered_words + curr_mastered_grammar,
+        "mastered_grammar": total_mastered_grammar,
         "total_correct_answers": user.total_correct_answers,
         "completed_topics": completed_topics,
+        "completed_lessons": curr_completed_lessons,
+        "completed_sections": int(curr_summary.get("completed_sections", 0)),
+        "due_reviews": int(curr_summary.get("due_words_count", 0)) + int(curr_summary.get("due_rules_count", 0)),
+        "unresolved_mistakes": unresolved_mistakes,
         "total_swipes": user.total_swipes,
         "max_streak": user.max_streak,
         "current_streak": user.current_streak,

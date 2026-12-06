@@ -236,6 +236,22 @@ export const api = {
   submitAnswer: (payload) => apiRequest("/api/feed/answer", { method: "POST", body: payload }),
 
   getMap: (opts = {}) => apiRequest("/api/materials/map", opts),
+  getLearnPath: (opts = {}) => apiRequest("/api/learn/path", opts),
+  getLearnTopic: (topicId, opts = {}) => apiRequest(`/api/learn/topics/${encodeURIComponent(topicId)}`, opts),
+  startLesson: (topicId, lessonId, restart = false) =>
+    apiRequest(`/api/learn/lessons/${encodeURIComponent(topicId)}/${encodeURIComponent(lessonId)}/start`, {
+      method: "POST",
+      body: { restart },
+    }),
+  submitLessonStep: (topicId, lessonId, step_index, answer) =>
+    apiRequest(`/api/learn/lessons/${encodeURIComponent(topicId)}/${encodeURIComponent(lessonId)}/step`, {
+      method: "POST",
+      body: { step_index, answer },
+    }),
+  completeLesson: (topicId, lessonId) =>
+    apiRequest(`/api/learn/lessons/${encodeURIComponent(topicId)}/${encodeURIComponent(lessonId)}/complete`, {
+      method: "POST",
+    }),
   getSaved: (opts = {}) => apiRequest("/api/saved", opts),
   toggleSave: (material_id) => apiRequest("/api/saved/toggle", { method: "POST", body: { material_id } }),
 

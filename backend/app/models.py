@@ -276,3 +276,108 @@ class SubscriptionGift(Base):
     applied_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
     claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class LessonProgress(Base):
+    """Per-user structured lesson progress with exact mid-lesson step resume & verification stats."""
+
+    __tablename__ = "lesson_progress"
+    __table_args__ = (
+        UniqueConstraint("user_id", "direction", "topic_id", "lesson_id", name="uq_lesson_prog_user_dir_top_les"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    direction: Mapped[str] = mapped_column(String(16), index=True, nullable=False)
+    topic_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    lesson_id: Mapped[str] = mapped_column(String(96), index=True, nullable=False)
+
+    status: Mapped[str] = mapped_column(String(24), default="in_progress")  # in_progress | completed
+    current_step_index: Mapped[int] = mapped_column(Integer, default=0)
+    saved_results_json: Mapped[list] = mapped_column(JSON, default=list)
+    active_steps_json: Mapped[list] = mapped_column(JSON, default=list)
+
+    best_accuracy: Mapped[int] = mapped_column(Integer, default=0)
+    last_accuracy: Mapped[int] = mapped_column(Integer, default=0)
+    correct_count: Mapped[int] = mapped_column(Integer, default=0)
+    wrong_count: Mapped[int] = mapped_column(Integer, default=0)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    oranges_earned_total: Mapped[int] = mapped_column(Integer, default=0)
+
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class UserWordMastery(Base):
+    """Spaced-repetition (SM-2) word mastery record per user & learning direction."""
+
+    __tablename__ = "user_word_mastery"
+    __table_args__ = (
+        UniqueConstraint("user_id", "direction", "word_key", name="uq_word_mastery_user_dir_key"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    direction: Mapped[str] = mapped_column(String(16), index=True, nullable=False)
+    word_key: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    topic_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    word_text: Mapped[str] = mapped_column(String(128), default="")
+    translation: Mapped[str] = mapped_column(String(160), default="")
+
+    mastery_score: Mapped[int] = mapped_column(Integer, default=20)  # 0..100
+    correct_count: Mapped[int] = mapped_column(Integer, default=0)
+    wrong_count: Mapped[int] = mapped_column(Integer, default=0)
+    streak: Mapped[int] = mapped_column(Integer, default=0)
+    ease_x100: Mapped[int] = mapped_column(Integer, default=250)  # SM-2 ease * 100
+    interval_hours: Mapped[int] = mapped_column(Integer, default=4)
+
+    next_review_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class UserGrammarMastery(Base):
+    """Per-user grammar rule mastery & spaced-repetition schedule."""
+
+    __tablename__ = "user_grammar_mastery"
+    __table_args__ = (
+        UniqueConstraint("user_id", "direction", "rule_id", name="uq_grammar_mastery_user_dir_rule"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    direction: Mapped[str] = mapped_column(String(16), index=True, nullable=False)
+    rule_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    topic_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    rule_title: Mapped[str] = mapped_column(String(160), default="")
+
+    mastery_score: Mapped[int] = mapped_column(Integer, default=25)
+    correct_count: Mapped[int] = mapped_column(Integer, default=0)
+    wrong_count: Mapped[int] = mapped_column(Integer, default=0)
+    streak: Mapped[int] = mapped_column(Integer, default=0)
+    interval_hours: Mapped[int] = mapped_column(Integer, default=8)
+
+    next_review_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LearningMistake(Base):
+    """Tracks concrete user mistakes so adaptive practice & review reinforce weak items."""
+
+    __tablename__ = "learning_mistakes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    direction: Mapped[str] = mapped_column(String(16), index=True, nullable=False)
+    topic_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    lesson_id: Mapped[str] = mapped_column(String(96), index=True, nullable=False)
+    step_id: Mapped[str] = mapped_column(String(96), default="")
+
+    item_type: Mapped[str] = mapped_column(String(24), default="word")  # word | grammar | exercise
+    item_key: Mapped[str] = mapped_column(String(96), index=True, default="")
+    prompt: Mapped[str] = mapped_column(Text, default="")
+    user_answer: Mapped[str] = mapped_column(Text, default="")
+    expected_answer: Mapped[str] = mapped_column(Text, default="")
+    explanation: Mapped[str] = mapped_column(Text, default="")
+
+    resolved: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)

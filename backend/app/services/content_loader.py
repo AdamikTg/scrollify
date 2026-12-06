@@ -17,6 +17,7 @@ class ContentStore:
         self._materials: dict[str, list[dict[str, Any]]] = {}
         self._materials_by_id: dict[str, dict[str, dict[str, Any]]] = {}
         self._diagnostics: dict[str, list[dict[str, Any]]] = {}
+        self._curricula: dict[str, dict[str, Any]] = {}
         self.reload()
 
     def reload(self) -> None:
@@ -42,6 +43,13 @@ class ContentStore:
             diag_raw = json.loads(diag_file.read_text(encoding="utf-8")) if diag_file.exists() else []
             diag = diag_raw["questions"] if isinstance(diag_raw, dict) and "questions" in diag_raw else diag_raw
             self._diagnostics[direction] = diag
+
+            curr_file = d_path / "curriculum.json"
+            self._curricula[direction] = (
+                json.loads(curr_file.read_text(encoding="utf-8"))
+                if curr_file.exists()
+                else {"direction": direction, "sections": []}
+            )
 
     @property
     def economy(self) -> dict[str, Any]:
@@ -71,6 +79,11 @@ class ContentStore:
         if not self._diagnostics.get(direction):
             self.reload()
         return self._diagnostics.get(direction, [])
+
+    def curriculum(self, direction: str) -> dict[str, Any]:
+        if not self._curricula.get(direction):
+            self.reload()
+        return self._curricula.get(direction, {"direction": direction, "sections": []})
 
     def shop_item(self, item_id: str) -> dict[str, Any] | None:
         for item in self._economy.get("shop", []):

@@ -3,6 +3,7 @@ import { runGiftRevealFlow } from "./giftModal.js";
 import { createTranslator } from "./i18n.js";
 import { hydrateTabIcons } from "./icons.js";
 import { renderFeedScreen } from "./screens/feed.js";
+import { openLessonPlayer } from "./screens/lessonPlayer.js";
 import { renderMaterialsScreen } from "./screens/materials.js";
 import {
   runDiagnosticFlow,
@@ -262,6 +263,27 @@ function openPaywallOverlay() {
   });
 }
 
+async function launchLesson(topicId, lessonId, restart = false) {
+  const flowRoot = document.getElementById("flow-root");
+  if (!flowRoot) return;
+  await openLessonPlayer({
+    container: flowRoot,
+    state,
+    topicId,
+    lessonId,
+    restart,
+    onExit: async (refreshNeeded) => {
+      if (refreshNeeded) {
+        await refreshBootstrap().catch(() => {});
+      }
+      switchTab(state.activeTab, true, { preserveScroll: true });
+    },
+    onStartNextLesson: (nextTopicId, nextLessonId, nextRestart = false) => {
+      launchLesson(nextTopicId, nextLessonId, nextRestart);
+    },
+  });
+}
+
 async function openSubfeed({ topicId = null, customCards = null, label }) {
   const flowRoot = document.getElementById("flow-root");
   flowRoot.classList.remove("hidden", "is-closing");
@@ -349,7 +371,7 @@ async function switchTab(tab, force = false, opts = {}) {
         t,
         signal,
         isStale,
-        onOpenTopic: (topicId, title) => openSubfeed({ topicId, label: title }),
+        onStartLesson: (topicId, lessonId) => launchLesson(topicId, lessonId, false),
       });
     } else if (tab === "pet") {
       cleanup = await renderPetScreen({

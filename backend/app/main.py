@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.app.config import ASSETS_DIR, FRONTEND_DIR, get_settings
 from backend.app.database import init_db
-from backend.app.routers import admin, auth, diagnostic, feed, gifts, materials, pet, profile
+from backend.app.routers import admin, auth, diagnostic, feed, gifts, learn, materials, pet, profile
 
 
 @asynccontextmanager
@@ -69,6 +69,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(diagnostic.router)
     app.include_router(feed.router)
+    app.include_router(learn.router)
     app.include_router(materials.router)
     app.include_router(pet.router)
     app.include_router(profile.router)
