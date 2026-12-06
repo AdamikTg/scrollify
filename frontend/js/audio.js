@@ -15,7 +15,7 @@ async function loadAnswerSfxBuffer(kind) {
       if (!Ctx) return null;
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
-      const resp = await fetch(`/assets/sounds/${kind}.mp3`, { cache: "force-cache" });
+      const resp = await fetch(`/assets/sounds/${kind}.mp3?v=3`, { cache: "force-cache" });
       if (!resp.ok) return null;
       const arr = await resp.arrayBuffer();
       const buf = await audioCtx.decodeAudioData(arr);
@@ -51,7 +51,7 @@ export function playAnswerSfx(isCorrect) {
       // Fallback to HTMLAudioElement
     }
     try {
-      const audio = new Audio(`/assets/sounds/${kind}.mp3`);
+      const audio = new Audio(`/assets/sounds/${kind}.mp3?v=3`);
       audio.volume = isCorrect ? 0.78 : 0.70;
       audio.play().catch(() => {});
     } catch {

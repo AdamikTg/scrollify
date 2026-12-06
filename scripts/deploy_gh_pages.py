@@ -96,7 +96,12 @@ def build_pages_bundle(api_base: str) -> Path:
     )
     (STAGE / "js" / "pages_config.js").write_text(pages_cfg, encoding="utf-8")
 
+    import re
+    import time
+    bust = int(time.time())
+
     # Patch HTML/CSS/JS paths so everything loads cleanly under https://<user>.github.io/<repo>/
+    # and bust Telegram WebView's aggressive ES module cache on every deploy!
     for p in list(STAGE.rglob("*.html")) + list(STAGE.rglob("*.css")) + list(STAGE.rglob("*.js")):
         txt = p.read_text(encoding="utf-8")
         new = (
@@ -106,13 +111,15 @@ def build_pages_bundle(api_base: str) -> Path:
                .replace("'/assets/", "'./assets/")
                .replace('`/assets/', '`./assets/')
         )
+        if p.suffix == ".js" and p.name != "pages_config.js":
+            new = re.sub(r'(from\s+["\'])(\.\.?/[^"\']+\.js)(["\'])', rf"\1\2?v={bust}\3", new)
         if p.name == "index.html":
-            import time
-            bust = int(time.time())
             new = new.replace(
                 '<script type="module" src="./js/app.js',
                 f'<script src="./js/pages_config.js?v={bust}"></script>\n  <script type="module" src="./js/app.js',
             )
+            new = re.sub(r'(\.js\?v=)\d+', rf"\g<1>{bust}", new)
+            new = re.sub(r'(\.css\?v=)\d+', rf"\g<1>{bust}", new)
         if new != txt:
             p.write_text(new, encoding="utf-8")
 
