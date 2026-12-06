@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796545819";
-import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796545819";
-import { escapeHtml, showToast } from "../vfx.js?v=1796545819";
-import { openAdminPanel } from "./admin.js?v=1796545819";
+import { api, haptic } from "../api.js?v=1796546192";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796546192";
+import { escapeHtml, showToast } from "../vfx.js?v=1796546192";
+import { openAdminPanel } from "./admin.js?v=1796546192";
 
 /**
  * Profile & Settings Screen:
@@ -15,6 +15,8 @@ export async function renderProfileScreen({
   container,
   state,
   t,
+  signal = undefined,
+  isStale = null,
   preserveScroll = false,
   onSettingsChanged,
   onOpenPaywall,
@@ -22,7 +24,8 @@ export async function renderProfileScreen({
   onAccountDeleted,
 }) {
   const prevScroll = preserveScroll ? container.querySelector(".scroll-screen")?.scrollTop || 0 : 0;
-  const data = await api.getProfile();
+  const data = await api.getProfile({ signal });
+  if (isStale?.()) return () => {};
   const u = data.user;
   const stats = data.stats;
   const limits = data.limits;

@@ -1,19 +1,19 @@
-import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796545819";
-import { runGiftRevealFlow } from "./giftModal.js?v=1796545819";
-import { createTranslator } from "./i18n.js?v=1796545819";
-import { hydrateTabIcons } from "./icons.js?v=1796545819";
-import { renderFeedScreen } from "./screens/feed.js?v=1796545819";
-import { renderMaterialsScreen } from "./screens/materials.js?v=1796545819";
+import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796546192";
+import { runGiftRevealFlow } from "./giftModal.js?v=1796546192";
+import { createTranslator } from "./i18n.js?v=1796546192";
+import { hydrateTabIcons } from "./icons.js?v=1796546192";
+import { renderFeedScreen } from "./screens/feed.js?v=1796546192";
+import { renderMaterialsScreen } from "./screens/materials.js?v=1796546192";
 import {
   runDiagnosticFlow,
   runMoodCheckinFlow,
   runOnboardingFlow,
   runPaywallFlow,
-} from "./screens/onboarding.js?v=1796545819";
-import { renderPetScreen } from "./screens/pet.js?v=1796545819";
-import { renderProfileScreen } from "./screens/profile.js?v=1796545819";
-import { renderSavedScreen } from "./screens/saved.js?v=1796545819";
-import { clearVFX, showSadErrorState } from "./vfx.js?v=1796545819";
+} from "./screens/onboarding.js?v=1796546192";
+import { renderPetScreen } from "./screens/pet.js?v=1796546192";
+import { renderProfileScreen } from "./screens/profile.js?v=1796546192";
+import { renderSavedScreen } from "./screens/saved.js?v=1796546192";
+import { clearVFX, showSadErrorState } from "./vfx.js?v=1796546192";
 
 const state = {
   bootstrap: null,
@@ -291,8 +291,20 @@ async function openSubfeed({ topicId = null, customCards = null, label }) {
   });
 }
 
+let tabSwitchSeq = 0;
+let activeTabAbort = null;
+
 async function switchTab(tab, force = false, opts = {}) {
   if (!force && state.activeTab === tab) return;
+  const seq = ++tabSwitchSeq;
+  const isStale = () => seq !== tabSwitchSeq;
+
+  if (activeTabAbort) {
+    activeTabAbort.abort();
+  }
+  activeTabAbort = new AbortController();
+  const signal = activeTabAbort.signal;
+
   state.activeTab = tab;
   clearVFX();
 
@@ -312,45 +324,59 @@ async function switchTab(tab, force = false, opts = {}) {
   const root = document.getElementById("screen-root");
   const t = createTranslator(state.bootstrap.user.ui_language);
   root.classList.add("is-switching");
+  if (!opts.preserveScroll) {
+    root.innerHTML = "";
+  }
 
   try {
+    let cleanup = null;
     if (tab === "feed") {
-      state.cleanupScreen = await renderFeedScreen({
+      cleanup = await renderFeedScreen({
         container: root,
         state,
         t,
+        signal,
+        isStale,
         onOpenPaywall: openPaywallOverlay,
         onLimitsUpdated: (limits) => {
           state.bootstrap.limits = limits;
         },
       });
     } else if (tab === "materials") {
-      state.cleanupScreen = await renderMaterialsScreen({
+      cleanup = await renderMaterialsScreen({
         container: root,
         state,
         t,
+        signal,
+        isStale,
         onOpenTopic: (topicId, title) => openSubfeed({ topicId, label: title }),
       });
     } else if (tab === "pet") {
-      state.cleanupScreen = await renderPetScreen({
+      cleanup = await renderPetScreen({
         container: root,
         state,
         t,
+        signal,
+        isStale,
         onOpenPaywall: openPaywallOverlay,
       });
     } else if (tab === "saved") {
-      state.cleanupScreen = await renderSavedScreen({
+      cleanup = await renderSavedScreen({
         container: root,
         t,
+        signal,
+        isStale,
         onOpenSavedGroup: (grp) =>
           openSubfeed({ customCards: grp.cards, label: grp.title }),
         onGoFeed: () => switchTab("feed"),
       });
     } else if (tab === "profile") {
-      state.cleanupScreen = await renderProfileScreen({
+      cleanup = await renderProfileScreen({
         container: root,
         state,
         t,
+        signal,
+        isStale,
         preserveScroll: Boolean(opts.preserveScroll),
         onSettingsChanged: async (patch = {}) => {
           if (patch.inPlace) {
@@ -387,7 +413,15 @@ async function switchTab(tab, force = false, opts = {}) {
         },
       });
     }
+    if (isStale()) {
+      cleanup?.();
+      return;
+    }
+    state.cleanupScreen = cleanup;
   } catch (err) {
+    if (isStale() || err?.name === "AbortError") {
+      return;
+    }
     showSadErrorState({
       container: root,
       title: t("error_title"),
@@ -396,7 +430,9 @@ async function switchTab(tab, force = false, opts = {}) {
       onRetry: () => switchTab(tab, true),
     });
   } finally {
-    requestAnimationFrame(() => root.classList.remove("is-switching"));
+    if (!isStale()) {
+      requestAnimationFrame(() => root.classList.remove("is-switching"));
+    }
   }
 }
 

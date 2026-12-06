@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796545819";
-import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796545819";
-import { escapeHtml, showToast } from "../vfx.js?v=1796545819";
+import { api, haptic } from "../api.js?v=1796546192";
+import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796546192";
+import { escapeHtml, showToast } from "../vfx.js?v=1796546192";
 
 /**
  * Virtual Capybara Pet Screen (Premium-exclusive):
@@ -57,8 +57,9 @@ function buildCapyFaceRigSvg(stage) {
   `;
 }
 
-export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
-  let data = await api.getPet();
+export async function renderPetScreen({ container, state, t, signal = undefined, isStale = null, onOpenPaywall }) {
+  let data = await api.getPet({ signal });
+  if (isStale?.()) return () => {};
 
   let previewItem = null; // Live try-on item before buying!
   let activeRafId = null;
