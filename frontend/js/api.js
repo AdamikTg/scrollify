@@ -10,6 +10,45 @@ function _isSafePublicHttps(url) {
   return /^https:\/\/(?!localhost\b|127\.0\.0\.1\b)/i.test(url);
 }
 
+let _runtimeConfigLoaded = false;
+let _runtimeConfigPromise = null;
+
+async function refreshRuntimeApiBase(force = false) {
+  if (
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost"
+  ) {
+    return;
+  }
+  if (!force && _runtimeConfigLoaded) return;
+  if (_runtimeConfigPromise) return _runtimeConfigPromise;
+  _runtimeConfigPromise = (async () => {
+    try {
+      const resp = await fetch(`./js/pages_config.json?_=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (resp.ok) {
+        const cfg = await resp.json();
+        const fresh = (cfg?.api_base || "").trim().replace(/\/+$/, "");
+        if (fresh && _isSafePublicHttps(fresh)) {
+          window.__SCROLLIFY_API_BASE__ = fresh;
+          try {
+            localStorage.removeItem("scrollify_api_base");
+          } catch {
+            // ignore
+          }
+        }
+      }
+    } catch {
+      // keep existing window.__SCROLLIFY_API_BASE__
+    } finally {
+      _runtimeConfigLoaded = true;
+      _runtimeConfigPromise = null;
+    }
+  })();
+  return _runtimeConfigPromise;
+}
+
 export function getApiBase() {
   if (
     window.location.hostname === "127.0.0.1" ||
@@ -133,6 +172,10 @@ export async function apiRequest(path, options = {}) {
   const body = options.body !== undefined ? JSON.stringify(options.body) : undefined;
   const maxAttempts = method === "GET" ? 2 : 1;
 
+  if (!_runtimeConfigLoaded) {
+    await refreshRuntimeApiBase(false);
+  }
+
   let lastErr;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
@@ -141,6 +184,7 @@ export async function apiRequest(path, options = {}) {
         mode: "cors",
         credentials: "omit",
         cache: "no-store",
+        signal: options.signal,
         headers: { ...getHeaders(), ...(options.headers || {}) },
         body,
       });
@@ -155,9 +199,13 @@ export async function apiRequest(path, options = {}) {
       if (options.rawResponse) return resp;
       return normalizeAssetPaths(await resp.json());
     } catch (err) {
+      if (err?.name === "AbortError" || options.signal?.aborted) {
+        throw err;
+      }
       lastErr = err;
       if (err instanceof TypeError || !navigator.onLine) {
         showOfflineBanner(true);
+        await refreshRuntimeApiBase(true);
         await new Promise((r) => setTimeout(r, 600));
         continue;
       }
@@ -178,26 +226,26 @@ export const api = {
   diagSkip: () => apiRequest("/api/diagnostic/skip", { method: "POST" }),
   diagLatest: () => apiRequest("/api/diagnostic/latest"),
 
-  getFeed: (topicId = null, limit = 36) => {
+  getFeed: (topicId = null, limit = 36, opts = {}) => {
     const qs = new URLSearchParams({ limit: String(limit) });
     if (topicId) qs.set("topic_id", topicId);
-    return apiRequest(`/api/feed?${qs.toString()}`);
+    return apiRequest(`/api/feed?${qs.toString()}`, opts);
   },
   recordSwipe: (payload) => apiRequest("/api/feed/swipe", { method: "POST", body: payload }),
   requestHint: (material_id, stage) => apiRequest("/api/feed/hint", { method: "POST", body: { material_id, stage } }),
   submitAnswer: (payload) => apiRequest("/api/feed/answer", { method: "POST", body: payload }),
 
-  getMap: () => apiRequest("/api/materials/map"),
-  getSaved: () => apiRequest("/api/saved"),
+  getMap: (opts = {}) => apiRequest("/api/materials/map", opts),
+  getSaved: (opts = {}) => apiRequest("/api/saved", opts),
   toggleSave: (material_id) => apiRequest("/api/saved/toggle", { method: "POST", body: { material_id } }),
 
-  getPet: () => apiRequest("/api/pet"),
+  getPet: (opts = {}) => apiRequest("/api/pet", opts),
   namePet: (name) => apiRequest("/api/pet/name", { method: "POST", body: { name } }),
   interactPet: () => apiRequest("/api/pet/interact", { method: "POST" }),
   buyItem: (item_id) => apiRequest("/api/pet/shop/buy", { method: "POST", body: { item_id } }),
   equipItem: (item_id, equip) => apiRequest("/api/pet/equip", { method: "POST", body: { item_id, equip } }),
 
-  getProfile: () => apiRequest("/api/profile"),
+  getProfile: (opts = {}) => apiRequest("/api/profile", opts),
   updateSettings: (payload) => apiRequest("/api/settings", { method: "PATCH", body: payload }),
   retakeDiagnostic: () => apiRequest("/api/profile/retake-diagnostic", { method: "POST" }),
   deleteAccount: () => apiRequest("/api/account", { method: "DELETE" }),

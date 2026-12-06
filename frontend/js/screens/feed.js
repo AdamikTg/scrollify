@@ -14,6 +14,8 @@ export async function renderFeedScreen({
   container,
   state,
   t,
+  signal = undefined,
+  isStale = null,
   topicId = null,
   customCards = null,
   headerLabel = null,
@@ -28,12 +30,14 @@ export async function renderFeedScreen({
   let easingActive = false;
 
   if (!cards) {
-    const data = await api.getFeed(topicId, 95);
+    const data = await api.getFeed(topicId, 95, { signal });
+    if (isStale?.()) return () => {};
     cards = data.cards || [];
     currentIndex = topicId ? 0 : Math.min(data.resume_index || 0, Math.max(0, cards.length - 1));
     easingActive = Boolean(data.easing_active);
     if (data.limits) onLimitsUpdated?.(data.limits);
   }
+  if (isStale?.()) return () => {};
 
   if (!cards.length) {
     container.innerHTML = `

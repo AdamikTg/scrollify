@@ -9,8 +9,9 @@ import { escapeHtml } from "../vfx.js";
  * - Unified Phosphor SVG controls & state badges (completed checkmark, locked padlock, needs_review loop)
  * - Organic curved SVG route connectors highlighting completed & active branches
  */
-export async function renderMaterialsScreen({ container, state, t, onOpenTopic }) {
-  const data = await api.getMap();
+export async function renderMaterialsScreen({ container, state, t, signal = undefined, isStale = null, onOpenTopic }) {
+  const data = await api.getMap({ signal });
+  if (isStale?.()) return () => {};
   const nodes = data.nodes || [];
   const isRu = state.bootstrap.user.ui_language === "ru";
 

@@ -57,8 +57,9 @@ function buildCapyFaceRigSvg(stage) {
   `;
 }
 
-export async function renderPetScreen({ container, state, t, onOpenPaywall }) {
-  let data = await api.getPet();
+export async function renderPetScreen({ container, state, t, signal = undefined, isStale = null, onOpenPaywall }) {
+  let data = await api.getPet({ signal });
+  if (isStale?.()) return () => {};
 
   let previewItem = null; // Live try-on item before buying!
   let activeRafId = null;

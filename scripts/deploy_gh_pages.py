@@ -90,15 +90,19 @@ def build_pages_bundle(api_base: str) -> Path:
     (STAGE / ".nojekyll").write_text("", encoding="utf-8")
 
     # Inject runtime Pages configuration (sets default API URL & asset prefix for /scrollify/ subpath)
+    import re
+    import time
+    bust = int(time.time())
+
     pages_cfg = (
         f'window.__SCROLLIFY_API_BASE__ = {json.dumps(api_base)};\n'
         f'window.__SCROLLIFY_ASSET_PREFIX__ = "./";\n'
     )
     (STAGE / "js" / "pages_config.js").write_text(pages_cfg, encoding="utf-8")
-
-    import re
-    import time
-    bust = int(time.time())
+    (STAGE / "js" / "pages_config.json").write_text(
+        json.dumps({"api_base": api_base, "updated_at": bust}, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     # Patch HTML/CSS/JS paths so everything loads cleanly under https://<user>.github.io/<repo>/
     # and bust Telegram WebView's aggressive ES module cache on every deploy!

@@ -8,8 +8,9 @@ import { escapeHtml } from "../vfx.js";
  * - Tapping a circle opens a dedicated vertical saved feed for that topic
  * - Clean empty state with Capybara when nothing is saved yet
  */
-export async function renderSavedScreen({ container, t, onOpenSavedGroup, onGoFeed }) {
-  const data = await api.getSaved();
+export async function renderSavedScreen({ container, t, signal = undefined, isStale = null, onOpenSavedGroup, onGoFeed }) {
+  const data = await api.getSaved({ signal });
+  if (isStale?.()) return () => {};
   const groups = data.groups || [];
   const limits = data.limits || {};
 
