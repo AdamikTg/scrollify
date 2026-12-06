@@ -138,6 +138,9 @@ export async function apiRequest(path, options = {}) {
     try {
       const resp = await fetch(resolveApiUrl(path), {
         method,
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
         headers: { ...getHeaders(), ...(options.headers || {}) },
         body,
       });

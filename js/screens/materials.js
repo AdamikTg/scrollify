@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796545584";
-import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js?v=1796545584";
-import { escapeHtml } from "../vfx.js?v=1796545584";
+import { api, haptic } from "../api.js?v=1796545819";
+import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js?v=1796545819";
+import { escapeHtml } from "../vfx.js?v=1796545819";
 
 /**
  * Radial "Кружочки" Topic Tree — Duolingo Tactile Pseudo-3D Upgrade
