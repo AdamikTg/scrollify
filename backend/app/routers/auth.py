@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,6 +11,7 @@ from backend.app.models import DiagnosticResult, User
 from backend.app.security import get_current_user, is_admin_user
 from backend.app.services.adaptive import (
     LEVEL_CEFR,
+    build_adaptive_feed,
     get_user_declared_level,
     set_user_declared_level,
 )
@@ -31,7 +32,13 @@ class MoodPayload(BaseModel):
     mood: str  # "ideal" | "good" | "tired" | "angry" | "bad" | "skipped"
 
 
-async def serialize_bootstrap(db: AsyncSession, user: User, settings: Settings) -> dict:
+async def serialize_bootstrap(
+    db: AsyncSession,
+    user: User,
+    settings: Settings,
+    include_feed: bool = False,
+    feed_limit: int = 12,
+) -> dict:
     limits = await get_limits_snapshot(db, user)
     pet = await get_or_create_pet(db, user)
     stage_num, stage_meta, next_stage = compute_pet_stage(pet.xp)
@@ -56,9 +63,45 @@ async def serialize_bootstrap(db: AsyncSession, user: User, settings: Settings) 
     cefr, label_ru, label_en = LEVEL_CEFR.get(eff_level, LEVEL_CEFR[1])
     pending_gift = await get_pending_gift(db, user)
 
+    initial_feed = None
+    ready_for_feed = (
+        include_feed
+        and user.onboarding_completed
+        and diag_done
+        and (user.paywall_seen or limits.get("is_premium"))
+        and not limits.get("needs_mood_checkin")
+        and pending_gift is None
+    )
+    if ready_for_feed:
+        cards = await build_adaptive_feed(
+            db=db,
+            user=user,
+            direction=direction,
+            mood_today=limits["mood_today"],
+            topic_id=None,
+            limit=max(5, min(30, int(feed_limit))),
+        )
+        saved_pos = 0
+        last_card_id = (
+            user.feed_last_card_ru_en if direction == "ru_en" else user.feed_last_card_en_ru
+        )
+        if last_card_id and cards:
+            for idx, c in enumerate(cards[:8]):
+                if c.get("id") == last_card_id and not c.get("is_mastered"):
+                    saved_pos = idx
+                    break
+        initial_feed = {
+            "direction": direction,
+            "topic_id": None,
+            "resume_index": saved_pos,
+            "easing_active": limits["mood_today"] in ("tired", "angry", "bad"),
+            "limits": limits,
+            "cards": cards,
+        }
+
     await db.commit()
 
-    return {
+    payload = {
         "user": {
             "id": user.id,
             "telegram_id": user.telegram_id if is_admin_user(user, settings) else None,
@@ -100,15 +143,26 @@ async def serialize_bootstrap(db: AsyncSession, user: User, settings: Settings) 
         "dev_mode": settings.dev_mode,
         "allow_test_stars_purchase": settings.allow_test_stars_purchase,
     }
+    if initial_feed is not None:
+        payload["initial_feed"] = initial_feed
+    return payload
 
 
 @router.get("/bootstrap")
 async def get_bootstrap(
+    include_feed: bool = Query(default=False),
+    feed_limit: int = Query(default=12, ge=5, le=30),
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> dict:
-    return await serialize_bootstrap(db, user, settings)
+    return await serialize_bootstrap(
+        db,
+        user,
+        settings,
+        include_feed=include_feed,
+        feed_limit=feed_limit,
+    )
 
 
 @router.post("/onboarding")

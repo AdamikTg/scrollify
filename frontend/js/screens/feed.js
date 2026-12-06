@@ -16,6 +16,7 @@ export async function renderFeedScreen({
   t,
   signal = undefined,
   isStale = null,
+  initialFeedData = null,
   topicId = null,
   customCards = null,
   headerLabel = null,
@@ -30,7 +31,7 @@ export async function renderFeedScreen({
   let easingActive = false;
 
   if (!cards) {
-    const data = await api.getFeed(topicId, 95, { signal });
+    const data = initialFeedData || (await api.getFeed(topicId, 36, { signal }));
     if (isStale?.()) return () => {};
     cards = data.cards || [];
     currentIndex = topicId ? 0 : Math.min(data.resume_index || 0, Math.max(0, cards.length - 1));
@@ -81,13 +82,19 @@ export async function renderFeedScreen({
   const track = container.querySelector("#feed-track");
   const counterEl = container.querySelector("[data-subfeed-counter]");
 
-  // Render all slides efficiently
-  cards.forEach((card, idx) => {
+  function mountSlide(card, idx) {
     const slide = document.createElement("section");
     slide.className = "feed-slide";
     slide.dataset.index = String(idx);
     slide.dataset.cardId = card.id;
     slide.innerHTML = buildCardMarkup(card, t, easingActive);
+    // Lazy-load off-screen card images & avatars so only the active card loads at startup!
+    if (idx > currentIndex + 1) {
+      slide.querySelectorAll("img").forEach((im) => {
+        im.setAttribute("loading", "lazy");
+        im.setAttribute("decoding", "async");
+      });
+    }
     track.appendChild(slide);
     wireCardInteractions(slide, card, {
       t,
@@ -97,7 +104,32 @@ export async function renderFeedScreen({
       onOpenPaywall,
       onLimitsUpdated,
     });
-  });
+  }
+
+  cards.forEach((card, idx) => mountSlide(card, idx));
+
+  let extendedLoaded = !initialFeedData || Boolean(customCards);
+  let extending = false;
+  async function maybeLoadMoreCards() {
+    if (extendedLoaded || extending || customCards || currentIndex < cards.length - 4) return;
+    extending = true;
+    try {
+      const more = await api.getFeed(topicId, 95, { signal });
+      if (isStale?.()) return;
+      const seen = new Set(cards.map((c) => c.id));
+      const extras = (more.cards || []).filter((c) => !seen.has(c.id));
+      extras.forEach((c) => {
+        const idx = cards.length;
+        cards.push(c);
+        mountSlide(c, idx);
+      });
+      extendedLoaded = true;
+    } catch {
+      // retry on next swipe
+    } finally {
+      extending = false;
+    }
+  }
 
   function slideHeight() {
     return viewport.clientHeight || window.innerHeight;
@@ -162,6 +194,7 @@ export async function renderFeedScreen({
     if (counterEl) counterEl.textContent = `${currentIndex + 1}/${cards.length}`;
     const cue = container.querySelector("#swipe-cue");
     if (cue && currentIndex > 0) cue.remove();
+    maybeLoadMoreCards();
   }
 
   // ---- Apple Fluid Interfaces Pointer Events Swipe Physics ----

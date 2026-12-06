@@ -84,8 +84,11 @@ def build_pages_bundle(api_base: str) -> Path:
 
     # Copy frontend files to root of Pages bundle
     shutil.copytree(ROOT / "frontend", STAGE, dirs_exist_ok=True)
-    # Copy assets to ./assets (skip unused cards sheet sources if any — all assets are clean)
-    shutil.copytree(ROOT / "assets", STAGE / "assets", dirs_exist_ok=True)
+    # Copy assets to ./assets (skip unused Remotion preview videos & raw brandkit sheet to keep Pages lean)
+    def _ignore_heavy(_dir: str, names: list[str]) -> set[str]:
+        return {n for n in names if n.endswith(".mp4") or n == "brandkit_board.png"}
+
+    shutil.copytree(ROOT / "assets", STAGE / "assets", dirs_exist_ok=True, ignore=_ignore_heavy)
     # Jekyll bypass so files with underscores or assets load fast
     (STAGE / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -117,6 +120,7 @@ def build_pages_bundle(api_base: str) -> Path:
         )
         if p.suffix == ".js" and p.name != "pages_config.js":
             new = re.sub(r'(from\s+["\'])(\.\.?/[^"\']+\.js)(["\'])', rf"\1\2?v={bust}\3", new)
+            new = re.sub(r'(import\(\s*["\'])(\.\.?/[^"\']+\.js)(["\']\s*\))', rf"\1\2?v={bust}\3", new)
         if p.name == "index.html":
             new = new.replace(
                 '<script type="module" src="./js/app.js',

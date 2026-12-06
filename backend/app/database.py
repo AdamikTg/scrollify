@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator
-from sqlalchemy import text
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -27,7 +27,17 @@ def _build_engine(database_url: str) -> AsyncEngine:
         if ":memory:" in database_url:
             kwargs["poolclass"] = StaticPool
 
-    return create_async_engine(database_url, connect_args=connect_args, **kwargs)
+    eng = create_async_engine(database_url, connect_args=connect_args, **kwargs)
+    if database_url.startswith("sqlite") and ":memory:" not in database_url:
+        @event.listens_for(eng.sync_engine, "connect")
+        def _set_sqlite_pragmas(dbapi_conn, _conn_record):
+            cur = dbapi_conn.cursor()
+            cur.execute("PRAGMA journal_mode=WAL")
+            cur.execute("PRAGMA synchronous=NORMAL")
+            cur.execute("PRAGMA temp_store=MEMORY")
+            cur.execute("PRAGMA cache_size=-16000")
+            cur.close()
+    return eng
 
 
 _settings = get_settings()
@@ -60,6 +70,16 @@ async def init_db(target_engine: AsyncEngine | None = None) -> None:
                 await conn.execute(
                     text("ALTER TABLE users ADD COLUMN timezone_updated_at DATETIME")
                 )
+            # Composite indexes for fast per-user direction lookups
+            for idx_sql in (
+                "CREATE INDEX IF NOT EXISTS idx_mat_prog_user_dir ON material_progress (user_id, direction)",
+                "CREATE INDEX IF NOT EXISTS idx_saved_user_dir ON saved_materials (user_id, direction)",
+                "CREATE INDEX IF NOT EXISTS idx_lesson_prog_user_dir ON lesson_progress (user_id, direction)",
+                "CREATE INDEX IF NOT EXISTS idx_word_mastery_user_dir ON user_word_mastery (user_id, direction)",
+                "CREATE INDEX IF NOT EXISTS idx_grammar_mastery_user_dir ON user_grammar_mastery (user_id, direction)",
+                "CREATE INDEX IF NOT EXISTS idx_mistakes_user_dir_res ON learning_mistakes (user_id, direction, resolved)",
+            ):
+                await conn.execute(text(idx_sql))
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:

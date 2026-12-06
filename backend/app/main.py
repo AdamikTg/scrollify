@@ -3,6 +3,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -44,7 +45,9 @@ def create_app() -> FastAPI:
         allow_credentials=False,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "X-Telegram-Init-Data", "X-Dev-User-Id", "X-Timezone-Offset"],
+        max_age=86400,
     )
+    app.add_middleware(GZipMiddleware, minimum_size=500, compresslevel=6)
 
     @app.middleware("http")
     async def _security_headers(request, call_next):
@@ -64,6 +67,8 @@ def create_app() -> FastAPI:
         )
         if settings.dev_mode and request.url.path.startswith(("/assets/", "/static/")):
             response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+        elif request.url.path.startswith("/assets/"):
+            response.headers["Cache-Control"] = "public, max-age=604800"
         return response
 
     app.include_router(auth.router)

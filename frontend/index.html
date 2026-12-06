@@ -10,10 +10,11 @@
   <title>Scrollify</title>
   <link rel="icon" type="image/png" href="/assets/brand/logo_app_icon_192.png" />
 
-  <!-- Inter Regular 400 (body & wordmark) + Plus Jakarta Sans (legal web fallback for SF Pro Display on Android/Desktop) -->
+  <!-- Non-render-blocking Google Fonts (native SF Pro / Roboto paints instantly on frame 0!) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Official Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -31,7 +32,10 @@
     <div class="splash-content-layer" id="splash-content-layer">
       <div class="splash-inner" id="splash-inner">
         <div class="splash-mascot-wrap">
-          <img src="/assets/mascot/capybara_splash.png" alt="Scrollify Capybara" class="splash-mascot" decoding="sync" />
+          <picture>
+            <source type="image/webp" srcset="/assets/mascot/capybara_splash.webp" />
+            <img src="/assets/mascot/capybara_splash.png" alt="Scrollify Capybara" class="splash-mascot" decoding="sync" fetchpriority="high" />
+          </picture>
           <div class="splash-mascot-shadow" id="splash-mascot-shadow" aria-hidden="true"></div>
         </div>
       </div>
