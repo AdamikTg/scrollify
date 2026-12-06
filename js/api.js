@@ -1,11 +1,13 @@
 const tg = window.Telegram?.WebApp || null;
 
-// Support running from GitHub Pages (subpath /<repo>/) paired with any live HTTPS FastAPI backend:
-// Priority: explicit ?api=... URL param -> freshly deployed window.__SCROLLIFY_API_BASE__ -> localStorage fallback -> same-origin ""
+// Support running from GitHub Pages (subpath /<repo>/) paired with the live HTTPS FastAPI backend:
+// Priority on hosted Pages: freshly deployed window.__SCROLLIFY_API_BASE__ (from cache-busted pages_config.js)
+// ALWAYS wins over stale ?api= query params in old Telegram chat buttons and stale localStorage entries!
 const _urlParams = new URLSearchParams(window.location.search);
 const _explicitApiParam = (_urlParams.get("api") || "").trim().replace(/\/+$/, "");
-if (_explicitApiParam && /^https?:\/\//i.test(_explicitApiParam)) {
-  localStorage.setItem("scrollify_api_base", _explicitApiParam);
+
+function _isSafePublicHttps(url) {
+  return /^https:\/\/(?!localhost\b|127\.0\.0\.1\b)/i.test(url);
 }
 
 export function getApiBase() {
@@ -15,15 +17,24 @@ export function getApiBase() {
   ) {
     return "";
   }
-  if (_explicitApiParam && /^https?:\/\//i.test(_explicitApiParam)) {
-    return _explicitApiParam;
-  }
   const deployed = (window.__SCROLLIFY_API_BASE__ || "").trim().replace(/\/+$/, "");
-  if (deployed && /^https?:\/\//i.test(deployed)) {
+  if (deployed && _isSafePublicHttps(deployed)) {
+    try {
+      localStorage.removeItem("scrollify_api_base");
+    } catch {
+      // ignore storage errors in restricted WebViews
+    }
     return deployed;
   }
-  const saved = (localStorage.getItem("scrollify_api_base") || "").trim().replace(/\/+$/, "");
-  if (saved && /^https?:\/\//i.test(saved)) return saved;
+  if (_explicitApiParam && _isSafePublicHttps(_explicitApiParam)) {
+    return _explicitApiParam;
+  }
+  try {
+    const saved = (localStorage.getItem("scrollify_api_base") || "").trim().replace(/\/+$/, "");
+    if (saved && _isSafePublicHttps(saved)) return saved;
+  } catch {
+    // ignore storage errors
+  }
   return "";
 }
 

@@ -1,6 +1,6 @@
-import { haptic } from "./api.js";
-import { playAnswerSfx } from "./audio.js";
-import { orangeArtHtml, phIcon } from "./icons.js";
+import { haptic } from "./api.js?v=1796545584";
+import { playAnswerSfx } from "./audio.js?v=1796545584";
+import { orangeArtHtml, phIcon } from "./icons.js?v=1796545584";
 
 /**
  * Duolingo-Inspired Dynamic Celebration VFX Engine:

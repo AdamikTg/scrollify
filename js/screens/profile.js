@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js";
-import { attachSafeImgFallback, phIcon } from "../icons.js";
-import { escapeHtml, showToast } from "../vfx.js";
-import { openAdminPanel } from "./admin.js";
+import { api, haptic } from "../api.js?v=1796545584";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796545584";
+import { escapeHtml, showToast } from "../vfx.js?v=1796545584";
+import { openAdminPanel } from "./admin.js?v=1796545584";
 
 /**
  * Profile & Settings Screen:

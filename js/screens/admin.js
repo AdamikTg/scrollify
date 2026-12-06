@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js";
-import { attachSafeImgFallback } from "../icons.js";
-import { escapeHtml, showToast } from "../vfx.js";
+import { api, haptic } from "../api.js?v=1796545584";
+import { attachSafeImgFallback } from "../icons.js?v=1796545584";
+import { escapeHtml, showToast } from "../vfx.js?v=1796545584";
 
 function fmtDate(iso) {
   if (!iso) return "—";

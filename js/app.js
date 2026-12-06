@@ -1,19 +1,19 @@
-import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js";
-import { runGiftRevealFlow } from "./giftModal.js";
-import { createTranslator } from "./i18n.js";
-import { hydrateTabIcons } from "./icons.js";
-import { renderFeedScreen } from "./screens/feed.js";
-import { renderMaterialsScreen } from "./screens/materials.js";
+import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796545584";
+import { runGiftRevealFlow } from "./giftModal.js?v=1796545584";
+import { createTranslator } from "./i18n.js?v=1796545584";
+import { hydrateTabIcons } from "./icons.js?v=1796545584";
+import { renderFeedScreen } from "./screens/feed.js?v=1796545584";
+import { renderMaterialsScreen } from "./screens/materials.js?v=1796545584";
 import {
   runDiagnosticFlow,
   runMoodCheckinFlow,
   runOnboardingFlow,
   runPaywallFlow,
-} from "./screens/onboarding.js";
-import { renderPetScreen } from "./screens/pet.js";
-import { renderProfileScreen } from "./screens/profile.js";
-import { renderSavedScreen } from "./screens/saved.js";
-import { clearVFX, showSadErrorState } from "./vfx.js";
+} from "./screens/onboarding.js?v=1796545584";
+import { renderPetScreen } from "./screens/pet.js?v=1796545584";
+import { renderProfileScreen } from "./screens/profile.js?v=1796545584";
+import { renderSavedScreen } from "./screens/saved.js?v=1796545584";
+import { clearVFX, showSadErrorState } from "./vfx.js?v=1796545584";
 
 const state = {
   bootstrap: null,
