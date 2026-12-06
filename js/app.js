@@ -1,20 +1,17 @@
-import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796547610";
-import { runGiftRevealFlow } from "./giftModal.js?v=1796547610";
-import { createTranslator } from "./i18n.js?v=1796547610";
-import { hydrateTabIcons } from "./icons.js?v=1796547610";
-import { renderFeedScreen } from "./screens/feed.js?v=1796547610";
-import { openLessonPlayer } from "./screens/lessonPlayer.js?v=1796547610";
-import { renderMaterialsScreen } from "./screens/materials.js?v=1796547610";
-import {
-  runDiagnosticFlow,
-  runMoodCheckinFlow,
-  runOnboardingFlow,
-  runPaywallFlow,
-} from "./screens/onboarding.js?v=1796547610";
-import { renderPetScreen } from "./screens/pet.js?v=1796547610";
-import { renderProfileScreen } from "./screens/profile.js?v=1796547610";
-import { renderSavedScreen } from "./screens/saved.js?v=1796547610";
-import { clearVFX, showSadErrorState } from "./vfx.js?v=1796547610";
+import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796548143";
+import { createTranslator } from "./i18n.js?v=1796548143";
+import { hydrateTabIcons } from "./icons.js?v=1796548143";
+import { renderFeedScreen } from "./screens/feed.js?v=1796548143";
+import { clearVFX, showSadErrorState } from "./vfx.js?v=1796548143";
+
+// Lazy code-split loaders for non-initial screens & overlays (keeps initial Mini App startup ultra-light!)
+const loadGiftModal = () => import("./giftModal.js?v=1796548143");
+const loadLessonPlayer = () => import("./screens/lessonPlayer.js?v=1796548143");
+const loadMaterialsScreen = () => import("./screens/materials.js?v=1796548143");
+const loadOnboarding = () => import("./screens/onboarding.js?v=1796548143");
+const loadPetScreen = () => import("./screens/pet.js?v=1796548143");
+const loadProfileScreen = () => import("./screens/profile.js?v=1796548143");
+const loadSavedScreen = () => import("./screens/saved.js?v=1796548143");
 
 const state = {
   bootstrap: null,
@@ -181,39 +178,8 @@ function hideSplash() {
   });
 }
 
-function preloadCoreAssets() {
-  const urls = [
-    "./assets/nav/tab_feed.png",
-    "./assets/nav/tab_materials.png",
-    "./assets/nav/tab_pet.png",
-    "./assets/nav/tab_saved.png",
-    "./assets/nav/tab_profile.png",
-    "./assets/pet/ui/shop_icon.png",
-    "./assets/pet/ui/storage_icon.png",
-    "./assets/pet/items/orange_currency.png",
-    "./assets/mascot/capybara_master.png",
-    "./assets/cards/happy_family.png",
-    "./assets/cards/friends_cafe.png",
-    "./assets/cards/glasses_book.png",
-    "./assets/cards/alarm_clock.png",
-    "./assets/cards/apple_coffee.png",
-    "./assets/cards/passport_plane.png",
-  ];
-  return Promise.all(
-    urls.map(
-      (src) =>
-        new Promise((resolve) => {
-          const img = new Image();
-          img.onload = () => resolve();
-          img.onerror = () => resolve();
-          img.src = src;
-        })
-    )
-  );
-}
-
-async function refreshBootstrap() {
-  state.bootstrap = await api.bootstrap();
+async function refreshBootstrap(opts = {}) {
+  state.bootstrap = await api.bootstrap(opts);
   applyThemeAndPrefs(state.bootstrap.user);
   return state.bootstrap;
 }
@@ -235,14 +201,15 @@ function moveTabSlider(tab, instant = false) {
   }
 }
 
-async function enterMainShell() {
+async function enterMainShell(initialFeedData = null) {
   document.getElementById("flow-root")?.classList.add("hidden");
   document.getElementById("app-shell")?.classList.remove("hidden");
-  await switchTab(state.activeTab, true);
+  await switchTab(state.activeTab, true, { initialFeedData });
   requestAnimationFrame(() => moveTabSlider(state.activeTab, true));
 }
 
-function openPaywallOverlay() {
+async function openPaywallOverlay() {
+  const { runPaywallFlow, runMoodCheckinFlow } = await loadOnboarding();
   runPaywallFlow({
     state,
     onClose: async () => {
@@ -252,8 +219,8 @@ function openPaywallOverlay() {
         runMoodCheckinFlow({
           state,
           onDone: async () => {
-            await refreshBootstrap();
-            enterMainShell();
+            await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
+            enterMainShell(state.bootstrap.initial_feed || null);
           },
         });
       } else {
@@ -266,6 +233,7 @@ function openPaywallOverlay() {
 async function launchLesson(topicId, lessonId, restart = false) {
   const flowRoot = document.getElementById("flow-root");
   if (!flowRoot) return;
+  const { openLessonPlayer } = await loadLessonPlayer();
   await openLessonPlayer({
     container: flowRoot,
     state,
@@ -359,12 +327,15 @@ async function switchTab(tab, force = false, opts = {}) {
         t,
         signal,
         isStale,
+        initialFeedData: opts.initialFeedData || null,
         onOpenPaywall: openPaywallOverlay,
         onLimitsUpdated: (limits) => {
           state.bootstrap.limits = limits;
         },
       });
     } else if (tab === "materials") {
+      const { renderMaterialsScreen } = await loadMaterialsScreen();
+      if (isStale()) return;
       cleanup = await renderMaterialsScreen({
         container: root,
         state,
@@ -374,6 +345,8 @@ async function switchTab(tab, force = false, opts = {}) {
         onStartLesson: (topicId, lessonId) => launchLesson(topicId, lessonId, false),
       });
     } else if (tab === "pet") {
+      const { renderPetScreen } = await loadPetScreen();
+      if (isStale()) return;
       cleanup = await renderPetScreen({
         container: root,
         state,
@@ -383,6 +356,8 @@ async function switchTab(tab, force = false, opts = {}) {
         onOpenPaywall: openPaywallOverlay,
       });
     } else if (tab === "saved") {
+      const { renderSavedScreen } = await loadSavedScreen();
+      if (isStale()) return;
       cleanup = await renderSavedScreen({
         container: root,
         t,
@@ -393,6 +368,8 @@ async function switchTab(tab, force = false, opts = {}) {
         onGoFeed: () => switchTab("feed"),
       });
     } else if (tab === "profile") {
+      const { renderProfileScreen } = await loadProfileScreen();
+      if (isStale()) return;
       cleanup = await renderProfileScreen({
         container: root,
         state,
@@ -421,12 +398,13 @@ async function switchTab(tab, force = false, opts = {}) {
           switchTab("profile", true, { preserveScroll: Boolean(patch.preserveScroll) });
         },
         onOpenPaywall: openPaywallOverlay,
-        onRetakeDiagnostic: () => {
+        onRetakeDiagnostic: async () => {
+          const { runDiagnosticFlow } = await loadOnboarding();
           runDiagnosticFlow({
             state,
             onFinish: async () => {
-              await refreshBootstrap();
-              enterMainShell();
+              await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
+              enterMainShell(state.bootstrap.initial_feed || null);
             },
           });
         },
@@ -477,12 +455,8 @@ async function boot() {
     window.location.reload();
   });
 
-  const splashPacing = new Promise((resolve) => setTimeout(resolve, 420));
-  const preloadPromise = Promise.race([
-    preloadCoreAssets(),
-    new Promise((resolve) => setTimeout(resolve, 420)),
-  ]);
-  await refreshBootstrap();
+  // Single combined startup request: bootstrap + first 12 feed cards (eliminates 2nd round trip!)
+  await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
 
   async function continuePostGift() {
     const curUser = state.bootstrap.user;
@@ -490,6 +464,7 @@ async function boot() {
 
     // Step 1: First-run Onboarding Survey -> Diagnostic -> Paywall -> Mood -> Main Feed
     if (!curUser.onboarding_completed) {
+      const { runOnboardingFlow, runDiagnosticFlow } = await loadOnboarding();
       runOnboardingFlow({
         state,
         onComplete: async (updated) => {
@@ -498,9 +473,9 @@ async function boot() {
           runDiagnosticFlow({
             state,
             onFinish: async () => {
-              await refreshBootstrap();
+              await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
               if (state.bootstrap.limits.is_premium || state.bootstrap.user.paywall_seen) {
-                await enterMainShell();
+                await enterMainShell(state.bootstrap.initial_feed || null);
               } else {
                 openPaywallOverlay();
               }
@@ -513,14 +488,15 @@ async function boot() {
 
     // Step 2: Diagnostic pending (e.g. retaken)
     if (!curUser.diagnostic_completed) {
+      const { runDiagnosticFlow } = await loadOnboarding();
       runDiagnosticFlow({
         state,
         onFinish: async () => {
-          await refreshBootstrap();
+          await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
           if (!state.bootstrap.user.paywall_seen && !state.bootstrap.limits.is_premium) {
             openPaywallOverlay();
           } else {
-            await enterMainShell();
+            await enterMainShell(state.bootstrap.initial_feed || null);
           }
         },
       });
@@ -529,32 +505,34 @@ async function boot() {
 
     // Step 3: Post-diagnostic Paywall (first time only)
     if (!curUser.paywall_seen && !curLimits.is_premium) {
-      openPaywallOverlay();
+      await openPaywallOverlay();
       return;
     }
 
     // Step 4: Daily Mood Check-in (once per day after 00:00 local time)
     if (curLimits.needs_mood_checkin) {
+      const { runMoodCheckinFlow } = await loadOnboarding();
       runMoodCheckinFlow({
         state,
         onDone: async () => {
-          await refreshBootstrap();
-          await enterMainShell();
+          await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
+          await enterMainShell(state.bootstrap.initial_feed || null);
         },
       });
       return;
     }
 
-    // Step 5: Main App Shell (fully rendered behind splash before liquid drains!)
-    await enterMainShell();
+    // Step 5: Main App Shell (uses pre-bundled initial_feed -> zero extra network delay!)
+    await enterMainShell(state.bootstrap.initial_feed || null);
   }
 
   // Mount initial live UI right behind the #557DB5 liquid splash so draining cleanly uncovers it!
   if (state.bootstrap.pending_gift) {
+    const { runGiftRevealFlow } = await loadGiftModal();
     runGiftRevealFlow({
       gift: state.bootstrap.pending_gift,
       onClaimed: async () => {
-        await refreshBootstrap();
+        await refreshBootstrap({ includeFeed: true, feedLimit: 12 });
         await continuePostGift();
       },
     });
@@ -562,8 +540,7 @@ async function boot() {
     await continuePostGift();
   }
 
-  // Wait for smooth welcoming beat + asset preload + 2 paint frames, then drain the blue liquid!
-  await Promise.all([preloadPromise, splashPacing]);
+  // Drain the liquid splash immediately once real content is painted (zero artificial delay!)
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   await hideSplash();
 }

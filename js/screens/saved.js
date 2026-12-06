@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796547610";
-import { attachSafeImgFallback, topicIllustrationUrl } from "../icons.js?v=1796547610";
-import { escapeHtml } from "../vfx.js?v=1796547610";
+import { api, haptic } from "../api.js?v=1796548143";
+import { attachSafeImgFallback, topicIllustrationUrl } from "../icons.js?v=1796548143";
+import { escapeHtml } from "../vfx.js?v=1796548143";
 
 /**
  * Saved Materials Tab:

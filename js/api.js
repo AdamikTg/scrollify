@@ -172,7 +172,9 @@ export async function apiRequest(path, options = {}) {
   const body = options.body !== undefined ? JSON.stringify(options.body) : undefined;
   const maxAttempts = method === "GET" ? 2 : 1;
 
-  if (!_runtimeConfigLoaded) {
+  // Use synchronous window.__SCROLLIFY_API_BASE__ immediately (zero extra startup RTT!).
+  // Only fetch pages_config.json upfront if no base URL was injected, or on network failure.
+  if (!_runtimeConfigLoaded && !getApiBase()) {
     await refreshRuntimeApiBase(false);
   }
 
@@ -216,7 +218,15 @@ export async function apiRequest(path, options = {}) {
 }
 
 export const api = {
-  bootstrap: () => apiRequest("/api/bootstrap"),
+  bootstrap: (opts = {}) => {
+    const qs = new URLSearchParams();
+    if (opts.includeFeed) {
+      qs.set("include_feed", "1");
+      if (opts.feedLimit) qs.set("feed_limit", String(opts.feedLimit));
+    }
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return apiRequest(`/api/bootstrap${suffix}`);
+  },
   submitOnboarding: (payload) => apiRequest("/api/onboarding", { method: "POST", body: payload }),
   markPaywallSeen: () => apiRequest("/api/paywall/seen", { method: "POST" }),
   submitMood: (mood) => apiRequest("/api/mood", { method: "POST", body: { mood } }),

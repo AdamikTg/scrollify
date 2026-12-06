@@ -1,6 +1,6 @@
-import { api, haptic } from "./api.js?v=1796547610";
-import { attachSafeImgFallback } from "./icons.js?v=1796547610";
-import { escapeHtml, triggerAnswerVFX } from "./vfx.js?v=1796547610";
+import { api, haptic } from "./api.js?v=1796548143";
+import { attachSafeImgFallback } from "./icons.js?v=1796548143";
+import { escapeHtml, triggerAnswerVFX } from "./vfx.js?v=1796548143";
 
 function formatRussianDays(days) {
   const n = Math.abs(Number(days) || 0);
