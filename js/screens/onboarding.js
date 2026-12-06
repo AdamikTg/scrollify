@@ -1,8 +1,8 @@
-import { api, haptic, openTelegramInvoice } from "../api.js?v=1796546192";
-import { speakText } from "../audio.js?v=1796546192";
-import { attachSafeImgFallback } from "../icons.js?v=1796546192";
-import { createTranslator } from "../i18n.js?v=1796546192";
-import { escapeHtml, showToast } from "../vfx.js?v=1796546192";
+import { api, haptic, openTelegramInvoice } from "../api.js?v=1796547610";
+import { speakText } from "../audio.js?v=1796547610";
+import { attachSafeImgFallback } from "../icons.js?v=1796547610";
+import { createTranslator } from "../i18n.js?v=1796547610";
+import { escapeHtml, showToast } from "../vfx.js?v=1796547610";
 
 /**
  * Fullscreen Flows:

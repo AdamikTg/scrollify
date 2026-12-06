@@ -1,19 +1,20 @@
-import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796546192";
-import { runGiftRevealFlow } from "./giftModal.js?v=1796546192";
-import { createTranslator } from "./i18n.js?v=1796546192";
-import { hydrateTabIcons } from "./icons.js?v=1796546192";
-import { renderFeedScreen } from "./screens/feed.js?v=1796546192";
-import { renderMaterialsScreen } from "./screens/materials.js?v=1796546192";
+import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796547610";
+import { runGiftRevealFlow } from "./giftModal.js?v=1796547610";
+import { createTranslator } from "./i18n.js?v=1796547610";
+import { hydrateTabIcons } from "./icons.js?v=1796547610";
+import { renderFeedScreen } from "./screens/feed.js?v=1796547610";
+import { openLessonPlayer } from "./screens/lessonPlayer.js?v=1796547610";
+import { renderMaterialsScreen } from "./screens/materials.js?v=1796547610";
 import {
   runDiagnosticFlow,
   runMoodCheckinFlow,
   runOnboardingFlow,
   runPaywallFlow,
-} from "./screens/onboarding.js?v=1796546192";
-import { renderPetScreen } from "./screens/pet.js?v=1796546192";
-import { renderProfileScreen } from "./screens/profile.js?v=1796546192";
-import { renderSavedScreen } from "./screens/saved.js?v=1796546192";
-import { clearVFX, showSadErrorState } from "./vfx.js?v=1796546192";
+} from "./screens/onboarding.js?v=1796547610";
+import { renderPetScreen } from "./screens/pet.js?v=1796547610";
+import { renderProfileScreen } from "./screens/profile.js?v=1796547610";
+import { renderSavedScreen } from "./screens/saved.js?v=1796547610";
+import { clearVFX, showSadErrorState } from "./vfx.js?v=1796547610";
 
 const state = {
   bootstrap: null,
@@ -262,6 +263,27 @@ function openPaywallOverlay() {
   });
 }
 
+async function launchLesson(topicId, lessonId, restart = false) {
+  const flowRoot = document.getElementById("flow-root");
+  if (!flowRoot) return;
+  await openLessonPlayer({
+    container: flowRoot,
+    state,
+    topicId,
+    lessonId,
+    restart,
+    onExit: async (refreshNeeded) => {
+      if (refreshNeeded) {
+        await refreshBootstrap().catch(() => {});
+      }
+      switchTab(state.activeTab, true, { preserveScroll: true });
+    },
+    onStartNextLesson: (nextTopicId, nextLessonId, nextRestart = false) => {
+      launchLesson(nextTopicId, nextLessonId, nextRestart);
+    },
+  });
+}
+
 async function openSubfeed({ topicId = null, customCards = null, label }) {
   const flowRoot = document.getElementById("flow-root");
   flowRoot.classList.remove("hidden", "is-closing");
@@ -349,7 +371,7 @@ async function switchTab(tab, force = false, opts = {}) {
         t,
         signal,
         isStale,
-        onOpenTopic: (topicId, title) => openSubfeed({ topicId, label: title }),
+        onStartLesson: (topicId, lessonId) => launchLesson(topicId, lessonId, false),
       });
     } else if (tab === "pet") {
       cleanup = await renderPetScreen({

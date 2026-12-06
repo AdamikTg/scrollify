@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796546192";
-import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796546192";
-import { escapeHtml, showToast } from "../vfx.js?v=1796546192";
+import { api, haptic } from "../api.js?v=1796547610";
+import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796547610";
+import { escapeHtml, showToast } from "../vfx.js?v=1796547610";
 
 /**
  * Virtual Capybara Pet Screen (Premium-exclusive):

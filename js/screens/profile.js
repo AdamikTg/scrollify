@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796546192";
-import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796546192";
-import { escapeHtml, showToast } from "../vfx.js?v=1796546192";
-import { openAdminPanel } from "./admin.js?v=1796546192";
+import { api, haptic } from "../api.js?v=1796547610";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796547610";
+import { escapeHtml, showToast } from "../vfx.js?v=1796547610";
+import { openAdminPanel } from "./admin.js?v=1796547610";
 
 /**
  * Profile & Settings Screen:
@@ -101,6 +101,14 @@ export async function renderProfileScreen({
         <div class="stat-tile">
           <div class="stat-value tabular">${stats.completed_topics}</div>
           <div class="stat-label">${t("stat_topics")}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value tabular">${stats.completed_lessons || 0}</div>
+          <div class="stat-label">${u.ui_language === "ru" ? "Пройдено уроков" : "Lessons done"}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value tabular">${stats.due_reviews || 0}</div>
+          <div class="stat-label">${u.ui_language === "ru" ? "На повторении" : "Due for review"}</div>
         </div>
       </div>
 

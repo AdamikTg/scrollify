@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796546192";
-import { speakText } from "../audio.js?v=1796546192";
-import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js?v=1796546192";
-import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js?v=1796546192";
+import { api, haptic } from "../api.js?v=1796547610";
+import { speakText } from "../audio.js?v=1796547610";
+import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js?v=1796547610";
+import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js?v=1796547610";
 
 /**
  * TikTok-Style 60fps Vertical Snap Educational Feed
