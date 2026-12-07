@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import math
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import select
@@ -601,6 +602,89 @@ def _topic_credited_by_diagnostic(topic: dict, diag: DiagnosticResult | None) ->
     return False
 
 
+def build_word_intro_choices(material: dict, all_materials: list[dict]) -> tuple[list[str], int]:
+    """Build deterministic 4-button translation choices for any word_intro card."""
+    correct_tr = str(material.get("translation") or "").strip()
+    if not correct_tr:
+        return [], 0
+    pool: list[str] = []
+    seen = {correct_tr.lower()}
+    # Prefer distractors from same or adjacent topics, then all word_intro cards
+    for cand in all_materials:
+        if cand.get("format") != "word_intro":
+            continue
+        tr = str(cand.get("translation") or "").strip()
+        if tr and tr.lower() not in seen:
+            seen.add(tr.lower())
+            pool.append(tr)
+    seed_bytes = hashlib.md5(str(material.get("id", "")).encode("utf-8")).digest()
+    start = int.from_bytes(seed_bytes[:2], "big") % max(1, len(pool))
+    distractors = [pool[(start + i * 3) % len(pool)] for i in range(min(3, len(pool)))]
+    # Deduplicate just in case pool is tiny
+    uniq_dist: list[str] = []
+    for d in distractors:
+        if d.lower() != correct_tr.lower() and d not in uniq_dist:
+            uniq_dist.append(d)
+    for d in pool:
+        if len(uniq_dist) >= 3:
+            break
+        if d.lower() != correct_tr.lower() and d not in uniq_dist:
+            uniq_dist.append(d)
+
+    opts = list(uniq_dist[:3])
+    pos = seed_bytes[2] % (len(opts) + 1)
+    opts.insert(pos, correct_tr)
+    return opts, pos
+
+
+def build_grammar_sandbox_items(material: dict) -> list[dict]:
+    """Turn static grammar_card examples into interactive clickable sandbox chips (no static tables!)."""
+    examples = material.get("examples") or []
+    items: list[dict] = []
+    for idx, ex in enumerate(examples[:4]):
+        target = str(ex.get("target") or "").strip()
+        trans = str(ex.get("translation") or "").strip()
+        if not target:
+            continue
+        # Use concise opening phrase / first 2 words as chip label
+        words = target.split()
+        chip = " ".join(words[:2]).rstrip(",.!?;:") if len(words) >= 2 else target
+        items.append(
+            {
+                "id": f"sb_{idx}",
+                "chip_label": chip,
+                "example_en": target,
+                "example_ru": trans,
+                "tts_text": target,
+            }
+        )
+    return items
+
+
+def build_card_peek_info(material: dict) -> dict | None:
+    """Provide on-demand tap-to-peek meaning & audio info for Feed cards."""
+    fmt = material.get("format")
+    if fmt == "word_intro":
+        return {
+            "word": material.get("target_text", ""),
+            "ipa": material.get("transcription", ""),
+            "translation": material.get("translation", ""),
+            "example": material.get("example_target", ""),
+            "example_ru": material.get("example_translation", ""),
+            "tts_text": material.get("tts_text") or material.get("target_text", ""),
+        }
+    if material.get("hints"):
+        return {
+            "word": material.get("prompt_title") or material.get("question") or "",
+            "ipa": "",
+            "translation": material["hints"][0],
+            "example": material["hints"][1] if len(material["hints"]) > 1 else "",
+            "example_ru": "",
+            "tts_text": material.get("tts_text", ""),
+        }
+    return None
+
+
 async def build_adaptive_feed(
     db: AsyncSession,
     user: User,
@@ -792,6 +876,7 @@ async def build_adaptive_feed(
 
     ordered = ordered[:limit]
 
+    all_store_materials = store.materials(direction)
     enriched = []
     for m in ordered:
         tid = m["topic_id"]
@@ -801,9 +886,21 @@ async def build_adaptive_feed(
         stage = get_card_stage(m)
         lbl_ru, lbl_en = PHASE_LABELS.get(phase, STAGE_LABELS[1])
         tmeta = topic_meta.get(tid, {})
+        extra: dict = {}
+        if m.get("format") == "word_intro":
+            c_opts, _ = build_word_intro_choices(m, all_store_materials)
+            if len(c_opts) >= 2:
+                extra["choice_options"] = c_opts
+        elif m.get("format") == "grammar_card":
+            extra["sandbox_items"] = build_grammar_sandbox_items(m)
+        peek = build_card_peek_info(m)
+        if peek:
+            extra["peek_info"] = peek
+
         enriched.append(
             {
                 **m,
+                **extra,
                 "learning_phase": phase,
                 "learning_stage": stage,
                 "stage_label_ru": lbl_ru,
@@ -813,6 +910,7 @@ async def build_adaptive_feed(
                 "topic_state": node.get("state", "available"),
                 "topic_progress_pct": node.get("progress_pct", 0),
                 "is_saved": m["id"] in saved_ids,
+                "attempts_count": p.attempts_count if p else 0,
                 "mastery_score": p.mastery_score if p else 0,
                 "is_mastered": p.is_mastered if p else False,
                 "seen_count": p.seen_count if p else 0,

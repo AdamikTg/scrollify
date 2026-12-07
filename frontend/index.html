@@ -10,18 +10,17 @@
   <title>Scrollify</title>
   <link rel="icon" type="image/png" href="/assets/brand/logo_app_icon_192.png" />
 
-  <!-- Non-render-blocking Google Fonts (native SF Pro / Roboto paints instantly on frame 0!) -->
+  <!-- Native Cyrillic-first typography: Nunito (rounded friendly display like Duolingo) + Inter (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Official Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="stylesheet" href="/static/css/tokens.css?v=25" />
-  <link rel="stylesheet" href="/static/css/components.css?v=25" />
-  <link rel="stylesheet" href="/static/css/screens.css?v=25" />
+  <link rel="stylesheet" href="/static/css/tokens.css?v=31" />
+  <link rel="stylesheet" href="/static/css/components.css?v=31" />
+  <link rel="stylesheet" href="/static/css/screens.css?v=31" />
 </head>
 <body>
   <!-- Animated Brand Splash Screen (60fps Stylized Liquid-Wave Drain Reveal) -->
@@ -71,7 +70,7 @@
       <button type="button" class="muse-tab" data-tab="materials">
         <span class="muse-tab-pill">
           <span class="muse-tab-icon" data-nav-icon="materials"></span>
-          <span class="muse-tab-label" data-i18n="nav_materials">Материалы</span>
+          <span class="muse-tab-label" data-i18n="nav_materials">Уроки</span>
         </span>
       </button>
       <button type="button" class="muse-tab" data-tab="pet">
@@ -104,6 +103,6 @@
   <!-- Achievement & Notification Toast Host -->
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
-  <script type="module" src="/static/js/app.js?v=25"></script>
+  <script type="module" src="/static/js/app.js?v=31"></script>
 </body>
 </html>

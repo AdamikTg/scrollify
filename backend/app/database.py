@@ -32,6 +32,7 @@ def _build_engine(database_url: str) -> AsyncEngine:
         @event.listens_for(eng.sync_engine, "connect")
         def _set_sqlite_pragmas(dbapi_conn, _conn_record):
             cur = dbapi_conn.cursor()
+            cur.execute("PRAGMA foreign_keys=ON")
             cur.execute("PRAGMA journal_mode=WAL")
             cur.execute("PRAGMA synchronous=NORMAL")
             cur.execute("PRAGMA temp_store=MEMORY")
@@ -70,6 +71,12 @@ async def init_db(target_engine: AsyncEngine | None = None) -> None:
                 await conn.execute(
                     text("ALTER TABLE users ADD COLUMN timezone_updated_at DATETIME")
                 )
+            wm_cols = await conn.execute(text("PRAGMA table_info(user_word_mastery)"))
+            wm_names = {row[1] for row in wm_cols.fetchall()}
+            if "contexts_json" not in wm_names:
+                await conn.execute(
+                    text("ALTER TABLE user_word_mastery ADD COLUMN contexts_json JSON DEFAULT '[]'")
+                )
             # Composite indexes for fast per-user direction lookups
             for idx_sql in (
                 "CREATE INDEX IF NOT EXISTS idx_mat_prog_user_dir ON material_progress (user_id, direction)",
@@ -80,6 +87,17 @@ async def init_db(target_engine: AsyncEngine | None = None) -> None:
                 "CREATE INDEX IF NOT EXISTS idx_mistakes_user_dir_res ON learning_mistakes (user_id, direction, resolved)",
             ):
                 await conn.execute(text(idx_sql))
+
+            # Clean up any legacy orphaned child rows left before PRAGMA foreign_keys=ON
+            tbl_rows = await conn.execute(text("SELECT name FROM sqlite_master WHERE type='table'"))
+            for (tbl_name,) in tbl_rows.fetchall():
+                if tbl_name == "users" or tbl_name.startswith("sqlite_"):
+                    continue
+                tcols = await conn.execute(text(f"PRAGMA table_info({tbl_name})"))
+                if any(r[1] == "user_id" for r in tcols.fetchall()):
+                    await conn.execute(
+                        text(f"DELETE FROM {tbl_name} WHERE user_id NOT IN (SELECT id FROM users)")
+                    )
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:

@@ -153,91 +153,23 @@
               "pass_threshold": 0,
               "steps": [
                 {
-                  "id": "ru_greetings_l1_teach_1",
-                  "type": "vocab_intro",
-                  "title": "Приветствия — Greetings & Essentials",
-                  "subtitle": "Познакомься с первыми словами темы. Послушай произношение и примеры.",
-                  "words": [
-                    {
-                      "key": "privet",
-                      "word": "привет",
-                      "translation": "hi / hello",
-                      "ipa": "/prʲɪˈvʲet/",
-                      "example": "Привет! Как дела?",
-                      "example_ru": "Hi! How are you?",
-                      "image": "/assets/cards/friends_cafe.png"
-                    },
-                    {
-                      "key": "spasibo",
-                      "word": "спасибо",
-                      "translation": "thank you",
-                      "ipa": "/spɐˈsʲibə/",
-                      "example": "Большое спасибо за помощь!",
-                      "example_ru": "Thank you very much for the help!",
-                      "image": null
-                    },
-                    {
-                      "key": "pozhaluysta",
-                      "word": "пожалуйста",
-                      "translation": "please / you're welcome",
-                      "ipa": "/pɐˈʐalʊjstə/",
-                      "example": "Один кофе, пожалуйста.",
-                      "example_ru": "One coffee, please.",
-                      "image": "/assets/cards/apple_coffee.png"
-                    }
-                  ],
-                  "word_keys": [
-                    "privet",
-                    "spasibo",
-                    "pozhaluysta"
-                  ]
-                },
-                {
-                  "id": "ru_greetings_l1_teach_2",
-                  "type": "vocab_intro",
-                  "title": "Приветствия — ещё 3 слова",
-                  "subtitle": "Небольшие порции запоминаются быстрее. Нажми на динамик, чтобы услышать каждое слово.",
-                  "words": [
-                    {
-                      "key": "izvinite",
-                      "word": "извините",
-                      "translation": "excuse me / sorry",
-                      "ipa": "/ɪzvʲɪˈnʲitʲe/",
-                      "example": "Извините, где метро?",
-                      "example_ru": "Excuse me, where is the metro?",
-                      "image": null
-                    },
-                    {
-                      "key": "dobroe_utro",
-                      "word": "доброе утро",
-                      "translation": "good morning",
-                      "ipa": "/ˈdobrəjə ˈutrə/",
-                      "example": "Доброе утро, друзья!",
-                      "example_ru": "Good morning, friends!",
-                      "image": "/assets/cards/alarm_clock.png"
-                    },
-                    {
-                      "key": "do_svidaniya",
-                      "word": "до свидания",
-                      "translation": "goodbye",
-                      "ipa": "/də svʲɪˈdanʲɪjə/",
-                      "example": "До свидания! Увидимся завтра.",
-                      "example_ru": "Goodbye! See you tomorrow.",
-                      "image": null
-                    }
-                  ],
-                  "word_keys": [
-                    "izvinite",
-                    "dobroe_utro",
-                    "do_svidaniya"
-                  ]
-                },
-                {
-                  "id": "ru_greetings_l1_ex_1",
-                  "type": "translate_en_ru",
-                  "prompt": "Как переводится слово «привет»?",
+                  "id": "ru_greetings_l1_w0",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "привет",
+                  "ipa": "/prʲɪˈvʲet/",
+                  "example": "Привет! Как дела?",
+                  "example_ru": "Hi! How are you?",
+                  "image": "/assets/cards/friends_cafe.png",
                   "tts_text": "привет",
                   "tts_lang": "ru",
+                  "word_hints": {
+                    "привет": "hi / hello"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Привет! Как дела?»",
+                  "clue_hint": "Перевод примера: «Hi! How are you?» — догадайся, какое это слово!",
                   "options": [
                     "thank you",
                     "hi / hello",
@@ -248,17 +180,27 @@
                   "word_keys": [
                     "privet"
                   ],
-                  "explanation_correct": "Верно! «привет» означает «hi / hello». Пример: Привет! Как дела?",
-                  "explanation_wrong": "«привет» переводится как «hi / hello». Запомни по примеру: Привет! Как дела?"
+                  "explanation_correct": "Отлично! «привет» (/prʲɪˈvʲet/) — «hi / hello».",
+                  "explanation_wrong": "«привет» (/prʲɪˈvʲet/) переводится как «hi / hello». Пример: Привет! Как дела?"
                 },
                 {
-                  "id": "ru_greetings_l1_ex_2",
-                  "type": "listening_choice",
-                  "prompt": "Прослушай произношение и выбери правильный перевод",
+                  "id": "ru_greetings_l1_w1",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "спасибо",
+                  "ipa": "/spɐˈsʲibə/",
+                  "example": "Большое спасибо за помощь!",
+                  "example_ru": "Thank you very much for the help!",
+                  "image": "",
                   "tts_text": "спасибо",
                   "tts_lang": "ru",
-                  "transcript": "спасибо",
-                  "ipa": "/spɐˈsʲibə/",
+                  "word_hints": {
+                    "спасибо": "thank you"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Большое спасибо за помощь!»",
+                  "clue_hint": "Перевод примера: «Thank you very much for the help!» — догадайся, какое это слово!",
                   "options": [
                     "hi / hello",
                     "please / you're welcome",
@@ -269,13 +211,122 @@
                   "word_keys": [
                     "spasibo"
                   ],
-                  "explanation_correct": "Отличный слух! Прозвучало «спасибо» (thank you).",
-                  "explanation_wrong": "Это слово «спасибо» — «thank you»."
+                  "explanation_correct": "Отлично! «спасибо» (/spɐˈsʲibə/) — «thank you».",
+                  "explanation_wrong": "«спасибо» (/spɐˈsʲibə/) переводится как «thank you». Пример: Большое спасибо за помощь!"
+                },
+                {
+                  "id": "ru_greetings_l1_ex_img",
+                  "stage": 4,
+                  "type": "image_choice",
+                  "is_new_word": true,
+                  "prompt": "Выберите верную картинку",
+                  "target_word": "привет",
+                  "ipa": "/prʲɪˈvʲet/",
+                  "example": "Привет! Как дела?",
+                  "example_ru": "Hi! How are you?",
+                  "tts_text": "привет",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "привет": "hi / hello"
+                  },
+                  "nudge_hint": "Послушай и посмотри на пример: «Привет! Как дела?»",
+                  "clue_hint": "По смыслу фразы: «Hi! How are you?»",
+                  "image_options": [
+                    {
+                      "label": "please / you're welcome",
+                      "value": "please / you're welcome",
+                      "image": "/assets/cards/apple_coffee.png"
+                    },
+                    {
+                      "label": "hi / hello",
+                      "value": "hi / hello",
+                      "image": "/assets/cards/friends_cafe.png"
+                    },
+                    {
+                      "label": "good morning",
+                      "value": "good morning",
+                      "image": "/assets/cards/alarm_clock.png"
+                    },
+                    {
+                      "label": "mother / mom",
+                      "value": "mother / mom",
+                      "image": "/assets/cards/happy_family.png"
+                    }
+                  ],
+                  "expected": "hi / hello",
+                  "word_keys": [
+                    "privet"
+                  ],
+                  "explanation_correct": "Верно! «привет» переводится как «hi / hello».",
+                  "explanation_wrong": "Запомни: «привет» (/prʲɪˈvʲet/) — это «hi / hello»."
+                },
+                {
+                  "id": "ru_greetings_l1_w2",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "пожалуйста",
+                  "ipa": "/pɐˈʐalʊjstə/",
+                  "example": "Один кофе, пожалуйста.",
+                  "example_ru": "One coffee, please.",
+                  "image": "/assets/cards/apple_coffee.png",
+                  "tts_text": "пожалуйста",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "пожалуйста": "please / you're welcome"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Один кофе, пожалуйста.»",
+                  "clue_hint": "Перевод примера: «One coffee, please.» — догадайся, какое это слово!",
+                  "options": [
+                    "please / you're welcome",
+                    "hi / hello",
+                    "thank you",
+                    "excuse me / sorry"
+                  ],
+                  "expected": "please / you're welcome",
+                  "word_keys": [
+                    "pozhaluysta"
+                  ],
+                  "explanation_correct": "Отлично! «пожалуйста» (/pɐˈʐalʊjstə/) — «please / you're welcome».",
+                  "explanation_wrong": "«пожалуйста» (/pɐˈʐalʊjstə/) переводится как «please / you're welcome». Пример: Один кофе, пожалуйста."
+                },
+                {
+                  "id": "ru_greetings_l1_w3",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "извините",
+                  "ipa": "/ɪzvʲɪˈnʲitʲe/",
+                  "example": "Извините, где метро?",
+                  "example_ru": "Excuse me, where is the metro?",
+                  "image": "",
+                  "tts_text": "извините",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "извините": "excuse me / sorry"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Извините, где метро?»",
+                  "clue_hint": "Перевод примера: «Excuse me, where is the metro?» — догадайся, какое это слово!",
+                  "options": [
+                    "hi / hello",
+                    "thank you",
+                    "please / you're welcome",
+                    "excuse me / sorry"
+                  ],
+                  "expected": "excuse me / sorry",
+                  "word_keys": [
+                    "izvinite"
+                  ],
+                  "explanation_correct": "Отлично! «извините» (/ɪzvʲɪˈnʲitʲe/) — «excuse me / sorry».",
+                  "explanation_wrong": "«извините» (/ɪzvʲɪˈnʲitʲe/) переводится как «excuse me / sorry». Пример: Извините, где метро?"
                 },
                 {
                   "id": "ru_greetings_l1_ex_3",
+                  "stage": 4,
                   "type": "match_pairs",
-                  "prompt": "Соедини изученные слова с их переводами",
+                  "prompt": "Соедини изученные слова с переводами",
                   "pairs": [
                     {
                       "left": "привет",
@@ -305,7 +356,7 @@
                     "izvinite"
                   ],
                   "explanation_correct": "Все пары собраны верно — отличное закрепление!",
-                  "explanation_wrong": "Обрати внимание на пары, в которых возникла путаница — мы вернёмся к ним в повторении."
+                  "explanation_wrong": "Слова, вызвавшие затруднение, автоматически запланированы на повторение."
                 }
               ]
             },
@@ -321,6 +372,7 @@
               "steps": [
                 {
                   "id": "ru_greetings_l2_grammar",
+                  "stage": 2,
                   "type": "grammar_intro",
                   "rule": {
                     "id": "rule_ru_ty_vy",
@@ -355,16 +407,103 @@
                     ],
                     "contrast_tip": "Use «Извините» with strangers and «Привет» only with friends or peers."
                   },
+                  "sandbox_chips": [
+                    {
+                      "chip_label": "Привет (ты)",
+                      "meaning": "Hi (friends & peers)",
+                      "example_en": "Привет! Как дела?",
+                      "example_ru": "Hi! How are you?",
+                      "highlight": "Привет",
+                      "tts_text": "Привет! Как дела?"
+                    },
+                    {
+                      "chip_label": "Здравствуйте (вы)",
+                      "meaning": "Hello (polite / formal)",
+                      "example_en": "Извините, где вокзал?",
+                      "example_ru": "Excuse me, where is the station?",
+                      "highlight": "Извините",
+                      "tts_text": "Извините, где вокзал?"
+                    },
+                    {
+                      "chip_label": "Пожалуйста",
+                      "meaning": "Please & You're welcome",
+                      "example_en": "Привет! Как дела?",
+                      "example_ru": "Hi! How are you?",
+                      "highlight": "Привет",
+                      "tts_text": "Привет! Как дела?"
+                    }
+                  ],
+                  "mini_check": {
+                    "prompt": "Попробуй сразу применить:",
+                    "sentence": "_____! Как дела?",
+                    "translation": "Hi! How are you?",
+                    "options": [
+                      "Здравствуйте",
+                      "Привет"
+                    ],
+                    "expected": "Привет",
+                    "tip": "Use «Извините» with strangers and «Привет» only with friends or peers."
+                  },
+                  "rule_ids": [
+                    "rule_ru_ty_vy"
+                  ]
+                },
+                {
+                  "id": "ru_greetings_l2_context_demo",
+                  "stage": 3,
+                  "type": "context_demo",
+                  "title": "Попробуй в живом диалоге",
+                  "subtitle": "Нажми на естественный ответ в этой ситуации, чтобы сразу увидеть, как работает правило.",
+                  "image": "/assets/cards/friends_cafe.png",
+                  "interactive_pick": {
+                    "speaker_name": "Ivan",
+                    "avatar": "/assets/avatars/avatar_2.png",
+                    "speaker_a": "Доброе утро! Что вы будете заказывать?",
+                    "speaker_a_ru": "Good morning! What would you like to order?",
+                    "options": [
+                      "Доброе утро! Один кофе, пожалуйста.",
+                      "До свидания! Вчера была книга."
+                    ],
+                    "correct": "Доброе утро! Один кофе, пожалуйста.",
+                    "why": "Great! Polite greeting + «пожалуйста» sounds completely natural."
+                  },
+                  "situations": [
+                    {
+                      "badge": "Живой пример",
+                      "en": "Привет! Как дела?",
+                      "ru": "Hi! How are you?",
+                      "highlight": "Привет",
+                      "why": "Обрати внимание на форму «Привет». Use «Извините» with strangers and «Привет» only with friends or peers."
+                    },
+                    {
+                      "badge": "В разговоре",
+                      "speaker_a": "Доброе утро! Что вы будете заказывать?",
+                      "speaker_a_ru": "Good morning! What would you like to order?",
+                      "en": "Доброе утро! Один кофе, пожалуйста.",
+                      "ru": "Естественный ответ в разговоре",
+                      "highlight": "привет",
+                      "why": "Great! Polite greeting + «пожалуйста» sounds completely natural."
+                    }
+                  ],
+                  "word_keys": [
+                    "privet"
+                  ],
                   "rule_ids": [
                     "rule_ru_ty_vy"
                   ]
                 },
                 {
                   "id": "ru_greetings_l2_ex_1",
+                  "stage": 4,
                   "type": "fill_blank",
                   "prompt": "Заполни пропуск по изученному правилу",
                   "sentence": "_____! Как дела?",
                   "translation": "Hi! How are you?",
+                  "word_hints": {
+                    "привет": "hi / hello"
+                  },
+                  "nudge_hint": "Подумай о правиле «Informal «ты» vs Polite «вы»»",
+                  "clue_hint": "Use «Извините» with strangers and «Привет» only with friends or peers.",
                   "options": [
                     "Здравствуйте",
                     "Привет",
@@ -380,9 +519,15 @@
                 },
                 {
                   "id": "ru_greetings_l2_ex_2",
+                  "stage": 5,
                   "type": "sentence_builder",
-                  "prompt": "Собери предложение на английском из слов",
+                  "prompt": "Собери предложение из слов",
                   "source_text": "Excuse me, where is the station?",
+                  "word_hints": {
+                    "извините": "excuse me / sorry"
+                  },
+                  "nudge_hint": "Первое слово в предложении: «Извините,»",
+                  "clue_hint": "Use «Извините» with strangers and «Привет» only with friends or peers.",
                   "tokens": [
                     "Извините,",
                     "где",
@@ -399,10 +544,16 @@
                 },
                 {
                   "id": "ru_greetings_l2_ex_3",
+                  "stage": 5,
                   "type": "error_correction",
-                  "prompt": "Найди и исправь грамматическую ошибку в предложении",
+                  "prompt": "Найди и исправь ошибку в предложении",
                   "broken_sentence": "До свидания, где находится метро?",
                   "wrong_part": "До свидания",
+                  "word_hints": {
+                    "извините": "excuse me / sorry"
+                  },
+                  "nudge_hint": "Обрати внимание на выделенный фрагмент «До свидания»",
+                  "clue_hint": "Use «Извините» (Excuse me) when politely asking a stranger for directions.",
                   "options": [
                     "Спасибо, где находится метро?",
                     "Привет, где находится метро?",
@@ -428,11 +579,79 @@
               "pass_threshold": 0,
               "steps": [
                 {
+                  "id": "ru_greetings_l3_w4",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "доброе утро",
+                  "ipa": "/ˈdobrəjə ˈutrə/",
+                  "example": "Доброе утро, друзья!",
+                  "example_ru": "Good morning, friends!",
+                  "image": "/assets/cards/alarm_clock.png",
+                  "tts_text": "доброе утро",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "доброе утро": "good morning"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Доброе утро, друзья!»",
+                  "clue_hint": "Перевод примера: «Good morning, friends!» — догадайся, какое это слово!",
+                  "options": [
+                    "hi / hello",
+                    "good morning",
+                    "thank you",
+                    "please / you're welcome"
+                  ],
+                  "expected": "good morning",
+                  "word_keys": [
+                    "dobroe_utro"
+                  ],
+                  "explanation_correct": "Отлично! «доброе утро» (/ˈdobrəjə ˈutrə/) — «good morning».",
+                  "explanation_wrong": "«доброе утро» (/ˈdobrəjə ˈutrə/) переводится как «good morning». Пример: Доброе утро, друзья!"
+                },
+                {
+                  "id": "ru_greetings_l3_w5",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "до свидания",
+                  "ipa": "/də svʲɪˈdanʲɪjə/",
+                  "example": "До свидания! Увидимся завтра.",
+                  "example_ru": "Goodbye! See you tomorrow.",
+                  "image": "",
+                  "tts_text": "до свидания",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "до свидания": "goodbye"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «До свидания! Увидимся завтра.»",
+                  "clue_hint": "Перевод примера: «Goodbye! See you tomorrow.» — догадайся, какое это слово!",
+                  "options": [
+                    "hi / hello",
+                    "thank you",
+                    "goodbye",
+                    "please / you're welcome"
+                  ],
+                  "expected": "goodbye",
+                  "word_keys": [
+                    "do_svidaniya"
+                  ],
+                  "explanation_correct": "Отлично! «до свидания» (/də svʲɪˈdanʲɪjə/) — «goodbye».",
+                  "explanation_wrong": "«до свидания» (/də svʲɪˈdanʲɪjə/) переводится как «goodbye». Пример: До свидания! Увидимся завтра."
+                },
+                {
                   "id": "ru_greetings_l3_ex_1",
+                  "stage": 4,
                   "type": "image_word",
-                  "prompt": "Какое слово лучше всего соответствует иллюстрации?",
+                  "prompt": "Определи слово по иллюстрации",
                   "image": "/assets/cards/friends_cafe.png",
                   "caption_hint": "Hi! How are you?",
+                  "word_hints": {
+                    "привет": "hi / hello"
+                  },
+                  "nudge_hint": "Посмотри на картинку и фразу: «Hi! How are you?»",
+                  "clue_hint": "Слово начинается на букву «П»",
                   "options": [
                     "привет",
                     "спасибо",
@@ -447,30 +666,16 @@
                   "explanation_wrong": "На картинке — «привет» (hi / hello)."
                 },
                 {
-                  "id": "ru_greetings_l3_ex_2",
-                  "type": "translate_ru_en",
-                  "prompt": "Выбери английский перевод для «please / you're welcome»",
-                  "source_text": "please / you're welcome",
-                  "options": [
-                    "привет",
-                    "спасибо",
-                    "пожалуйста",
-                    "извините"
-                  ],
-                  "expected": "пожалуйста",
-                  "tts_text": "пожалуйста",
-                  "tts_lang": "ru",
-                  "word_keys": [
-                    "pozhaluysta"
-                  ],
-                  "explanation_correct": "Верно! «please / you're welcome» — это «пожалуйста».",
-                  "explanation_wrong": "Правильный перевод: «пожалуйста» (/pɐˈʐalʊjstə/)."
-                },
-                {
                   "id": "ru_greetings_l3_ex_3",
+                  "stage": 5,
                   "type": "sentence_builder",
-                  "prompt": "Составь предложение из отдельных слов",
+                  "prompt": "Переведите предложение",
                   "source_text": "Excuse me, where is the metro?",
+                  "word_hints": {
+                    "извините": "excuse me / sorry"
+                  },
+                  "nudge_hint": "Начни с «Извините,»",
+                  "clue_hint": "Здесь используется слово «извините» (excuse me / sorry)",
                   "tokens": [
                     "Извините,",
                     "где",
@@ -486,26 +691,10 @@
                   "explanation_wrong": "Правильный вариант: «Извините, где метро?»."
                 },
                 {
-                  "id": "ru_greetings_l3_ex_4",
-                  "type": "multiple_choice",
-                  "prompt": "В каком предложении слово «доброе утро» использовано правильно?",
-                  "options": [
-                    "Yesterday I доброе утро a blue table.",
-                    "Доброе утро, друзья!",
-                    "The доброе утро is very Monday today.",
-                    "Please доброе утро my seven clocks."
-                  ],
-                  "expected": "Доброе утро, друзья!",
-                  "word_keys": [
-                    "dobroe_utro"
-                  ],
-                  "explanation_correct": "Да! «Доброе утро, друзья!» — «Good morning, friends!».",
-                  "explanation_wrong": "Естественное употребление: «Доброе утро, друзья!» (Good morning, friends!)."
-                },
-                {
                   "id": "ru_greetings_l3_ex_5",
+                  "stage": 4,
                   "type": "match_pairs",
-                  "prompt": "Закрепи оставшиеся слова темы",
+                  "prompt": "Соедини изученные слова темы",
                   "pairs": [
                     {
                       "left": "пожалуйста",
@@ -551,8 +740,9 @@
               "steps": [
                 {
                   "id": "ru_greetings_l4_ex_1",
+                  "stage": 5,
                   "type": "listening_choice",
-                  "prompt": "Послушай фразу целиком и выбери её точный перевод",
+                  "prompt": "Прослушай предложение и определи его смысл",
                   "tts_text": "До свидания! Увидимся завтра.",
                   "tts_lang": "ru",
                   "transcript": "До свидания! Увидимся завтра.",
@@ -570,9 +760,28 @@
                   "explanation_wrong": "Прозвучала фраза «До свидания! Увидимся завтра.» — «Goodbye! See you tomorrow.»."
                 },
                 {
+                  "id": "ru_greetings_l4_ex_type",
+                  "stage": 5,
+                  "type": "type_word",
+                  "is_hard": true,
+                  "prompt": "Самостоятельно введи слово по переводу",
+                  "source_text": "hi / hello",
+                  "context_sentence": "",
+                  "hint_pattern": "п ·  ·  ·  ·  · ",
+                  "expected": "привет",
+                  "tts_text": "привет",
+                  "tts_lang": "ru",
+                  "word_keys": [
+                    "privet"
+                  ],
+                  "explanation_correct": "Блестяще! Ты самостоятельно написал «привет» (/prʲɪˈvʲet/).",
+                  "explanation_wrong": "Правильное написание: «привет» (hi / hello)."
+                },
+                {
                   "id": "ru_greetings_l4_ex_2",
+                  "stage": 5,
                   "type": "chat_dialogue",
-                  "prompt": "Продолжи переписку естественным ответом",
+                  "prompt": "Продолжи переписку подходящей репликой",
                   "contact": "Ivan",
                   "avatar": "/assets/avatars/avatar_2.png",
                   "status": "online",
@@ -601,8 +810,9 @@
                 },
                 {
                   "id": "ru_greetings_l4_ex_3",
+                  "stage": 5,
                   "type": "fill_blank",
-                  "prompt": "Вставь подходящее слово по смыслу",
+                  "prompt": "Заполни пропуск подходящим словом",
                   "sentence": "Один кофе, _____.",
                   "translation": "One coffee, please.",
                   "options": [
@@ -617,24 +827,6 @@
                   ],
                   "explanation_correct": "Верно! «пожалуйста» (please / you're welcome) точно подходит по смыслу.",
                   "explanation_wrong": "Здесь нужно слово «пожалуйста» — «please / you're welcome»."
-                },
-                {
-                  "id": "ru_greetings_l4_ex_4",
-                  "type": "error_correction",
-                  "prompt": "Закрепи правило: исправь ошибку в предложении",
-                  "broken_sentence": "До свидания, где находится метро?",
-                  "wrong_part": "До свидания",
-                  "options": [
-                    "Извините, где находится метро?",
-                    "Спасибо, где находится метро?",
-                    "Привет, где находится метро?"
-                  ],
-                  "expected": "Извините, где находится метро?",
-                  "rule_ids": [
-                    "rule_ru_ty_vy"
-                  ],
-                  "explanation_correct": "Отлично! Use «Извините» (Excuse me) when politely asking a stranger for directions.",
-                  "explanation_wrong": "Правильно: «Извините, где находится метро?». Use «Извините» (Excuse me) when politely asking a stranger for directions."
                 }
               ]
             },
@@ -650,10 +842,16 @@
               "steps": [
                 {
                   "id": "ru_greetings_cp_1",
+                  "stage": 6,
                   "type": "translate_en_ru",
-                  "prompt": "Переведи слово: «извините»",
+                  "prompt": "Переведи изученное слово: «извините»",
                   "tts_text": "извините",
                   "tts_lang": "ru",
+                  "word_hints": {
+                    "извините": "excuse me / sorry"
+                  },
+                  "nudge_hint": "Посмотри на пример: «Извините, где метро?»",
+                  "clue_hint": "Перевод примера: «Excuse me, where is the metro?»",
                   "options": [
                     "hi / hello",
                     "thank you",
@@ -669,28 +867,16 @@
                 },
                 {
                   "id": "ru_greetings_cp_2",
-                  "type": "translate_ru_en",
-                  "prompt": "Как по-английски «good morning»?",
-                  "source_text": "good morning",
-                  "options": [
-                    "привет",
-                    "доброе утро",
-                    "спасибо",
-                    "пожалуйста"
-                  ],
-                  "expected": "доброе утро",
-                  "word_keys": [
-                    "dobroe_utro"
-                  ],
-                  "explanation_correct": "Верно: «доброе утро» (/ˈdobrəjə ˈutrə/).",
-                  "explanation_wrong": "Правильный перевод: «доброе утро»."
-                },
-                {
-                  "id": "ru_greetings_cp_3",
+                  "stage": 6,
                   "type": "fill_blank",
                   "prompt": "Примени грамматическое правило темы",
                   "sentence": "_____! Как дела?",
                   "translation": "Hi! How are you?",
+                  "word_hints": {
+                    "привет": "hi / hello"
+                  },
+                  "nudge_hint": "Вспомни паттерн «Informal «ты» vs Polite «вы»»",
+                  "clue_hint": "Use «Извините» with strangers and «Привет» only with friends or peers.",
                   "options": [
                     "Здравствуйте",
                     "Пожалуйста",
@@ -705,10 +891,16 @@
                   "explanation_wrong": "Правильный ответ: «Привет». Use «Извините» with strangers and «Привет» only with friends or peers."
                 },
                 {
-                  "id": "ru_greetings_cp_4",
+                  "id": "ru_greetings_cp_3",
+                  "stage": 6,
                   "type": "sentence_builder",
-                  "prompt": "Собери предложение по-английски",
+                  "prompt": "Собери предложение по памяти",
                   "source_text": "Hi! How are you?",
+                  "word_hints": {
+                    "привет": "hi / hello"
+                  },
+                  "nudge_hint": "Начни с «Привет!»",
+                  "clue_hint": "Используй слово «привет» (hi / hello)",
                   "tokens": [
                     "Привет!",
                     "Как",
@@ -727,13 +919,38 @@
                   "explanation_wrong": "Правильное предложение: «Привет! Как дела?»."
                 },
                 {
+                  "id": "ru_greetings_cp_4",
+                  "stage": 6,
+                  "type": "type_word",
+                  "is_hard": true,
+                  "prompt": "Напиши слово по памяти",
+                  "source_text": "excuse me / sorry",
+                  "word_hints": {
+                    "excuse me / sorry": "извините"
+                  },
+                  "nudge_hint": "Слово из примера: «Excuse me, where is the metro?»",
+                  "clue_hint": "Первая буква: «И», длина: 8 букв",
+                  "expected": "извините",
+                  "word_keys": [
+                    "izvinite"
+                  ],
+                  "explanation_correct": "Точно! «извините» написано без ошибок.",
+                  "explanation_wrong": "Правильное написание: «извините»."
+                },
+                {
                   "id": "ru_greetings_cp_5",
+                  "stage": 6,
                   "type": "listening_choice",
-                  "prompt": "Послушай слово и выбери верный перевод",
+                  "prompt": "Послушай и выбери точный перевод",
                   "tts_text": "до свидания",
                   "tts_lang": "ru",
                   "transcript": "до свидания",
                   "ipa": "/də svʲɪˈdanʲɪjə/",
+                  "word_hints": {
+                    "до свидания": "goodbye"
+                  },
+                  "nudge_hint": "Пример использования: «До свидания! Увидимся завтра.»",
+                  "clue_hint": "Перевод примера: «Goodbye! See you tomorrow.»",
                   "options": [
                     "goodbye",
                     "hi / hello",
@@ -749,8 +966,9 @@
                 },
                 {
                   "id": "ru_greetings_cp_6",
+                  "stage": 6,
                   "type": "chat_dialogue",
-                  "prompt": "Примени материал темы в живом диалоге",
+                  "prompt": "Примени изученный материал в переписке",
                   "contact": "Ivan",
                   "avatar": "/assets/avatars/avatar_2.png",
                   "status": "online",
@@ -761,6 +979,12 @@
                       "ru": "Good morning! What would you like to order?"
                     }
                   ],
+                  "word_hints": {
+                    "доброе": "good morning",
+                    "утро": "good morning"
+                  },
+                  "nudge_hint": "Собеседник говорит: «Good morning! What would you like to order?»",
+                  "clue_hint": "Use «Извините» with strangers and «Привет» only with friends or peers.",
                   "options": [
                     "До свидания! Вчера была книга.",
                     "Доброе утро! Один кофе, пожалуйста.",
@@ -921,91 +1145,23 @@
               "pass_threshold": 0,
               "steps": [
                 {
-                  "id": "ru_family_l1_teach_1",
-                  "type": "vocab_intro",
-                  "title": "Семья — Family & Possessives",
-                  "subtitle": "Познакомься с первыми словами темы. Послушай произношение и примеры.",
-                  "words": [
-                    {
-                      "key": "mama",
-                      "word": "мама",
-                      "translation": "mother / mom",
-                      "ipa": "/ˈmamə/",
-                      "example": "Это моя мама.",
-                      "example_ru": "This is my mom.",
-                      "image": "/assets/cards/happy_family.png"
-                    },
-                    {
-                      "key": "papa",
-                      "word": "папа",
-                      "translation": "father / dad",
-                      "ipa": "/ˈpapə/",
-                      "example": "Это мой папа.",
-                      "example_ru": "This is my dad.",
-                      "image": "/assets/cards/happy_family.png"
-                    },
-                    {
-                      "key": "sestra",
-                      "word": "сестра",
-                      "translation": "sister",
-                      "ipa": "/sʲɪˈstra/",
-                      "example": "Моя сестра живёт в Москве.",
-                      "example_ru": "My sister lives in Moscow.",
-                      "image": null
-                    }
-                  ],
-                  "word_keys": [
-                    "mama",
-                    "papa",
-                    "sestra"
-                  ]
-                },
-                {
-                  "id": "ru_family_l1_teach_2",
-                  "type": "vocab_intro",
-                  "title": "Семья — ещё 3 слова",
-                  "subtitle": "Небольшие порции запоминаются быстрее. Нажми на динамик, чтобы услышать каждое слово.",
-                  "words": [
-                    {
-                      "key": "brat",
-                      "word": "брат",
-                      "translation": "brother",
-                      "ipa": "/brat/",
-                      "example": "Мой брат любит музыку.",
-                      "example_ru": "My brother loves music.",
-                      "image": null
-                    },
-                    {
-                      "key": "semya",
-                      "word": "семья",
-                      "translation": "family",
-                      "ipa": "/sʲɪˈmʲja/",
-                      "example": "У нас дружная семья.",
-                      "example_ru": "We have a close family.",
-                      "image": "/assets/cards/happy_family.png"
-                    },
-                    {
-                      "key": "drug",
-                      "word": "друг",
-                      "translation": "friend",
-                      "ipa": "/druk/",
-                      "example": "Это мой лучший друг.",
-                      "example_ru": "This is my best friend.",
-                      "image": "/assets/cards/friends_cafe.png"
-                    }
-                  ],
-                  "word_keys": [
-                    "brat",
-                    "semya",
-                    "drug"
-                  ]
-                },
-                {
-                  "id": "ru_family_l1_ex_1",
-                  "type": "translate_en_ru",
-                  "prompt": "Как переводится слово «мама»?",
+                  "id": "ru_family_l1_w0",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "мама",
+                  "ipa": "/ˈmamə/",
+                  "example": "Это моя мама.",
+                  "example_ru": "This is my mom.",
+                  "image": "/assets/cards/happy_family.png",
                   "tts_text": "мама",
                   "tts_lang": "ru",
+                  "word_hints": {
+                    "мама": "mother / mom"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Это моя мама.»",
+                  "clue_hint": "Перевод примера: «This is my mom.» — догадайся, какое это слово!",
                   "options": [
                     "father / dad",
                     "mother / mom",
@@ -1016,17 +1172,27 @@
                   "word_keys": [
                     "mama"
                   ],
-                  "explanation_correct": "Верно! «мама» означает «mother / mom». Пример: Это моя мама.",
-                  "explanation_wrong": "«мама» переводится как «mother / mom». Запомни по примеру: Это моя мама."
+                  "explanation_correct": "Отлично! «мама» (/ˈmamə/) — «mother / mom».",
+                  "explanation_wrong": "«мама» (/ˈmamə/) переводится как «mother / mom». Пример: Это моя мама."
                 },
                 {
-                  "id": "ru_family_l1_ex_2",
-                  "type": "listening_choice",
-                  "prompt": "Прослушай произношение и выбери правильный перевод",
+                  "id": "ru_family_l1_w1",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "папа",
+                  "ipa": "/ˈpapə/",
+                  "example": "Это мой папа.",
+                  "example_ru": "This is my dad.",
+                  "image": "/assets/cards/happy_family.png",
                   "tts_text": "папа",
                   "tts_lang": "ru",
-                  "transcript": "папа",
-                  "ipa": "/ˈpapə/",
+                  "word_hints": {
+                    "папа": "father / dad"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Это мой папа.»",
+                  "clue_hint": "Перевод примера: «This is my dad.» — догадайся, какое это слово!",
                   "options": [
                     "mother / mom",
                     "sister",
@@ -1037,13 +1203,122 @@
                   "word_keys": [
                     "papa"
                   ],
-                  "explanation_correct": "Отличный слух! Прозвучало «папа» (father / dad).",
-                  "explanation_wrong": "Это слово «папа» — «father / dad»."
+                  "explanation_correct": "Отлично! «папа» (/ˈpapə/) — «father / dad».",
+                  "explanation_wrong": "«папа» (/ˈpapə/) переводится как «father / dad». Пример: Это мой папа."
+                },
+                {
+                  "id": "ru_family_l1_ex_img",
+                  "stage": 4,
+                  "type": "image_choice",
+                  "is_new_word": true,
+                  "prompt": "Выберите верную картинку",
+                  "target_word": "мама",
+                  "ipa": "/ˈmamə/",
+                  "example": "Это моя мама.",
+                  "example_ru": "This is my mom.",
+                  "tts_text": "мама",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "мама": "mother / mom"
+                  },
+                  "nudge_hint": "Послушай и посмотри на пример: «Это моя мама.»",
+                  "clue_hint": "По смыслу фразы: «This is my mom.»",
+                  "image_options": [
+                    {
+                      "label": "hi / hello",
+                      "value": "hi / hello",
+                      "image": "/assets/cards/friends_cafe.png"
+                    },
+                    {
+                      "label": "mother / mom",
+                      "value": "mother / mom",
+                      "image": "/assets/cards/happy_family.png"
+                    },
+                    {
+                      "label": "please / you're welcome",
+                      "value": "please / you're welcome",
+                      "image": "/assets/cards/apple_coffee.png"
+                    },
+                    {
+                      "label": "good morning",
+                      "value": "good morning",
+                      "image": "/assets/cards/alarm_clock.png"
+                    }
+                  ],
+                  "expected": "mother / mom",
+                  "word_keys": [
+                    "mama"
+                  ],
+                  "explanation_correct": "Верно! «мама» переводится как «mother / mom».",
+                  "explanation_wrong": "Запомни: «мама» (/ˈmamə/) — это «mother / mom»."
+                },
+                {
+                  "id": "ru_family_l1_w2",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "сестра",
+                  "ipa": "/sʲɪˈstra/",
+                  "example": "Моя сестра живёт в Москве.",
+                  "example_ru": "My sister lives in Moscow.",
+                  "image": "",
+                  "tts_text": "сестра",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "сестра": "sister"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Моя сестра живёт в Москве.»",
+                  "clue_hint": "Перевод примера: «My sister lives in Moscow.» — догадайся, какое это слово!",
+                  "options": [
+                    "sister",
+                    "mother / mom",
+                    "father / dad",
+                    "brother"
+                  ],
+                  "expected": "sister",
+                  "word_keys": [
+                    "sestra"
+                  ],
+                  "explanation_correct": "Отлично! «сестра» (/sʲɪˈstra/) — «sister».",
+                  "explanation_wrong": "«сестра» (/sʲɪˈstra/) переводится как «sister». Пример: Моя сестра живёт в Москве."
+                },
+                {
+                  "id": "ru_family_l1_w3",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "брат",
+                  "ipa": "/brat/",
+                  "example": "Мой брат любит музыку.",
+                  "example_ru": "My brother loves music.",
+                  "image": "",
+                  "tts_text": "брат",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "брат": "brother"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Мой брат любит музыку.»",
+                  "clue_hint": "Перевод примера: «My brother loves music.» — догадайся, какое это слово!",
+                  "options": [
+                    "mother / mom",
+                    "father / dad",
+                    "sister",
+                    "brother"
+                  ],
+                  "expected": "brother",
+                  "word_keys": [
+                    "brat"
+                  ],
+                  "explanation_correct": "Отлично! «брат» (/brat/) — «brother».",
+                  "explanation_wrong": "«брат» (/brat/) переводится как «brother». Пример: Мой брат любит музыку."
                 },
                 {
                   "id": "ru_family_l1_ex_3",
+                  "stage": 4,
                   "type": "match_pairs",
-                  "prompt": "Соедини изученные слова с их переводами",
+                  "prompt": "Соедини изученные слова с переводами",
                   "pairs": [
                     {
                       "left": "мама",
@@ -1073,7 +1348,7 @@
                     "brat"
                   ],
                   "explanation_correct": "Все пары собраны верно — отличное закрепление!",
-                  "explanation_wrong": "Обрати внимание на пары, в которых возникла путаница — мы вернёмся к ним в повторении."
+                  "explanation_wrong": "Слова, вызвавшие затруднение, автоматически запланированы на повторение."
                 }
               ]
             },
@@ -1089,6 +1364,7 @@
               "steps": [
                 {
                   "id": "ru_family_l2_grammar",
+                  "stage": 2,
                   "type": "grammar_intro",
                   "rule": {
                     "id": "rule_ru_possessive_gender",
@@ -1123,16 +1399,103 @@
                     ],
                     "contrast_tip": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!"
                   },
+                  "sandbox_chips": [
+                    {
+                      "chip_label": "мой (masc.)",
+                      "meaning": "мой брат, мой папа, мой друг",
+                      "example_en": "Это моя мама.",
+                      "example_ru": "This is my mom.",
+                      "highlight": "моя",
+                      "tts_text": "Это моя мама."
+                    },
+                    {
+                      "chip_label": "моя (fem.)",
+                      "meaning": "моя мама, моя сестра, моя семья",
+                      "example_en": "Это мой брат.",
+                      "example_ru": "This is my brother.",
+                      "highlight": "мой",
+                      "tts_text": "Это мой брат."
+                    },
+                    {
+                      "chip_label": "мои (plural)",
+                      "meaning": "мои родители, мои друзья",
+                      "example_en": "Это моя мама.",
+                      "example_ru": "This is my mom.",
+                      "highlight": "моя",
+                      "tts_text": "Это моя мама."
+                    }
+                  ],
+                  "mini_check": {
+                    "prompt": "Попробуй сразу применить:",
+                    "sentence": "Это _____ мама.",
+                    "translation": "This is my mom.",
+                    "options": [
+                      "мой",
+                      "моя"
+                    ],
+                    "expected": "моя",
+                    "tip": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!"
+                  },
+                  "rule_ids": [
+                    "rule_ru_possessive_gender"
+                  ]
+                },
+                {
+                  "id": "ru_family_l2_context_demo",
+                  "stage": 3,
+                  "type": "context_demo",
+                  "title": "Попробуй в живом диалоге",
+                  "subtitle": "Нажми на естественный ответ в этой ситуации, чтобы сразу увидеть, как работает правило.",
+                  "image": "/assets/cards/happy_family.png",
+                  "interactive_pick": {
+                    "speaker_name": "Daria",
+                    "avatar": "/assets/avatars/avatar_1.png",
+                    "speaker_a": "Кто это на фотографии?",
+                    "speaker_a_ru": "Who is this in the photo?",
+                    "options": [
+                      "Это моя сестра и мой брат!",
+                      "Это мой сестра и моя брат!"
+                    ],
+                    "correct": "Это моя сестра и мой брат!",
+                    "why": "Spot on! Feminine «моя сестра» and masculine «мой брат»."
+                  },
+                  "situations": [
+                    {
+                      "badge": "Живой пример",
+                      "en": "Это моя мама.",
+                      "ru": "This is my mom.",
+                      "highlight": "моя",
+                      "why": "Обрати внимание на форму «моя». Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!"
+                    },
+                    {
+                      "badge": "В разговоре",
+                      "speaker_a": "Кто это на фотографии?",
+                      "speaker_a_ru": "Who is this in the photo?",
+                      "en": "Это моя сестра и мой брат!",
+                      "ru": "Естественный ответ в разговоре",
+                      "highlight": "моя",
+                      "why": "Spot on! Feminine «моя сестра» and masculine «мой брат»."
+                    }
+                  ],
+                  "word_keys": [
+                    "mama"
+                  ],
                   "rule_ids": [
                     "rule_ru_possessive_gender"
                   ]
                 },
                 {
                   "id": "ru_family_l2_ex_1",
+                  "stage": 4,
                   "type": "fill_blank",
                   "prompt": "Заполни пропуск по изученному правилу",
                   "sentence": "Это _____ мама.",
                   "translation": "This is my mom.",
+                  "word_hints": {
+                    "мама": "mother / mom"
+                  },
+                  "nudge_hint": "Подумай о правиле «Possessive Gender: мой / моя / мои»",
+                  "clue_hint": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!",
                   "options": [
                     "мой",
                     "моя",
@@ -1148,9 +1511,15 @@
                 },
                 {
                   "id": "ru_family_l2_ex_2",
+                  "stage": 5,
                   "type": "sentence_builder",
-                  "prompt": "Собери предложение на английском из слов",
+                  "prompt": "Собери предложение из слов",
                   "source_text": "This is my brother.",
+                  "word_hints": {
+                    "брат": "brother"
+                  },
+                  "nudge_hint": "Первое слово в предложении: «Это»",
+                  "clue_hint": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!",
                   "tokens": [
                     "Это",
                     "мой",
@@ -1167,10 +1536,16 @@
                 },
                 {
                   "id": "ru_family_l2_ex_3",
+                  "stage": 5,
                   "type": "error_correction",
-                  "prompt": "Найди и исправь грамматическую ошибку в предложении",
+                  "prompt": "Найди и исправь ошибку в предложении",
                   "broken_sentence": "Это мой сестра Анна.",
                   "wrong_part": "мой",
+                  "word_hints": {
+                    "сестра": "sister"
+                  },
+                  "nudge_hint": "Обрати внимание на выделенный фрагмент «мой»",
+                  "clue_hint": "«Сестра» is feminine, so it requires «моя».",
                   "options": [
                     "Это мои сестра Анна.",
                     "Это моё сестра Анна.",
@@ -1196,11 +1571,79 @@
               "pass_threshold": 0,
               "steps": [
                 {
+                  "id": "ru_family_l3_w4",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "семья",
+                  "ipa": "/sʲɪˈmʲja/",
+                  "example": "У нас дружная семья.",
+                  "example_ru": "We have a close family.",
+                  "image": "/assets/cards/happy_family.png",
+                  "tts_text": "семья",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "семья": "family"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «У нас дружная семья.»",
+                  "clue_hint": "Перевод примера: «We have a close family.» — догадайся, какое это слово!",
+                  "options": [
+                    "mother / mom",
+                    "family",
+                    "father / dad",
+                    "sister"
+                  ],
+                  "expected": "family",
+                  "word_keys": [
+                    "semya"
+                  ],
+                  "explanation_correct": "Отлично! «семья» (/sʲɪˈmʲja/) — «family».",
+                  "explanation_wrong": "«семья» (/sʲɪˈmʲja/) переводится как «family». Пример: У нас дружная семья."
+                },
+                {
+                  "id": "ru_family_l3_w5",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "друг",
+                  "ipa": "/druk/",
+                  "example": "Это мой лучший друг.",
+                  "example_ru": "This is my best friend.",
+                  "image": "/assets/cards/friends_cafe.png",
+                  "tts_text": "друг",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "друг": "friend"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Это мой лучший друг.»",
+                  "clue_hint": "Перевод примера: «This is my best friend.» — догадайся, какое это слово!",
+                  "options": [
+                    "mother / mom",
+                    "father / dad",
+                    "friend",
+                    "sister"
+                  ],
+                  "expected": "friend",
+                  "word_keys": [
+                    "drug"
+                  ],
+                  "explanation_correct": "Отлично! «друг» (/druk/) — «friend».",
+                  "explanation_wrong": "«друг» (/druk/) переводится как «friend». Пример: Это мой лучший друг."
+                },
+                {
                   "id": "ru_family_l3_ex_1",
+                  "stage": 4,
                   "type": "image_word",
-                  "prompt": "Какое слово лучше всего соответствует иллюстрации?",
+                  "prompt": "Определи слово по иллюстрации",
                   "image": "/assets/cards/happy_family.png",
                   "caption_hint": "This is my mom.",
+                  "word_hints": {
+                    "мама": "mother / mom"
+                  },
+                  "nudge_hint": "Посмотри на картинку и фразу: «This is my mom.»",
+                  "clue_hint": "Слово начинается на букву «М»",
                   "options": [
                     "мама",
                     "папа",
@@ -1215,30 +1658,16 @@
                   "explanation_wrong": "На картинке — «мама» (mother / mom)."
                 },
                 {
-                  "id": "ru_family_l3_ex_2",
-                  "type": "translate_ru_en",
-                  "prompt": "Выбери английский перевод для «sister»",
-                  "source_text": "sister",
-                  "options": [
-                    "мама",
-                    "папа",
-                    "сестра",
-                    "брат"
-                  ],
-                  "expected": "сестра",
-                  "tts_text": "сестра",
-                  "tts_lang": "ru",
-                  "word_keys": [
-                    "sestra"
-                  ],
-                  "explanation_correct": "Верно! «sister» — это «сестра».",
-                  "explanation_wrong": "Правильный перевод: «сестра» (/sʲɪˈstra/)."
-                },
-                {
                   "id": "ru_family_l3_ex_3",
+                  "stage": 5,
                   "type": "sentence_builder",
-                  "prompt": "Составь предложение из отдельных слов",
+                  "prompt": "Переведите предложение",
                   "source_text": "My brother loves music.",
+                  "word_hints": {
+                    "брат": "brother"
+                  },
+                  "nudge_hint": "Начни с «Мой»",
+                  "clue_hint": "Здесь используется слово «брат» (brother)",
                   "tokens": [
                     "Мой",
                     "брат",
@@ -1255,26 +1684,10 @@
                   "explanation_wrong": "Правильный вариант: «Мой брат любит музыку.»."
                 },
                 {
-                  "id": "ru_family_l3_ex_4",
-                  "type": "multiple_choice",
-                  "prompt": "В каком предложении слово «семья» использовано правильно?",
-                  "options": [
-                    "Yesterday I семья a blue table.",
-                    "У нас дружная семья.",
-                    "The семья is very Monday today.",
-                    "Please семья my seven clocks."
-                  ],
-                  "expected": "У нас дружная семья.",
-                  "word_keys": [
-                    "semya"
-                  ],
-                  "explanation_correct": "Да! «У нас дружная семья.» — «We have a close family.».",
-                  "explanation_wrong": "Естественное употребление: «У нас дружная семья.» (We have a close family.)."
-                },
-                {
                   "id": "ru_family_l3_ex_5",
+                  "stage": 4,
                   "type": "match_pairs",
-                  "prompt": "Закрепи оставшиеся слова темы",
+                  "prompt": "Соедини изученные слова темы",
                   "pairs": [
                     {
                       "left": "сестра",
@@ -1320,8 +1733,9 @@
               "steps": [
                 {
                   "id": "ru_family_l4_ex_1",
+                  "stage": 5,
                   "type": "listening_choice",
-                  "prompt": "Послушай фразу целиком и выбери её точный перевод",
+                  "prompt": "Прослушай предложение и определи его смысл",
                   "tts_text": "Это мой лучший друг.",
                   "tts_lang": "ru",
                   "transcript": "Это мой лучший друг.",
@@ -1339,9 +1753,28 @@
                   "explanation_wrong": "Прозвучала фраза «Это мой лучший друг.» — «This is my best friend.»."
                 },
                 {
+                  "id": "ru_family_l4_ex_type",
+                  "stage": 5,
+                  "type": "type_word",
+                  "is_hard": true,
+                  "prompt": "Самостоятельно введи слово по переводу",
+                  "source_text": "mother / mom",
+                  "context_sentence": "Это моя _____.",
+                  "hint_pattern": "м ·  ·  · ",
+                  "expected": "мама",
+                  "tts_text": "мама",
+                  "tts_lang": "ru",
+                  "word_keys": [
+                    "mama"
+                  ],
+                  "explanation_correct": "Блестяще! Ты самостоятельно написал «мама» (/ˈmamə/).",
+                  "explanation_wrong": "Правильное написание: «мама» (mother / mom)."
+                },
+                {
                   "id": "ru_family_l4_ex_2",
+                  "stage": 5,
                   "type": "chat_dialogue",
-                  "prompt": "Продолжи переписку естественным ответом",
+                  "prompt": "Продолжи переписку подходящей репликой",
                   "contact": "Daria",
                   "avatar": "/assets/avatars/avatar_1.png",
                   "status": "online",
@@ -1370,8 +1803,9 @@
                 },
                 {
                   "id": "ru_family_l4_ex_3",
+                  "stage": 5,
                   "type": "fill_blank",
-                  "prompt": "Вставь подходящее слово по смыслу",
+                  "prompt": "Заполни пропуск подходящим словом",
                   "sentence": "Моя _____ живёт в Москве.",
                   "translation": "My sister lives in Moscow.",
                   "options": [
@@ -1386,24 +1820,6 @@
                   ],
                   "explanation_correct": "Верно! «сестра» (sister) точно подходит по смыслу.",
                   "explanation_wrong": "Здесь нужно слово «сестра» — «sister»."
-                },
-                {
-                  "id": "ru_family_l4_ex_4",
-                  "type": "error_correction",
-                  "prompt": "Закрепи правило: исправь ошибку в предложении",
-                  "broken_sentence": "Это мой сестра Анна.",
-                  "wrong_part": "мой",
-                  "options": [
-                    "Это моя сестра Анна.",
-                    "Это мои сестра Анна.",
-                    "Это моё сестра Анна."
-                  ],
-                  "expected": "Это моя сестра Анна.",
-                  "rule_ids": [
-                    "rule_ru_possessive_gender"
-                  ],
-                  "explanation_correct": "Отлично! «Сестра» is feminine, so it requires «моя».",
-                  "explanation_wrong": "Правильно: «Это моя сестра Анна.». «Сестра» is feminine, so it requires «моя»."
                 }
               ]
             },
@@ -1419,10 +1835,16 @@
               "steps": [
                 {
                   "id": "ru_family_cp_1",
+                  "stage": 6,
                   "type": "translate_en_ru",
-                  "prompt": "Переведи слово: «брат»",
+                  "prompt": "Переведи изученное слово: «брат»",
                   "tts_text": "брат",
                   "tts_lang": "ru",
+                  "word_hints": {
+                    "брат": "brother"
+                  },
+                  "nudge_hint": "Посмотри на пример: «Мой брат любит музыку.»",
+                  "clue_hint": "Перевод примера: «My brother loves music.»",
                   "options": [
                     "mother / mom",
                     "father / dad",
@@ -1438,28 +1860,16 @@
                 },
                 {
                   "id": "ru_family_cp_2",
-                  "type": "translate_ru_en",
-                  "prompt": "Как по-английски «family»?",
-                  "source_text": "family",
-                  "options": [
-                    "мама",
-                    "семья",
-                    "папа",
-                    "сестра"
-                  ],
-                  "expected": "семья",
-                  "word_keys": [
-                    "semya"
-                  ],
-                  "explanation_correct": "Верно: «семья» (/sʲɪˈmʲja/).",
-                  "explanation_wrong": "Правильный перевод: «семья»."
-                },
-                {
-                  "id": "ru_family_cp_3",
+                  "stage": 6,
                   "type": "fill_blank",
                   "prompt": "Примени грамматическое правило темы",
                   "sentence": "Это _____ мама.",
                   "translation": "This is my mom.",
+                  "word_hints": {
+                    "мама": "mother / mom"
+                  },
+                  "nudge_hint": "Вспомни паттерн «Possessive Gender: мой / моя / мои»",
+                  "clue_hint": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!",
                   "options": [
                     "мой",
                     "мои",
@@ -1474,10 +1884,16 @@
                   "explanation_wrong": "Правильный ответ: «моя». Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!"
                 },
                 {
-                  "id": "ru_family_cp_4",
+                  "id": "ru_family_cp_3",
+                  "stage": 6,
                   "type": "sentence_builder",
-                  "prompt": "Собери предложение по-английски",
+                  "prompt": "Собери предложение по памяти",
                   "source_text": "This is my mom.",
+                  "word_hints": {
+                    "мама": "mother / mom"
+                  },
+                  "nudge_hint": "Начни с «Это»",
+                  "clue_hint": "Используй слово «мама» (mother / mom)",
                   "tokens": [
                     "Это",
                     "моя",
@@ -1496,13 +1912,38 @@
                   "explanation_wrong": "Правильное предложение: «Это моя мама.»."
                 },
                 {
+                  "id": "ru_family_cp_4",
+                  "stage": 6,
+                  "type": "type_word",
+                  "is_hard": true,
+                  "prompt": "Напиши слово по памяти",
+                  "source_text": "friend",
+                  "word_hints": {
+                    "friend": "друг"
+                  },
+                  "nudge_hint": "Слово из примера: «This is my best friend.»",
+                  "clue_hint": "Первая буква: «Д», длина: 4 букв",
+                  "expected": "друг",
+                  "word_keys": [
+                    "drug"
+                  ],
+                  "explanation_correct": "Точно! «друг» написано без ошибок.",
+                  "explanation_wrong": "Правильное написание: «друг»."
+                },
+                {
                   "id": "ru_family_cp_5",
+                  "stage": 6,
                   "type": "listening_choice",
-                  "prompt": "Послушай слово и выбери верный перевод",
+                  "prompt": "Послушай и выбери точный перевод",
                   "tts_text": "друг",
                   "tts_lang": "ru",
                   "transcript": "друг",
                   "ipa": "/druk/",
+                  "word_hints": {
+                    "друг": "friend"
+                  },
+                  "nudge_hint": "Пример использования: «Это мой лучший друг.»",
+                  "clue_hint": "Перевод примера: «This is my best friend.»",
                   "options": [
                     "friend",
                     "mother / mom",
@@ -1518,8 +1959,9 @@
                 },
                 {
                   "id": "ru_family_cp_6",
+                  "stage": 6,
                   "type": "chat_dialogue",
-                  "prompt": "Примени материал темы в живом диалоге",
+                  "prompt": "Примени изученный материал в переписке",
                   "contact": "Daria",
                   "avatar": "/assets/avatars/avatar_1.png",
                   "status": "online",
@@ -1530,6 +1972,9 @@
                       "ru": "Who is this in the photo?"
                     }
                   ],
+                  "word_hints": {},
+                  "nudge_hint": "Собеседник говорит: «Who is this in the photo?»",
+                  "clue_hint": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!",
                   "options": [
                     "Это мой сестра и моя брат!",
                     "Это моя сестра и мой брат!",
@@ -1710,91 +2155,23 @@
               "pass_threshold": 0,
               "steps": [
                 {
-                  "id": "ru_cafe_l1_teach_1",
-                  "type": "vocab_intro",
-                  "title": "Кафе и еда — Cafe & Food",
-                  "subtitle": "Познакомься с первыми словами темы. Послушай произношение и примеры.",
-                  "words": [
-                    {
-                      "key": "kofe",
-                      "word": "кофе",
-                      "translation": "coffee",
-                      "ipa": "/ˈkofʲe/",
-                      "example": "Я люблю горячий кофе.",
-                      "example_ru": "I love hot coffee.",
-                      "image": "/assets/cards/apple_coffee.png"
-                    },
-                    {
-                      "key": "voda",
-                      "word": "вода",
-                      "translation": "water",
-                      "ipa": "/vɐˈda/",
-                      "example": "Можно стакан воды?",
-                      "example_ru": "May I have a glass of water?",
-                      "image": "/assets/cards/glass_bottle.png"
-                    },
-                    {
-                      "key": "menyu",
-                      "word": "меню",
-                      "translation": "menu",
-                      "ipa": "/mʲɪˈnʲu/",
-                      "example": "Дайте, пожалуйста, меню.",
-                      "example_ru": "Please give me the menu.",
-                      "image": null
-                    }
-                  ],
-                  "word_keys": [
-                    "kofe",
-                    "voda",
-                    "menyu"
-                  ]
-                },
-                {
-                  "id": "ru_cafe_l1_teach_2",
-                  "type": "vocab_intro",
-                  "title": "Кафе и еда — ещё 3 слова",
-                  "subtitle": "Небольшие порции запоминаются быстрее. Нажми на динамик, чтобы услышать каждое слово.",
-                  "words": [
-                    {
-                      "key": "schet",
-                      "word": "счёт",
-                      "translation": "bill / check",
-                      "ipa": "/ɕːɵt/",
-                      "example": "Принесите счёт, пожалуйста.",
-                      "example_ru": "Please bring the bill.",
-                      "image": null
-                    },
-                    {
-                      "key": "vkusno",
-                      "word": "вкусно",
-                      "translation": "delicious",
-                      "ipa": "/ˈfkusnə/",
-                      "example": "Паста очень вкусная!",
-                      "example_ru": "The pasta is very delicious!",
-                      "image": "/assets/cards/pizza_pasta.png"
-                    },
-                    {
-                      "key": "zavtrak",
-                      "word": "завтрак",
-                      "translation": "breakfast",
-                      "ipa": "/ˈzaftrək/",
-                      "example": "Завтрак готов.",
-                      "example_ru": "Breakfast is ready.",
-                      "image": null
-                    }
-                  ],
-                  "word_keys": [
-                    "schet",
-                    "vkusno",
-                    "zavtrak"
-                  ]
-                },
-                {
-                  "id": "ru_cafe_l1_ex_1",
-                  "type": "translate_en_ru",
-                  "prompt": "Как переводится слово «кофе»?",
+                  "id": "ru_cafe_l1_w0",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "кофе",
+                  "ipa": "/ˈkofʲe/",
+                  "example": "Я люблю горячий кофе.",
+                  "example_ru": "I love hot coffee.",
+                  "image": "/assets/cards/apple_coffee.png",
                   "tts_text": "кофе",
                   "tts_lang": "ru",
+                  "word_hints": {
+                    "кофе": "coffee"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Я люблю горячий кофе.»",
+                  "clue_hint": "Перевод примера: «I love hot coffee.» — догадайся, какое это слово!",
                   "options": [
                     "water",
                     "coffee",
@@ -1805,17 +2182,27 @@
                   "word_keys": [
                     "kofe"
                   ],
-                  "explanation_correct": "Верно! «кофе» означает «coffee». Пример: Я люблю горячий кофе.",
-                  "explanation_wrong": "«кофе» переводится как «coffee». Запомни по примеру: Я люблю горячий кофе."
+                  "explanation_correct": "Отлично! «кофе» (/ˈkofʲe/) — «coffee».",
+                  "explanation_wrong": "«кофе» (/ˈkofʲe/) переводится как «coffee». Пример: Я люблю горячий кофе."
                 },
                 {
-                  "id": "ru_cafe_l1_ex_2",
-                  "type": "listening_choice",
-                  "prompt": "Прослушай произношение и выбери правильный перевод",
+                  "id": "ru_cafe_l1_w1",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "вода",
+                  "ipa": "/vɐˈda/",
+                  "example": "Можно стакан воды?",
+                  "example_ru": "May I have a glass of water?",
+                  "image": "/assets/cards/glass_bottle.png",
                   "tts_text": "вода",
                   "tts_lang": "ru",
-                  "transcript": "вода",
-                  "ipa": "/vɐˈda/",
+                  "word_hints": {
+                    "вода": "water"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Можно стакан воды?»",
+                  "clue_hint": "Перевод примера: «May I have a glass of water?» — догадайся, какое это слово!",
                   "options": [
                     "coffee",
                     "menu",
@@ -1826,13 +2213,122 @@
                   "word_keys": [
                     "voda"
                   ],
-                  "explanation_correct": "Отличный слух! Прозвучало «вода» (water).",
-                  "explanation_wrong": "Это слово «вода» — «water»."
+                  "explanation_correct": "Отлично! «вода» (/vɐˈda/) — «water».",
+                  "explanation_wrong": "«вода» (/vɐˈda/) переводится как «water». Пример: Можно стакан воды?"
+                },
+                {
+                  "id": "ru_cafe_l1_ex_img",
+                  "stage": 4,
+                  "type": "image_choice",
+                  "is_new_word": true,
+                  "prompt": "Выберите верную картинку",
+                  "target_word": "кофе",
+                  "ipa": "/ˈkofʲe/",
+                  "example": "Я люблю горячий кофе.",
+                  "example_ru": "I love hot coffee.",
+                  "tts_text": "кофе",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "кофе": "coffee"
+                  },
+                  "nudge_hint": "Послушай и посмотри на пример: «Я люблю горячий кофе.»",
+                  "clue_hint": "По смыслу фразы: «I love hot coffee.»",
+                  "image_options": [
+                    {
+                      "label": "hi / hello",
+                      "value": "hi / hello",
+                      "image": "/assets/cards/friends_cafe.png"
+                    },
+                    {
+                      "label": "coffee",
+                      "value": "coffee",
+                      "image": "/assets/cards/apple_coffee.png"
+                    },
+                    {
+                      "label": "good morning",
+                      "value": "good morning",
+                      "image": "/assets/cards/alarm_clock.png"
+                    },
+                    {
+                      "label": "mother / mom",
+                      "value": "mother / mom",
+                      "image": "/assets/cards/happy_family.png"
+                    }
+                  ],
+                  "expected": "coffee",
+                  "word_keys": [
+                    "kofe"
+                  ],
+                  "explanation_correct": "Верно! «кофе» переводится как «coffee».",
+                  "explanation_wrong": "Запомни: «кофе» (/ˈkofʲe/) — это «coffee»."
+                },
+                {
+                  "id": "ru_cafe_l1_w2",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "меню",
+                  "ipa": "/mʲɪˈnʲu/",
+                  "example": "Дайте, пожалуйста, меню.",
+                  "example_ru": "Please give me the menu.",
+                  "image": "",
+                  "tts_text": "меню",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "меню": "menu"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Дайте, пожалуйста, меню.»",
+                  "clue_hint": "Перевод примера: «Please give me the menu.» — догадайся, какое это слово!",
+                  "options": [
+                    "menu",
+                    "coffee",
+                    "water",
+                    "bill / check"
+                  ],
+                  "expected": "menu",
+                  "word_keys": [
+                    "menyu"
+                  ],
+                  "explanation_correct": "Отлично! «меню» (/mʲɪˈnʲu/) — «menu».",
+                  "explanation_wrong": "«меню» (/mʲɪˈnʲu/) переводится как «menu». Пример: Дайте, пожалуйста, меню."
+                },
+                {
+                  "id": "ru_cafe_l1_w3",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "счёт",
+                  "ipa": "/ɕːɵt/",
+                  "example": "Принесите счёт, пожалуйста.",
+                  "example_ru": "Please bring the bill.",
+                  "image": "",
+                  "tts_text": "счёт",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "счёт": "bill / check"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Принесите счёт, пожалуйста.»",
+                  "clue_hint": "Перевод примера: «Please bring the bill.» — догадайся, какое это слово!",
+                  "options": [
+                    "coffee",
+                    "water",
+                    "menu",
+                    "bill / check"
+                  ],
+                  "expected": "bill / check",
+                  "word_keys": [
+                    "schet"
+                  ],
+                  "explanation_correct": "Отлично! «счёт» (/ɕːɵt/) — «bill / check».",
+                  "explanation_wrong": "«счёт» (/ɕːɵt/) переводится как «bill / check». Пример: Принесите счёт, пожалуйста."
                 },
                 {
                   "id": "ru_cafe_l1_ex_3",
+                  "stage": 4,
                   "type": "match_pairs",
-                  "prompt": "Соедини изученные слова с их переводами",
+                  "prompt": "Соедини изученные слова с переводами",
                   "pairs": [
                     {
                       "left": "кофе",
@@ -1862,7 +2358,7 @@
                     "schet"
                   ],
                   "explanation_correct": "Все пары собраны верно — отличное закрепление!",
-                  "explanation_wrong": "Обрати внимание на пары, в которых возникла путаница — мы вернёмся к ним в повторении."
+                  "explanation_wrong": "Слова, вызвавшие затруднение, автоматически запланированы на повторение."
                 }
               ]
             },
@@ -1878,6 +2374,7 @@
               "steps": [
                 {
                   "id": "ru_cafe_l2_grammar",
+                  "stage": 2,
                   "type": "grammar_intro",
                   "rule": {
                     "id": "rule_ru_mozhno",
@@ -1912,16 +2409,104 @@
                     ],
                     "contrast_tip": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations."
                   },
+                  "sandbox_chips": [
+                    {
+                      "chip_label": "Можно меню?",
+                      "meaning": "May I see the menu?",
+                      "example_en": "Можно меню, пожалуйста?",
+                      "example_ru": "May I have the menu, please?",
+                      "highlight": "Можно",
+                      "tts_text": "Можно меню, пожалуйста?"
+                    },
+                    {
+                      "chip_label": "Можно счёт?",
+                      "meaning": "May I have the bill?",
+                      "example_en": "Можно счёт, пожалуйста?",
+                      "example_ru": "May I have the bill, please?",
+                      "highlight": "счёт",
+                      "tts_text": "Можно счёт, пожалуйста?"
+                    },
+                    {
+                      "chip_label": "Очень вкусно!",
+                      "meaning": "Very delicious!",
+                      "example_en": "Можно меню, пожалуйста?",
+                      "example_ru": "May I have the menu, please?",
+                      "highlight": "Можно",
+                      "tts_text": "Можно меню, пожалуйста?"
+                    }
+                  ],
+                  "mini_check": {
+                    "prompt": "Попробуй сразу применить:",
+                    "sentence": "_____ меню, пожалуйста?",
+                    "translation": "May I have the menu, please?",
+                    "options": [
+                      "Очень",
+                      "Можно"
+                    ],
+                    "expected": "Можно",
+                    "tip": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations."
+                  },
+                  "rule_ids": [
+                    "rule_ru_mozhno"
+                  ]
+                },
+                {
+                  "id": "ru_cafe_l2_context_demo",
+                  "stage": 3,
+                  "type": "context_demo",
+                  "title": "Попробуй в живом диалоге",
+                  "subtitle": "Нажми на естественный ответ в этой ситуации, чтобы сразу увидеть, как работает правило.",
+                  "image": "/assets/cards/apple_coffee.png",
+                  "interactive_pick": {
+                    "speaker_name": "Waiter",
+                    "avatar": "/assets/avatars/avatar_3.png",
+                    "speaker_a": "Вам всё понравилось?",
+                    "speaker_a_ru": "Did you enjoy everything?",
+                    "options": [
+                      "Да, очень вкусно! Можно счёт, пожалуйста?",
+                      "Нет, это мой папа и зонт."
+                    ],
+                    "correct": "Да, очень вкусно! Можно счёт, пожалуйста?",
+                    "why": "Natural and polite Russian!"
+                  },
+                  "situations": [
+                    {
+                      "badge": "Живой пример",
+                      "en": "Можно меню, пожалуйста?",
+                      "ru": "May I have the menu, please?",
+                      "highlight": "Можно",
+                      "why": "Обрати внимание на форму «Можно». «Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations."
+                    },
+                    {
+                      "badge": "В разговоре",
+                      "speaker_a": "Вам всё понравилось?",
+                      "speaker_a_ru": "Did you enjoy everything?",
+                      "en": "Да, очень вкусно! Можно счёт, пожалуйста?",
+                      "ru": "Естественный ответ в разговоре",
+                      "highlight": "Можно",
+                      "why": "Natural and polite Russian!"
+                    }
+                  ],
+                  "word_keys": [
+                    "kofe"
+                  ],
                   "rule_ids": [
                     "rule_ru_mozhno"
                   ]
                 },
                 {
                   "id": "ru_cafe_l2_ex_1",
+                  "stage": 4,
                   "type": "fill_blank",
                   "prompt": "Заполни пропуск по изученному правилу",
                   "sentence": "_____ меню, пожалуйста?",
                   "translation": "May I have the menu, please?",
+                  "word_hints": {
+                    "меню": "menu",
+                    "пожалуйста": "please / you're welcome"
+                  },
+                  "nudge_hint": "Подумай о правиле «Polite requests with «Можно...»»",
+                  "clue_hint": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations.",
                   "options": [
                     "Очень",
                     "Можно",
@@ -1937,9 +2522,16 @@
                 },
                 {
                   "id": "ru_cafe_l2_ex_2",
+                  "stage": 5,
                   "type": "sentence_builder",
-                  "prompt": "Собери предложение на английском из слов",
+                  "prompt": "Собери предложение из слов",
                   "source_text": "May I have the bill, please?",
+                  "word_hints": {
+                    "счёт": "bill / check",
+                    "пожалуйста": "please / you're welcome"
+                  },
+                  "nudge_hint": "Первое слово в предложении: «Можно»",
+                  "clue_hint": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations.",
                   "tokens": [
                     "Можно",
                     "счёт,",
@@ -1956,10 +2548,16 @@
                 },
                 {
                   "id": "ru_cafe_l2_ex_3",
+                  "stage": 5,
                   "type": "error_correction",
-                  "prompt": "Найди и исправь грамматическую ошибку в предложении",
+                  "prompt": "Найди и исправь ошибку в предложении",
                   "broken_sentence": "Принесите завтрак, я хочу оплатить.",
                   "wrong_part": "завтрак",
+                  "word_hints": {
+                    "счёт": "bill / check"
+                  },
+                  "nudge_hint": "Обрати внимание на выделенный фрагмент «завтрак»",
+                  "clue_hint": "When you want to pay, ask for the «счёт» (bill).",
                   "options": [
                     "Принесите окно, я хочу оплатить.",
                     "Принесите зонт, я хочу оплатить.",
@@ -1985,11 +2583,79 @@
               "pass_threshold": 0,
               "steps": [
                 {
+                  "id": "ru_cafe_l3_w4",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "вкусно",
+                  "ipa": "/ˈfkusnə/",
+                  "example": "Паста очень вкусная!",
+                  "example_ru": "The pasta is very delicious!",
+                  "image": "/assets/cards/pizza_pasta.png",
+                  "tts_text": "вкусно",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "вкусно": "delicious"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Паста очень вкусная!»",
+                  "clue_hint": "Перевод примера: «The pasta is very delicious!» — догадайся, какое это слово!",
+                  "options": [
+                    "coffee",
+                    "delicious",
+                    "water",
+                    "menu"
+                  ],
+                  "expected": "delicious",
+                  "word_keys": [
+                    "vkusno"
+                  ],
+                  "explanation_correct": "Отлично! «вкусно» (/ˈfkusnə/) — «delicious».",
+                  "explanation_wrong": "«вкусно» (/ˈfkusnə/) переводится как «delicious». Пример: Паста очень вкусная!"
+                },
+                {
+                  "id": "ru_cafe_l3_w5",
+                  "stage": 1,
+                  "type": "word_discover",
+                  "is_new_word": true,
+                  "prompt": "Новое слово — выбери его значение",
+                  "target_word": "завтрак",
+                  "ipa": "/ˈzaftrək/",
+                  "example": "Завтрак готов.",
+                  "example_ru": "Breakfast is ready.",
+                  "image": "",
+                  "tts_text": "завтрак",
+                  "tts_lang": "ru",
+                  "word_hints": {
+                    "завтрак": "breakfast"
+                  },
+                  "nudge_hint": "Посмотри в живой фразе: «Завтрак готов.»",
+                  "clue_hint": "Перевод примера: «Breakfast is ready.» — догадайся, какое это слово!",
+                  "options": [
+                    "coffee",
+                    "water",
+                    "breakfast",
+                    "menu"
+                  ],
+                  "expected": "breakfast",
+                  "word_keys": [
+                    "zavtrak"
+                  ],
+                  "explanation_correct": "Отлично! «завтрак» (/ˈzaftrək/) — «breakfast».",
+                  "explanation_wrong": "«завтрак» (/ˈzaftrək/) переводится как «breakfast». Пример: Завтрак готов."
+                },
+                {
                   "id": "ru_cafe_l3_ex_1",
+                  "stage": 4,
                   "type": "image_word",
-                  "prompt": "Какое слово лучше всего соответствует иллюстрации?",
+                  "prompt": "Определи слово по иллюстрации",
                   "image": "/assets/cards/apple_coffee.png",
                   "caption_hint": "I love hot coffee.",
+                  "word_hints": {
+                    "кофе": "coffee"
+                  },
+                  "nudge_hint": "Посмотри на картинку и фразу: «I love hot coffee.»",
+                  "clue_hint": "Слово начинается на букву «К»",
                   "options": [
                     "кофе",
                     "вода",
@@ -2004,30 +2670,17 @@
                   "explanation_wrong": "На картинке — «кофе» (coffee)."
                 },
                 {
-                  "id": "ru_cafe_l3_ex_2",
-                  "type": "translate_ru_en",
-                  "prompt": "Выбери английский перевод для «menu»",
-                  "source_text": "menu",
-                  "options": [
-                    "кофе",
-                    "вода",
-                    "меню",
-                    "счёт"
-                  ],
-                  "expected": "меню",
-                  "tts_text": "меню",
-                  "tts_lang": "ru",
-                  "word_keys": [
-                    "menyu"
-                  ],
-                  "explanation_correct": "Верно! «menu» — это «меню».",
-                  "explanation_wrong": "Правильный перевод: «меню» (/mʲɪˈnʲu/)."
-                },
-                {
                   "id": "ru_cafe_l3_ex_3",
+                  "stage": 5,
                   "type": "sentence_builder",
-                  "prompt": "Составь предложение из отдельных слов",
+                  "prompt": "Переведите предложение",
                   "source_text": "Please bring the bill.",
+                  "word_hints": {
+                    "счёт": "bill / check",
+                    "пожалуйста": "please / you're welcome"
+                  },
+                  "nudge_hint": "Начни с «Принесите»",
+                  "clue_hint": "Здесь используется слово «счёт» (bill / check)",
                   "tokens": [
                     "Принесите",
                     "счёт,",
@@ -2043,26 +2696,10 @@
                   "explanation_wrong": "Правильный вариант: «Принесите счёт, пожалуйста.»."
                 },
                 {
-                  "id": "ru_cafe_l3_ex_4",
-                  "type": "multiple_choice",
-                  "prompt": "В каком предложении слово «вкусно» использовано правильно?",
-                  "options": [
-                    "Yesterday I вкусно a blue table.",
-                    "Паста очень вкусная!",
-                    "The вкусно is very Monday today.",
-                    "Please вкусно my seven clocks."
-                  ],
-                  "expected": "Паста очень вкусная!",
-                  "word_keys": [
-                    "vkusno"
-                  ],
-                  "explanation_correct": "Да! «Паста очень вкусная!» — «The pasta is very delicious!».",
-                  "explanation_wrong": "Естественное употребление: «Паста очень вкусная!» (The pasta is very delicious!)."
-                },
-                {
                   "id": "ru_cafe_l3_ex_5",
+                  "stage": 4,
                   "type": "match_pairs",
-                  "prompt": "Закрепи оставшиеся слова темы",
+                  "prompt": "Соедини изученные слова темы",
                   "pairs": [
                     {
                       "left": "меню",
@@ -2108,8 +2745,9 @@
               "steps": [
                 {
                   "id": "ru_cafe_l4_ex_1",
+                  "stage": 5,
                   "type": "listening_choice",
-                  "prompt": "Послушай фразу целиком и выбери её точный перевод",
+                  "prompt": "Прослушай предложение и определи его смысл",
                   "tts_text": "Завтрак готов.",
                   "tts_lang": "ru",
                   "transcript": "Завтрак готов.",
@@ -2127,9 +2765,28 @@
                   "explanation_wrong": "Прозвучала фраза «Завтрак готов.» — «Breakfast is ready.»."
                 },
                 {
+                  "id": "ru_cafe_l4_ex_type",
+                  "stage": 5,
+                  "type": "type_word",
+                  "is_hard": true,
+                  "prompt": "Самостоятельно введи слово по переводу",
+                  "source_text": "coffee",
+                  "context_sentence": "Я люблю горячий _____.",
+                  "hint_pattern": "к ·  ·  · ",
+                  "expected": "кофе",
+                  "tts_text": "кофе",
+                  "tts_lang": "ru",
+                  "word_keys": [
+                    "kofe"
+                  ],
+                  "explanation_correct": "Блестяще! Ты самостоятельно написал «кофе» (/ˈkofʲe/).",
+                  "explanation_wrong": "Правильное написание: «кофе» (coffee)."
+                },
+                {
                   "id": "ru_cafe_l4_ex_2",
+                  "stage": 5,
                   "type": "chat_dialogue",
-                  "prompt": "Продолжи переписку естественным ответом",
+                  "prompt": "Продолжи переписку подходящей репликой",
                   "contact": "Waiter",
                   "avatar": "/assets/avatars/avatar_3.png",
                   "status": "online",
@@ -2158,8 +2815,9 @@
                 },
                 {
                   "id": "ru_cafe_l4_ex_3",
+                  "stage": 5,
                   "type": "fill_blank",
-                  "prompt": "Вставь подходящее слово по смыслу",
+                  "prompt": "Заполни пропуск подходящим словом",
                   "sentence": "Дайте, пожалуйста, _____.",
                   "translation": "Please give me the menu.",
                   "options": [
@@ -2174,24 +2832,6 @@
                   ],
                   "explanation_correct": "Верно! «меню» (menu) точно подходит по смыслу.",
                   "explanation_wrong": "Здесь нужно слово «меню» — «menu»."
-                },
-                {
-                  "id": "ru_cafe_l4_ex_4",
-                  "type": "error_correction",
-                  "prompt": "Закрепи правило: исправь ошибку в предложении",
-                  "broken_sentence": "Принесите завтрак, я хочу оплатить.",
-                  "wrong_part": "завтрак",
-                  "options": [
-                    "Принесите счёт, я хочу оплатить.",
-                    "Принесите окно, я хочу оплатить.",
-                    "Принесите зонт, я хочу оплатить."
-                  ],
-                  "expected": "Принесите счёт, я хочу оплатить.",
-                  "rule_ids": [
-                    "rule_ru_mozhno"
-                  ],
-                  "explanation_correct": "Отлично! When you want to pay, ask for the «счёт» (bill).",
-                  "explanation_wrong": "Правильно: «Принесите счёт, я хочу оплатить.». When you want to pay, ask for the «счёт» (bill)."
                 }
               ]
             },
@@ -2207,10 +2847,16 @@
               "steps": [
                 {
                   "id": "ru_cafe_cp_1",
+                  "stage": 6,
                   "type": "translate_en_ru",
-                  "prompt": "Переведи слово: «счёт»",
+                  "prompt": "Переведи изученное слово: «счёт»",
                   "tts_text": "счёт",
                   "tts_lang": "ru",
+                  "word_hints": {
+                    "счёт": "bill / check"
+                  },
+                  "nudge_hint": "Посмотри на пример: «Принесите счёт, пожалуйста.»",
+                  "clue_hint": "Перевод примера: «Please bring the bill.»",
                   "options": [
                     "coffee",
                     "water",
@@ -2226,28 +2872,17 @@
                 },
                 {
                   "id": "ru_cafe_cp_2",
-                  "type": "translate_ru_en",
-                  "prompt": "Как по-английски «delicious»?",
-                  "source_text": "delicious",
-                  "options": [
-                    "кофе",
-                    "вкусно",
-                    "вода",
-                    "меню"
-                  ],
-                  "expected": "вкусно",
-                  "word_keys": [
-                    "vkusno"
-                  ],
-                  "explanation_correct": "Верно: «вкусно» (/ˈfkusnə/).",
-                  "explanation_wrong": "Правильный перевод: «вкусно»."
-                },
-                {
-                  "id": "ru_cafe_cp_3",
+                  "stage": 6,
                   "type": "fill_blank",
                   "prompt": "Примени грамматическое правило темы",
                   "sentence": "_____ меню, пожалуйста?",
                   "translation": "May I have the menu, please?",
+                  "word_hints": {
+                    "меню": "menu",
+                    "пожалуйста": "please / you're welcome"
+                  },
+                  "nudge_hint": "Вспомни паттерн «Polite requests with «Можно...»»",
+                  "clue_hint": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations.",
                   "options": [
                     "Очень",
                     "is",
@@ -2262,10 +2897,16 @@
                   "explanation_wrong": "Правильный ответ: «Можно». «Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations."
                 },
                 {
-                  "id": "ru_cafe_cp_4",
+                  "id": "ru_cafe_cp_3",
+                  "stage": 6,
                   "type": "sentence_builder",
-                  "prompt": "Собери предложение по-английски",
+                  "prompt": "Собери предложение по памяти",
                   "source_text": "I love hot coffee.",
+                  "word_hints": {
+                    "кофе": "coffee"
+                  },
+                  "nudge_hint": "Начни с «Я»",
+                  "clue_hint": "Используй слово «кофе» (coffee)",
                   "tokens": [
                     "Я",
                     "люблю",
@@ -2285,13 +2926,38 @@
                   "explanation_wrong": "Правильное предложение: «Я люблю горячий кофе.»."
                 },
                 {
+                  "id": "ru_cafe_cp_4",
+                  "stage": 6,
+                  "type": "type_word",
+                  "is_hard": true,
+                  "prompt": "Напиши слово по памяти",
+                  "source_text": "breakfast",
+                  "word_hints": {
+                    "breakfast": "завтрак"
+                  },
+                  "nudge_hint": "Слово из примера: «Breakfast is ready.»",
+                  "clue_hint": "Первая буква: «З», длина: 7 букв",
+                  "expected": "завтрак",
+                  "word_keys": [
+                    "zavtrak"
+                  ],
+                  "explanation_correct": "Точно! «завтрак» написано без ошибок.",
+                  "explanation_wrong": "Правильное написание: «завтрак»."
+                },
+                {
                   "id": "ru_cafe_cp_5",
+                  "stage": 6,
                   "type": "listening_choice",
-                  "prompt": "Послушай слово и выбери верный перевод",
+                  "prompt": "Послушай и выбери точный перевод",
                   "tts_text": "завтрак",
                   "tts_lang": "ru",
                   "transcript": "завтрак",
                   "ipa": "/ˈzaftrək/",
+                  "word_hints": {
+                    "завтрак": "breakfast"
+                  },
+                  "nudge_hint": "Пример использования: «Завтрак готов.»",
+                  "clue_hint": "Перевод примера: «Breakfast is ready.»",
                   "options": [
                     "breakfast",
                     "coffee",
@@ -2307,8 +2973,9 @@
                 },
                 {
                   "id": "ru_cafe_cp_6",
+                  "stage": 6,
                   "type": "chat_dialogue",
-                  "prompt": "Примени материал темы в живом диалоге",
+                  "prompt": "Примени изученный материал в переписке",
                   "contact": "Waiter",
                   "avatar": "/assets/avatars/avatar_3.png",
                   "status": "online",
@@ -2319,6 +2986,9 @@
                       "ru": "Did you enjoy everything?"
                     }
                   ],
+                  "word_hints": {},
+                  "nudge_hint": "Собеседник говорит: «Did you enjoy everything?»",
+                  "clue_hint": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations.",
                   "options": [
                     "Нет, это мой папа и зонт.",
                     "Да, очень вкусно! Можно счёт, пожалуйста?",

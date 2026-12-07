@@ -1169,62 +1169,129 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         opts.insert(idx, correct)
         return opts
 
-    # LESSON 1: Знакомство с новыми словами (Teach FIRST -> gentle varied recall)
+    # Build global illustrated word pool for 2x2 Duolingo-style picture cards!
+    illustrated_pool = [w for w in global_words if w.get("image")]
+    word_hints_map: dict[str, str] = {}
+    for w in global_words:
+        for part in w["word"].lower().split():
+            word_hints_map.setdefault(part.strip(".,!?"), w["translation"])
+    for k_common, v_common in (
+        ("this", "это / этот"),
+        ("is", "есть (глагол-связка)"),
+        ("are", "есть (мн. ч.)"),
+        ("am", "есть (для I)"),
+        ("a", "неопр. артикль"),
+        ("an", "неопр. артикль"),
+        ("the", "определённый артикль"),
+        ("my", "мой / моя / мои"),
+        ("your", "твой / ваш"),
+        ("his", "его"),
+        ("her", "её"),
+        ("our", "наш"),
+        ("in", "в"),
+        ("on", "на / в"),
+        ("at", "в / у"),
+        ("to", "к / в"),
+        ("we", "мы"),
+        ("i", "я"),
+        ("you", "ты / вы"),
+        ("he", "он"),
+        ("she", "она"),
+        ("they", "они"),
+    ):
+        word_hints_map.setdefault(k_common, v_common)
+
+    def hints_for_sentence(sent: str) -> dict[str, str]:
+        out_h: dict[str, str] = {}
+        for raw_t in sent.split():
+            clean_t = raw_t.strip(".,!?;:«»\"'").lower()
+            if clean_t in word_hints_map:
+                out_h[clean_t] = word_hints_map[clean_t]
+        return out_h
+
+    # Build 2x2 illustrated choice options (Stage 4 Primary Practice — matches Duolingo frame_03!)
+    img_word = next((w for w in words if w.get("image")), words[0])
+    img_distractors: list[dict[str, str]] = []
+    seen_imgs = {img_word.get("image") or topic["image"]}
+    for cand in illustrated_pool:
+        c_img = cand.get("image")
+        if cand["word"] != img_word["word"] and c_img and c_img not in seen_imgs:
+            seen_imgs.add(c_img)
+            img_distractors.append({"label": cand["translation"], "value": cand["translation"], "image": c_img})
+        if len(img_distractors) == 3:
+            break
+    img_correct_card = {
+        "label": img_word["translation"],
+        "value": img_word["translation"],
+        "image": img_word.get("image") or topic["image"],
+    }
+    img_cards_2x2 = list(img_distractors[:3])
+    img_cards_2x2.insert(1 % (len(img_cards_2x2) + 1), img_correct_card)
+
+    def make_word_discover_step(w: dict[str, Any], step_id: str, shift: int) -> dict[str, Any]:
+        return {
+            "id": step_id,
+            "stage": 1,
+            "type": "word_discover",
+            "is_new_word": True,
+            "prompt": "Новое слово — выбери его значение",
+            "target_word": w["word"],
+            "ipa": w["ipa"],
+            "example": w["example"],
+            "example_ru": w["example_ru"],
+            "image": w.get("image") or "",
+            "tts_text": w["word"],
+            "tts_lang": "en",
+            "word_hints": {w["word"].lower(): w["translation"]},
+            "nudge_hint": f"Посмотри в живой фразе: «{w['example']}»",
+            "clue_hint": f"Перевод примера: «{w['example_ru']}» — догадайся, какое это слово!",
+            "options": place_options(w["translation"], _distractors(w["translation"], ru_pool), shift),
+            "expected": w["translation"],
+            "word_keys": [w["key"]],
+            "explanation_correct": f"Отлично! «{w['word']}» ({w['ipa']}) — «{w['translation']}».",
+            "explanation_wrong": f"«{w['word']}» ({w['ipa']}) переводится как «{w['translation']}». Пример: {w['example']}",
+        }
+
+    # LESSON 1: Постепенное интерактивное знакомство (по 1 новому слову + 4 кнопки -> картинки 2x2 -> пары!)
     l1_steps: list[dict[str, Any]] = [
+        make_word_discover_step(words[0], f"{tid}_l1_w0", 1),
+        make_word_discover_step(words[1], f"{tid}_l1_w1", 2),
         {
-            "id": f"{tid}_l1_teach_1",
-            "type": "vocab_intro",
-            "title": f"{topic['title_target']} — {topic['title']}",
-            "subtitle": "Познакомься с первыми словами темы. Послушай произношение и примеры.",
-            "words": words[:3],
-            "word_keys": [w["key"] for w in words[:3]],
-        },
-        {
-            "id": f"{tid}_l1_teach_2",
-            "type": "vocab_intro",
-            "title": f"{topic['title_target']} — ещё 3 слова",
-            "subtitle": "Небольшие порции запоминаются быстрее. Нажми на динамик, чтобы услышать каждое слово.",
-            "words": words[3:6],
-            "word_keys": [w["key"] for w in words[3:6]],
-        },
-        {
-            "id": f"{tid}_l1_ex_1",
-            "type": "translate_en_ru",
-            "prompt": f"Как переводится слово «{words[0]['word']}»?",
-            "tts_text": words[0]["word"],
+            "id": f"{tid}_l1_ex_img",
+            "stage": 4,
+            "type": "image_choice",
+            "is_new_word": True,
+            "prompt": "Выберите верную картинку",
+            "target_word": img_word["word"],
+            "ipa": img_word["ipa"],
+            "example": img_word["example"],
+            "example_ru": img_word["example_ru"],
+            "tts_text": img_word["word"],
             "tts_lang": "en",
-            "options": place_options(words[0]["translation"], _distractors(words[0]["translation"], ru_pool), 1),
-            "expected": words[0]["translation"],
-            "word_keys": [words[0]["key"]],
-            "explanation_correct": f"Верно! «{words[0]['word']}» означает «{words[0]['translation']}». Пример: {words[0]['example']}",
-            "explanation_wrong": f"«{words[0]['word']}» переводится как «{words[0]['translation']}». Запомни по примеру: {words[0]['example']}",
+            "word_hints": {img_word["word"].lower(): img_word["translation"]},
+            "nudge_hint": f"Послушай и посмотри на пример: «{img_word['example']}»",
+            "clue_hint": f"По смыслу фразы: «{img_word['example_ru']}»",
+            "image_options": img_cards_2x2,
+            "expected": img_word["translation"],
+            "word_keys": [img_word["key"]],
+            "explanation_correct": f"Верно! «{img_word['word']}» переводится как «{img_word['translation']}».",
+            "explanation_wrong": f"Запомни: «{img_word['word']}» ({img_word['ipa']}) — это «{img_word['translation']}».",
         },
-        {
-            "id": f"{tid}_l1_ex_2",
-            "type": "listening_choice",
-            "prompt": "Прослушай произношение и выбери правильный перевод",
-            "tts_text": words[1]["word"],
-            "tts_lang": "en",
-            "transcript": words[1]["word"],
-            "ipa": words[1]["ipa"],
-            "options": place_options(words[1]["translation"], _distractors(words[1]["translation"], ru_pool), 2),
-            "expected": words[1]["translation"],
-            "word_keys": [words[1]["key"]],
-            "explanation_correct": f"Отличный слух! Прозвучало «{words[1]['word']}» ({words[1]['translation']}).",
-            "explanation_wrong": f"Это слово «{words[1]['word']}» — «{words[1]['translation']}».",
-        },
+        make_word_discover_step(words[2], f"{tid}_l1_w2", 0),
+        make_word_discover_step(words[3], f"{tid}_l1_w3", 3),
         {
             "id": f"{tid}_l1_ex_3",
+            "stage": 4,
             "type": "match_pairs",
-            "prompt": "Соедини изученные слова с их переводами",
+            "prompt": "Соедини изученные слова с переводами",
             "pairs": [{"left": w["word"], "right": w["translation"], "key": w["key"]} for w in words[:4]],
             "word_keys": [w["key"] for w in words[:4]],
             "explanation_correct": "Все пары собраны верно — отличное закрепление!",
-            "explanation_wrong": "Обрати внимание на пары, в которых возникла путаница — мы вернёмся к ним в повторении.",
+            "explanation_wrong": "Слова, вызвавшие затруднение, автоматически запланированы на повторение.",
         },
     ]
 
-    # LESSON 2: Грамматика темы (Visual Rule Explanation -> Guided Application)
+    # LESSON 2: Интерактивная песочница грамматики (вместо таблицы!) -> Интерактивный диалог -> Практика правила
     ex0 = rule["examples"][0]
     ex1 = rule["examples"][min(1, len(rule["examples"]) - 1)]
     hl0 = ex0["highlight"]
@@ -1234,19 +1301,84 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         if fb.lower() != hl0.lower() and fb not in rule_distractors:
             rule_distractors.append(fb)
 
+    sandbox_chips = []
+    for idx_r, row in enumerate(rule.get("table", [])):
+        ex_pair = rule["examples"][idx_r % max(1, len(rule.get("examples", [])))]
+        sandbox_chips.append(
+            {
+                "chip_label": row["left"],
+                "meaning": row["right"],
+                "example_en": ex_pair["en"],
+                "example_ru": ex_pair["ru"],
+                "highlight": ex_pair.get("highlight", ""),
+                "tts_text": ex_pair["en"],
+            }
+        )
+
     l2_steps: list[dict[str, Any]] = [
         {
             "id": f"{tid}_l2_grammar",
+            "stage": 2,
             "type": "grammar_intro",
             "rule": rule,
+            "sandbox_chips": sandbox_chips,
+            "mini_check": {
+                "prompt": "Попробуй сразу применить:",
+                "sentence": blank_sent,
+                "translation": ex0["ru"],
+                "options": place_options(hl0, rule_distractors[:1], 1),
+                "expected": hl0,
+                "tip": rule["contrast_tip"],
+            },
+            "rule_ids": [rule["id"]],
+        },
+        {
+            "id": f"{tid}_l2_context_demo",
+            "stage": 3,
+            "type": "context_demo",
+            "title": "Попробуй в живом диалоге",
+            "subtitle": "Нажми на естественный ответ в этой ситуации, чтобы сразу увидеть, как работает правило.",
+            "image": topic.get("image") or "/assets/cards/friends_cafe.png",
+            "interactive_pick": {
+                "speaker_name": dlg["contact"],
+                "avatar": dlg["avatar"],
+                "speaker_a": dlg["messages"][0]["text"],
+                "speaker_a_ru": dlg["messages"][0]["ru"],
+                "options": place_options(dlg["correct"], [o for o in dlg["options"] if o != dlg["correct"]][:1], 0),
+                "correct": dlg["correct"],
+                "why": dlg["explanation_correct"],
+            },
+            "situations": [
+                {
+                    "badge": "Живой пример",
+                    "en": ex0["en"],
+                    "ru": ex0["ru"],
+                    "highlight": ex0["highlight"],
+                    "why": f"Обрати внимание на форму «{ex0['highlight']}». {rule['contrast_tip']}",
+                },
+                {
+                    "badge": "В разговоре",
+                    "speaker_a": dlg["messages"][0]["text"],
+                    "speaker_a_ru": dlg["messages"][0]["ru"],
+                    "en": dlg["correct"],
+                    "ru": "Естественный ответ в разговоре",
+                    "highlight": hl0 if hl0.lower() in dlg["correct"].lower() else words[0]["word"],
+                    "why": dlg["explanation_correct"],
+                },
+            ],
+            "word_keys": [words[0]["key"]],
             "rule_ids": [rule["id"]],
         },
         {
             "id": f"{tid}_l2_ex_1",
+            "stage": 4,
             "type": "fill_blank",
             "prompt": "Заполни пропуск по изученному правилу",
             "sentence": blank_sent,
             "translation": ex0["ru"],
+            "word_hints": hints_for_sentence(ex0["en"]),
+            "nudge_hint": f"Подумай о правиле «{rule['title']}»",
+            "clue_hint": rule["contrast_tip"],
             "options": place_options(hl0, rule_distractors[:3], 1),
             "expected": hl0,
             "rule_ids": [rule["id"]],
@@ -1255,9 +1387,13 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
         {
             "id": f"{tid}_l2_ex_2",
+            "stage": 5,
             "type": "sentence_builder",
-            "prompt": "Собери предложение на английском из слов",
+            "prompt": "Собери предложение из слов",
             "source_text": ex1["ru"],
+            "word_hints": hints_for_sentence(ex1["en"]),
+            "nudge_hint": f"Первое слово в предложении: «{_tokens_for_sentence(ex1['en'])[0]}»",
+            "clue_hint": rule["contrast_tip"],
             "tokens": _tokens_for_sentence(ex1["en"]),
             "expected": " ".join(_tokens_for_sentence(ex1["en"])),
             "tts_text": ex1["en"],
@@ -1268,10 +1404,14 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
         {
             "id": f"{tid}_l2_ex_3",
+            "stage": 5,
             "type": "error_correction",
-            "prompt": "Найди и исправь грамматическую ошибку в предложении",
+            "prompt": "Найди и исправь ошибку в предложении",
             "broken_sentence": err["sentence"],
             "wrong_part": err["wrong_part"],
+            "word_hints": hints_for_sentence(err["correct_sentence"]),
+            "nudge_hint": f"Обрати внимание на выделенный фрагмент «{err['wrong_part']}»",
+            "clue_hint": err["explanation"],
             "options": place_options(err["correct_sentence"], [o for o in err["options"] if o != err["correct_sentence"]], 2),
             "expected": err["correct_sentence"],
             "rule_ids": [rule["id"]],
@@ -1280,16 +1420,20 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
     ]
 
-    # LESSON 3: Практика слов и изображений (Diverse formats, no back-to-back repeats)
-    img_word = next((w for w in words if w.get("image")), words[0])
-    img_src = img_word.get("image") or topic["image"]
+    # LESSON 3: Постепенное добавление слов 5 и 6 + закрепление и сборка предложений
     l3_steps: list[dict[str, Any]] = [
+        make_word_discover_step(words[4], f"{tid}_l3_w4", 1),
+        make_word_discover_step(words[5], f"{tid}_l3_w5", 2),
         {
             "id": f"{tid}_l3_ex_1",
+            "stage": 4,
             "type": "image_word",
-            "prompt": "Какое слово лучше всего соответствует иллюстрации?",
-            "image": img_src,
+            "prompt": "Определи слово по иллюстрации",
+            "image": img_word.get("image") or topic["image"],
             "caption_hint": img_word["example_ru"],
+            "word_hints": {img_word["word"].lower(): img_word["translation"]},
+            "nudge_hint": f"Посмотри на картинку и фразу: «{img_word['example_ru']}»",
+            "clue_hint": f"Слово начинается на букву «{img_word['word'][0].upper()}»",
             "options": place_options(img_word["word"], _distractors(img_word["word"], en_pool), 0),
             "expected": img_word["word"],
             "word_keys": [img_word["key"]],
@@ -1297,23 +1441,14 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
             "explanation_wrong": f"На картинке — «{img_word['word']}» ({img_word['translation']}).",
         },
         {
-            "id": f"{tid}_l3_ex_2",
-            "type": "translate_ru_en",
-            "prompt": f"Выбери английский перевод для «{words[2]['translation']}»",
-            "source_text": words[2]["translation"],
-            "options": place_options(words[2]["word"], _distractors(words[2]["word"], en_pool), 2),
-            "expected": words[2]["word"],
-            "tts_text": words[2]["word"],
-            "tts_lang": "en",
-            "word_keys": [words[2]["key"]],
-            "explanation_correct": f"Верно! «{words[2]['translation']}» — это «{words[2]['word']}».",
-            "explanation_wrong": f"Правильный перевод: «{words[2]['word']}» ({words[2]['ipa']}).",
-        },
-        {
             "id": f"{tid}_l3_ex_3",
+            "stage": 5,
             "type": "sentence_builder",
-            "prompt": "Составь предложение из отдельных слов",
+            "prompt": "Переведите предложение",
             "source_text": words[3]["example_ru"],
+            "word_hints": hints_for_sentence(words[3]["example"]),
+            "nudge_hint": f"Начни с «{_tokens_for_sentence(words[3]['example'])[0]}»",
+            "clue_hint": f"Здесь используется слово «{words[3]['word']}» ({words[3]['translation']})",
             "tokens": _tokens_for_sentence(words[3]["example"]),
             "expected": " ".join(_tokens_for_sentence(words[3]["example"])),
             "tts_text": words[3]["example"],
@@ -1323,27 +1458,10 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
             "explanation_wrong": f"Правильный вариант: «{words[3]['example']}».",
         },
         {
-            "id": f"{tid}_l3_ex_4",
-            "type": "multiple_choice",
-            "prompt": f"В каком предложении слово «{words[4]['word']}» использовано правильно?",
-            "options": place_options(
-                words[4]["example"],
-                [
-                    f"Yesterday I {words[4]['word']} a blue table.",
-                    f"The {words[4]['word']} is very Monday today.",
-                    f"Please {words[4]['word']} my seven clocks.",
-                ],
-                1,
-            ),
-            "expected": words[4]["example"],
-            "word_keys": [words[4]["key"]],
-            "explanation_correct": f"Да! «{words[4]['example']}» — «{words[4]['example_ru']}».",
-            "explanation_wrong": f"Естественное употребление: «{words[4]['example']}» ({words[4]['example_ru']}).",
-        },
-        {
             "id": f"{tid}_l3_ex_5",
+            "stage": 4,
             "type": "match_pairs",
-            "prompt": "Закрепи оставшиеся слова темы",
+            "prompt": "Соедини изученные слова темы",
             "pairs": [{"left": w["word"], "right": w["translation"], "key": w["key"]} for w in words[2:6]],
             "word_keys": [w["key"] for w in words[2:6]],
             "explanation_correct": "Отличная работа — все 4 пары точны!",
@@ -1351,12 +1469,14 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
     ]
 
-    # LESSON 4: Живое общение, аудирование и исправление ошибок
+    # LESSON 4: Этап 5 — Практическое применение (Ввод слова вручную type_word, аудирование, диалог, пропуск!)
+    type_target = next((w for w in words if " " not in w["word"] and len(w["word"]) >= 3), words[0])
     l4_steps: list[dict[str, Any]] = [
         {
             "id": f"{tid}_l4_ex_1",
+            "stage": 5,
             "type": "listening_choice",
-            "prompt": "Послушай фразу целиком и выбери её точный перевод",
+            "prompt": "Прослушай предложение и определи его смысл",
             "tts_text": words[5]["example"],
             "tts_lang": "en",
             "transcript": words[5]["example"],
@@ -1371,9 +1491,28 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
             "explanation_wrong": f"Прозвучала фраза «{words[5]['example']}» — «{words[5]['example_ru']}».",
         },
         {
+            "id": f"{tid}_l4_ex_type",
+            "stage": 5,
+            "type": "type_word",
+            "is_hard": True,
+            "prompt": "Самостоятельно введи слово по переводу",
+            "source_text": type_target["translation"],
+            "context_sentence": type_target["example"].replace(type_target["word"], "_____", 1)
+            if type_target["word"] in type_target["example"]
+            else "",
+            "hint_pattern": f"{type_target['word'][0]}{' · ' * (len(type_target['word']) - 1)}",
+            "expected": type_target["word"],
+            "tts_text": type_target["word"],
+            "tts_lang": "en",
+            "word_keys": [type_target["key"]],
+            "explanation_correct": f"Блестяще! Ты самостоятельно написал «{type_target['word']}» ({type_target['ipa']}).",
+            "explanation_wrong": f"Правильное написание: «{type_target['word']}» ({type_target['translation']}).",
+        },
+        {
             "id": f"{tid}_l4_ex_2",
+            "stage": 5,
             "type": "chat_dialogue",
-            "prompt": "Продолжи переписку естественным ответом",
+            "prompt": "Продолжи переписку подходящей репликой",
             "contact": dlg["contact"],
             "avatar": dlg["avatar"],
             "status": dlg["status"],
@@ -1387,8 +1526,9 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
         {
             "id": f"{tid}_l4_ex_3",
+            "stage": 5,
             "type": "fill_blank",
-            "prompt": "Вставь подходящее слово по смыслу",
+            "prompt": "Заполни пропуск подходящим словом",
             "sentence": words[2]["example"].replace(words[2]["word"], "_____", 1)
             if words[2]["word"].lower() in words[2]["example"].lower()
             else f"{words[2]['example']} (_____ = {words[2]['translation']})",
@@ -1399,28 +1539,21 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
             "explanation_correct": f"Верно! «{words[2]['word']}» ({words[2]['translation']}) точно подходит по смыслу.",
             "explanation_wrong": f"Здесь нужно слово «{words[2]['word']}» — «{words[2]['translation']}».",
         },
-        {
-            "id": f"{tid}_l4_ex_4",
-            "type": "error_correction",
-            "prompt": "Закрепи правило: исправь ошибку в предложении",
-            "broken_sentence": err["sentence"],
-            "wrong_part": err["wrong_part"],
-            "options": place_options(err["correct_sentence"], [o for o in err["options"] if o != err["correct_sentence"]], 0),
-            "expected": err["correct_sentence"],
-            "rule_ids": [rule["id"]],
-            "explanation_correct": f"Отлично! {err['explanation']}",
-            "explanation_wrong": f"Правильно: «{err['correct_sentence']}». {err['explanation']}",
-        },
     ]
 
-    # LESSON 5: Итоговая проверка знаний (Checkpoint — no hints, >=70% required to unlock next topic!)
+    # LESSON 5: Этап 6 — Итоговая проверка знаний (со встроенным подсмотром значения по тапу, >=70% открывает следующую тему)
+    cp_type_target = next((w for w in reversed(words) if " " not in w["word"] and len(w["word"]) >= 3), words[-1])
     l5_steps: list[dict[str, Any]] = [
         {
             "id": f"{tid}_cp_1",
+            "stage": 6,
             "type": "translate_en_ru",
-            "prompt": f"Переведи слово: «{words[3]['word']}»",
+            "prompt": f"Переведи изученное слово: «{words[3]['word']}»",
             "tts_text": words[3]["word"],
             "tts_lang": "en",
+            "word_hints": {words[3]["word"].lower(): words[3]["translation"]},
+            "nudge_hint": f"Посмотри на пример: «{words[3]['example']}»",
+            "clue_hint": f"Перевод примера: «{words[3]['example_ru']}»",
             "options": place_options(words[3]["translation"], _distractors(words[3]["translation"], ru_pool), 2),
             "expected": words[3]["translation"],
             "word_keys": [words[3]["key"]],
@@ -1429,21 +1562,14 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
         {
             "id": f"{tid}_cp_2",
-            "type": "translate_ru_en",
-            "prompt": f"Как по-английски «{words[4]['translation']}»?",
-            "source_text": words[4]["translation"],
-            "options": place_options(words[4]["word"], _distractors(words[4]["word"], en_pool), 1),
-            "expected": words[4]["word"],
-            "word_keys": [words[4]["key"]],
-            "explanation_correct": f"Верно: «{words[4]['word']}» ({words[4]['ipa']}).",
-            "explanation_wrong": f"Правильный перевод: «{words[4]['word']}».",
-        },
-        {
-            "id": f"{tid}_cp_3",
+            "stage": 6,
             "type": "fill_blank",
             "prompt": "Примени грамматическое правило темы",
             "sentence": blank_sent,
             "translation": ex0["ru"],
+            "word_hints": hints_for_sentence(ex0["en"]),
+            "nudge_hint": f"Вспомни паттерн «{rule['title']}»",
+            "clue_hint": rule["contrast_tip"],
             "options": place_options(hl0, rule_distractors[:3], 2),
             "expected": hl0,
             "rule_ids": [rule["id"]],
@@ -1451,10 +1577,14 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
             "explanation_wrong": f"Правильный ответ: «{hl0}». {rule['contrast_tip']}",
         },
         {
-            "id": f"{tid}_cp_4",
+            "id": f"{tid}_cp_3",
+            "stage": 6,
             "type": "sentence_builder",
-            "prompt": "Собери предложение по-английски",
+            "prompt": "Собери предложение по памяти",
             "source_text": words[0]["example_ru"],
+            "word_hints": hints_for_sentence(words[0]["example"]),
+            "nudge_hint": f"Начни с «{_tokens_for_sentence(words[0]['example'])[0]}»",
+            "clue_hint": f"Используй слово «{words[0]['word']}» ({words[0]['translation']})",
             "tokens": _tokens_for_sentence(words[0]["example"]),
             "expected": " ".join(_tokens_for_sentence(words[0]["example"])),
             "tts_text": words[0]["example"],
@@ -1465,13 +1595,32 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
             "explanation_wrong": f"Правильное предложение: «{words[0]['example']}».",
         },
         {
+            "id": f"{tid}_cp_4",
+            "stage": 6,
+            "type": "type_word",
+            "is_hard": True,
+            "prompt": "Напиши слово по памяти",
+            "source_text": cp_type_target["translation"],
+            "word_hints": {cp_type_target["translation"].lower(): cp_type_target["word"]},
+            "nudge_hint": f"Слово из примера: «{cp_type_target['example_ru']}»",
+            "clue_hint": f"Первая буква: «{cp_type_target['word'][0].upper()}», длина: {len(cp_type_target['word'])} букв",
+            "expected": cp_type_target["word"],
+            "word_keys": [cp_type_target["key"]],
+            "explanation_correct": f"Точно! «{cp_type_target['word']}» написано без ошибок.",
+            "explanation_wrong": f"Правильное написание: «{cp_type_target['word']}».",
+        },
+        {
             "id": f"{tid}_cp_5",
+            "stage": 6,
             "type": "listening_choice",
-            "prompt": "Послушай слово и выбери верный перевод",
+            "prompt": "Послушай и выбери точный перевод",
             "tts_text": words[5]["word"],
             "tts_lang": "en",
             "transcript": words[5]["word"],
             "ipa": words[5]["ipa"],
+            "word_hints": {words[5]["word"].lower(): words[5]["translation"]},
+            "nudge_hint": f"Пример использования: «{words[5]['example']}»",
+            "clue_hint": f"Перевод примера: «{words[5]['example_ru']}»",
             "options": place_options(words[5]["translation"], _distractors(words[5]["translation"], ru_pool), 0),
             "expected": words[5]["translation"],
             "word_keys": [words[5]["key"]],
@@ -1480,12 +1629,16 @@ def _build_topic_lessons_ru_en(topic: dict[str, Any], global_words: list[dict[st
         },
         {
             "id": f"{tid}_cp_6",
+            "stage": 6,
             "type": "chat_dialogue",
-            "prompt": "Примени материал темы в живом диалоге",
+            "prompt": "Примени изученный материал в переписке",
             "contact": dlg["contact"],
             "avatar": dlg["avatar"],
             "status": dlg["status"],
             "messages": dlg["messages"],
+            "word_hints": hints_for_sentence(dlg["messages"][0]["text"]),
+            "nudge_hint": f"Собеседник говорит: «{dlg['messages'][0].get('ru', '')}»",
+            "clue_hint": rule["contrast_tip"],
             "options": place_options(dlg["correct"], [o for o in dlg["options"] if o != dlg["correct"]], 1),
             "expected": dlg["correct"],
             "rule_ids": [rule["id"]],

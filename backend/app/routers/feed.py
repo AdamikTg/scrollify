@@ -7,11 +7,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.database import get_db
-from backend.app.models import MaterialProgress, User, utcnow
+from backend.app.models import MaterialProgress, User, UserWordMastery, utcnow
 from backend.app.security import get_current_user
 from backend.app.services.adaptive import (
     TopicLockedError,
     build_adaptive_feed,
+    build_word_intro_choices,
     update_material_mastery,
 )
 from backend.app.services.content_loader import get_content_store
@@ -41,11 +42,27 @@ class AnswerPayload(BaseModel):
     matched_pairs: list[list[str]] | None = Field(default=None, max_length=12)
     hints_used: int = 0
     first_try: bool = True
+    attempt_num: int = 3  # 1=nudge, 2=hint 50/50, 3=interactive breakdown
 
 
 class HintPayload(BaseModel):
     material_id: str
     stage: int  # 1, 2, or 3
+
+
+class StudyAckPayload(BaseModel):
+    material_id: str = Field(max_length=64)
+
+
+TEACHING_CARD_FORMATS = {
+    "word_intro",
+    "grammar_card",
+    "grammar_rule",
+    "grammar_intro",
+    "fact",
+    "situation",
+    "example_usage",
+}
 
 
 def _normalize_text(s: str) -> str:
@@ -151,6 +168,43 @@ async def record_swipe(
     premium, _ = await is_premium_active(db, user)
     usage = await get_or_create_daily_usage(db, user)
 
+    direction = user.direction
+
+    # STRICT MANDATORY LEARNING PROGRESSION:
+    # Cannot swipe FORWARD past an incomplete exercise or unstudied explanation card!
+    # Going BACKWARD (direction_delta < 0) to review prior words/rules is ALWAYS allowed.
+    if body.direction_delta > 0 and body.from_material_id:
+        from_mat = store.material(direction, body.from_material_id)
+        if from_mat is not None:
+            from_prog = await _get_or_create_progress(db, user, direction, from_mat)
+            mat_fmt = from_mat.get("format", "word_intro")
+            is_teaching = mat_fmt in TEACHING_CARD_FORMATS
+            step_done = (
+                (from_prog.attempts_count > 0 or from_prog.correct_count > 0)
+                if is_teaching
+                else (from_prog.correct_count > 0)
+            )
+            if not step_done:
+                limits = await get_limits_snapshot(db, user)
+                await db.commit()
+                msg = (
+                    "Сначала открой перевод и нажми «Изучено», чтобы перейти дальше."
+                    if (is_teaching and user.ui_language == "ru")
+                    else "Study this explanation and tap «Got it» before moving forward."
+                    if is_teaching
+                    else "Сначала выполни это задание верно, чтобы открыть следующий шаг!"
+                    if user.ui_language == "ru"
+                    else "Complete this exercise correctly to unlock the next card!"
+                )
+                return {
+                    "allowed": False,
+                    "step_locked": True,
+                    "limit_reached": False,
+                    "message": msg,
+                    "limits": limits,
+                    "new_achievements": [],
+                }
+
     if not premium and usage.swipes_count >= free_limit:
         limits = await get_limits_snapshot(db, user)
         await db.commit()
@@ -201,6 +255,25 @@ async def record_swipe(
     }
 
 
+@router.post("/study")
+async def acknowledge_study_card(
+    body: StudyAckPayload,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Marks a teaching/explanation card (word_intro / grammar_rule / example) as studied so forward progression unlocks."""
+    direction = user.direction
+    mat = get_content_store().material(direction, body.material_id)
+    if not mat:
+        raise HTTPException(status_code=404, detail="Material not found")
+    prog = await _get_or_create_progress(db, user, direction, mat)
+    prog.seen_count = max(1, prog.seen_count)
+    prog.attempts_count = max(1, prog.attempts_count)
+    prog.last_seen_at = utcnow()
+    await db.commit()
+    return {"ok": True, "studied": True, "material_id": body.material_id}
+
+
 @router.post("/hint")
 async def request_hint(
     body: HintPayload,
@@ -234,18 +307,25 @@ async def submit_answer(
     db: AsyncSession = Depends(get_db),
 ) -> dict:
     direction = user.direction
-    mat = get_content_store().material(direction, body.material_id)
+    store = get_content_store()
+    mat = store.material(direction, body.material_id)
     if not mat:
         raise HTTPException(status_code=404, detail="Material not found")
 
     fmt = mat.get("format")
     is_correct = False
     correct_display = ""
+    choice_opts: list[str] = []
+    correct_idx = -1
 
-    if fmt in ("standard_quiz", "chat_dialogue", "image_guess_mcq"):
+    if fmt == "word_intro":
+        choice_opts, correct_idx = build_word_intro_choices(mat, store.materials(direction))
+        correct_display = choice_opts[correct_idx] if 0 <= correct_idx < len(choice_opts) else str(mat.get("translation", ""))
+        is_correct = body.selected_index == correct_idx
+    elif fmt in ("standard_quiz", "chat_dialogue", "image_guess_mcq"):
         correct_idx = int(mat.get("correct_index", 0))
-        opts = mat.get("options") or []
-        correct_display = opts[correct_idx] if correct_idx < len(opts) else ""
+        choice_opts = list(mat.get("options") or [])
+        correct_display = choice_opts[correct_idx] if correct_idx < len(choice_opts) else ""
         is_correct = body.selected_index == correct_idx
     elif fmt == "image_guess_input":
         accepted = [_normalize_text(a) for a in (mat.get("accepted_answers") or [])]
@@ -274,6 +354,96 @@ async def submit_answer(
 
     prog = await _get_or_create_progress(db, user, direction, mat)
     prog.seen_count = max(1, prog.seen_count)
+    is_ru = user.ui_language == "ru"
+
+    # 3-STEP PROGRESSIVE INTERACTIVE SCAFFOLDING ON WRONG ANSWERS (DO NOT reveal full answer on attempts 1 & 2!)
+    if not is_correct and fmt != "two_columns" and body.attempt_num < 3:
+        hints = list(mat.get("hints") or [])
+        if body.attempt_num == 1:
+            nudge = ""
+            if fmt == "word_intro" and mat.get("example_target"):
+                nudge = (
+                    f"Посмотри на слово в живой фразе: «{mat['example_target']}»"
+                    if is_ru
+                    else f"See it in context: «{mat['example_target']}»"
+                )
+            elif hints:
+                nudge = hints[0]
+            else:
+                nudge = (
+                    "Не спеши — прислушайся к звучанию и попробуй другой вариант!"
+                    if is_ru
+                    else "Take another look — listen to the audio and try again!"
+                )
+            await db.commit()
+            return {
+                "is_correct": False,
+                "retry_allowed": True,
+                "scaffold_stage": 1,
+                "nudge": nudge,
+                "eliminated_index": body.selected_index,
+                "correct_display": "",
+                "explanation_wrong": "",
+                "mastery_score": prog.mastery_score,
+                "is_mastered": prog.is_mastered,
+                "current_streak": user.current_streak,
+                "max_streak": user.max_streak,
+                "celebration_tier": "none",
+                "reward": {"oranges_awarded": 0, "oranges_balance": user.oranges_balance},
+                "new_achievements": [],
+            }
+
+        # Attempt 2 -> Stage 2 Hint (50/50 elimination + clue)
+        extra_elim_idx = None
+        if choice_opts and 0 <= correct_idx < len(choice_opts):
+            for idx_opt in range(len(choice_opts)):
+                if idx_opt != correct_idx and idx_opt != body.selected_index:
+                    extra_elim_idx = idx_opt
+                    break
+        clue = ""
+        if fmt == "word_intro" and mat.get("example_translation"):
+            clue = (
+                f"Подсказка 50/50 — перевод фразы: «{mat['example_translation']}»"
+                if is_ru
+                else f"50/50 hint — phrase meaning: «{mat['example_translation']}»"
+            )
+        elif len(hints) >= 2:
+            clue = hints[1]
+        elif hints:
+            clue = hints[0]
+        else:
+            clue = (
+                "Убрали лишний вариант — осталось выбрать из двух!"
+                if is_ru
+                else "Extra wrong option removed — pick from the remaining two!"
+            )
+        first_token_hint = ""
+        if fmt == "sentence_builder" and mat.get("correct_tokens"):
+            first_token_hint = str(mat["correct_tokens"][0])
+        letter_hint = ""
+        if fmt == "image_guess_input" and correct_display:
+            pref = correct_display[: min(2, max(1, len(correct_display) - 1))]
+            letter_hint = f"{pref}{'·' * max(1, len(correct_display) - len(pref))}"
+        await db.commit()
+        return {
+            "is_correct": False,
+            "retry_allowed": True,
+            "scaffold_stage": 2,
+            "clue": clue,
+            "eliminated_index": body.selected_index,
+            "extra_eliminated_index": extra_elim_idx,
+            "first_token_hint": first_token_hint,
+            "letter_hint": letter_hint,
+            "correct_display": "",
+            "explanation_wrong": "",
+            "mastery_score": prog.mastery_score,
+            "is_mastered": prog.is_mastered,
+            "current_streak": user.current_streak,
+            "max_streak": user.max_streak,
+            "celebration_tier": "none",
+            "reward": {"oranges_awarded": 0, "oranges_balance": user.oranges_balance},
+            "new_achievements": [],
+        }
 
     # Server-authoritative integrity: on first attempt, never trust client-forged 0 hints if
     # /api/feed/hint was already invoked; on subsequent independent retry attempts, evaluate THIS attempt's hints!
@@ -308,6 +478,42 @@ async def submit_answer(
             first_try=server_first_try,
             is_premium=premium,
         )
+        # Sync words learned in Feed into shared UserWordMastery for Lessons!
+        if fmt == "word_intro" and mat.get("target_text"):
+            target_norm = _normalize_text(mat["target_text"])
+            curr = store.curriculum(direction)
+            for sec in curr.get("sections", []):
+                for tp in sec.get("topics", []):
+                    for w in tp.get("words", []):
+                        if _normalize_text(w["word"]) == target_norm:
+                            wm = await db.scalar(
+                                select(UserWordMastery).where(
+                                    UserWordMastery.user_id == user.id,
+                                    UserWordMastery.direction == direction,
+                                    UserWordMastery.word_key == w["key"],
+                                )
+                            )
+                            if wm is None:
+                                wm = UserWordMastery(
+                                    user_id=user.id,
+                                    direction=direction,
+                                    word_key=w["key"],
+                                    topic_id=tp["id"],
+                                    word_text=w["word"],
+                                    translation=w["translation"],
+                                    mastery_score=45,
+                                    correct_count=1,
+                                    contexts_json=["feed_word_choice"],
+                                )
+                                db.add(wm)
+                            else:
+                                wm.correct_count += 1
+                                ctxs = list(wm.contexts_json or [])
+                                if "feed_word_choice" not in ctxs:
+                                    ctxs.append("feed_word_choice")
+                                wm.contexts_json = ctxs
+                                wm.mastery_score = min(100, wm.mastery_score + (15 if server_hints_used == 0 else 8))
+                            break
     else:
         user.current_streak = 0
 
@@ -323,10 +529,29 @@ async def submit_answer(
         else:
             celebration_tier = "good"
 
+    interactive_breakdown = None
+    if not is_correct:
+        interactive_breakdown = {
+            "left": mat.get("target_text") or mat.get("prompt_title") or mat.get("question") or "",
+            "ipa": mat.get("transcription") or "",
+            "right": correct_display,
+            "example_en": mat.get("example_target") or mat.get("tts_text") or "",
+            "example_ru": mat.get("example_translation") or mat.get("explanation_wrong") or "",
+            "tts_text": mat.get("tts_text") or mat.get("target_text") or correct_display,
+            "tip": (
+                "Нажми на связку ниже, чтобы послушать и закрепить"
+                if is_ru
+                else "Tap the pair below to listen and lock it in"
+            ),
+        }
+
     return {
         "is_correct": is_correct,
+        "retry_allowed": False,
+        "scaffold_stage": 0 if is_correct else 3,
         "correct_display": correct_display,
         "explanation_wrong": mat.get("explanation_wrong", "") if not is_correct else "",
+        "interactive_breakdown": interactive_breakdown,
         "mastery_score": prog.mastery_score,
         "is_mastered": prog.is_mastered,
         "current_streak": user.current_streak,

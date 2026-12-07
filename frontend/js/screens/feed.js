@@ -1,5 +1,5 @@
 import { api, haptic } from "../api.js";
-import { speakText } from "../audio.js";
+import { playAnswerSfx, speakText } from "../audio.js";
 import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js";
 import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js";
 
@@ -82,13 +82,27 @@ export async function renderFeedScreen({
   const track = container.querySelector("#feed-track");
   const counterEl = container.querySelector("[data-subfeed-counter]");
 
+  const TEACHING_FORMATS = new Set([
+    "grammar_card",
+    "grammar_rule",
+    "grammar_intro",
+    "fact",
+    "situation",
+    "example_usage",
+  ]);
+  const completedCardIds = new Set();
+  (cards || []).forEach((c) => {
+    if (c.is_mastered || (TEACHING_FORMATS.has(c.format) && Number(c.attempts_count || 0) > 0)) {
+      completedCardIds.add(c.id);
+    }
+  });
+
   function mountSlide(card, idx) {
     const slide = document.createElement("section");
     slide.className = "feed-slide";
     slide.dataset.index = String(idx);
     slide.dataset.cardId = card.id;
     slide.innerHTML = buildCardMarkup(card, t, easingActive);
-    // Lazy-load off-screen card images & avatars so only the active card loads at startup!
     if (idx > currentIndex + 1) {
       slide.querySelectorAll("img").forEach((im) => {
         im.setAttribute("loading", "lazy");
@@ -100,6 +114,7 @@ export async function renderFeedScreen({
       t,
       targetLang,
       state,
+      onCompleted: () => completedCardIds.add(card.id),
       onNext: () => transitionTo(currentIndex + 1),
       onOpenPaywall,
       onLimitsUpdated,
@@ -108,22 +123,24 @@ export async function renderFeedScreen({
 
   cards.forEach((card, idx) => mountSlide(card, idx));
 
-  let extendedLoaded = !initialFeedData || Boolean(customCards);
   let extending = false;
   async function maybeLoadMoreCards() {
-    if (extendedLoaded || extending || customCards || currentIndex < cards.length - 4) return;
+    if (extending || customCards || currentIndex < cards.length - 5) return;
     extending = true;
     try {
-      const more = await api.getFeed(topicId, 95, { signal });
+      const more = await api.getFeed(topicId, 60, { signal });
       if (isStale?.()) return;
-      const seen = new Set(cards.map((c) => c.id));
-      const extras = (more.cards || []).filter((c) => !seen.has(c.id));
+      const recentIds = new Set(cards.slice(-18).map((c) => c.id));
+      let extras = (more.cards || []).filter((c) => !recentIds.has(c.id));
+      if (!extras.length && more.cards?.length) {
+        // Infinite discovery & spaced review loop: cycle fresh adaptive review mix!
+        extras = more.cards.slice(0, 12);
+      }
       extras.forEach((c) => {
         const idx = cards.length;
         cards.push(c);
         mountSlide(c, idx);
       });
-      extendedLoaded = true;
     } catch {
       // retry on next swipe
     } finally {
@@ -153,6 +170,25 @@ export async function renderFeedScreen({
     const fromCard = cards[currentIndex];
     const toCard = cards[clamped];
 
+    // Enforce mandatory completion before advancing forward (backward review is ALWAYS free!)
+    if (!customCards && clamped > currentIndex && fromCard && !completedCardIds.has(fromCard.id)) {
+      const isTeach = TEACHING_FORMATS.has(fromCard.format);
+      haptic("warning");
+      applyTranslate(-currentIndex * slideHeight(), true);
+      const isRuUi = state.bootstrap.user.ui_language === "ru";
+      showToast({
+        title: isRuUi ? "Этап ещё не завершён" : "Step not completed yet",
+        subtitle: isTeach
+          ? isRuUi
+            ? "Попробуй плашки ниже и нажми «Понятно, идём дальше»."
+            : "Explore the chips below and tap «Got it, continue»."
+          : isRuUi
+            ? "Сначала выполни задание верно — пропускать учебные шаги нельзя!"
+            : "Solve this exercise first — mandatory steps cannot be skipped!",
+      });
+      return;
+    }
+
     if (!customCards) {
       try {
         const res = await api.recordSwipe({
@@ -162,6 +198,15 @@ export async function renderFeedScreen({
           direction_delta: clamped > currentIndex ? 1 : -1,
         });
         if (res.limits) onLimitsUpdated?.(res.limits);
+        if (res.step_locked) {
+          haptic("warning");
+          applyTranslate(-currentIndex * slideHeight(), true);
+          showToast({
+            title: state.bootstrap.user.ui_language === "ru" ? "Этап ещё не завершён" : "Step locked",
+            subtitle: res.message || "",
+          });
+          return;
+        }
         if (res.new_achievements?.length) {
           res.new_achievements.forEach((a) =>
             showToast({
@@ -347,102 +392,122 @@ function buildActionIconsHtml(card) {
   `;
 }
 
-function buildStageStripHtml(card) {
-  const stage = Number(card.learning_stage || 0);
-  if (!stage) return "";
-  const isRu = document.documentElement.getAttribute("lang") !== "en";
-  const topicTitle = isRu ? (card.topic_title_ru || "") : (card.topic_title_en || "");
-  const stageLabel = isRu ? (card.stage_label_ru || "") : (card.stage_label_en || "");
-  const stepWord = isRu ? "Шаг" : "Step";
-  const dots = [1, 2, 3, 4, 5, 6]
-    .map((n) => `<span class="stage-dot ${n < stage ? "is-done" : n === stage ? "is-current" : ""}"></span>`)
-    .join("");
-  const roleClass =
-    card.card_role === "final_check"
-      ? " is-final"
-      : card.card_role === "usage_examples"
-      ? " is-examples"
-      : "";
-  return `
-    <div class="edu-stage-strip${roleClass}">
-      <div class="edu-stage-meta">
-        ${topicTitle ? `<span class="edu-stage-topic">${escapeHtml(topicTitle)}</span><span class="edu-stage-sep">·</span>` : ""}
-        <span class="edu-stage-step">${stepWord} ${stage}/6${stageLabel ? ` · ${escapeHtml(stageLabel)}` : ""}</span>
-      </div>
-      <div class="edu-stage-dots" aria-hidden="true">${dots}</div>
-    </div>
-  `;
+function buildStageStripHtml() {
+  // Removed per user request (clean infinite Feed without top "Шаг 1/6" strip/dots!)
+  return "";
 }
 
 function buildCardMarkup(card, t, easingActive) {
   const fmt = card.format;
-  const stageHtml = buildStageStripHtml(card);
+  const isRu = document.documentElement.getAttribute("lang") !== "en";
 
-  // Format 1: Pure New Word Intro Card (Clean empty top space, large word, blurred translation tap-to-reveal, 3 bottom icons)
+  // Format 1: Interactive New Word Discovery (1 word gradually + 4 choice buttons + tap-to-peek!)
   if (fmt === "word_intro") {
+    const opts = card.choice_options || [];
+    if (opts.length >= 2) {
+      return `
+        <div class="edu-card edu-card--word">
+          <div class="sc-word-head">
+            <button
+              type="button"
+              class="sc-word-peek-trigger"
+              data-peek-word
+              aria-label="${isRu ? "Нажми, чтобы послушать и подсмотреть подсказку" : "Tap to listen and peek meaning"}"
+            >
+              <span class="word-hero sc-dotted-hero">${escapeHtml(card.target_text)}</span>
+            </button>
+            ${card.transcription ? `<div class="word-transcription">${escapeHtml(card.transcription)}</div>` : ""}
+            <div class="sc-peek-pop hidden" data-peek-pop role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="sc-word-prompt">${isRu ? "Выбери верное значение слова" : "Choose the right meaning"}</div>
+
+          <div class="option-stack sc-choice-group" role="group" aria-label="${isRu ? "Варианты перевода" : "Translation options"}">
+            ${opts
+              .map(
+                (opt, idx) => `
+              <button type="button" class="choice-card sc-opt-card" data-mcq-opt="${idx}">
+                <span class="sc-opt-key">${idx + 1}</span>
+                <span class="choice-title">${escapeHtml(opt)}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+
+          <div class="sc-scaffold-host" data-scaffold-host aria-live="polite"></div>
+          ${buildActionIconsHtml(card)}
+        </div>
+      `;
+    }
     return `
       <div class="edu-card edu-card--word">
-        ${stageHtml}
         <div class="word-hero">${escapeHtml(card.target_text)}</div>
         ${card.transcription ? `<div class="word-transcription">${escapeHtml(card.transcription)}</div>` : ""}
         <button type="button" class="word-translation-wrap" data-reveal-wrap>
           <span class="word-translation">${escapeHtml(card.translation)}</span>
           <span class="word-reveal-cue">${t("tap_to_reveal")}</span>
         </button>
-        ${
-          card.example_target
-            ? `<div class="word-example">
-                 <div class="word-example-target">${escapeHtml(card.example_target)}</div>
-                 <div class="word-example-trans">${escapeHtml(card.example_translation || "")}</div>
-               </div>`
-            : ""
-        }
         ${buildActionIconsHtml(card)}
       </div>
     `;
   }
 
-  // Format 2: Grammar Explainer & Usage Examples Card (Stages 2 & 3)
+  // Format 2: Interactive Grammar Pattern Sandbox (Zero dry text tables!)
   if (fmt === "grammar_card") {
+    const items = card.sandbox_items || [];
+    const firstItem = items[0] || { example_en: card.pattern || "", example_ru: card.summary || "", tts_text: card.pattern || "" };
     return `
-      <div class="edu-card${card.card_role === "usage_examples" ? " edu-card--examples" : ""}">
-        ${stageHtml}
-        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
-        <h2 class="task-question">${escapeHtml(card.rule_title)}</h2>
-        <div style="font-size:14.5px;color:var(--text-secondary);line-height:1.5">${escapeHtml(card.summary)}</div>
-        ${card.pattern ? `<div class="grammar-pattern">${escapeHtml(card.pattern)}</div>` : ""}
-        <div class="grammar-example-list">
-          ${(card.examples || [])
-            .map(
-              (ex) => `
-            <div class="grammar-example-item">
-              <div style="font-weight:500">${escapeHtml(ex.target)}</div>
-              <div style="font-size:13px;color:var(--text-secondary)">${escapeHtml(ex.translation)}</div>
-            </div>`
-            )
-            .join("")}
-        </div>
+      <div class="edu-card sc-sandbox-card">
+        <h2 class="task-question" style="margin-bottom:6px">${escapeHtml(card.rule_title)}</h2>
+        <p class="sc-sandbox-sub">${isRu ? "Нажимай на плашки ниже, чтобы увидеть и услышать, как работает фраза:" : "Tap the chips below to see and hear the pattern in action:"}</p>
+
+        ${
+          items.length
+            ? `
+          <div class="sc-toggle-group" role="group" aria-label="${isRu ? "Примеры паттерна" : "Pattern examples"}">
+            ${items
+              .map(
+                (it, i) => `
+              <button type="button" class="sc-toggle-chip ${i === 0 ? "is-active is-explored" : ""}" data-sb-chip="${i}">
+                ${escapeHtml(it.chip_label)}
+              </button>`
+              )
+              .join("")}
+          </div>
+
+          <div class="sc-sandbox-stage" data-sb-stage>
+            <div class="sc-sandbox-en" data-sb-en>${escapeHtml(firstItem.example_en)}</div>
+            <div class="sc-sandbox-ru" data-sb-ru>${escapeHtml(firstItem.example_ru)}</div>
+            <button type="button" class="sc-mini-audio" data-sb-audio="${escapeHtml(firstItem.tts_text || firstItem.example_en)}" aria-label="${isRu ? "Озвучить фразу" : "Play audio"}">
+              ${phIcon("speakerHigh")}
+              <span>${isRu ? "Послушать" : "Listen"}</span>
+            </button>
+          </div>
+        `
+            : `<div class="grammar-pattern">${escapeHtml(card.pattern || card.summary || "")}</div>`
+        }
+
+        <button type="button" class="btn btn-primary btn-full" style="margin-top:14px;min-height:48px" data-study-done>
+          ${isRu ? "Понятно, идём дальше" : "Got it, continue"}
+        </button>
         ${buildActionIconsHtml(card)}
       </div>
     `;
   }
 
-  // Format 3: Chat Dialogue (Frameless live messenger hero + compact tactile Duolingo reply buttons)
+  // Format 3: Chat Dialogue (Frameless live messenger hero + clean reply buttons, no step strip!)
   if (fmt === "chat_dialogue") {
-    const isRu = document.documentElement.getAttribute("lang") !== "en";
     const msgs = card.messages || [];
     const speakerName = msgs[0]?.name || (isRu ? "Собеседник" : "Friend");
     const avatarKey = card.speaker_avatar || "avatar_1";
     const avatarSrc = `/assets/avatars/${avatarKey}.png`;
     const statusOnline = isRu ? "в сети" : "online";
-    const topicTitle = isRu ? (card.topic_title_ru || "") : (card.topic_title_en || "");
-    const stepText = card.learning_stage ? `${topicTitle ? `${topicTitle} · ` : ""}${card.learning_stage}/6` : topicTitle;
     return `
       <div class="edu-card edu-card--chat">
         <div class="chat-header">
           <div class="chat-partner-meta">
             <div class="chat-avatar-wrap" data-chat-avatar>
-              <img src="${avatarSrc}" alt="${escapeHtml(speakerName)}" class="chat-avatar-img" data-safe-avatar />
+              <img src="${avatarSrc}" alt="${escapeHtml(speakerName)}" width="40" height="40" class="chat-avatar-img" data-safe-avatar />
               <span class="chat-online-dot" aria-hidden="true"></span>
             </div>
             <div class="chat-partner-info">
@@ -450,7 +515,6 @@ function buildCardMarkup(card, t, easingActive) {
               <div class="chat-partner-status" data-chat-status>${statusOnline}</div>
             </div>
           </div>
-          ${stepText ? `<span class="chat-step-meta">${escapeHtml(stepText)}</span>` : ""}
         </div>
 
         <div class="chat-thread" data-chat-thread>
@@ -459,7 +523,7 @@ function buildCardMarkup(card, t, easingActive) {
               const isLast = i === msgs.length - 1;
               return `
             <div class="chat-row chat-row--incoming ${isLast ? "has-avatar" : "is-grouped"}" style="--msg-delay:${i * 90}ms">
-              ${isLast ? `<img src="${avatarSrc}" alt="" class="chat-mini-avatar" data-safe-avatar />` : `<span class="chat-avatar-spacer" aria-hidden="true"></span>`}
+              ${isLast ? `<img src="${avatarSrc}" alt="" width="28" height="28" class="chat-mini-avatar" data-safe-avatar />` : `<span class="chat-avatar-spacer" aria-hidden="true"></span>`}
               <div class="chat-bubble chat-bubble--incoming">
                 <div class="chat-bubble-text">${escapeHtml(m.text)}</div>
                 ${m.translation ? `<div class="chat-bubble-trans">${escapeHtml(m.translation)}</div>` : ""}
@@ -470,6 +534,7 @@ function buildCardMarkup(card, t, easingActive) {
         </div>
 
         <div class="chat-reply-dock">
+          <div class="sc-scaffold-host" data-scaffold-host aria-live="polite"></div>
           <div class="chat-options" data-chat-options>
             ${(card.options || [])
               .map(
@@ -495,8 +560,7 @@ function buildCardMarkup(card, t, easingActive) {
       .sort((a, b) => ((a.idx * 7 + 3) % 11) - ((b.idx * 7 + 3) % 11));
     return `
       <div class="edu-card">
-        ${stageHtml}
-        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <h2 class="task-question" style="margin-bottom:14px">${escapeHtml(card.prompt_title || (isRu ? "Соедини пары" : "Match pairs"))}</h2>
         <div class="match-grid">
           <div class="match-col">
             ${lefts
@@ -518,21 +582,21 @@ function buildCardMarkup(card, t, easingActive) {
   if (fmt === "image_guess_mcq") {
     return `
       <div class="edu-card">
-        ${stageHtml}
-        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <h2 class="task-question" style="margin-bottom:12px">${escapeHtml(card.prompt_title || "")}</h2>
         <div class="guess-art-box">
-          <img class="guess-art-img" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
+          <img class="guess-art-img" width="160" height="160" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
         </div>
         <div class="option-grid-2" style="margin-bottom:4px">
           ${(card.options || [])
             .map(
               (opt, idx) => `
-            <button type="button" class="choice-card" style="justify-content:center;text-align:center" data-mcq-opt="${idx}">
+            <button type="button" class="choice-card sc-opt-card" style="justify-content:center;text-align:center" data-mcq-opt="${idx}">
               <div class="choice-title">${escapeHtml(opt)}</div>
             </button>`
             )
             .join("")}
         </div>
+        <div class="sc-scaffold-host" data-scaffold-host aria-live="polite"></div>
         ${buildActionIconsHtml(card)}
       </div>
     `;
@@ -542,21 +606,21 @@ function buildCardMarkup(card, t, easingActive) {
   if (fmt === "image_guess_input") {
     return `
       <div class="edu-card">
-        ${stageHtml}
-        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
+        <h2 class="task-question" style="margin-bottom:12px">${escapeHtml(card.prompt_title || "")}</h2>
         <div class="guess-art-box">
-          <img class="guess-art-img" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
+          <img class="guess-art-img" width="160" height="160" src="${cardIllustrationUrl(card.image_key)}" alt="" data-card-art="${card.image_key}" />
         </div>
         <form class="text-input-row" data-input-form>
-          <input type="text" class="scrollify-input" data-guess-input placeholder="${escapeHtml(card.placeholder || "...")}" autocomplete="off" autocapitalize="off" />
+          <input type="text" class="scrollify-input" data-guess-input placeholder="${escapeHtml((card.placeholder || "Введите ответ…").replace("...", "…"))}" autocomplete="off" autocapitalize="off" spellcheck="false" />
           <button type="submit" class="btn btn-primary btn-full">${t("btn_check")}</button>
         </form>
+        <div class="sc-scaffold-host" data-scaffold-host aria-live="polite"></div>
         ${buildActionIconsHtml(card)}
       </div>
     `;
   }
 
-  // Format 7: Sentence Builder (Duolingo tactile volume × Opal smooth FLIP motion in Scrollify palette)
+  // Format 7: Sentence Builder
   if (fmt === "sentence_builder") {
     const allTokens = [...(card.correct_tokens || []), ...(card.distractor_tokens || [])]
       .map((tok, i) => ({ tok, i }))
@@ -566,8 +630,6 @@ function buildCardMarkup(card, t, easingActive) {
       : "Нажимай на слова ниже, чтобы собрать фразу";
     return `
       <div class="edu-card">
-        ${stageHtml}
-        <div class="task-kicker">${escapeHtml(card.prompt_title || "")}</div>
         <h2 class="task-question">${escapeHtml(card.source_sentence)}</h2>
         <div class="sb-stage" data-sentence-drop>
           <span class="sb-placeholder">${placeholderText}</span>
@@ -578,47 +640,105 @@ function buildCardMarkup(card, t, easingActive) {
             .map((item) => `<button type="button" class="word-token" data-bank-idx="${item.i}" data-tok="${escapeHtml(item.tok)}">${escapeHtml(item.tok)}</button>`)
             .join("")}
         </div>
+        <div class="sc-scaffold-host" data-scaffold-host aria-live="polite"></div>
         <button type="button" class="btn-tactile-check" data-check-sentence disabled>${t("btn_check")}</button>
         ${buildActionIconsHtml(card)}
       </div>
     `;
   }
 
-  // Format 8: Standard Quiz (also used for Stage 6 Final Check)
+  // Format 8: Standard Quiz
   return `
     <div class="edu-card${card.card_role === "final_check" ? " edu-card--final" : ""}">
-      ${stageHtml}
-      <div class="task-kicker">${escapeHtml(card.prompt_title || "")}${easingActive ? ` · ${t("easing_banner")}` : ""}</div>
       <h2 class="task-question">${escapeHtml(card.question)}</h2>
       ${card.subtext ? `<div style="font-size:14px;color:var(--text-secondary);margin-bottom:14px">${escapeHtml(card.subtext)}</div>` : ""}
       <div class="option-stack" style="margin-bottom:4px">
         ${(card.options || [])
           .map(
             (opt, idx) => `
-          <button type="button" class="choice-card" data-mcq-opt="${idx}">
-            <div class="choice-title">${escapeHtml(opt)}</div>
+          <button type="button" class="choice-card sc-opt-card" data-mcq-opt="${idx}">
+            <span class="sc-opt-key">${idx + 1}</span>
+            <span class="choice-title">${escapeHtml(opt)}</span>
           </button>`
           )
           .join("")}
       </div>
+      <div class="sc-scaffold-host" data-scaffold-host aria-live="polite"></div>
       ${buildActionIconsHtml(card)}
     </div>
   `;
 }
 
-function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpenPaywall, onLimitsUpdated }) {
+function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, onNext, onOpenPaywall, onLimitsUpdated }) {
   let hintsUsed = 0;
   let attempts = 0;
+  let wrongAttempts = 0;
   let solved = false;
+  const isRuUi = state.bootstrap.user.ui_language === "ru";
+  const scaffoldHost = slide.querySelector("[data-scaffold-host]");
 
   slide.querySelectorAll("[data-card-art]").forEach((img) => {
     attachSafeImgFallback(img, "topic", img.dataset.cardArt);
   });
 
-  // 1. Word blur-to-reveal tap
+  // 1a. Tap-to-peek word meaning + audio on interactive word cards!
+  const peekBtn = slide.querySelector("[data-peek-word]");
+  const peekPop = slide.querySelector("[data-peek-pop]");
+  peekBtn?.addEventListener("click", () => {
+    haptic("light");
+    if (card.tts_text || card.target_text) {
+      speakText(card.tts_text || card.target_text, targetLang, null);
+    }
+    if (!peekPop) return;
+    hintsUsed = Math.min(3, hintsUsed + 1);
+    const ex = card.example_target || "";
+    const tr = card.translation || "";
+    peekPop.innerHTML = ex
+      ? `<div class="sc-peek-line"><strong>${escapeHtml(tr)}</strong></div><div class="sc-peek-ex">${escapeHtml(ex)}</div>`
+      : `<div class="sc-peek-line"><strong>${escapeHtml(tr)}</strong></div>`;
+    peekPop.classList.toggle("hidden");
+  });
+
+  // 1b. Interactive Grammar Pattern Sandbox chips (no static tables!)
+  const sbItems = card.sandbox_items || [];
+  const sbEn = slide.querySelector("[data-sb-en]");
+  const sbRu = slide.querySelector("[data-sb-ru]");
+  const sbAudio = slide.querySelector("[data-sb-audio]");
+  slide.querySelectorAll("[data-sb-chip]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      haptic("selection");
+      const idx = Number(chip.dataset.sbChip);
+      const item = sbItems[idx];
+      if (!item) return;
+      slide.querySelectorAll("[data-sb-chip]").forEach((c) => c.classList.toggle("is-active", c === chip));
+      chip.classList.add("is-explored");
+      if (sbEn) sbEn.textContent = item.example_en;
+      if (sbRu) sbRu.textContent = item.example_ru;
+      if (sbAudio) sbAudio.dataset.sbAudio = item.tts_text || item.example_en;
+      if (state.bootstrap.user.tts_enabled !== false) {
+        speakText(item.tts_text || item.example_en, targetLang, null);
+      }
+    });
+  });
+  sbAudio?.addEventListener("click", () => {
+    haptic("light");
+    speakText(sbAudio.dataset.sbAudio, targetLang, sbAudio);
+  });
+
+  // 1c. Legacy fallback reveal tap
   slide.querySelector("[data-reveal-wrap]")?.addEventListener("click", (e) => {
     haptic("light");
     e.currentTarget.classList.toggle("is-revealed");
+    onCompleted?.();
+    api.acknowledgeStudy(card.id).catch(() => {});
+  });
+
+  // 1d. Grammar sandbox acknowledge button
+  slide.querySelector("[data-study-done]")?.addEventListener("click", async () => {
+    haptic("success");
+    onCompleted?.();
+    await api.acknowledgeStudy(card.id).catch(() => {});
+    onNext();
   });
 
   // 2. Audio button
@@ -689,23 +809,155 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
     }
   });
 
+  function renderScaffoldUI(res) {
+    if (!scaffoldHost) return;
+    document.getElementById("swipe-cue")?.remove();
+    if (res.scaffold_stage === 1) {
+      scaffoldHost.innerHTML = `
+        <div class="sc-alert is-nudge" role="status">
+          <div class="sc-alert-head">
+            <span class="sc-alert-badge">${isRuUi ? "Намёк · 1/3" : "Nudge · 1/3"}</span>
+            ${
+              card.tts_text || card.target_text
+                ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(card.tts_text || card.target_text)}" aria-label="${isRuUi ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>`
+                : ""
+            }
+          </div>
+          <div class="sc-alert-body">${escapeHtml(res.nudge || "")}</div>
+        </div>
+      `;
+    } else if (res.scaffold_stage === 2) {
+      const extraBits = [res.first_token_hint ? `${isRuUi ? "Первое слово" : "First word"}: «${res.first_token_hint}»` : "", res.letter_hint ? `${isRuUi ? "Начало слова" : "Starts with"}: ${res.letter_hint}` : ""]
+        .filter(Boolean)
+        .join(" · ");
+      const isChoiceFmt = card.format !== "image_guess_input" && card.format !== "sentence_builder";
+      const s2Badge = isChoiceFmt
+        ? isRuUi
+          ? "Подсказка 50/50 · 2/3"
+          : "50/50 Hint · 2/3"
+        : isRuUi
+          ? "Подсказка · 2/3"
+          : "Hint · 2/3";
+      scaffoldHost.innerHTML = `
+        <div class="sc-alert is-hint" role="status">
+          <div class="sc-alert-head">
+            <span class="sc-alert-badge">${s2Badge}</span>
+            ${
+              card.tts_text || card.target_text
+                ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(card.tts_text || card.target_text)}" aria-label="${isRuUi ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>`
+                : ""
+            }
+          </div>
+          <div class="sc-alert-body">${escapeHtml(res.clue || "")}${extraBits ? `<div class="sc-alert-sub">${escapeHtml(extraBits)}</div>` : ""}</div>
+        </div>
+      `;
+    } else if (res.scaffold_stage === 3 && res.interactive_breakdown) {
+      const bd = res.interactive_breakdown;
+      scaffoldHost.innerHTML = `
+        <div class="sc-breakdown-card" role="status">
+          <div class="sc-alert-head">
+            <span class="sc-alert-badge is-breakdown">${isRuUi ? "Интерактивный разбор · 3/3" : "Interactive Review · 3/3"}</span>
+          </div>
+          <p class="sc-bd-tip">${escapeHtml(bd.tip || "")}</p>
+          <button type="button" class="sc-bd-pair-btn" data-bd-lock>
+            <span class="sc-bd-left">${escapeHtml(bd.left || card.target_text || "")}</span>
+            <span class="sc-bd-arrow">${phIcon("arrowRight")}</span>
+            <span class="sc-bd-right">${escapeHtml(bd.right || res.correct_display || "")}</span>
+          </button>
+          ${bd.example_en ? `<div class="sc-bd-example hidden" data-bd-example><div class="sc-bd-ex-en">${escapeHtml(bd.example_en)}</div>${bd.example_ru ? `<div class="sc-bd-ex-ru">${escapeHtml(bd.example_ru)}</div>` : ""}</div>` : ""}
+          <button type="button" class="btn btn-primary btn-full hidden" style="margin-top:10px;min-height:46px" data-bd-next>
+            ${isRuUi ? "Запомнил, дальше" : "Got it, continue"}
+          </button>
+        </div>
+      `;
+      const lockBtn = scaffoldHost.querySelector("[data-bd-lock]");
+      const exBox = scaffoldHost.querySelector("[data-bd-example]");
+      const nextBtn = scaffoldHost.querySelector("[data-bd-next]");
+      lockBtn?.addEventListener("click", () => {
+        haptic("success");
+        playAnswerSfx(true);
+        lockBtn.classList.add("is-locked");
+        exBox?.classList.remove("hidden");
+        nextBtn?.classList.remove("hidden");
+        if (bd.tts_text) speakText(bd.tts_text, targetLang, null);
+        solved = true;
+        onCompleted?.();
+        api.acknowledgeStudy(card.id).catch(() => {});
+      });
+      nextBtn?.addEventListener("click", () => {
+        haptic("light");
+        onNext();
+      });
+    }
+
+    scaffoldHost.querySelectorAll("[data-sc-tts]").forEach((b) => {
+      b.addEventListener("click", () => speakText(b.dataset.scTts, targetLang, b));
+    });
+  }
+
   async function finalizeAnswer(payload, { deferVfx = false } = {}) {
     attempts += 1;
+    const attemptNum = Math.min(3, wrongAttempts + 1);
     const res = await api.submitAnswer({
       material_id: card.id,
       hints_used: hintsUsed,
       first_try: attempts === 1,
+      attempt_num: attemptNum,
       ...payload,
     });
-    if (res.is_correct) solved = true;
+
+    if (res.is_correct) {
+      solved = true;
+      onCompleted?.();
+      if (scaffoldHost) scaffoldHost.innerHTML = "";
+    } else {
+      wrongAttempts += 1;
+      playAnswerSfx(false);
+      haptic("error");
+
+      // Eliminate wrong option(s) smoothly without shaking any other buttons!
+      if (res.eliminated_index !== undefined && res.eliminated_index !== null) {
+        const el = slide.querySelector(`[data-mcq-opt="${res.eliminated_index}"]`);
+        if (el) {
+          el.classList.add("is-eliminated");
+          el.disabled = true;
+        }
+      }
+      // Keep true 50/50 (at least 2 choices active) so Stage 2 never spoils the answer into a single button!
+      if (res.extra_eliminated_index !== undefined && res.extra_eliminated_index !== null) {
+        const activeLeft = slide.querySelectorAll("[data-mcq-opt]:not([disabled])").length;
+        if (activeLeft > 2) {
+          const el2 = slide.querySelector(`[data-mcq-opt="${res.extra_eliminated_index}"]`);
+          if (el2) {
+            el2.classList.add("is-eliminated");
+            el2.disabled = true;
+          }
+        }
+      }
+
+      if (res.retry_allowed) {
+        renderScaffoldUI(res);
+        return res;
+      }
+
+      // Stage 3 Interactive Breakdown (no full-screen text dump — learner interacts right on card!)
+      if (res.interactive_breakdown) {
+        slide.querySelectorAll("[data-mcq-opt]").forEach((b) => {
+          b.disabled = true;
+        });
+        renderScaffoldUI(res);
+        return res;
+      }
+    }
+
     if (res.reward?.oranges_balance !== undefined) {
       state.bootstrap.user.oranges_balance = res.reward.oranges_balance;
     }
     if (res.new_achievements?.length) {
       res.new_achievements.forEach((a) =>
         showToast({
-          title: `${t("ach_unlocked")} ${state.bootstrap.user.ui_language === "ru" ? a.title_ru : a.title_en}`,
-          subtitle: state.bootstrap.user.ui_language === "ru" ? a.description_ru : a.description_en,
+          title: `${t("ach_unlocked")} ${isRuUi ? a.title_ru : a.title_en}`,
+          subtitle: isRuUi ? a.description_ru : a.description_en,
           icon: a.image,
         })
       );
@@ -736,36 +988,27 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onNext, onOpe
   // Fallback for speaker avatars
   slide.querySelectorAll("[data-safe-avatar]").forEach((el) => attachSafeImgFallback(el, "mascot"));
 
-  // MCQ (standard_quiz, chat_dialogue, image_guess_mcq)
+  // MCQ (word_intro 4-choice, standard_quiz, chat_dialogue, image_guess_mcq)
   slide.querySelectorAll("[data-mcq-opt]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      if (solved) return;
+      if (solved || btn.disabled) return;
       const idx = Number(btn.dataset.mcqOpt);
       const isChat = card.format === "chat_dialogue";
       const res = await finalizeAnswer({ selected_index: idx }, { deferVfx: isChat });
       const fireVfx = res._fireVfx;
 
-      btn.classList.add(res.is_correct ? "is-correct" : "is-wrong");
-      if (!isChat) return;
+      if (res.is_correct) {
+        btn.classList.add("is-correct");
+        slide.querySelectorAll("[data-mcq-opt]").forEach((other) => {
+          other.disabled = true;
+          if (other !== btn) other.classList.add("is-dimmed");
+        });
+      }
+      if (!isChat || !res.is_correct) return;
 
-      const isRuUi = state.bootstrap.user.ui_language === "ru";
       const avatarEl = slide.querySelector("[data-chat-avatar]");
       const statusEl = slide.querySelector("[data-chat-status]");
       const thread = slide.querySelector("[data-chat-thread]");
-
-      if (!res.is_correct) {
-        avatarEl?.classList.remove("is-wobble");
-        void avatarEl?.offsetWidth;
-        avatarEl?.classList.add("is-wobble");
-        fireVfx?.();
-        return;
-      }
-
-      // Dim non-selected answer options smoothly once solved
-      slide.querySelectorAll("[data-mcq-opt]").forEach((other) => {
-        other.disabled = true;
-        if (other !== btn) other.classList.add("is-dimmed");
-      });
 
       const avatarSrc = `/assets/avatars/${card.speaker_avatar || "avatar_1"}.png`;
 

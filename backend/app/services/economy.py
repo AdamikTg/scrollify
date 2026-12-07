@@ -321,17 +321,18 @@ async def get_achievements_overview(db: AsyncSession, user: User) -> tuple[list[
         or 0
     )
 
-    # Combine legacy feed mastery with structured Curriculum + SRS mastery so Profile is always accurate
-    curr_mastered_words = int(
-        (
-            await db.scalar(
-                select(func.count(UserWordMastery.id)).where(
-                    UserWordMastery.user_id == user.id,
-                    UserWordMastery.mastery_score >= 70,
-                )
+    # Combine legacy feed mastery with multi-context Curriculum + SRS mastery (never mastered after 1 single answer!)
+    curr_wm_rows = (
+        await db.scalars(
+            select(UserWordMastery).where(
+                UserWordMastery.user_id == user.id,
+                UserWordMastery.correct_count >= 2,
+                UserWordMastery.mastery_score >= 75,
             )
         )
-        or 0
+    ).all()
+    curr_mastered_words = sum(
+        1 for wm in curr_wm_rows if len(set(wm.contexts_json or [])) >= 2
     )
     curr_mastered_grammar = int(
         (

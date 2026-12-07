@@ -330,6 +330,7 @@ class UserWordMastery(Base):
     streak: Mapped[int] = mapped_column(Integer, default=0)
     ease_x100: Mapped[int] = mapped_column(Integer, default=250)  # SM-2 ease * 100
     interval_hours: Mapped[int] = mapped_column(Integer, default=4)
+    contexts_json: Mapped[list] = mapped_column(JSON, default=list)  # distinct exercise formats passed!
 
     next_review_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

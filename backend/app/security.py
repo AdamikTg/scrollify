@@ -157,8 +157,12 @@ async def get_or_create_user(
         db.add(user)
         await db.flush()
 
-        db.add(Subscription(user_id=user.id, status="free"))
-        db.add(PetState(user_id=user.id, stage=1, xp=0, feed_count=0))
+        existing_sub = await db.scalar(select(Subscription).where(Subscription.user_id == user.id))
+        if existing_sub is None:
+            db.add(Subscription(user_id=user.id, status="free"))
+        existing_pet = await db.scalar(select(PetState).where(PetState.user_id == user.id))
+        if existing_pet is None:
+            db.add(PetState(user_id=user.id, stage=1, xp=0, feed_count=0))
         await db.commit()
         await db.refresh(user)
     else:

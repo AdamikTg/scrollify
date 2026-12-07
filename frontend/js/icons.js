@@ -15,6 +15,7 @@ export const PHOSPHOR_ICONS = {
   xBold: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg>`,
   pawPrintFill: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,108a28,28,0,1,1-28-28A28,28,0,0,1,240,108ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm72,0a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm23.12,60.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,68.88,148.86,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72Z"/></svg>`,
   arrowLeft: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>`,
+  arrowRight: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>`,
   caretRight: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>`,
   plus: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>`,
   minus: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg>`,
@@ -82,8 +83,9 @@ export const CARTOON_TAB_SVGS = {
     <ellipse cx="23" cy="17.5" rx="2" ry="1.2" fill="#F2A490"/>
   </svg>`,
   saved: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M7.5 6.5C7.5 4.8 8.8 3.5 10.5 3.5H21.5C23.2 3.5 24.5 4.8 24.5 6.5V26.8C24.5 28 23.1 28.7 22.1 28L16 23.7L9.9 28C8.9 28.7 7.5 28 7.5 26.8V6.5Z" fill="#F08A24"/>
-    <path d="M16 9.5L17.4 12.4L20.6 12.8L18.3 15L18.8 18.2L16 16.6L13.2 18.2L13.7 15L11.4 12.8L14.6 12.4L16 9.5Z" fill="#FFF7EB"/>
+    <path d="M7.5 7.5C7.5 5.6 9 4 11 4H21C23 4 24.5 5.6 24.5 7.5V27.6C24.5 28.8 23.1 29.5 22.1 28.8L16 24.2L9.9 28.8C8.9 29.5 7.5 28.8 7.5 27.6V7.5Z" fill="#D97214"/>
+    <path d="M7.5 6.2C7.5 4.4 9 3 11 3H21C23 3 24.5 4.4 24.5 6.2V26.2C24.5 27.4 23.1 28.1 22.1 27.4L16 22.8L9.9 27.4C8.9 28.1 7.5 27.4 7.5 26.2V6.2Z" fill="#F79E28"/>
+    <rect x="10.2" y="5.8" width="2.8" height="11.5" rx="1.4" fill="#FFD066" opacity="0.78"/>
   </svg>`,
   profile: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="16" cy="16" r="13" fill="#D5E4F7"/>
@@ -95,7 +97,7 @@ export const CARTOON_TAB_SVGS = {
 export function hydrateTabIcons() {
   document.querySelectorAll("[data-nav-icon]").forEach((slot) => {
     const key = slot.dataset.navIcon;
-    const pngPath = `/assets/nav/tab_${key}.png`;
+    const pngPath = `/assets/nav/tab_${key}.png?v=2`;
     const img = new Image();
     img.src = pngPath;
     img.alt = "";

@@ -1,7 +1,7 @@
 export const I18N = {
   ru: {
     nav_feed: "Лента",
-    nav_materials: "Материалы",
+    nav_materials: "Уроки",
     nav_pet: "Питомцы",
     nav_saved: "Сохранённое",
     nav_profile: "Профиль",
@@ -183,7 +183,7 @@ export const I18N = {
   },
   en: {
     nav_feed: "Feed",
-    nav_materials: "Topics",
+    nav_materials: "Lessons",
     nav_pet: "Pet",
     nav_saved: "Saved",
     nav_profile: "Profile",

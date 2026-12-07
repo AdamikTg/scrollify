@@ -294,15 +294,26 @@ async def test_six_stage_topic_progression_and_materials_sync(test_env):
     assert {0, 1, 2, 3, 4, 5, 6}.issubset(set(phases)), f"Missing phases in {first_topic}: {set(phases)}"
     assert phases[-1] == 6
 
-    # 3. Swipe through ALL teaching cards (Phase 0) -> topic becomes in_progress, NEVER completed!
+    # 3. Study + swipe through ALL teaching cards (Phase 0) -> topic becomes in_progress, NEVER completed!
     teaching_cards = [c for c in topic_block if c["learning_phase"] == 0]
-    for i, tc in enumerate(teaching_cards):
-        next_id = topic_block[min(i + 1, len(topic_block) - 1)]["id"]
+    unstudied_try = (
         await client.post(
+            "/api/feed/swipe",
+            headers=headers,
+            json={"from_material_id": teaching_cards[0]["id"], "to_material_id": topic_block[1]["id"], "position_index": 1},
+        )
+    ).json()
+    assert unstudied_try["allowed"] is False and unstudied_try["step_locked"] is True
+
+    for i, tc in enumerate(teaching_cards):
+        await client.post("/api/feed/study", headers=headers, json={"material_id": tc["id"]})
+        next_id = topic_block[min(i + 1, len(topic_block) - 1)]["id"]
+        sw = await client.post(
             "/api/feed/swipe",
             headers=headers,
             json={"from_material_id": tc["id"], "to_material_id": next_id, "position_index": i + 1},
         )
+        assert sw.json()["allowed"] is True
 
     map_mid = (await client.get("/api/materials/map", headers=headers)).json()
     node_mid = next(n for n in map_mid["nodes"] if n["id"] == first_topic)

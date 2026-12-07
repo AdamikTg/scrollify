@@ -252,6 +252,23 @@ async function launchLesson(topicId, lessonId, restart = false) {
   });
 }
 
+async function launchPlacementTest(sectionId) {
+  const flowRoot = document.getElementById("flow-root");
+  if (!flowRoot) return;
+  const { openSectionPlacementPlayer } = await loadLessonPlayer();
+  await openSectionPlacementPlayer({
+    container: flowRoot,
+    state,
+    sectionId,
+    onExit: async (refreshNeeded) => {
+      if (refreshNeeded) {
+        await refreshBootstrap().catch(() => {});
+      }
+      switchTab(state.activeTab, true, { preserveScroll: true });
+    },
+  });
+}
+
 async function openSubfeed({ topicId = null, customCards = null, label }) {
   const flowRoot = document.getElementById("flow-root");
   flowRoot.classList.remove("hidden", "is-closing");
@@ -297,6 +314,8 @@ async function switchTab(tab, force = false, opts = {}) {
 
   state.activeTab = tab;
   clearVFX();
+  const toastRoot = document.getElementById("toast-root");
+  if (toastRoot) toastRoot.innerHTML = "";
 
   document.querySelectorAll(".muse-tab").forEach((btn) => {
     const active = btn.dataset.tab === tab;
@@ -342,7 +361,8 @@ async function switchTab(tab, force = false, opts = {}) {
         t,
         signal,
         isStale,
-        onStartLesson: (topicId, lessonId) => launchLesson(topicId, lessonId, false),
+        onStartLesson: (topicId, lessonId, restart = false) => launchLesson(topicId, lessonId, restart),
+        onStartPlacement: (sectionId) => launchPlacementTest(sectionId),
       });
     } else if (tab === "pet") {
       const { renderPetScreen } = await loadPetScreen();
