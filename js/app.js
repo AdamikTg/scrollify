@@ -1,17 +1,17 @@
-import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796548398";
-import { createTranslator } from "./i18n.js?v=1796548398";
-import { hydrateTabIcons } from "./icons.js?v=1796548398";
-import { renderFeedScreen } from "./screens/feed.js?v=1796548398";
-import { clearVFX, showSadErrorState } from "./vfx.js?v=1796548398";
+import { api, haptic, initTelegramWebApp, syncTelegramChrome } from "./api.js?v=1796656338";
+import { createTranslator } from "./i18n.js?v=1796656338";
+import { hydrateTabIcons } from "./icons.js?v=1796656338";
+import { renderFeedScreen } from "./screens/feed.js?v=1796656338";
+import { clearVFX, showSadErrorState } from "./vfx.js?v=1796656338";
 
 // Lazy code-split loaders for non-initial screens & overlays (keeps initial Mini App startup ultra-light!)
-const loadGiftModal = () => import("./giftModal.js?v=1796548398");
-const loadLessonPlayer = () => import("./screens/lessonPlayer.js?v=1796548398");
-const loadMaterialsScreen = () => import("./screens/materials.js?v=1796548398");
-const loadOnboarding = () => import("./screens/onboarding.js?v=1796548398");
-const loadPetScreen = () => import("./screens/pet.js?v=1796548398");
-const loadProfileScreen = () => import("./screens/profile.js?v=1796548398");
-const loadSavedScreen = () => import("./screens/saved.js?v=1796548398");
+const loadGiftModal = () => import("./giftModal.js?v=1796656338");
+const loadLessonPlayer = () => import("./screens/lessonPlayer.js?v=1796656338");
+const loadMaterialsScreen = () => import("./screens/materials.js?v=1796656338");
+const loadOnboarding = () => import("./screens/onboarding.js?v=1796656338");
+const loadPetScreen = () => import("./screens/pet.js?v=1796656338");
+const loadProfileScreen = () => import("./screens/profile.js?v=1796656338");
+const loadSavedScreen = () => import("./screens/saved.js?v=1796656338");
 
 const state = {
   bootstrap: null,
@@ -252,6 +252,23 @@ async function launchLesson(topicId, lessonId, restart = false) {
   });
 }
 
+async function launchPlacementTest(sectionId) {
+  const flowRoot = document.getElementById("flow-root");
+  if (!flowRoot) return;
+  const { openSectionPlacementPlayer } = await loadLessonPlayer();
+  await openSectionPlacementPlayer({
+    container: flowRoot,
+    state,
+    sectionId,
+    onExit: async (refreshNeeded) => {
+      if (refreshNeeded) {
+        await refreshBootstrap().catch(() => {});
+      }
+      switchTab(state.activeTab, true, { preserveScroll: true });
+    },
+  });
+}
+
 async function openSubfeed({ topicId = null, customCards = null, label }) {
   const flowRoot = document.getElementById("flow-root");
   flowRoot.classList.remove("hidden", "is-closing");
@@ -297,6 +314,8 @@ async function switchTab(tab, force = false, opts = {}) {
 
   state.activeTab = tab;
   clearVFX();
+  const toastRoot = document.getElementById("toast-root");
+  if (toastRoot) toastRoot.innerHTML = "";
 
   document.querySelectorAll(".muse-tab").forEach((btn) => {
     const active = btn.dataset.tab === tab;
@@ -342,7 +361,8 @@ async function switchTab(tab, force = false, opts = {}) {
         t,
         signal,
         isStale,
-        onStartLesson: (topicId, lessonId) => launchLesson(topicId, lessonId, false),
+        onStartLesson: (topicId, lessonId, restart = false) => launchLesson(topicId, lessonId, restart),
+        onStartPlacement: (sectionId) => launchPlacementTest(sectionId),
       });
     } else if (tab === "pet") {
       const { renderPetScreen } = await loadPetScreen();

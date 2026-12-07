@@ -211,13 +211,13 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   border: 1px solid var(--tabbar-border);
   box-shadow: var(--tabbar-shadow);
   display: grid;
-  grid-template-columns: 0.86fr 1.08fr 0.94fr 1.24fr 0.90fr;
+  grid-template-columns: 0.94fr 0.94fr 0.98fr 1.20fr 0.94fr;
   align-items: center;
   gap: 1px;
   z-index: 40;
 }
 
-/* Smooth Apple Spring Sliding Active Capsule (rolls cleanly between tabs instead of teleporting!) */
+/* Critically-damped sliding active capsule (zero overshoot/shake!) */
 .muse-tab-slider {
   position: absolute;
   top: 4px;
@@ -230,9 +230,9 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   z-index: 0;
   will-change: transform, width;
   transition:
-    transform 360ms cubic-bezier(0.28, 1.16, 0.36, 1),
-    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
 }
 
 .muse-tab-slider.is-instant {
@@ -247,12 +247,13 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-pill);
-  transition: transform var(--dur-press) var(--ease-press);
+  touch-action: manipulation;
+  transition: opacity 150ms ease;
   min-width: 0;
 }
 
-.muse-tab:active {
-  transform: scale(0.93);
+.muse-tab:active .muse-tab-pill {
+  transform: scale(0.96);
 }
 
 .muse-tab-pill {
@@ -266,6 +267,7 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   gap: 2px;
   padding: 4px 2px;
   background: transparent;
+  transition: transform 110ms ease-out;
 }
 
 .muse-tab-icon {
@@ -276,13 +278,14 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   justify-content: center;
   opacity: 0.72;
   filter: saturate(0.75);
-  transition: opacity 200ms ease, filter 200ms ease, transform 240ms var(--ease-bounce);
+  transform: scale(1);
+  transition: opacity 160ms ease-out, filter 160ms ease-out, transform 160ms ease-out;
 }
 
 .muse-tab.is-active .muse-tab-icon {
   opacity: 1;
   filter: saturate(1.08);
-  transform: translateY(-1px) scale(1.06);
+  transform: scale(1.04);
 }
 
 .muse-tab-icon img,
@@ -295,21 +298,20 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
 
 .muse-tab-label {
   font-family: var(--font-body);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 12px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--tabbar-label);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-  transition: color 180ms ease;
+  transition: color 160ms ease-out;
 }
 
 .muse-tab.is-active .muse-tab-label {
   color: var(--tabbar-label-active);
-  font-weight: 600;
 }
 
 /* ---- Buttons (Instant Pointer-Down Feedback, Apple Fluid Interfaces) ---- */
@@ -521,6 +523,7 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   max-width: var(--app-max-width);
   max-height: 86vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-surface);
   border-top-left-radius: var(--radius-xl);
   border-top-right-radius: var(--radius-xl);

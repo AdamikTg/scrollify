@@ -242,6 +242,7 @@ export const api = {
     return apiRequest(`/api/feed?${qs.toString()}`, opts);
   },
   recordSwipe: (payload) => apiRequest("/api/feed/swipe", { method: "POST", body: payload }),
+  acknowledgeStudy: (material_id) => apiRequest("/api/feed/study", { method: "POST", body: { material_id } }),
   requestHint: (material_id, stage) => apiRequest("/api/feed/hint", { method: "POST", body: { material_id, stage } }),
   submitAnswer: (payload) => apiRequest("/api/feed/answer", { method: "POST", body: payload }),
 
@@ -253,14 +254,23 @@ export const api = {
       method: "POST",
       body: { restart },
     }),
-  submitLessonStep: (topicId, lessonId, step_index, answer) =>
+  submitLessonStep: (topicId, lessonId, step_index, answer, hints_used = 0, response_time_ms = 0, attempt_num = 3) =>
     apiRequest(`/api/learn/lessons/${encodeURIComponent(topicId)}/${encodeURIComponent(lessonId)}/step`, {
       method: "POST",
-      body: { step_index, answer },
+      body: { step_index, answer, hints_used, response_time_ms, attempt_num },
     }),
   completeLesson: (topicId, lessonId) =>
     apiRequest(`/api/learn/lessons/${encodeURIComponent(topicId)}/${encodeURIComponent(lessonId)}/complete`, {
       method: "POST",
+    }),
+  startSectionPlacement: (sectionId) =>
+    apiRequest(`/api/learn/sections/${encodeURIComponent(sectionId)}/placement/start`, {
+      method: "POST",
+    }),
+  submitSectionPlacement: (sectionId, answers) =>
+    apiRequest(`/api/learn/sections/${encodeURIComponent(sectionId)}/placement/submit`, {
+      method: "POST",
+      body: { answers },
     }),
   getSaved: (opts = {}) => apiRequest("/api/saved", opts),
   toggleSave: (material_id) => apiRequest("/api/saved/toggle", { method: "POST", body: { material_id } }),

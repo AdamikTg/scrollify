@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* Brand Palette */
   --brand-primary: #557DB5;
   --brand-primary-hover: #466CA3;
@@ -69,11 +70,10 @@
   --tabbar-label-active: #000000;
 
   /* Typography
-     - Body & small UI: Inter Regular 400
-     - Headings: Native SF Pro Display on Apple OSes via -apple-system / BlinkMacSystemFont
-       (100% legal per Apple EULA) with Plus Jakarta Sans + Inter fallback on Android/Web */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', sans-serif;
+     - Body & UI: Inter (with native Cyrillic)
+     - Display & Learning UI: Nunito (native rounded Cyrillic matching Duolingo's clean warmth, zero faux-bold!) */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Type Scale */
   --text-xs: 11px;
@@ -121,6 +121,7 @@
 
 /* Dark Theme (Strictly from Промпт.md: #000000 bg, #FFFFFF text, white buttons with black text) */
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg-canvas: #000000;
   --bg-surface: #121417;
   --bg-surface-subtle: #1A1E24;
