@@ -1,8 +1,8 @@
-import { api, haptic, openTelegramInvoice } from "../api.js?v=1796659728";
-import { speakText } from "../audio.js?v=1796659728";
-import { attachSafeImgFallback } from "../icons.js?v=1796659728";
-import { createTranslator } from "../i18n.js?v=1796659728";
-import { escapeHtml, showToast } from "../vfx.js?v=1796659728";
+import { api, haptic, openTelegramInvoice } from "../api.js?v=1796661041";
+import { playTapPop, speakText } from "../audio.js?v=1796661041";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796661041";
+import { createTranslator } from "../i18n.js?v=1796661041";
+import { escapeHtml, showToast } from "../vfx.js?v=1796661041";
 
 /**
  * Fullscreen Flows:
@@ -29,21 +29,23 @@ export function runOnboardingFlow({ state, onComplete }) {
     let bodyHtml = "";
     if (step === 0) {
       bodyHtml = `
-        <div class="flow-mascot-box">
-          <img class="flow-mascot-img" src="${moodPose}" alt="Capybara" data-safe-mascot />
-          <div class="flow-speech">${t("onb_lang_speech")}</div>
+        <div class="duo-onb-hero">
+          <img class="duo-onb-mascot" src="${moodPose}" alt="Capybara" data-safe-mascot />
+          <div class="duo-onb-bubble">${t("onb_lang_speech")}</div>
         </div>
         <h1 class="flow-heading">${t("onb_lang_title")}</h1>
         <div class="option-stack">
-          <button type="button" class="choice-card ${lang === "ru" ? "is-selected" : ""}" data-pick-lang="ru">
-            <div>
+          <button type="button" class="choice-card duo-choice-card ${lang === "ru" ? "is-selected" : ""}" data-pick-lang="ru">
+            <span class="duo-badge-orb is-sky">RU</span>
+            <div style="flex:1;min-width:0">
               <div class="choice-title">${t("onb_lang_ru")}</div>
               <div class="choice-desc">${t("onb_lang_ru_desc")}</div>
             </div>
             <span class="choice-radio"></span>
           </button>
-          <button type="button" class="choice-card ${lang === "en" ? "is-selected" : ""}" data-pick-lang="en">
-            <div>
+          <button type="button" class="choice-card duo-choice-card ${lang === "en" ? "is-selected" : ""}" data-pick-lang="en">
+            <span class="duo-badge-orb is-emerald">EN</span>
+            <div style="flex:1;min-width:0">
               <div class="choice-title">${t("onb_lang_en")}</div>
               <div class="choice-desc">${t("onb_lang_en_desc")}</div>
             </div>
@@ -52,39 +54,52 @@ export function runOnboardingFlow({ state, onComplete }) {
         </div>
       `;
     } else if (step === 1) {
-      const ages = ["under_14", "14_17", "18_24", "25_34", "35_44", "45_plus"];
+      const ages = [
+        { id: "under_14", tone: "is-emerald", ic: "sparkle" },
+        { id: "14_17", tone: "is-sky", ic: "starFill" },
+        { id: "18_24", tone: "is-violet", ic: "flameFill" },
+        { id: "25_34", tone: "is-amber", ic: "lightbulb" },
+        { id: "35_44", tone: "is-coral", ic: "bookOpen" },
+        { id: "45_plus", tone: "is-sky", ic: "sealCheckFill" },
+      ];
       bodyHtml = `
-        <div class="flow-mascot-box">
-          <img class="flow-mascot-img" src="${moodPose}" alt="Capybara" data-safe-mascot />
-          <div class="flow-speech">${t("onb_age_speech")}</div>
+        <div class="duo-onb-hero">
+          <img class="duo-onb-mascot" src="${moodPose}" alt="Capybara" data-safe-mascot />
+          <div class="duo-onb-bubble">${t("onb_age_speech")}</div>
         </div>
         <h1 class="flow-heading">${t("onb_age_title")}</h1>
         <div class="option-grid-2">
           ${ages
             .map(
               (a) => `
-            <button type="button" class="choice-card ${ageGroup === a ? "is-selected" : ""}" data-pick-age="${a}">
-              <div class="choice-title">${t("age_" + a)}</div>
-              <span class="choice-radio"></span>
+            <button type="button" class="choice-card duo-choice-card is-compact ${ageGroup === a.id ? "is-selected" : ""}" data-pick-age="${a.id}">
+              <span class="duo-badge-orb is-sm ${a.tone}">${phIcon(a.ic)}</span>
+              <div class="choice-title" style="flex:1">${t("age_" + a.id)}</div>
             </button>`
             )
             .join("")}
         </div>
       `;
     } else {
-      const levels = [1, 2, 3, 4];
+      const levels = [
+        { lv: 1, tag: "A0", tone: "is-emerald" },
+        { lv: 2, tag: "A1", tone: "is-sky" },
+        { lv: 3, tag: "A2", tone: "is-amber" },
+        { lv: 4, tag: "B1+", tone: "is-violet" },
+      ];
       bodyHtml = `
-        <div class="flow-mascot-box">
-          <img class="flow-mascot-img" src="${moodPose}" alt="Capybara" data-safe-mascot />
-          <div class="flow-speech">${t("onb_lvl_speech")}</div>
+        <div class="duo-onb-hero">
+          <img class="duo-onb-mascot" src="${moodPose}" alt="Capybara" data-safe-mascot />
+          <div class="duo-onb-bubble">${t("onb_lvl_speech")}</div>
         </div>
         <h1 class="flow-heading">${t("onb_lvl_title")}</h1>
         <div class="option-stack">
           ${levels
             .map(
-              (lv) => `
-            <button type="button" class="choice-card ${level === lv ? "is-selected" : ""}" data-pick-lvl="${lv}">
-              <div>
+              ({ lv, tag, tone }) => `
+            <button type="button" class="choice-card duo-choice-card ${level === lv ? "is-selected" : ""}" data-pick-lvl="${lv}">
+              <span class="duo-badge-orb ${tone}">${tag}</span>
+              <div style="flex:1;min-width:0">
                 <div class="choice-title">${t("lvl_" + lv)}</div>
                 <div class="choice-desc">${t("lvl_" + lv + "_desc")}</div>
               </div>
@@ -97,14 +112,14 @@ export function runOnboardingFlow({ state, onComplete }) {
     }
 
     root.innerHTML = `
-      <div class="flow-frame">
+      <div class="flow-frame duo-flow-frame">
         <div class="flow-topbar">
           ${step > 0 ? `<button type="button" class="btn-ghost" data-back>← ${t("btn_back")}</button>` : ""}
-          <div class="flow-progress-track"><div class="flow-progress-fill" style="width:${pct}%"></div></div>
+          <div class="flow-progress-track duo-candy-track"><div class="flow-progress-fill duo-candy-fill" style="width:${pct}%"></div></div>
         </div>
         ${bodyHtml}
         <div class="flow-footer">
-          <button type="button" class="btn btn-primary btn-full" data-next>${t("btn_continue")}</button>
+          <button type="button" class="btn btn-primary btn-full duo-cta-green" data-next>${t("btn_continue")}</button>
         </div>
       </div>
     `;
@@ -113,6 +128,7 @@ export function runOnboardingFlow({ state, onComplete }) {
     root.querySelectorAll("[data-pick-lang]").forEach((btn) =>
       btn.addEventListener("click", () => {
         haptic("selection");
+        playTapPop();
         lang = btn.dataset.pickLang;
         render();
       })
@@ -120,6 +136,7 @@ export function runOnboardingFlow({ state, onComplete }) {
     root.querySelectorAll("[data-pick-age]").forEach((btn) =>
       btn.addEventListener("click", () => {
         haptic("selection");
+        playTapPop();
         ageGroup = btn.dataset.pickAge;
         // Update selection in-place without rebuilding DOM or replaying entrance animation!
         root.querySelectorAll("[data-pick-age]").forEach((b) =>
@@ -130,6 +147,7 @@ export function runOnboardingFlow({ state, onComplete }) {
     root.querySelectorAll("[data-pick-lvl]").forEach((btn) =>
       btn.addEventListener("click", () => {
         haptic("selection");
+        playTapPop();
         level = Number(btn.dataset.pickLvl);
         root.querySelectorAll("[data-pick-lvl]").forEach((b) =>
           b.classList.toggle("is-selected", Number(b.dataset.pickLvl) === level)
@@ -168,25 +186,43 @@ export function runDiagnosticFlow({ state, onFinish }) {
   const answered = [];
 
   function renderOffer() {
+    const isRu = state.bootstrap.user.ui_language === "ru";
     root.innerHTML = `
-      <div class="flow-frame">
+      <div class="flow-frame duo-flow-frame">
         <div class="flow-topbar">
-          <div class="flow-progress-track"><div class="flow-progress-fill" style="width:10%"></div></div>
+          <div class="flow-progress-track duo-candy-track"><div class="flow-progress-fill duo-candy-fill" style="width:92%"></div></div>
         </div>
-        <div class="flow-mascot-box">
-          <img class="flow-mascot-img is-large" src="./assets/moods/good.png" alt="Capybara" data-safe-mascot />
+        <div class="duo-onb-hero">
+          <img class="duo-onb-mascot" src="./assets/moods/good.png" alt="Capybara" data-safe-mascot />
+          <div class="duo-onb-bubble">${isRu ? "С чего начнём обучение?" : "Where should we start?"}</div>
         </div>
-        <h1 class="flow-heading" style="text-align:center">${t("diag_offer_title")}</h1>
-        <p class="flow-sub" style="text-align:center">${t("diag_offer_desc")}</p>
-        <div class="flow-footer">
-          <button type="button" class="btn btn-primary btn-full" data-start-diag>${t("diag_start")}</button>
-          <button type="button" class="btn btn-secondary btn-full" data-skip-diag>${t("diag_skip")}</button>
+        <h1 class="flow-heading">${t("diag_offer_title")}</h1>
+        <div class="option-stack">
+          <button type="button" class="choice-card duo-choice-card is-recommended-card" data-start-diag>
+            <span class="duo-rec-pill">${isRu ? "РЕКОМЕНДУЕМ" : "RECOMMENDED"}</span>
+            <span class="duo-badge-orb is-sky">${phIcon("sparkle")}</span>
+            <div style="flex:1;min-width:0">
+              <div class="choice-title">${t("diag_start")}</div>
+              <div class="choice-desc">${t("diag_offer_desc")}</div>
+            </div>
+          </button>
+          <button type="button" class="choice-card duo-choice-card" data-skip-diag>
+            <span class="duo-badge-orb is-amber">${phIcon("bookOpen")}</span>
+            <div style="flex:1;min-width:0">
+              <div class="choice-title">${t("diag_skip")}</div>
+              <div class="choice-desc">${isRu ? "Начни сразу с первых базовых слов и уроков" : "Jump right into the first beginner words & lessons"}</div>
+            </div>
+          </button>
         </div>
       </div>
     `;
     root.querySelectorAll("[data-safe-mascot]").forEach((el) => attachSafeImgFallback(el, "mascot"));
-    root.querySelector("[data-start-diag]")?.addEventListener("click", () => loadNextQuestion());
+    root.querySelector("[data-start-diag]")?.addEventListener("click", () => {
+      playTapPop();
+      loadNextQuestion();
+    });
     root.querySelector("[data-skip-diag]")?.addEventListener("click", async () => {
+      playTapPop();
       await api.diagSkip();
       onFinish({ skipped: true });
     });

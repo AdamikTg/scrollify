@@ -24,22 +24,36 @@
 
   --orange-accent: #F08A24;
   --orange-tint: rgba(240, 138, 36, 0.14);
-  --success: #2EA043;
-  --success-deep: #156C2C;
-  --success-soft: #E8F8EC;
-  --success-wave: #DCF7E3;
-  --error: #D94646;
-  --error-soft: #FDECEC;
-  --error-wave: #FDE8E8;
-  --error-text: #B42323;
-  --warning: #E59A24;
-  --warning-soft: #FFF5E2;
+  --duo-green: #58CC02;
+  --duo-green-lip: #46A302;
+  --duo-green-soft: #D7FFB8;
+  --duo-sky: #1CB0F6;
+  --duo-sky-lip: #1899D6;
+  --duo-sky-soft: #DDF4FF;
+  --duo-violet: #A55EEA;
+  --duo-violet-lip: #8338EC;
+  --duo-violet-soft: #F3E8FF;
+  --duo-gold: #FFC800;
+  --duo-gold-lip: #E5A400;
+  --duo-gold-soft: #FFF4CC;
+  --duo-coral: #FF4B4B;
+  --duo-coral-lip: #D93030;
+  --success: #58CC02;
+  --success-deep: #3B8C00;
+  --success-soft: #E1FBC8;
+  --success-wave: #D7FFB8;
+  --error: #FF4B4B;
+  --error-soft: #FFDFE0;
+  --error-wave: #FFDFE0;
+  --error-text: #C92A2A;
+  --warning: #FF9600;
+  --warning-soft: #FFF3D1;
 
-  /* Light Theme Surfaces & Ink (Strictly from Промпт.md) */
-  --bg-canvas: #F5F8FC;
+  /* Light Theme Surfaces & Ink (Vibrant airy warm-sky canvas instead of sterile flat white!) */
+  --bg-canvas: #EEF5FF;
   --bg-surface: #FFFFFF;
-  --bg-surface-subtle: #EDF3FA;
-  --bg-surface-hover: #E7EFF9;
+  --bg-surface-subtle: #E7F0FC;
+  --bg-surface-hover: #DCE8F9;
   --bg-elevated: #FFFFFF;
 
   --text-primary: #000000;

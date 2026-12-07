@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796659728";
-import { playAnswerSfx, speakText } from "../audio.js?v=1796659728";
-import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js?v=1796659728";
-import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js?v=1796659728";
+import { api, haptic } from "../api.js?v=1796661041";
+import { playAnswerSfx, playTapPop, speakText } from "../audio.js?v=1796661041";
+import { attachSafeImgFallback, CARD_ACTION_ICONS, cardIllustrationUrl, phIcon } from "../icons.js?v=1796661041";
+import { clearVFX, escapeHtml, showToast, triggerAnswerVFX } from "../vfx.js?v=1796661041";
 
 /**
  * TikTok-Style 60fps Vertical Snap Educational Feed
@@ -97,11 +97,22 @@ export async function renderFeedScreen({
     }
   });
 
+  function cardThemeFor(fmt) {
+    if (fmt === "word_intro") return "word";
+    if (fmt === "grammar_card") return "grammar";
+    if (fmt === "chat_dialogue") return "chat";
+    if (fmt === "image_guess_mcq" || fmt === "image_guess_input") return "image";
+    if (fmt === "two_columns") return "pairs";
+    if (fmt === "sentence_builder") return "builder";
+    return "quiz";
+  }
+
   function mountSlide(card, idx) {
     const slide = document.createElement("section");
     slide.className = "feed-slide";
     slide.dataset.index = String(idx);
     slide.dataset.cardId = card.id;
+    slide.dataset.cardTheme = cardThemeFor(card.format);
     slide.innerHTML = buildCardMarkup(card, t, easingActive);
     if (idx > currentIndex + 1) {
       slide.querySelectorAll("img").forEach((im) => {
@@ -166,28 +177,10 @@ export async function renderFeedScreen({
       return;
     }
 
-    // Check & record completed card transition on server (unless reviewing custom Saved subfeed? Even there server tracks!)
+    // Check & record completed card transition on server — Feed swiping is ALWAYS FREE
+    // (learners can swipe forward or backward past any card at any time, even unsolved!).
     const fromCard = cards[currentIndex];
     const toCard = cards[clamped];
-
-    // Enforce mandatory completion before advancing forward (backward review is ALWAYS free!)
-    if (!customCards && clamped > currentIndex && fromCard && !completedCardIds.has(fromCard.id)) {
-      const isTeach = TEACHING_FORMATS.has(fromCard.format);
-      haptic("warning");
-      applyTranslate(-currentIndex * slideHeight(), true);
-      const isRuUi = state.bootstrap.user.ui_language === "ru";
-      showToast({
-        title: isRuUi ? "Этап ещё не завершён" : "Step not completed yet",
-        subtitle: isTeach
-          ? isRuUi
-            ? "Попробуй плашки ниже и нажми «Понятно, идём дальше»."
-            : "Explore the chips below and tap «Got it, continue»."
-          : isRuUi
-            ? "Сначала выполни задание верно — пропускать учебные шаги нельзя!"
-            : "Solve this exercise first — mandatory steps cannot be skipped!",
-      });
-      return;
-    }
 
     if (!customCards) {
       try {
@@ -198,15 +191,6 @@ export async function renderFeedScreen({
           direction_delta: clamped > currentIndex ? 1 : -1,
         });
         if (res.limits) onLimitsUpdated?.(res.limits);
-        if (res.step_locked) {
-          haptic("warning");
-          applyTranslate(-currentIndex * slideHeight(), true);
-          showToast({
-            title: state.bootstrap.user.ui_language === "ru" ? "Этап ещё не завершён" : "Step locked",
-            subtitle: res.message || "",
-          });
-          return;
-        }
         if (res.new_achievements?.length) {
           res.new_achievements.forEach((a) =>
             showToast({
@@ -401,23 +385,39 @@ function buildCardMarkup(card, t, easingActive) {
   const fmt = card.format;
   const isRu = document.documentElement.getAttribute("lang") !== "en";
 
-  // Format 1: Interactive New Word Discovery (1 word gradually + 4 choice buttons + tap-to-peek!)
+  // Format 1: Interactive New Word Discovery (Duolingo-inspired colorful 3D hero + floating zero-shift peek!)
   if (fmt === "word_intro") {
     const opts = card.choice_options || [];
     if (opts.length >= 2) {
       return `
         <div class="edu-card edu-card--word">
-          <div class="sc-word-head">
-            <button
-              type="button"
-              class="sc-word-peek-trigger"
-              data-peek-word
-              aria-label="${isRu ? "Нажми, чтобы послушать и подсмотреть подсказку" : "Tap to listen and peek meaning"}"
-            >
-              <span class="word-hero sc-dotted-hero">${escapeHtml(card.target_text)}</span>
-            </button>
-            ${card.transcription ? `<div class="word-transcription">${escapeHtml(card.transcription)}</div>` : ""}
-            <div class="sc-peek-pop hidden" data-peek-pop role="status" aria-live="polite"></div>
+          <div class="sc-word-hero-panel">
+            <div class="sc-hero-top-row">
+              <span class="duo-new-word-badge">${phIcon("sparkle")}<span>${isRu ? "НОВОЕ СЛОВО" : "NEW WORD"}</span></span>
+              <img src="./assets/mascot/capybara_wave.png" alt="" width="40" height="40" class="sc-hero-mini-capy" data-safe-mascot />
+            </div>
+            <div class="sc-word-head">
+              <div class="sc-word-inline-bar">
+                <button
+                  type="button"
+                  class="sc-inline-audio-3d"
+                  data-word-audio
+                  aria-label="${isRu ? "Озвучить слово" : "Play pronunciation"}"
+                >
+                  ${phIcon("speakerHigh")}
+                </button>
+                <button
+                  type="button"
+                  class="sc-word-peek-trigger"
+                  data-peek-word
+                  aria-label="${isRu ? "Нажми, чтобы подсмотреть значение" : "Tap to peek meaning"}"
+                >
+                  <span class="word-hero sc-dotted-hero">${escapeHtml(card.target_text)}</span>
+                </button>
+              </div>
+              ${card.transcription ? `<div class="word-transcription">${escapeHtml(card.transcription)}</div>` : ""}
+              <div class="sc-peek-pop hidden" data-peek-pop role="status" aria-live="polite"></div>
+            </div>
           </div>
 
           <div class="sc-word-prompt">${isRu ? "Выбери верное значение слова" : "Choose the right meaning"}</div>
@@ -680,23 +680,44 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
   slide.querySelectorAll("[data-card-art]").forEach((img) => {
     attachSafeImgFallback(img, "topic", img.dataset.cardArt);
   });
+  slide.querySelectorAll("[data-safe-mascot]").forEach((img) => {
+    attachSafeImgFallback(img, "mascot");
+  });
 
-  // 1a. Tap-to-peek word meaning + audio on interactive word cards!
+  // 1a. Inline 3D audio + floating ZERO-SHIFT tap-to-peek bubble (like Duolingo!)
   const peekBtn = slide.querySelector("[data-peek-word]");
   const peekPop = slide.querySelector("[data-peek-pop]");
-  peekBtn?.addEventListener("click", () => {
+  slide.querySelector("[data-word-audio]")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    playTapPop();
+    speakText(card.tts_text || card.target_text, targetLang, e.currentTarget);
+  });
+  peekBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
     haptic("light");
+    playTapPop();
     if (card.tts_text || card.target_text) {
       speakText(card.tts_text || card.target_text, targetLang, null);
     }
     if (!peekPop) return;
-    hintsUsed = Math.min(3, hintsUsed + 1);
-    const ex = card.example_target || "";
-    const tr = card.translation || "";
-    peekPop.innerHTML = ex
-      ? `<div class="sc-peek-line"><strong>${escapeHtml(tr)}</strong></div><div class="sc-peek-ex">${escapeHtml(ex)}</div>`
-      : `<div class="sc-peek-line"><strong>${escapeHtml(tr)}</strong></div>`;
-    peekPop.classList.toggle("hidden");
+    const wasHidden = peekPop.classList.contains("hidden");
+    if (wasHidden) {
+      hintsUsed = Math.min(3, hintsUsed + 1);
+      const ex = card.example_target || "";
+      const tr = card.translation || "";
+      peekPop.innerHTML = ex
+        ? `<div class="sc-peek-line"><strong>${escapeHtml(tr)}</strong></div><div class="sc-peek-ex">${escapeHtml(ex)}</div>`
+        : `<div class="sc-peek-line"><strong>${escapeHtml(tr)}</strong></div>`;
+      peekPop.classList.remove("hidden");
+    } else {
+      peekPop.classList.add("hidden");
+    }
+  });
+  // Dismiss floating word-peek popover cleanly when tapping elsewhere on the slide!
+  slide.addEventListener("click", (e) => {
+    if (peekPop && !peekPop.classList.contains("hidden") && !e.target.closest("[data-peek-word], [data-peek-pop]")) {
+      peekPop.classList.add("hidden");
+    }
   });
 
   // 1b. Interactive Grammar Pattern Sandbox chips (no static tables!)

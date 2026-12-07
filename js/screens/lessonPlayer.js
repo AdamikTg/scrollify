@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796659728";
-import { playAnswerSfx, speakText } from "../audio.js?v=1796659728";
-import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796659728";
-import { escapeHtml } from "../vfx.js?v=1796659728";
+import { api, haptic } from "../api.js?v=1796661041";
+import { playAnswerSfx, playTapPop, speakText } from "../audio.js?v=1796661041";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796661041";
+import { escapeHtml } from "../vfx.js?v=1796661041";
 
 /**
  * Scrollify 7-Stage Interactive Lesson & Placement Player (Duolingo-inspired):
@@ -1194,10 +1194,10 @@ export async function openLessonPlayer({
                 : `<span class="lesson-step-counter tabular">${viewIdx + 1}/${steps.length}</span>`
             }
           </div>
+          <div class="sc-step-peek-drawer hidden" id="lesson-peek-drawer" role="status" aria-live="polite"></div>
         </div>
 
         <div class="lesson-body">
-          <div class="sc-step-peek-drawer hidden" id="lesson-peek-drawer" role="status" aria-live="polite"></div>
           ${bodyHtml}
           <div class="sc-scaffold-host" id="lesson-scaffold-host" aria-live="polite"></div>
           <div class="lesson-inline-error hidden" id="lesson-inline-error"></div>
@@ -1239,12 +1239,14 @@ export async function openLessonPlayer({
       openReferenceOverlay(null);
     });
 
-    // On-demand Tap-to-Peek Meaning Drawer (available EVEN DURING TESTS / CHECKPOINTS!)
+    // On-demand Floating Tap-to-Peek Popover (ZERO layout shift! Available EVEN DURING TESTS!)
     const peekStepBtn = container.querySelector("[data-peek-step-btn]");
     const peekStepDrawer = container.querySelector("#lesson-peek-drawer");
-    peekStepBtn?.addEventListener("click", () => {
+    peekStepBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (!peekStepDrawer || !peekWords.length) return;
       haptic("light");
+      playTapPop();
       const wasHidden = peekStepDrawer.classList.contains("hidden");
       if (wasHidden) {
         stepHintsUsed += 1;
@@ -1261,15 +1263,28 @@ export async function openLessonPlayer({
           )
           .join("");
         peekStepDrawer.querySelectorAll("[data-peek-tts]").forEach((tb) => {
-          tb.addEventListener("click", () => {
+          tb.addEventListener("click", (ev) => {
+            ev.stopPropagation();
             if (state.bootstrap.user.tts_enabled !== false) speakText(tb.dataset.peekTts, step.tts_lang || targetLang, tb);
           });
         });
         if (peekWords[0]?.word && state.bootstrap.user.tts_enabled !== false) {
           speakText(peekWords[0].word, step.tts_lang || targetLang, null);
         }
+        peekStepDrawer.classList.remove("hidden");
+      } else {
+        peekStepDrawer.classList.add("hidden");
       }
-      peekStepDrawer.classList.toggle("hidden");
+    });
+    // Dismiss floating popovers cleanly when tapping anywhere else (zero layout shift!)
+    container.querySelector(".lesson-shell")?.addEventListener("click", (e) => {
+      if (peekStepDrawer && !peekStepDrawer.classList.contains("hidden") && !e.target.closest("[data-peek-step-btn], #lesson-peek-drawer")) {
+        peekStepDrawer.classList.add("hidden");
+      }
+      const wPop = container.querySelector("#word-hint-pop");
+      if (wPop && !wPop.classList.contains("hidden") && !e.target.closest(".duo-dotted-word, #word-hint-pop")) {
+        wPop.classList.add("hidden");
+      }
     });
 
     // Interactive Grammar Pattern Sandbox wiring (Stage 2)
