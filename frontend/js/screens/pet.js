@@ -11,6 +11,40 @@ import { escapeHtml, showToast } from "../vfx.js";
  * - 8 growth stages driven by educational XP & auto-feeding
  * - Shop with live try-on preview before purchase + Storage
  */
+const ASSET_VER = "33";
+
+/**
+ * Pixel-calibrated per-item worn anchors in % of the 512x512 Capybara body wrap.
+ * Every sprite is 1:1 square (512x512) rendered with object-fit: contain -> ZERO stretching!
+ * Because all 8 capybara stage sprites share the exact silhouette bbox (60,26,451,486),
+ * these anchors lock cleanly onto her crown, eye, right ear, and neck across ALL 8 stages.
+ */
+const WORN_ITEM_FIT = {
+  acc_yuzu_hat: { x: 49.0, y: 2.2, size: 27, z: 6, rotate: 0 },
+  acc_bucket_hat: { x: 48.0, y: 3.8, size: 55, z: 6, rotate: 0 },
+  acc_grad_cap: { x: 49.2, y: 1.8, size: 50, z: 6, rotate: 0 },
+  acc_sun_glasses: { x: 48.5, y: 24.8, size: 46, z: 7, rotate: 0 },
+  acc_round_glasses: { x: 48.5, y: 24.8, size: 46, z: 7, rotate: 0 },
+  acc_blue_scarf: { x: 46.8, y: 63.4, size: 61, z: 5, rotate: 0 },
+  acc_bowtie: { x: 43.2, y: 55.6, size: 31, z: 5, rotate: 0 },
+};
+
+/**
+ * Floor-grounded toy sizing & offsets. Toys render strictly BEHIND the capybara (z-index 1 vs 3)
+ * with dedicated ground contact shadows sitting on the exact same floor plane as her feet.
+ */
+const TOY_ITEM_FIT = {
+  toy_paper_boat: { size: 86, shadowW: 70, insetLeft: 10, insetRight: 8, flipLeft: false },
+  toy_rubber_duck: { size: 74, shadowW: 58, insetLeft: 14, insetRight: 12, flipLeft: true },
+  toy_orange_ball: { size: 70, shadowW: 52, insetLeft: 16, insetRight: 14, flipLeft: false },
+  toy_mini_book: { size: 74, shadowW: 56, insetLeft: 14, insetRight: 12, flipLeft: false },
+};
+
+function withAssetVer(url) {
+  if (!url) return "";
+  return url.includes("?") ? `${url}&v=${ASSET_VER}` : `${url}?v=${ASSET_VER}`;
+}
+
 function getStageFaceConfig(stage) {
   const s = Number(stage || 1);
   if (s >= 3 && s <= 5) {
@@ -140,9 +174,16 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
     const accLayersHtml = Object.entries(activeAcc)
       .map(([slot, itemId]) => {
         const it = itemById.get(itemId);
-        const pos = anchors[slot] || { x: 50, y: 30, scale: 1 };
         if (!it) return "";
-        return `<img class="capy-layer-item slot-${slot}" src="${it.image}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" style="left:${pos.x}%;top:${pos.y}%;transform:translate(-50%,-50%) scale(${pos.scale})" />`;
+        const fit = WORN_ITEM_FIT[itemId] || {
+          x: anchors[slot]?.x ?? 50,
+          y: anchors[slot]?.y ?? 30,
+          size: slot === "head" ? 44 : slot === "eyes" ? 46 : 54,
+          z: slot === "eyes" ? 7 : slot === "head" ? 6 : 5,
+          rotate: 0,
+        };
+        const rotCss = fit.rotate ? ` rotate(${fit.rotate}deg)` : "";
+        return `<img class="capy-layer-item slot-${slot}" src="${withAssetVer(it.image)}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" style="left:${fit.x}%;top:${fit.y}%;width:${fit.size}%;height:${fit.size}%;z-index:${fit.z};transform:translate(-50%,-50%)${rotCss}" />`;
       })
       .join("");
 
@@ -150,9 +191,17 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
       .slice(0, 2)
       .map((toyId, idx) => {
         const it = itemById.get(toyId);
-        const pos = idx === 0 ? anchors.toy_left : anchors.toy_right;
-        if (!it || !pos) return "";
-        return `<img class="capy-layer-item slot-toy" src="${it.image}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" style="left:${pos.x}%;top:${pos.y}%;transform:translate(-50%,-50%) scale(${pos.scale})" />`;
+        if (!it) return "";
+        const tf = TOY_ITEM_FIT[toyId] || { size: 74, shadowW: 56, insetLeft: 14, insetRight: 12, flipLeft: false };
+        const isLeft = idx === 0;
+        const sideStyle = isLeft ? `left:${tf.insetLeft}px;` : `right:${tf.insetRight}px;`;
+        const flipStyle = isLeft && tf.flipLeft ? "transform:scaleX(-1);" : "";
+        return `
+          <div class="capy-toy-wrap ${isLeft ? "is-left" : "is-right"}" style="${sideStyle}width:${tf.size}px;height:${tf.size}px;">
+            <div class="capy-toy-shadow" style="width:${tf.shadowW}px;"></div>
+            <img class="capy-layer-item slot-toy" src="${withAssetVer(it.image)}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" style="${flipStyle}" />
+          </div>
+        `;
       })
       .join("");
 
@@ -184,32 +233,33 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
         }
 
         <div class="pet-stage-card">
-          <div class="pet-emotion-badge">${t("emo_" + pet.emotion)}</div>
-
-          <div class="pet-side-actions">
-            <button type="button" class="pet-side-btn" data-open-shop aria-label="${t("pet_shop")}">
-              <img src="/assets/pet/ui/shop_icon.png" alt="" class="pet-side-art" />
-              <span>${t("pet_shop")}</span>
-            </button>
-            <button type="button" class="pet-side-btn" data-open-storage aria-label="${t("pet_storage")}">
-              <img src="/assets/pet/ui/storage_icon.png" alt="" class="pet-side-art" />
-              <span>${t("pet_storage")}</span>
-            </button>
+          <div class="pet-stage-header">
+            <div class="pet-emotion-badge">${t("emo_" + pet.emotion)}</div>
+            <div class="pet-top-actions">
+              <button type="button" class="pet-side-btn" data-open-shop aria-label="${t("pet_shop")}">
+                <img src="/assets/pet/ui/shop_icon.png" alt="" class="pet-side-art" />
+                <span>${t("pet_shop")}</span>
+              </button>
+              <button type="button" class="pet-side-btn" data-open-storage aria-label="${t("pet_storage")}">
+                <img src="/assets/pet/ui/storage_icon.png" alt="" class="pet-side-art" />
+                <span>${t("pet_storage")}</span>
+              </button>
+            </div>
           </div>
 
           <div class="capy-compositor" id="capy-compositor" role="button" tabindex="0" aria-label="${t("pet_tap_hint")}">
+            <div class="capy-toys-back" aria-hidden="true">${toyLayersHtml}</div>
             <div class="capy-shadow-pad" data-capy-shadow></div>
             <div class="capy-rig" data-capy-rig>
               <div class="capy-body-wrap">
                 <img class="capy-base-img" src="${pet.stage_image || "/assets/mascot/capybara_master.png"}" alt="${escapeHtml(pet.name)}" data-safe-mascot decoding="async" />
                 ${buildCapyFaceRigSvg(pet.stage)}
+                ${accLayersHtml}
               </div>
-              ${accLayersHtml}
             </div>
-            ${toyLayersHtml}
           </div>
 
-          <div style="font-size:12px;color:var(--text-tertiary);margin-top:6px">${t("pet_tap_hint")}</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:8px">${t("pet_tap_hint")}</div>
         </div>
 
         <div class="pet-growth-card">
@@ -649,7 +699,7 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
 
                       return `
                         <div class="shop-item-card ${isPreview ? "is-previewing" : ""}">
-                          <img class="shop-item-img" src="${it.image}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" />
+                          <img class="shop-item-img" src="${withAssetVer(it.image)}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" />
                           <div style="font-size:13.5px;font-weight:500">${escapeHtml(it.name)}</div>
                           <div style="font-size:11.5px;color:var(--text-secondary);min-height:30px">${escapeHtml(it.description)}</div>
                           ${

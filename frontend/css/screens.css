@@ -1803,134 +1803,178 @@ html[data-theme="dark"] .map-node-label {
   font-weight: 600;
 }
 
-/* Main Centered Capybara Stage (Hero element, never cramped!) */
+/* Main Centered Capybara Stage (Hero element, unobstructed left & right floor!) */
 .pet-stage-card {
   position: relative;
   flex: 1;
-  min-height: 330px;
+  min-height: 344px;
   border-radius: var(--radius-xl);
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   overflow: hidden;
-  padding: 20px 14px;
+  padding: 14px 14px 18px;
   margin-bottom: 14px;
 }
 
-.pet-emotion-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface-subtle);
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.pet-side-actions {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+.pet-stage-header {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
   z-index: 6;
 }
 
-.pet-side-btn {
-  min-width: 72px;
-  height: 68px;
-  padding: 6px 8px;
-  border-radius: 20px;
-  background: var(--bg-surface);
-  border: 2px solid #D5E2F1;
-  color: var(--text-primary);
+.pet-emotion-badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pet-top-actions {
   display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pet-side-btn {
+  min-width: 68px;
+  min-height: 54px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1.5px solid #D5E2F1;
+  color: var(--text-primary);
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  gap: 3px;
-  box-shadow: 0 4px 0 #BCCCE0;
+  gap: 2px;
+  box-shadow: 0 3px 0 #C5D5E8;
   transform: translateY(0);
+  touch-action: manipulation;
   transition: transform 90ms var(--ease-press), box-shadow 90ms var(--ease-press), background-color 160ms ease;
 }
 
 html[data-theme="dark"] .pet-side-btn {
   background: #1B2230;
   border-color: #324157;
-  box-shadow: 0 4px 0 #0D121A;
+  box-shadow: 0 3px 0 #0D121A;
 }
 
 .pet-side-art {
-  width: 36px;
-  height: 36px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
   display: block;
 }
 
 .pet-side-btn svg {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
 .pet-side-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #BCCCE0;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C5D5E8;
 }
 
 html[data-theme="dark"] .pet-side-btn:active {
   box-shadow: 0 1px 0 #0D121A;
 }
 
-/* Layered Capybara Compositor Container */
+/* Layered Capybara Compositor Container (Unobstructed Grounded Stage) */
 .capy-compositor {
   position: relative;
-  width: 248px;
-  height: 248px;
+  width: 100%;
+  max-width: 328px;
+  height: 268px;
+  margin-top: 8px;
   cursor: pointer;
   user-select: none;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-bottom: 18px;
   -webkit-tap-highlight-color: transparent;
+}
+
+.capy-toys-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.capy-toy-wrap {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.capy-toy-shadow {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(85, 125, 181, 0.16);
+  z-index: 1;
+}
+
+html[data-theme="dark"] .capy-toy-shadow {
+  background: rgba(0, 0, 0, 0.42);
 }
 
 .capy-shadow-pad {
   position: absolute;
-  bottom: 18px;
-  width: 140px;
+  bottom: 14px;
+  left: 50%;
+  margin-left: -76px;
+  width: 152px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(85, 125, 181, 0.14);
+  background: rgba(85, 125, 181, 0.15);
+  z-index: 2;
   transform-origin: center center;
   will-change: transform;
 }
 
+html[data-theme="dark"] .capy-shadow-pad {
+  background: rgba(0, 0, 0, 0.45);
+}
+
 .capy-rig {
   position: relative;
-  width: 100%;
-  height: 100%;
+  z-index: 3;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  transform-origin: 50% 86%;
+  transform-origin: 50% 92%;
   will-change: transform;
 }
 
 .capy-body-wrap {
   position: relative;
-  z-index: 2;
-  width: 210px;
-  height: 210px;
+  width: 214px;
+  height: 214px;
+  overflow: visible;
 }
 
 .capy-base-img {
@@ -1952,17 +1996,23 @@ html[data-theme="dark"] .pet-side-btn:active {
   overflow: visible;
 }
 
+/* ALL pet accessories & toys strictly preserve 1:1 native aspect ratio via object-fit: contain! */
 .capy-layer-item {
   position: absolute;
-  transform: translate(-50%, -50%);
+  object-fit: contain;
   pointer-events: none;
-  transition: all 240ms var(--ease-spring);
+  user-select: none;
+  display: block;
 }
 
-.capy-layer-item.slot-head { z-index: 5; width: 78px; height: 78px; }
-.capy-layer-item.slot-eyes { z-index: 5; width: 72px; height: 40px; }
-.capy-layer-item.slot-neck { z-index: 4; width: 92px; height: 56px; }
-.capy-layer-item.slot-toy { z-index: 3; width: 64px; height: 64px; }
+.capy-layer-item.slot-toy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
 
 .pet-growth-card {
   padding: 14px 16px;
