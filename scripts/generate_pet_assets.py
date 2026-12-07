@@ -1,5 +1,5 @@
 """
-High-craft vector-illustrated generator for all 11 Scrollify Capybara Pet items.
+High-craft vector-illustrated generator for all 9 Scrollify Capybara Pet items.
 Renders crisp, antialiased, zero-halo 512x512 transparent PNG sprites via headless Chromium SVG,
 designed specifically to match the Scrollify Capybara's warm storybook illustration style
 (3/4 left-facing perspective, warm tone-on-tone outlines, cel-shading, creamy specular pills).
@@ -228,112 +228,7 @@ SVG_GRAD_CAP = wrap_svg("""
 
 
 # ---------------------------------------------------------------------------
-# 4. EYES: Chill Sunglasses (acc_sun_glasses) — TRUE 3/4 LEFT PERSPECTIVE!
-# Right (near) rounded-wayfarer lens over visible eye + curved saddle bridge
-# + perspective-foreshortened far left lens + sleek temple arm to right ear!
-# ---------------------------------------------------------------------------
-SVG_SUN_GLASSES = wrap_svg("""
-  <defs>
-    <linearGradient id="sgFrame" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#76A4DF"/>
-      <stop offset="52%" stop-color="#557DB5"/>
-      <stop offset="100%" stop-color="#375787"/>
-    </linearGradient>
-    <linearGradient id="sgLens" x1="15%" y1="10%" x2="85%" y2="95%">
-      <stop offset="0%" stop-color="#35486E"/>
-      <stop offset="55%" stop-color="#222E47"/>
-      <stop offset="100%" stop-color="#172033"/>
-    </linearGradient>
-  </defs>
-
-  <g transform="rotate(-4 256 256)">
-    <!-- Temple arm sweeping neatly back-upward toward the capybara's right ear -->
-    <path d="M366 238 L466 196 C480 190 488 196 488 208 C488 218 480 226 468 232 L366 266 Z"
-          fill="url(#sgFrame)" stroke="#243B5E" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M380 242 L464 206" stroke="#A6CBF5" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
-
-    <!-- Curved saddle bridge connecting far lens to near lens -->
-    <path d="M150 240 C172 216 204 216 226 240 L220 264 C202 246 174 246 156 264 Z"
-          fill="url(#sgFrame)" stroke="#243B5E" stroke-width="10" stroke-linejoin="round"/>
-
-    <!-- Left (far, perspective-foreshortened) rounded lens & frame -->
-    <ellipse cx="106" cy="256" rx="64" ry="86" fill="url(#sgFrame)" stroke="#243B5E" stroke-width="11"/>
-    <ellipse cx="104" cy="258" rx="46" ry="67" fill="url(#sgLens)" stroke="#1B2840" stroke-width="5"/>
-    <!-- Crisp diagonal glossy glare on far lens -->
-    <path d="M74 234 L112 198 L128 212 L88 250 Z" fill="#9BC6F7" opacity="0.34"/>
-    <path d="M84 268 L130 224 L138 232 L92 276 Z" fill="#FFFFFF" opacity="0.22"/>
-
-    <!-- Right (near, prominent) rounded lens & sculpted frame -->
-    <ellipse cx="294" cy="258" rx="90" ry="88" fill="url(#sgFrame)" stroke="#243B5E" stroke-width="11"/>
-    <ellipse cx="294" cy="260" rx="70" ry="69" fill="url(#sgLens)" stroke="#1B2840" stroke-width="5"/>
-    <!-- Glossy diagonal reflection streaks on near lens -->
-    <path d="M242 244 L298 194 L322 212 L262 266 Z" fill="#A5CEFA" opacity="0.36"/>
-    <path d="M262 288 L334 222 L344 234 L272 300 Z" fill="#FFFFFF" opacity="0.24"/>
-    <!-- Rim bevel highlight -->
-    <path d="M236 196 C264 176 312 174 344 192" stroke="#B7D7FA" stroke-width="6.5" stroke-linecap="round" opacity="0.78"/>
-    <path d="M78 188 C94 176 116 176 132 186" stroke="#B7D7FA" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
-
-    <!-- Small silver hinge accent -->
-    <rect x="364" y="242" width="16" height="12" rx="5" fill="#E3EFFC" stroke="#243B5E" stroke-width="3.5"/>
-  </g>
-""")
-
-
-# ---------------------------------------------------------------------------
-# 5. EYES: Reading Glasses (acc_round_glasses) — TRUE 3/4 LEFT PERSPECTIVE!
-# Warm honey-gold round wire frames with TRANSLUCENT crystal lenses & glare
-# so the capybara's cute eye & blinking animation shine right through!
-# ---------------------------------------------------------------------------
-SVG_ROUND_GLASSES = wrap_svg("""
-  <defs>
-    <linearGradient id="rgMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F2C77A"/>
-      <stop offset="50%" stop-color="#C98A3E"/>
-      <stop offset="100%" stop-color="#8F591E"/>
-    </linearGradient>
-    <linearGradient id="rgGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E6F4FF" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#CBE6FF" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-    </linearGradient>
-  </defs>
-
-  <g transform="rotate(-4 256 256)">
-    <!-- Slender gold temple arm sweeping cleanly back to right ear (behind frame hinge) -->
-    <path d="M372 246 L466 206 C478 201 486 206 486 215"
-          stroke="#6E4114" stroke-width="18" stroke-linecap="round" fill="none"/>
-    <path d="M372 246 L466 206 C478 201 486 206 486 215"
-          stroke="url(#rgMetal)" stroke-width="9" stroke-linecap="round" fill="none"/>
-
-    <!-- Curved gold nose bridge -->
-    <path d="M158 248 C176 224 202 224 218 248"
-          stroke="#6E4114" stroke-width="19" stroke-linecap="round" fill="none"/>
-    <path d="M158 248 C176 224 202 224 218 248"
-          stroke="url(#rgMetal)" stroke-width="10" stroke-linecap="round" fill="none"/>
-
-    <!-- Left (far, perspective-foreshortened) clear lens + round gold frame -->
-    <ellipse cx="106" cy="256" rx="58" ry="82" fill="url(#rgGlass)"/>
-    <path d="M78 228 L114 196 L124 206 L86 240 Z" fill="#FFFFFF" opacity="0.56"/>
-    <ellipse cx="106" cy="256" rx="58" ry="82" stroke="#6E4114" stroke-width="22"/>
-    <ellipse cx="106" cy="256" rx="58" ry="82" stroke="url(#rgMetal)" stroke-width="12"/>
-    <path d="M76 196 C92 182 114 180 132 190" stroke="#FFF2CC" stroke-width="4" stroke-linecap="round" opacity="0.82"/>
-
-    <!-- Right (near, crisp round) clear lens + gold frame -->
-    <circle cx="294" cy="258" r="82" fill="url(#rgGlass)"/>
-    <path d="M242 238 L294 192 L310 206 L256 254 Z" fill="#FFFFFF" opacity="0.60"/>
-    <path d="M266 274 L322 224 L328 232 L272 282 Z" fill="#FFFFFF" opacity="0.38"/>
-    <circle cx="294" cy="258" r="82" stroke="#6E4114" stroke-width="22"/>
-    <circle cx="294" cy="258" r="82" stroke="url(#rgMetal)" stroke-width="12"/>
-    <path d="M242 196 C268 178 312 178 342 196" stroke="#FFF2CC" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
-
-    <!-- Tiny hinge stud -->
-    <circle cx="376" cy="248" r="9" fill="#F2C77A" stroke="#6E4114" stroke-width="4"/>
-  </g>
-""")
-
-
-# ---------------------------------------------------------------------------
-# 6. NECK: Cozy Blue Scarf (acc_blue_scarf) — TRUE 3/4 LEFT NECK WRAP!
+# 4. NECK: Cozy Blue Scarf (acc_blue_scarf) — TRUE 3/4 LEFT NECK WRAP!
 # Curved plush knitted collar hugging the capybara's chubby neck with rib lines,
 # cream + warm tangerine stripes, and a natural front-draped tail with fringe!
 # ---------------------------------------------------------------------------
@@ -734,8 +629,6 @@ ALL_ITEMS: dict[str, str] = {
     "acc_yuzu_hat": SVG_YUZU_HAT,
     "acc_bucket_hat": SVG_BUCKET_HAT,
     "acc_grad_cap": SVG_GRAD_CAP,
-    "acc_sun_glasses": SVG_SUN_GLASSES,
-    "acc_round_glasses": SVG_ROUND_GLASSES,
     "acc_blue_scarf": SVG_BLUE_SCARF,
     "acc_bowtie": SVG_BOWTIE,
     "toy_paper_boat": SVG_PAPER_BOAT,
@@ -764,7 +657,7 @@ async def main() -> None:
             print(f"Generated {out_path.name} ({out_path.stat().st_size} bytes)")
 
         await browser.close()
-    print("ALL_11_PET_SPRITES_GENERATED")
+    print("ALL_9_PET_SPRITES_GENERATED")
 
 
 if __name__ == "__main__":

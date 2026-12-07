@@ -490,13 +490,21 @@ async def update_pet_equipment(
         raise ValueError("You do not own this item")
 
     pet = await get_or_create_pet(db, user)
-    acc_map = dict(pet.equipped_accessories_json or {})
-    toys_list = list(pet.equipped_toys_json or [])
+    acc_map = {k: v for k, v in dict(pet.equipped_accessories_json or {}).items() if k != "eyes" and store.shop_item(v)}
+    toys_list = [t for t in list(pet.equipped_toys_json or []) if store.shop_item(t)]
 
-    if item["type"] == "accessory":
-        slot = item["slot"]  # head | eyes | neck (guarantees zero overlap!)
+    if item["type"] == "rug":
         if equip:
-            if slot not in acc_map and len(acc_map) >= max_acc:
+            acc_map["rug"] = item_id
+        else:
+            if acc_map.get("rug") == item_id:
+                del acc_map["rug"]
+        pet.equipped_accessories_json = acc_map
+    elif item["type"] == "accessory":
+        slot = item["slot"]  # head | neck (guarantees zero overlap!)
+        worn_count = sum(1 for k in acc_map if k != "rug")
+        if equip:
+            if slot not in acc_map and worn_count >= max_acc:
                 raise ValueError(f"Maximum {max_acc} accessories can be equipped at once")
             acc_map[slot] = item_id
         else:

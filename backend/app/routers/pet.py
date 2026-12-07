@@ -59,8 +59,14 @@ async def _serialize_pet_full(db: AsyncSession, user: User) -> dict:
     )
 
     is_ru = user.ui_language == "ru"
-    equipped_acc = dict(pet.equipped_accessories_json or {})
-    equipped_toys = list(pet.equipped_toys_json or [])
+    raw_acc = dict(pet.equipped_accessories_json or {})
+    equipped_rug = raw_acc.get("rug") if (raw_acc.get("rug") and store.shop_item(raw_acc["rug"])) else None
+    equipped_acc = {
+        k: v
+        for k, v in raw_acc.items()
+        if k not in ("rug", "eyes") and store.shop_item(v) is not None
+    }
+    equipped_toys = [t for t in list(pet.equipped_toys_json or []) if store.shop_item(t) is not None]
 
     shop_items = []
     for item in store.economy.get("shop", []):
@@ -68,10 +74,11 @@ async def _serialize_pet_full(db: AsyncSession, user: User) -> dict:
         shop_items.append(
             {
                 **item,
+                "category": item.get("category") or ("rugs" if item.get("type") == "rug" else "accessories"),
                 "name": item["name_ru"] if is_ru else item["name_en"],
                 "description": item["description_ru"] if is_ru else item["description_en"],
                 "owned": iid in owned_ids,
-                "equipped": (iid in equipped_acc.values()) or (iid in equipped_toys),
+                "equipped": (iid == equipped_rug) or (iid in equipped_acc.values()) or (iid in equipped_toys),
             }
         )
 
@@ -102,6 +109,7 @@ async def _serialize_pet_full(db: AsyncSession, user: User) -> dict:
             "emotion": emotion,
             "equipped_accessories": equipped_acc,
             "equipped_toys": equipped_toys,
+            "equipped_rug": equipped_rug,
             "max_accessories": int(store.economy.get("pet", {}).get("max_accessories", 3)),
             "max_toys": int(store.economy.get("pet", {}).get("max_toys", 2)),
         },

@@ -532,6 +532,29 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   animation: sheetUp 280ms var(--ease-spring);
 }
 
+.modal-root.is-fullscreen {
+  align-items: stretch;
+  background: var(--bg-canvas);
+}
+
+.modal-sheet.is-fullscreen {
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border-top: none;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  animation: sheetFullIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetFullIn {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 .modal-sheet.is-settled {
   animation: none;
 }

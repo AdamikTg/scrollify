@@ -312,6 +312,7 @@
     {
       "id": "acc_yuzu_hat",
       "type": "accessory",
+      "category": "accessories",
       "slot": "head",
       "price": 20,
       "name_ru": "Апельсинка на голове",
@@ -323,6 +324,7 @@
     {
       "id": "acc_bucket_hat",
       "type": "accessory",
+      "category": "accessories",
       "slot": "head",
       "price": 35,
       "name_ru": "Голубая панама",
@@ -334,6 +336,7 @@
     {
       "id": "acc_grad_cap",
       "type": "accessory",
+      "category": "accessories",
       "slot": "head",
       "price": 60,
       "name_ru": "Шапочка выпускника",
@@ -343,30 +346,9 @@
       "image": "/assets/pet/items/acc_grad_cap.png"
     },
     {
-      "id": "acc_sun_glasses",
-      "type": "accessory",
-      "slot": "eyes",
-      "price": 30,
-      "name_ru": "Солнцезащитные очки",
-      "name_en": "Chill Sunglasses",
-      "description_ru": "Спокойный летний стиль на каждый день.",
-      "description_en": "Effortless poolside cool.",
-      "image": "/assets/pet/items/acc_sun_glasses.png"
-    },
-    {
-      "id": "acc_round_glasses",
-      "type": "accessory",
-      "slot": "eyes",
-      "price": 40,
-      "name_ru": "Очки умника",
-      "name_en": "Reading Glasses",
-      "description_ru": "Тонкая круглая оправа для чтения в ленте.",
-      "description_en": "Minimal round frames for sharp focus.",
-      "image": "/assets/pet/items/acc_round_glasses.png"
-    },
-    {
       "id": "acc_blue_scarf",
       "type": "accessory",
+      "category": "accessories",
       "slot": "neck",
       "price": 25,
       "name_ru": "Вязаный шарф",
@@ -378,6 +360,7 @@
     {
       "id": "acc_bowtie",
       "type": "accessory",
+      "category": "accessories",
       "slot": "neck",
       "price": 45,
       "name_ru": "Элегантная бабочка",
@@ -389,6 +372,7 @@
     {
       "id": "toy_rubber_duck",
       "type": "toy",
+      "category": "accessories",
       "slot": "toy",
       "price": 25,
       "name_ru": "Резиновая уточка",
@@ -400,6 +384,7 @@
     {
       "id": "toy_orange_ball",
       "type": "toy",
+      "category": "accessories",
       "slot": "toy",
       "price": 30,
       "name_ru": "Апельсиновый мяч",
@@ -411,6 +396,7 @@
     {
       "id": "toy_mini_book",
       "type": "toy",
+      "category": "accessories",
       "slot": "toy",
       "price": 40,
       "name_ru": "Карманный словарик",
@@ -422,6 +408,7 @@
     {
       "id": "toy_paper_boat",
       "type": "toy",
+      "category": "accessories",
       "slot": "toy",
       "price": 50,
       "name_ru": "Голубой кораблик",
@@ -429,6 +416,78 @@
       "description_ru": "Напоминает о путешествиях и новых странах.",
       "description_en": "A miniature boat inspired by world travel.",
       "image": "/assets/pet/items/toy_paper_boat.png"
+    },
+    {
+      "id": "rug_sunny_yellow",
+      "type": "rug",
+      "category": "rugs",
+      "slot": "rug",
+      "price": 20,
+      "name_ru": "Солнечный коврик",
+      "name_en": "Sunny Yellow Rug",
+      "description_ru": "Тёплый мягкий жёлтый коврик с аккуратной бахромой.",
+      "description_en": "Warm golden woven rug with soft side tassels.",
+      "image": "/assets/pet/rugs/rug_sunny_yellow.png"
+    },
+    {
+      "id": "rug_tangerine_orange",
+      "type": "rug",
+      "category": "rugs",
+      "slot": "rug",
+      "price": 25,
+      "name_ru": "Апельсиновый коврик",
+      "name_en": "Tangerine Cozy Rug",
+      "description_ru": "Сочный оранжевый коврик с кремовой прострочкой.",
+      "description_en": "Juicy tangerine rug with cream woven trim.",
+      "image": "/assets/pet/rugs/rug_tangerine_orange.png"
+    },
+    {
+      "id": "rug_sky_cloud",
+      "type": "rug",
+      "category": "rugs",
+      "slot": "rug",
+      "price": 30,
+      "name_ru": "Небесный коврик",
+      "name_en": "Sky Woven Rug",
+      "description_ru": "Уютный голубой коврик в фирменных тонах Scrollify.",
+      "description_en": "Cozy sky-blue woven rug in signature Scrollify tones.",
+      "image": "/assets/pet/rugs/rug_sky_cloud.png"
+    },
+    {
+      "id": "rug_pastel_rainbow",
+      "type": "rug",
+      "category": "rugs",
+      "slot": "rug",
+      "price": 45,
+      "name_ru": "Радужный коврик",
+      "name_en": "Rainbow Stripe Rug",
+      "description_ru": "Яркий плетёный коврик с разноцветными полосами.",
+      "description_en": "Cheerful woven rug with vibrant rainbow bands.",
+      "image": "/assets/pet/rugs/rug_pastel_rainbow.png"
+    },
+    {
+      "id": "rug_starry_meadow",
+      "type": "rug",
+      "category": "rugs",
+      "slot": "rug",
+      "price": 50,
+      "name_ru": "Цветочная полянка",
+      "name_en": "Daisy Meadow Rug",
+      "description_ru": "Зелёный узорный коврик с ромашками и тёплой каймой.",
+      "description_en": "Fresh meadow-green rug woven with cute daisies.",
+      "image": "/assets/pet/rugs/rug_starry_meadow.png"
+    },
+    {
+      "id": "rug_city_roads",
+      "type": "rug",
+      "category": "rugs",
+      "slot": "rug",
+      "price": 75,
+      "name_ru": "Коврик «Город и дороги»",
+      "name_en": "City Road Playmat",
+      "description_ru": "Тот самый коврик из детства с дорогами, перекрёстками, домиками и парковками.",
+      "description_en": "The nostalgic childhood road rug with roundabouts, houses, park & parking lots.",
+      "image": "/assets/pet/rugs/rug_city_roads.png"
     }
   ],
   "achievements": [

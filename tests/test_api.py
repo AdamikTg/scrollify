@@ -435,3 +435,65 @@ async def test_diagnostic_placement_credits_foundations_for_strong_learner(test_
     assert feed["cards"][0]["topic_id"] not in ("family", "grammar")
 
 
+@pytest.mark.asyncio
+async def test_pet_rugs_shop_categories_and_no_glasses(test_env):
+    """Verify zero glasses exist, shop has 2 clean categories (accessories & rugs), and rugs equip/swap cleanly."""
+    client, session_factory = test_env
+    headers = {"X-Dev-User-Id": "5005"}
+    await client.post("/api/subscription/test-sandbox", headers=headers, json={"action": "activate"})
+    await client.post("/api/pet/name", headers=headers, json={"name": "Мочи"})
+
+    # Give user enough oranges to buy multiple rugs + an accessory
+    async with session_factory() as s:
+        from sqlalchemy import select
+
+        u = (await s.execute(select(User).where(User.telegram_id == 5005))).scalar_one()
+        u.oranges_balance = 300
+        await s.commit()
+
+    pet_res = (await client.get("/api/pet", headers=headers)).json()
+    shop = pet_res["shop"]
+    shop_ids = {it["id"] for it in shop}
+
+    # Zero glasses anywhere in catalog
+    assert "acc_sun_glasses" not in shop_ids
+    assert "acc_round_glasses" not in shop_ids
+    assert all(it.get("slot") != "eyes" for it in shop)
+
+    # Strictly 2 categories: accessories & rugs
+    categories = {it["category"] for it in shop}
+    assert categories == {"accessories", "rugs"}
+    rugs = [it for it in shop if it["category"] == "rugs"]
+    assert len(rugs) == 6
+    assert "rug_city_roads" in {r["id"] for r in rugs}
+    assert pet_res["pet"]["equipped_rug"] is None
+
+    # Buy & equip head accessory + sunny yellow rug + city roads rug
+    assert (await client.post("/api/pet/shop/buy", headers=headers, json={"item_id": "acc_bucket_hat"})).status_code == 200
+    assert (await client.post("/api/pet/shop/buy", headers=headers, json={"item_id": "rug_sunny_yellow"})).status_code == 200
+    assert (await client.post("/api/pet/shop/buy", headers=headers, json={"item_id": "rug_city_roads"})).status_code == 200
+
+    eq_hat = (await client.post("/api/pet/equip", headers=headers, json={"item_id": "acc_bucket_hat", "equip": True})).json()
+    assert eq_hat["pet"]["equipped_accessories"] == {"head": "acc_bucket_hat"}
+    assert eq_hat["pet"]["equipped_rug"] is None
+
+    eq_rug1 = (await client.post("/api/pet/equip", headers=headers, json={"item_id": "rug_sunny_yellow", "equip": True})).json()
+    assert eq_rug1["pet"]["equipped_rug"] == "rug_sunny_yellow"
+    # Equipping a rug does NOT pollute or alter equipped_accessories!
+    assert eq_rug1["pet"]["equipped_accessories"] == {"head": "acc_bucket_hat"}
+
+    # Swap directly to City Roads playmat
+    eq_rug2 = (await client.post("/api/pet/equip", headers=headers, json={"item_id": "rug_city_roads", "equip": True})).json()
+    assert eq_rug2["pet"]["equipped_rug"] == "rug_city_roads"
+    assert eq_rug2["pet"]["equipped_accessories"] == {"head": "acc_bucket_hat"}
+    storage_by_id = {it["id"]: it for it in eq_rug2["storage"]}
+    assert storage_by_id["rug_city_roads"]["equipped"] is True
+    assert storage_by_id["rug_sunny_yellow"]["equipped"] is False
+
+    # Unequip rug -> None, hat untouched
+    un_rug = (await client.post("/api/pet/equip", headers=headers, json={"item_id": "rug_city_roads", "equip": False})).json()
+    assert un_rug["pet"]["equipped_rug"] is None
+    assert un_rug["pet"]["equipped_accessories"] == {"head": "acc_bucket_hat"}
+
+
+
