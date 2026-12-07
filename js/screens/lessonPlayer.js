@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796661041";
-import { playAnswerSfx, playTapPop, speakText } from "../audio.js?v=1796661041";
-import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796661041";
-import { escapeHtml } from "../vfx.js?v=1796661041";
+import { api, haptic } from "../api.js?v=1796662179";
+import { playAnswerSfx, playTapPop, speakText } from "../audio.js?v=1796662179";
+import { attachSafeImgFallback, phIcon } from "../icons.js?v=1796662179";
+import { escapeHtml } from "../vfx.js?v=1796662179";
 
 /**
  * Scrollify 7-Stage Interactive Lesson & Placement Player (Duolingo-inspired):

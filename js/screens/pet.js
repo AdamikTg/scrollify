@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796661041";
-import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796661041";
-import { escapeHtml, showToast } from "../vfx.js?v=1796661041";
+import { api, haptic } from "../api.js?v=1796662179";
+import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796662179";
+import { escapeHtml, showToast } from "../vfx.js?v=1796662179";
 
 /**
  * Virtual Capybara Pet Screen (Premium-exclusive):
@@ -11,20 +11,18 @@ import { escapeHtml, showToast } from "../vfx.js?v=1796661041";
  * - 8 growth stages driven by educational XP & auto-feeding
  * - Shop with live try-on preview before purchase + Storage
  */
-const ASSET_VER = "33";
+const ASSET_VER = "35";
 
 /**
  * Pixel-calibrated per-item worn anchors in % of the 512x512 Capybara body wrap.
  * Every sprite is 1:1 square (512x512) rendered with object-fit: contain -> ZERO stretching!
  * Because all 8 capybara stage sprites share the exact silhouette bbox (60,26,451,486),
- * these anchors lock cleanly onto her crown, eye, right ear, and neck across ALL 8 stages.
+ * these anchors lock cleanly onto her crown and neck across ALL 8 stages.
  */
 const WORN_ITEM_FIT = {
   acc_yuzu_hat: { x: 49.0, y: 2.2, size: 27, z: 6, rotate: 0 },
   acc_bucket_hat: { x: 48.0, y: 3.8, size: 55, z: 6, rotate: 0 },
   acc_grad_cap: { x: 49.2, y: 1.8, size: 50, z: 6, rotate: 0 },
-  acc_sun_glasses: { x: 48.5, y: 24.8, size: 46, z: 7, rotate: 0 },
-  acc_round_glasses: { x: 48.5, y: 24.8, size: 46, z: 7, rotate: 0 },
   acc_blue_scarf: { x: 46.8, y: 63.4, size: 61, z: 5, rotate: 0 },
   acc_bowtie: { x: 43.2, y: 55.6, size: 31, z: 5, rotate: 0 },
 };
@@ -96,6 +94,7 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
   if (isStale?.()) return () => {};
 
   let previewItem = null; // Live try-on item before buying!
+  let activeCategoryTab = "accessories"; // Persists chosen top tab ("accessories" | "rugs")
   let activeRafId = null;
 
   function render() {
@@ -159,9 +158,14 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
     };
 
     const activeAcc = { ...(pet.equipped_accessories || {}) };
+    delete activeAcc.eyes;
+    delete activeAcc.rug;
     const activeToys = [...(pet.equipped_toys || [])];
+    let activeRugId = pet.equipped_rug || null;
     if (previewItem) {
-      if (previewItem.type === "accessory") {
+      if (previewItem.type === "rug") {
+        activeRugId = previewItem.id;
+      } else if (previewItem.type === "accessory") {
         activeAcc[previewItem.slot] = previewItem.id;
       } else if (!activeToys.includes(previewItem.id)) {
         if (activeToys.length >= 2) activeToys[1] = previewItem.id;
@@ -170,16 +174,20 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
     }
 
     const itemById = new Map((data.shop || []).map((it) => [it.id, it]));
+    const activeRugItem = activeRugId ? itemById.get(activeRugId) : null;
+    const rugLayerHtml = activeRugItem
+      ? `<div class="capy-rug-layer" data-capy-rug aria-hidden="true"><img class="capy-rug-img" src="${withAssetVer(activeRugItem.image)}" alt="${escapeHtml(activeRugItem.name)}" /></div>`
+      : "";
 
     const accLayersHtml = Object.entries(activeAcc)
       .map(([slot, itemId]) => {
         const it = itemById.get(itemId);
-        if (!it) return "";
+        if (!it || it.slot === "eyes" || it.type === "rug") return "";
         const fit = WORN_ITEM_FIT[itemId] || {
           x: anchors[slot]?.x ?? 50,
           y: anchors[slot]?.y ?? 30,
-          size: slot === "head" ? 44 : slot === "eyes" ? 46 : 54,
-          z: slot === "eyes" ? 7 : slot === "head" ? 6 : 5,
+          size: slot === "head" ? 44 : 54,
+          z: slot === "head" ? 6 : 5,
           rotate: 0,
         };
         const rotCss = fit.rotate ? ` rotate(${fit.rotate}deg)` : "";
@@ -248,6 +256,7 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
           </div>
 
           <div class="capy-compositor" id="capy-compositor" role="button" tabindex="0" aria-label="${t("pet_tap_hint")}">
+            ${rugLayerHtml}
             <div class="capy-toys-back" aria-hidden="true">${toyLayersHtml}</div>
             <div class="capy-shadow-pad" data-capy-shadow></div>
             <div class="capy-rig" data-capy-rig>
@@ -615,114 +624,140 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
     const modal = document.getElementById("modal-root");
     if (!modal) return;
     let firstDraw = true;
-    document.body.classList.add("has-sheet-open");
+
+    function getItemCategory(it) {
+      if (it?.category === "rugs" || it?.type === "rug") return "rugs";
+      return "accessories";
+    }
+
+    function getEquipLabel(it) {
+      if (it.type === "rug") return it.equipped ? t("pet_remove_rug") : t("pet_place_rug");
+      if (it.type === "toy") return it.equipped ? t("pet_remove_toy") : t("pet_place_toy");
+      return it.equipped ? t("pet_unequip") : t("pet_equip");
+    }
 
     function closeModalSmooth() {
-      document.body.classList.remove("has-sheet-open");
       modal.classList.add("is-closing");
       setTimeout(() => {
         modal.classList.add("hidden");
-        modal.classList.remove("is-closing");
+        modal.classList.remove("is-closing", "is-fullscreen");
         modal.innerHTML = "";
       }, 200);
     }
 
-    function wireAppleSheetDrag(sheetEl) {
-      if (!sheetEl) return;
-      const handle = sheetEl.querySelector(".modal-handle");
-      if (!handle) return;
-      let startY = 0;
-      let dy = 0;
-      let active = false;
-      handle.style.cursor = "grab";
-      handle.addEventListener("pointerdown", (e) => {
-        active = true;
-        startY = e.clientY;
-        dy = 0;
-        sheetEl.style.transition = "none";
-        handle.setPointerCapture?.(e.pointerId);
-      });
-      handle.addEventListener("pointermove", (e) => {
-        if (!active) return;
-        dy = e.clientY - startY;
-        // Apple rubber-banding upward, 1:1 follow downward!
-        const offset = dy < 0 ? (dy * 120 * 0.25) / (120 + 0.25 * Math.abs(dy)) : dy;
-        sheetEl.style.transform = `translate3d(0, ${offset}px, 0)`;
-      });
-      handle.addEventListener("pointerup", () => {
-        if (!active) return;
-        active = false;
-        if (dy > 80) {
-          closeModalSmooth();
-        } else {
-          sheetEl.style.transition = "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)";
-          sheetEl.style.transform = "translate3d(0, 0, 0)";
-        }
-      });
-    }
-
     function drawSheet() {
-      const items = mode === "shop" ? data.shop || [] : data.storage || [];
-      const prevScroll = modal.querySelector(".modal-sheet")?.scrollTop || 0;
+      const allItems = mode === "shop" ? data.shop || [] : data.storage || [];
+      const accCount = allItems.filter((it) => getItemCategory(it) === "accessories").length;
+      const rugCount = allItems.filter((it) => getItemCategory(it) === "rugs").length;
+      const items = allItems.filter((it) => getItemCategory(it) === activeCategoryTab);
+
+      const prevScroll = modal.querySelector(".pet-modal-scroll")?.scrollTop || 0;
       modal.classList.remove("hidden", "is-closing");
+      modal.classList.add("is-fullscreen");
       modal.innerHTML = `
-        <div class="modal-sheet ${firstDraw ? "" : "is-settled"}">
-          <div class="modal-handle"></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-            <h2 style="font-size:21px">${mode === "shop" ? t("pet_shop") : t("pet_storage")}</h2>
-            <div class="oranges-pill tabular">
-              <img src="./assets/pet/items/orange_currency.png" data-orange-icon alt="" style="width:16px;height:16px" />
-              <span>${data.oranges_balance}</span>
+        <div class="modal-sheet is-fullscreen ${firstDraw ? "" : "is-settled"}">
+          <div class="pet-modal-top">
+            <div class="pet-modal-head">
+              <div class="pet-modal-title-group">
+                <button type="button" class="pet-modal-close" data-close-pet-modal aria-label="${t("btn_close")}">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+                <h2 class="pet-modal-title">${mode === "shop" ? t("pet_shop") : t("pet_storage")}</h2>
+              </div>
+              <div class="oranges-pill tabular">
+                <img src="./assets/pet/items/orange_currency.png" data-orange-icon alt="" style="width:16px;height:16px;object-fit:contain" />
+                <span>${data.oranges_balance}</span>
+              </div>
+            </div>
+
+            <div class="pet-cat-tabs" role="tablist" aria-label="${mode === "shop" ? t("pet_shop") : t("pet_storage")}">
+              <button type="button" role="tab" aria-selected="${activeCategoryTab === "accessories" ? "true" : "false"}" class="pet-cat-tab ${activeCategoryTab === "accessories" ? "is-active" : ""}" data-pet-cat="accessories">
+                <span>${t("pet_tab_accessories")}</span>
+                <span class="pet-cat-count tabular">${accCount}</span>
+              </button>
+              <button type="button" role="tab" aria-selected="${activeCategoryTab === "rugs" ? "true" : "false"}" class="pet-cat-tab ${activeCategoryTab === "rugs" ? "is-active" : ""}" data-pet-cat="rugs">
+                <span>${t("pet_tab_rugs")}</span>
+                <span class="pet-cat-count tabular">${rugCount}</span>
+              </button>
             </div>
           </div>
-          ${
-            !items.length
-              ? `<p class="flow-sub" style="text-align:center;padding:24px 0">${t("pet_empty_storage")}</p>`
-              : `<div class="shop-grid">
-                  ${items
-                    .map((it) => {
-                      const isPreview = previewItem?.id === it.id;
-                      const actionBtn =
-                        mode === "shop"
-                          ? it.owned
-                            ? `<button type="button" class="btn btn-secondary" style="min-height:36px;width:100%;font-size:13px" disabled>${t("pet_owned")}</button>`
-                            : `<button type="button" class="btn btn-primary" style="min-height:36px;width:100%;font-size:13px" data-buy-item="${it.id}" ${data.oranges_balance < it.price ? "disabled" : ""}>${t("pet_buy")} · ${it.price} 🍊</button>`
-                          : `<button type="button" class="btn ${it.equipped ? "btn-secondary" : "btn-primary"}" style="min-height:36px;width:100%;font-size:13px" data-toggle-equip="${it.id}" data-equipped="${it.equipped ? "1" : "0"}">${
-                              it.equipped
-                                ? it.type === "toy"
-                                  ? t("pet_remove_toy")
-                                  : t("pet_unequip")
-                                : it.type === "toy"
-                                ? t("pet_place_toy")
-                                : t("pet_equip")
-                            }</button>`;
 
-                      return `
-                        <div class="shop-item-card ${isPreview ? "is-previewing" : ""}">
-                          <img class="shop-item-img" src="${withAssetVer(it.image)}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" />
-                          <div style="font-size:13.5px;font-weight:500">${escapeHtml(it.name)}</div>
-                          <div style="font-size:11.5px;color:var(--text-secondary);min-height:30px">${escapeHtml(it.description)}</div>
-                          ${
-                            mode === "shop" && !it.owned
-                              ? `<button type="button" class="btn-ghost" style="min-height:28px;font-size:12px;color:var(--brand-primary)" data-try-item="${it.id}">👁 ${t("pet_previewing").replace(":", "")}</button>`
-                              : ""
-                          }
-                          ${actionBtn}
-                        </div>`;
-                    })
-                    .join("")}
-                </div>`
-          }
+          <div class="pet-modal-scroll">
+            ${
+              !items.length
+                ? `<div class="pet-modal-empty">
+                     <p class="flow-sub" style="text-align:center;max-width:280px">${
+                       activeCategoryTab === "rugs" ? t("pet_empty_rugs") : mode === "storage" ? t("pet_empty_accessories") : t("pet_empty_storage")
+                     }</p>
+                   </div>`
+                : `<div class="shop-grid ${activeCategoryTab === "rugs" ? "is-rugs-grid" : ""}">
+                    ${items
+                      .map((it) => {
+                        const isPreview = previewItem?.id === it.id;
+                        const isRug = it.type === "rug";
+                        const storageEntry = (data.storage || []).find((s) => s.id === it.id);
+                        const isEquipped = Boolean(it.equipped || storageEntry?.equipped);
+                        const enrichedItem = { ...it, equipped: isEquipped };
+
+                        const actionBtn =
+                          mode === "shop"
+                            ? it.owned
+                              ? `<button type="button" class="btn ${isEquipped ? "btn-secondary" : "btn-primary"} shop-card-cta" data-toggle-equip="${it.id}" data-equipped="${isEquipped ? "1" : "0"}">${getEquipLabel(enrichedItem)}</button>`
+                              : `<button type="button" class="btn btn-primary shop-card-cta" data-buy-item="${it.id}" ${data.oranges_balance < it.price ? "disabled" : ""}>${t("pet_buy")} · ${it.price} 🍊</button>`
+                            : `<button type="button" class="btn ${isEquipped ? "btn-secondary" : "btn-primary"} shop-card-cta" data-toggle-equip="${it.id}" data-equipped="${isEquipped ? "1" : "0"}">${getEquipLabel(enrichedItem)}</button>`;
+
+                        return `
+                          <div class="shop-item-card ${isRug ? "is-rug-card" : ""} ${isPreview ? "is-previewing" : ""} ${isEquipped ? "is-equipped" : ""}">
+                            ${
+                              mode === "shop" && it.owned
+                                ? `<span class="shop-owned-pill">${t("pet_owned")}</span>`
+                                : ""
+                            }
+                            <div class="shop-item-media ${isRug ? "is-rug" : ""}">
+                              <img class="shop-item-img ${isRug ? "is-rug" : ""}" src="${withAssetVer(it.image)}" alt="${escapeHtml(it.name)}" data-item-fallback="${it.id}" />
+                            </div>
+                            <div class="shop-item-name">${escapeHtml(it.name)}</div>
+                            <div class="shop-item-desc">${escapeHtml(it.description)}</div>
+                            ${
+                              mode === "shop" && !it.owned
+                                ? `<button type="button" class="btn-ghost shop-try-btn" data-try-item="${it.id}">👁 ${t("pet_previewing").replace(":", "")}</button>`
+                                : ""
+                            }
+                            ${actionBtn}
+                          </div>`;
+                      })
+                      .join("")}
+                  </div>`
+            }
+          </div>
         </div>
       `;
 
       firstDraw = false;
-      const sheetEl = modal.querySelector(".modal-sheet");
-      if (sheetEl && prevScroll > 0) sheetEl.scrollTop = prevScroll;
-      wireAppleSheetDrag(sheetEl);
+      const scrollEl = modal.querySelector(".pet-modal-scroll");
+      if (scrollEl && prevScroll > 0) scrollEl.scrollTop = prevScroll;
 
       modal.querySelectorAll("[data-orange-icon]").forEach((el) => attachSafeImgFallback(el, "orange", "orange"));
       modal.querySelectorAll("[data-item-fallback]").forEach((el) => attachSafeImgFallback(el, "topic", el.dataset.itemFallback));
+
+      modal.querySelector("[data-close-pet-modal]")?.addEventListener("click", () => {
+        haptic("light");
+        closeModalSmooth();
+      });
+
+      modal.querySelectorAll("[data-pet-cat]").forEach((tabBtn) =>
+        tabBtn.addEventListener("click", () => {
+          const nextCat = tabBtn.dataset.petCat;
+          if (!nextCat || nextCat === activeCategoryTab) return;
+          haptic("selection");
+          activeCategoryTab = nextCat;
+          drawSheet();
+          const sc = modal.querySelector(".pet-modal-scroll");
+          if (sc) sc.scrollTop = 0;
+        })
+      );
 
       modal.onclick = (e) => {
         if (e.target === modal) closeModalSmooth();
@@ -748,7 +783,7 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
             render();
             drawSheet();
           } catch (err) {
-            showToast({ title: "Shop", subtitle: err.message });
+            showToast({ title: t("pet_shop"), subtitle: err.message });
           }
         })
       );
@@ -759,10 +794,11 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
           const equip = btn.dataset.equipped !== "1";
           try {
             data = await api.equipItem(btn.dataset.toggleEquip, equip);
+            previewItem = null;
             render();
             drawSheet();
           } catch (err) {
-            showToast({ title: "Storage", subtitle: err.message });
+            showToast({ title: t("pet_storage"), subtitle: err.message });
           }
         })
       );

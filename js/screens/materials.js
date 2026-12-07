@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796661041";
-import { speakText } from "../audio.js?v=1796661041";
-import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js?v=1796661041";
-import { escapeHtml } from "../vfx.js?v=1796661041";
+import { api, haptic } from "../api.js?v=1796662179";
+import { speakText } from "../audio.js?v=1796662179";
+import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js?v=1796662179";
+import { escapeHtml } from "../vfx.js?v=1796662179";
 
 /**
  * Scrollify Sequential Learning Path ("Материалы"):
