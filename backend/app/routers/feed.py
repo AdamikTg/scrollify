@@ -170,41 +170,8 @@ async def record_swipe(
 
     direction = user.direction
 
-    # STRICT MANDATORY LEARNING PROGRESSION:
-    # Cannot swipe FORWARD past an incomplete exercise or unstudied explanation card!
-    # Going BACKWARD (direction_delta < 0) to review prior words/rules is ALWAYS allowed.
-    if body.direction_delta > 0 and body.from_material_id:
-        from_mat = store.material(direction, body.from_material_id)
-        if from_mat is not None:
-            from_prog = await _get_or_create_progress(db, user, direction, from_mat)
-            mat_fmt = from_mat.get("format", "word_intro")
-            is_teaching = mat_fmt in TEACHING_CARD_FORMATS
-            step_done = (
-                (from_prog.attempts_count > 0 or from_prog.correct_count > 0)
-                if is_teaching
-                else (from_prog.correct_count > 0)
-            )
-            if not step_done:
-                limits = await get_limits_snapshot(db, user)
-                await db.commit()
-                msg = (
-                    "Сначала открой перевод и нажми «Изучено», чтобы перейти дальше."
-                    if (is_teaching and user.ui_language == "ru")
-                    else "Study this explanation and tap «Got it» before moving forward."
-                    if is_teaching
-                    else "Сначала выполни это задание верно, чтобы открыть следующий шаг!"
-                    if user.ui_language == "ru"
-                    else "Complete this exercise correctly to unlock the next card!"
-                )
-                return {
-                    "allowed": False,
-                    "step_locked": True,
-                    "limit_reached": False,
-                    "message": msg,
-                    "limits": limits,
-                    "new_achievements": [],
-                }
-
+    # Free TikTok-style swiping in Feed: learners can always swipe forward or backward
+    # past any card even if unsolved/unstudied (structured locks live in Lessons / «Уроки»).
     if not premium and usage.swipes_count >= free_limit:
         limits = await get_limits_snapshot(db, user)
         await db.commit()

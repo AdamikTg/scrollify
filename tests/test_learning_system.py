@@ -142,15 +142,15 @@ async def test_locked_topics_lessons_and_forward_step_skip_blocked(learn_client:
 
 
 @pytest.mark.asyncio
-async def test_feed_forward_swipe_blocked_until_studied_or_solved_while_backward_free(learn_client: AsyncClient):
+async def test_feed_free_swiping_forward_and_backward_even_when_unsolved(learn_client: AsyncClient):
     h = _headers(601002)
     feed = (await learn_client.get("/api/feed?limit=12", headers=h)).json()
     cards = feed["cards"]
     assert len(cards) >= 3
-    c0, c1 = cards[0], cards[1]
+    c0, c1, c2 = cards[0], cards[1], cards[2]
 
-    # Forward swipe past unstudied first card MUST be blocked by server!
-    blocked = (
+    # Forward swipe past unsolved/unstudied cards MUST be freely allowed in Feed!
+    forward_free = (
         await learn_client.post(
             "/api/feed/swipe",
             headers=h,
@@ -162,36 +162,32 @@ async def test_feed_forward_swipe_blocked_until_studied_or_solved_while_backward
             },
         )
     ).json()
-    assert blocked["allowed"] is False
-    assert blocked["step_locked"] is True
+    assert forward_free["allowed"] is True
+    assert not forward_free.get("step_locked")
 
-    # Acknowledge studying teaching card c0 -> forward swipe now allowed!
-    ack = await learn_client.post("/api/feed/study", headers=h, json={"material_id": c0["id"]})
-    assert ack.status_code == 200 and ack.json()["studied"] is True
-
-    allowed = (
-        await learn_client.post(
-            "/api/feed/swipe",
-            headers=h,
-            json={
-                "from_material_id": c0["id"],
-                "to_material_id": c1["id"],
-                "position_index": 1,
-                "direction_delta": 1,
-            },
-        )
-    ).json()
-    assert allowed["allowed"] is True
-
-    # Backward swipe from unstudied c1 back to c0 MUST be completely free!
-    backward = (
+    forward_2 = (
         await learn_client.post(
             "/api/feed/swipe",
             headers=h,
             json={
                 "from_material_id": c1["id"],
-                "to_material_id": c0["id"],
-                "position_index": 0,
+                "to_material_id": c2["id"],
+                "position_index": 2,
+                "direction_delta": 1,
+            },
+        )
+    ).json()
+    assert forward_2["allowed"] is True
+
+    # Backward swipe also remains completely free!
+    backward = (
+        await learn_client.post(
+            "/api/feed/swipe",
+            headers=h,
+            json={
+                "from_material_id": c2["id"],
+                "to_material_id": c1["id"],
+                "position_index": 1,
                 "direction_delta": -1,
             },
         )

@@ -294,16 +294,16 @@ async def test_six_stage_topic_progression_and_materials_sync(test_env):
     assert {0, 1, 2, 3, 4, 5, 6}.issubset(set(phases)), f"Missing phases in {first_topic}: {set(phases)}"
     assert phases[-1] == 6
 
-    # 3. Study + swipe through ALL teaching cards (Phase 0) -> topic becomes in_progress, NEVER completed!
+    # 3. Feed swiping is completely FREE (even past unstudied cards!), while passive swiping NEVER completes topic!
     teaching_cards = [c for c in topic_block if c["learning_phase"] == 0]
-    unstudied_try = (
+    free_swipe_try = (
         await client.post(
             "/api/feed/swipe",
             headers=headers,
             json={"from_material_id": teaching_cards[0]["id"], "to_material_id": topic_block[1]["id"], "position_index": 1},
         )
     ).json()
-    assert unstudied_try["allowed"] is False and unstudied_try["step_locked"] is True
+    assert free_swipe_try["allowed"] is True
 
     for i, tc in enumerate(teaching_cards):
         await client.post("/api/feed/study", headers=headers, json={"material_id": tc["id"]})

@@ -6040,8 +6040,694 @@ textarea {
   .sc-alert,
   .sc-breakdown-card,
   .duo-popover,
-  .lf-drawer {
+  .lf-drawer,
+  .sc-peek-pop,
+  .sc-step-peek-drawer {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   DUOLINGO-INSPIRED JUICY COLORFUL 3D POLISH + ZERO-SHIFT FLOATING POPOVERS
+   ========================================================================== */
+
+/* 1. Vibrant Color-Themed Feed Atmospheres (Eliminates boring flat white!) */
+.feed-slide[data-card-theme="word"] {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(28, 176, 246, 0.14), transparent 56%),
+    radial-gradient(circle at 86% 84%, rgba(165, 94, 234, 0.11), transparent 50%),
+    var(--bg-canvas);
+}
+
+.feed-slide[data-card-theme="grammar"] {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(165, 94, 234, 0.15), transparent 56%),
+    radial-gradient(circle at 14% 82%, rgba(28, 176, 246, 0.11), transparent 52%),
+    #F4F2FF;
+}
+
+.feed-slide[data-card-theme="chat"] {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(88, 204, 2, 0.12), transparent 54%),
+    radial-gradient(circle at 84% 82%, rgba(28, 176, 246, 0.11), transparent 50%),
+    #EFFAF3;
+}
+
+.feed-slide[data-card-theme="image"] {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(255, 150, 0, 0.14), transparent 55%),
+    radial-gradient(circle at 18% 82%, rgba(255, 200, 0, 0.12), transparent 50%),
+    #FFF8EC;
+}
+
+.feed-slide[data-card-theme="pairs"],
+.feed-slide[data-card-theme="builder"],
+.feed-slide[data-card-theme="quiz"] {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(28, 176, 246, 0.12), transparent 56%),
+    radial-gradient(circle at 82% 84%, rgba(88, 204, 2, 0.09), transparent 50%),
+    var(--bg-canvas);
+}
+
+html[data-theme="dark"] .feed-slide[data-card-theme="word"],
+html[data-theme="dark"] .feed-slide[data-card-theme="grammar"],
+html[data-theme="dark"] .feed-slide[data-card-theme="chat"],
+html[data-theme="dark"] .feed-slide[data-card-theme="image"],
+html[data-theme="dark"] .feed-slide[data-card-theme="pairs"],
+html[data-theme="dark"] .feed-slide[data-card-theme="builder"],
+html[data-theme="dark"] .feed-slide[data-card-theme="quiz"] {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(28, 176, 246, 0.11), transparent 52%),
+    radial-gradient(circle at 84% 84%, rgba(165, 94, 234, 0.09), transparent 48%),
+    var(--bg-canvas);
+}
+
+/* 2. Raised Juicy 3D Word Hero Panel in Feed (Duolingo New Word Feel) */
+.sc-word-hero-panel {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 2px solid #D7E5F5;
+  border-radius: 24px;
+  padding: 14px 16px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 0 #C5D7EE;
+  position: relative;
+}
+
+html[data-theme="dark"] .sc-word-hero-panel {
+  background: #141923;
+  border-color: #273347;
+  box-shadow: 0 5px 0 #0A0E15;
+}
+
+.sc-hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.duo-new-word-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--duo-violet-soft);
+  color: var(--duo-violet-lip);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.duo-new-word-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+html[data-theme="dark"] .duo-new-word-badge {
+  background: rgba(165, 94, 234, 0.22);
+  color: #D7A8FF;
+}
+
+.sc-hero-mini-capy {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
+.sc-word-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sc-word-inline-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.sc-inline-audio-3d {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: var(--duo-sky);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--duo-sky-lip);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.sc-inline-audio-3d svg {
+  width: 21px;
+  height: 21px;
+}
+
+.sc-inline-audio-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--duo-sky-lip);
+}
+
+.sc-dotted-hero {
+  border-bottom: 2.5px dotted var(--duo-sky);
+  padding-bottom: 2px;
+}
+
+/* 3. ZERO-LAYOUT-SHIFT FLOATING ANCHORED POPOVERS (Exact Duolingo Bubble!) */
+@keyframes duoPopIn {
+  from { opacity: 0; transform: translate(-50%, -4px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes duoPopInRight {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sc-peek-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  margin-top: 0;
+  width: max-content;
+  min-width: 196px;
+  max-width: min(300px, 84vw);
+  background: var(--bg-surface);
+  border: 2px solid var(--duo-sky);
+  border-radius: 16px;
+  padding: 11px 15px;
+  text-align: center;
+  color: var(--text-primary);
+  box-shadow: 0 12px 30px rgba(24, 52, 92, 0.16);
+  animation: duoPopIn 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-peek-pop::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-surface);
+  border-left: 2px solid var(--duo-sky);
+  border-top: 2px solid var(--duo-sky);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+html[data-theme="dark"] .sc-peek-pop {
+  background: #192130;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .sc-peek-pop::before {
+  background: #192130;
+}
+
+.lesson-meta-bar {
+  position: relative;
+  z-index: 30;
+}
+
+.sc-step-peek-drawer {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 16px;
+  z-index: 48;
+  margin-bottom: 0;
+  width: min(334px, calc(100vw - 32px));
+  background: var(--bg-surface);
+  border: 2px solid var(--duo-sky);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 32px rgba(24, 52, 92, 0.18);
+  animation: duoPopInRight 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-step-peek-drawer::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 54px;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-surface);
+  border-left: 2px solid var(--duo-sky);
+  border-top: 2px solid var(--duo-sky);
+  transform: rotate(45deg);
+}
+
+html[data-theme="dark"] .sc-step-peek-drawer {
+  background: #192130;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58);
+}
+
+html[data-theme="dark"] .sc-step-peek-drawer::before {
+  background: #192130;
+}
+
+.duo-word-audio-row,
+.duo-speech-bubble {
+  position: relative;
+}
+
+.duo-hint-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  background: var(--bg-surface);
+  border: 2px solid var(--duo-sky);
+  border-radius: 14px;
+  padding: 9px 14px;
+  box-shadow: 0 10px 26px rgba(24, 52, 92, 0.16);
+  white-space: nowrap;
+  max-width: 84vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. Chunky Duolingo 3D Tactile Buttons & Choice Cards */
+.choice-card.sc-opt-card,
+.le-option-btn,
+.duo-pic-card,
+.duo-choice-card {
+  border: 2px solid #D6E3F3;
+  box-shadow: 0 4px 0 #C4D4E8;
+  background: var(--bg-surface);
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 140ms ease, background-color 140ms ease, opacity 160ms ease;
+}
+
+.choice-card.sc-opt-card:active:not(:disabled),
+.le-option-btn:active:not(:disabled),
+.duo-pic-card:active:not(:disabled),
+.duo-choice-card:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #C4D4E8;
+}
+
+.choice-card.sc-opt-card.is-selected,
+.le-option-btn.is-selected,
+.duo-pic-card.is-selected,
+.duo-choice-card.is-selected {
+  background: var(--duo-sky-soft);
+  border-color: var(--duo-sky);
+  box-shadow: 0 4px 0 var(--duo-sky-lip);
+}
+
+.choice-card.sc-opt-card.is-correct,
+.le-option-btn.is-correct {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  box-shadow: 0 4px 0 var(--duo-green-lip);
+}
+
+.choice-card.sc-opt-card.is-eliminated,
+.le-option-btn.is-eliminated {
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .choice-card.sc-opt-card,
+html[data-theme="dark"] .le-option-btn,
+html[data-theme="dark"] .duo-pic-card,
+html[data-theme="dark"] .duo-choice-card {
+  border-color: #2A3548;
+  box-shadow: 0 4px 0 #0D121B;
+}
+
+html[data-theme="dark"] .choice-card.sc-opt-card.is-selected,
+html[data-theme="dark"] .le-option-btn.is-selected,
+html[data-theme="dark"] .duo-pic-card.is-selected,
+html[data-theme="dark"] .duo-choice-card.is-selected {
+  background: rgba(28, 176, 246, 0.16);
+  border-color: var(--duo-sky);
+  box-shadow: 0 4px 0 #0F5E85;
+}
+
+html[data-theme="dark"] .choice-card.sc-opt-card.is-correct,
+html[data-theme="dark"] .le-option-btn.is-correct {
+  background: rgba(88, 204, 2, 0.18);
+  border-color: var(--duo-green);
+  box-shadow: 0 4px 0 #2B6600;
+}
+
+/* Vibrant Duolingo Emerald-Lime 3D Primary CTA & Glossy Candy Progress Bars */
+.lp-3d-btn-primary,
+.duo-cta-green,
+.vfx-cta-btn:not(.is-error) {
+  background: var(--duo-green);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--duo-green-lip);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.lp-3d-btn-primary:active:not(:disabled),
+.duo-cta-green:active:not(:disabled),
+.vfx-cta-btn:not(.is-error):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--duo-green-lip);
+}
+
+.lp-3d-btn-danger,
+.vfx-cta-btn.is-error {
+  background: var(--duo-coral);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--duo-coral-lip);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.duo-audio-sq {
+  background: var(--duo-sky);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 0 var(--duo-sky-lip);
+}
+
+.duo-audio-sq:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--duo-sky-lip);
+}
+
+.lesson-stage-pill.is-new {
+  background: var(--duo-violet-soft);
+  color: var(--duo-violet-lip);
+  font-weight: 800;
+}
+
+.lesson-prog-track,
+.duo-candy-track {
+  height: 15px;
+  border-radius: 999px;
+  background: #DFEAFA;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .lesson-prog-track,
+html[data-theme="dark"] .duo-candy-track {
+  background: #1F2838;
+}
+
+.lesson-prog-fill,
+.duo-candy-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6CE00B 0%, #58CC02 100%);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lesson-prog-fill::after,
+.duo-candy-fill::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.lesson-prog-fill.is-gold {
+  background: linear-gradient(180deg, #FFE047 0%, #FFC800 55%, #FF9600 100%);
+  box-shadow: 0 0 14px rgba(255, 200, 0, 0.55);
+}
+
+.lf-drawer.is-correct {
+  background: var(--duo-green-soft);
+  border-top: 2px solid rgba(88, 204, 2, 0.32);
+}
+
+.lf-drawer.is-correct .lf-title {
+  color: var(--success-deep);
+}
+
+html[data-theme="dark"] .lf-drawer.is-correct {
+  background: #152612;
+  border-top-color: rgba(88, 204, 2, 0.42);
+}
+
+html[data-theme="dark"] .lf-drawer.is-correct .lf-title {
+  color: #8CF041;
+}
+
+/* 5. Juicy Colorful Learning Path («Уроки») — Crisp White Header + Vivid Section Accent + Glossy 3D Pucks */
+.duo-path-screen {
+  background:
+    radial-gradient(circle at 20% 8%, rgba(28, 176, 246, 0.10), transparent 44%),
+    radial-gradient(circle at 86% 36%, rgba(88, 204, 2, 0.08), transparent 44%),
+    radial-gradient(circle at 24% 72%, rgba(165, 94, 234, 0.08), transparent 44%),
+    var(--bg-canvas);
+}
+
+html[data-theme="dark"] .duo-path-screen {
+  background:
+    radial-gradient(circle at 20% 8%, rgba(28, 176, 246, 0.08), transparent 44%),
+    var(--bg-canvas);
+}
+
+.duo-unit-bar {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #D7E4F4;
+  box-shadow: 0 5px 0 #C5D7EE;
+}
+
+.duo-unit-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--sec-accent, #557DB5);
+}
+
+html[data-theme="dark"] .duo-unit-bar {
+  border-color: #2A3548;
+  box-shadow: 0 5px 0 #0B1018;
+}
+
+.duo-unit-guide-btn {
+  background: color-mix(in srgb, var(--sec-accent, #557DB5) 11%, var(--bg-surface));
+  color: var(--sec-accent, #557DB5);
+}
+
+.duo-puck-face {
+  position: relative;
+  overflow: hidden;
+}
+
+.duo-puck-face::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  right: 14px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.duo-puck.is-completed .duo-puck-face {
+  background: var(--duo-green);
+  box-shadow: 0 7px 0 var(--duo-green-lip);
+}
+
+.duo-puck.is-locked .duo-puck-face::after {
+  opacity: 0.14;
+}
+
+/* 6. Colorful Duolingo Greeting & Onboarding Screens */
+.duo-flow-frame {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(28, 176, 246, 0.13), transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(88, 204, 2, 0.09), transparent 46%),
+    var(--bg-canvas);
+}
+
+html[data-theme="dark"] .duo-flow-frame {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(28, 176, 246, 0.09), transparent 52%),
+    var(--bg-canvas);
+}
+
+.duo-onb-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 18px;
+}
+
+.duo-onb-mascot {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(45, 72, 110, 0.14));
+}
+
+.duo-onb-bubble {
+  position: relative;
+  flex: 1;
+  background: var(--bg-surface);
+  border: 2px solid #D6E3F3;
+  border-radius: 18px;
+  padding: 12px 15px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  box-shadow: 0 3px 0 #C7D7EC;
+}
+
+.duo-onb-bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-surface);
+  border-left: 2px solid #D6E3F3;
+  border-bottom: 2px solid #D6E3F3;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+html[data-theme="dark"] .duo-onb-bubble,
+html[data-theme="dark"] .duo-onb-bubble::before {
+  background: #161D29;
+  border-color: #2B374C;
+}
+
+.duo-choice-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 14px;
+}
+
+.duo-choice-card.is-compact {
+  padding: 11px 12px;
+  gap: 10px;
+}
+
+.duo-choice-card.is-recommended-card {
+  background: var(--duo-sky-soft);
+  border-color: var(--duo-sky);
+  box-shadow: 0 4px 0 var(--duo-sky-lip);
+  padding-top: 20px;
+}
+
+html[data-theme="dark"] .duo-choice-card.is-recommended-card {
+  background: rgba(28, 176, 246, 0.16);
+  border-color: var(--duo-sky);
+  box-shadow: 0 4px 0 #0F5E85;
+}
+
+.duo-rec-pill {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--duo-sky);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 0 var(--duo-sky-lip);
+}
+
+.duo-badge-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+}
+
+.duo-badge-orb.is-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.duo-badge-orb svg {
+  width: 20px;
+  height: 20px;
+}
+
+.duo-badge-orb.is-sky { background: linear-gradient(180deg, #35C0FF 0%, #1CB0F6 100%); }
+.duo-badge-orb.is-emerald { background: linear-gradient(180deg, #6EE012 0%, #58CC02 100%); }
+.duo-badge-orb.is-amber { background: linear-gradient(180deg, #FFB82E 0%, #FF9600 100%); }
+.duo-badge-orb.is-violet { background: linear-gradient(180deg, #BE7CFF 0%, #9B51E0 100%); }
+.duo-badge-orb.is-coral { background: linear-gradient(180deg, #FF7070 0%, #FF4B4B 100%); }
+
+/* Color-tinted tactile Feed action buttons */
+.card-action-btn[data-act-audio] {
+  background: var(--duo-sky-soft);
+  color: var(--duo-sky-lip);
+  box-shadow: 0 3px 0 rgba(24, 153, 214, 0.22);
+}
+
+.card-action-btn[data-act-hint] {
+  background: var(--duo-gold-soft);
+  color: #C77C00;
+  box-shadow: 0 3px 0 rgba(229, 164, 0, 0.24);
+}
+
+.card-action-btn[data-act-save] {
+  background: var(--duo-violet-soft);
+  color: var(--duo-violet-lip);
+  box-shadow: 0 3px 0 rgba(131, 56, 236, 0.20);
+}
+
+html[data-theme="dark"] .card-action-btn[data-act-audio] {
+  background: rgba(28, 176, 246, 0.18);
+  color: #63D1FF;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .card-action-btn[data-act-hint] {
+  background: rgba(255, 200, 0, 0.16);
+  color: #FFD95A;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .card-action-btn[data-act-save] {
+  background: rgba(165, 94, 234, 0.18);
+  color: #D2A3FF;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
 }
