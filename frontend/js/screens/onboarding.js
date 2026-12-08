@@ -250,11 +250,15 @@ export function runDiagnosticFlow({ state, onFinish }) {
           </div>
           <div class="task-kicker">${t("skill_" + q.skill)}</div>
           <h2 class="task-question">${escapeHtml(q.question)}</h2>
-          ${q.prompt ? `<div class="surface-card" style="padding:14px 16px;margin-bottom:14px;font-size:17px">${escapeHtml(q.prompt)}</div>` : ""}
           ${
             q.is_listening && q.tts_text
-              ? `<button type="button" class="btn btn-secondary" style="margin-bottom:16px;align-self:flex-start" data-play-tts>🔊 ${t("diag_listen_btn")}</button>`
-              : ""
+              ? `<div class="duo-listen-row">
+                   <button type="button" class="duo-listen-btn is-normal" data-play-tts aria-label="${t("diag_listen_btn")}">${phIcon("speakerHigh")}</button>
+                   <button type="button" class="duo-listen-btn is-slow" data-play-tts-slow aria-label="0.7x">${phIcon("turtle")}</button>
+                 </div>`
+              : q.prompt
+                ? `<div class="surface-card" style="padding:14px 16px;margin-bottom:14px;font-size:17px">${escapeHtml(q.prompt)}</div>`
+                : ""
           }
           <div class="option-stack">
             ${q.options
@@ -274,7 +278,10 @@ export function runDiagnosticFlow({ state, onFinish }) {
       `;
 
       root.querySelector("[data-play-tts]")?.addEventListener("click", (e) => {
-        speakText(q.tts_text, targetLang, e.currentTarget);
+        speakText(q.tts_text, targetLang, e.currentTarget, { rate: 1.0 });
+      });
+      root.querySelector("[data-play-tts-slow]")?.addEventListener("click", (e) => {
+        speakText(q.tts_text, targetLang, e.currentTarget, { rate: 0.68 });
       });
       root.querySelector("[data-skip-diag]")?.addEventListener("click", async () => {
         await api.diagSkip();
@@ -387,7 +394,7 @@ export function runPaywallFlow({ state, onClose }) {
           .map(
             (k) => `
           <div class="paywall-benefit-row">
-            <span class="paywall-check">✓</span>
+            <span class="paywall-check">${phIcon("checkBold")}</span>
             <span>${t(k)}</span>
           </div>`
           )

@@ -274,8 +274,17 @@ async def test_six_stage_topic_progression_and_materials_sync(test_env):
     assert locked_resp.status_code == 403
     assert locked_resp.json()["detail"]["code"] == "topic_locked"
 
-    # 2. Inspect initial Main Feed for first unlocked topic ('family')
-    feed1 = (await client.get("/api/feed?limit=40", headers=headers)).json()
+    # 2a. Main Feed ("Лента") delivers ONLY interactive practice & progression (NO passive teaching cards!)
+    main_feed = (await client.get("/api/feed?limit=40", headers=headers)).json()
+    main_cards = main_feed["cards"]
+    assert len(main_cards) >= 10
+    assert all(c["format"] not in ("word_intro", "grammar_card") for c in main_cards), (
+        "Main Feed must only serve practice/progression tasks; teaching belongs in Lessons!"
+    )
+    assert all(c["learning_phase"] >= 1 for c in main_cards)
+
+    # 2b. Topic-scoped Feed (?topic_id=family) preserves full Phase 0 -> 6 pedagogical progression
+    feed1 = (await client.get("/api/feed?topic_id=family&limit=40", headers=headers)).json()
     cards = feed1["cards"]
     assert len(cards) >= 10
     first_topic = cards[0]["topic_id"]
@@ -393,7 +402,8 @@ async def test_six_stage_topic_progression_and_materials_sync(test_env):
     assert prof_restart["stats"]["completed_topics"] >= 1
     feed_next = (await client.get("/api/feed?limit=40", headers=headers)).json()
     assert feed_next["cards"][0]["topic_id"] != first_topic
-    assert feed_next["cards"][0]["learning_phase"] == 0
+    assert feed_next["cards"][0]["learning_phase"] >= 1
+    assert all(c["format"] not in ("word_intro", "grammar_card") for c in feed_next["cards"])
 
 
 @pytest.mark.asyncio

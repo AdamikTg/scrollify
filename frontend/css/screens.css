@@ -347,11 +347,12 @@
 .feed-slide {
   width: 100%;
   height: 100%;
-  padding: calc(18px + var(--safe-top)) 18px var(--tabbar-clearance);
+  padding: calc(14px + var(--safe-top)) 16px var(--tabbar-clearance);
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
+  background: var(--bg-canvas);
 }
 
 /* Sub-feed back bar (when opened from Materials topic or Saved topic) */
@@ -385,27 +386,32 @@
   color: var(--text-primary);
 }
 
-/* Card Container: Clean breathing room, zero header clutter on word cards per Промпт.md */
+/* Card Container: Unified surface, safe vertical centering (NEVER clips bottom action buttons!) */
 .edu-card {
   width: 100%;
   flex: 1;
+  min-height: 0;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 20px 18px;
+  justify-content: safe center;
+  padding: 18px 16px 26px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  border: 1.5px solid var(--border-hairline);
   border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-subtle);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.edu-card::-webkit-scrollbar {
+  display: none;
 }
 
 .edu-card--word {
-  background: transparent;
-  border-color: transparent;
   align-items: center;
   text-align: center;
-  justify-content: center;
-  padding-top: 32px;
 }
 
 /* 6-Stage Educational Progression Indicator inside Feed Cards */
@@ -613,22 +619,22 @@ html[data-theme="dark"] .edu-stage-strip.is-final .edu-stage-step {
 
 .task-question {
   font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.28;
+  font-size: 19px;
+  line-height: 1.26;
   color: var(--text-primary);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
-/* Chat Dialogue Format — Frameless Live Messenger Hero × Compact Tactile Duolingo Replies */
+/* Chat Dialogue Format — Unified Card Surface × Compact Tactile Duolingo Replies */
 .edu-card--chat {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 2px 0 0;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 14px 14px 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   overflow: hidden;
 }
 
@@ -721,13 +727,13 @@ html[data-theme="dark"] .edu-stage-strip.is-final .edu-stage-step {
 
 .chat-thread {
   flex: 1 1 auto;
-  min-height: 160px;
+  min-height: 112px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 6px 2px 8px;
+  gap: 7px;
+  padding: 4px 2px 6px;
   scrollbar-width: none;
 }
 
@@ -859,13 +865,13 @@ html[data-theme="dark"] .chat-bubble--typing {
 .chat-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .chat-opt-btn {
   width: 100%;
   text-align: left;
-  padding: 11px 14px;
+  padding: 9px 13px;
   border-radius: 15px;
   background: var(--bg-surface);
   border: 1.5px solid #D4DFEE;
@@ -994,19 +1000,19 @@ html[data-theme="dark"] .chat-opt-btn:active:not(:disabled) {
 /* Image Guess Format (MCQ + Free Input) */
 .guess-art-box {
   width: 100%;
-  height: 158px;
+  height: 132px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
-  padding: 14px;
+  margin-bottom: 12px;
+  padding: 10px;
 }
 
 .guess-art-img {
   max-width: 100%;
-  max-height: 132px;
+  max-height: 112px;
   object-fit: contain;
 }
 
@@ -3820,6 +3826,12 @@ textarea {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
 }
 
+.duo-puck-face .ph-ico,
+.duo-puck-face svg {
+  width: 30px;
+  height: 30px;
+}
+
 .duo-puck.is-completed {
   background: #2ea043;
   box-shadow: 0 5px 0 #1f7430, 0 8px 16px rgba(46, 160, 67, 0.20);
@@ -6289,55 +6301,209 @@ textarea {
    DUOLINGO-INSPIRED JUICY COLORFUL 3D POLISH + ZERO-SHIFT FLOATING POPOVERS
    ========================================================================== */
 
-/* 1. Vibrant Color-Themed Feed Atmospheres (Eliminates boring flat white!) */
-.feed-slide[data-card-theme="word"] {
-  background:
-    radial-gradient(circle at 50% 14%, rgba(28, 176, 246, 0.14), transparent 56%),
-    radial-gradient(circle at 86% 84%, rgba(165, 94, 234, 0.11), transparent 50%),
-    var(--bg-canvas);
-}
-
-.feed-slide[data-card-theme="grammar"] {
-  background:
-    radial-gradient(circle at 50% 14%, rgba(165, 94, 234, 0.15), transparent 56%),
-    radial-gradient(circle at 14% 82%, rgba(28, 176, 246, 0.11), transparent 52%),
-    #F4F2FF;
-}
-
-.feed-slide[data-card-theme="chat"] {
-  background:
-    radial-gradient(circle at 50% 14%, rgba(88, 204, 2, 0.12), transparent 54%),
-    radial-gradient(circle at 84% 82%, rgba(28, 176, 246, 0.11), transparent 50%),
-    #EFFAF3;
-}
-
-.feed-slide[data-card-theme="image"] {
-  background:
-    radial-gradient(circle at 50% 14%, rgba(255, 150, 0, 0.14), transparent 55%),
-    radial-gradient(circle at 18% 82%, rgba(255, 200, 0, 0.12), transparent 50%),
-    #FFF8EC;
-}
-
+/* 1. ONE Unified Consistent Background for Every Feed Task & Lesson (Light & Dark!) */
+.feed-slide,
+.feed-slide[data-card-theme="word"],
+.feed-slide[data-card-theme="grammar"],
+.feed-slide[data-card-theme="chat"],
+.feed-slide[data-card-theme="image"],
 .feed-slide[data-card-theme="pairs"],
 .feed-slide[data-card-theme="builder"],
-.feed-slide[data-card-theme="quiz"] {
-  background:
-    radial-gradient(circle at 50% 14%, rgba(28, 176, 246, 0.12), transparent 56%),
-    radial-gradient(circle at 82% 84%, rgba(88, 204, 2, 0.09), transparent 50%),
-    var(--bg-canvas);
+.feed-slide[data-card-theme="quiz"],
+.feed-slide[data-card-theme="listening"] {
+  background: var(--bg-canvas);
 }
 
+html[data-theme="dark"] .feed-slide,
 html[data-theme="dark"] .feed-slide[data-card-theme="word"],
 html[data-theme="dark"] .feed-slide[data-card-theme="grammar"],
 html[data-theme="dark"] .feed-slide[data-card-theme="chat"],
 html[data-theme="dark"] .feed-slide[data-card-theme="image"],
 html[data-theme="dark"] .feed-slide[data-card-theme="pairs"],
 html[data-theme="dark"] .feed-slide[data-card-theme="builder"],
-html[data-theme="dark"] .feed-slide[data-card-theme="quiz"] {
-  background:
-    radial-gradient(circle at 50% 14%, rgba(28, 176, 246, 0.11), transparent 52%),
-    radial-gradient(circle at 84% 84%, rgba(165, 94, 234, 0.09), transparent 48%),
-    var(--bg-canvas);
+html[data-theme="dark"] .feed-slide[data-card-theme="quiz"],
+html[data-theme="dark"] .feed-slide[data-card-theme="listening"] {
+  background: var(--bg-canvas);
+}
+
+/* Duolingo-Style Icon-Only Listening Controls (Normal Speaker + Slow Turtle, ZERO text labels!) */
+.duo-listen-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px 0 18px;
+}
+
+.duo-listen-btn {
+  border: none;
+  background: var(--duo-sky);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--duo-sky-lip), 0 8px 18px rgba(28, 176, 246, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 140ms ease;
+}
+
+.duo-listen-btn.is-normal {
+  width: 92px;
+  height: 74px;
+  border-radius: 22px;
+}
+
+.duo-listen-btn.is-normal .ph-ico,
+.duo-listen-btn.is-normal svg {
+  width: 40px;
+  height: 40px;
+}
+
+.duo-listen-btn.is-slow {
+  width: 68px;
+  height: 60px;
+  border-radius: 18px;
+}
+
+.duo-listen-btn.is-slow .ph-ico,
+.duo-listen-btn.is-slow svg {
+  width: 34px;
+  height: 34px;
+}
+
+.duo-listen-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--duo-sky-lip);
+}
+
+.duo-listen-btn.is-speaking {
+  filter: brightness(1.08);
+  animation: speakPulse 750ms ease infinite;
+}
+
+html[data-theme="dark"] .duo-listen-btn {
+  box-shadow: 0 5px 0 #0F6A96, 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Interactive Guidebook Phrase Cards (replaces static grammar tables!) */
+.gb-phrase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.gb-phrase-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--duo-border-strong);
+  box-shadow: 0 3px 0 var(--duo-border);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.gb-phrase-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--duo-border);
+}
+
+.gb-phrase-btn.is-active {
+  border-color: var(--duo-sky);
+  background: var(--duo-sky-soft);
+}
+
+html[data-theme="dark"] .gb-phrase-btn.is-active {
+  background: rgba(28, 176, 246, 0.16);
+}
+
+.gb-phrase-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gb-phrase-en {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gb-phrase-ru {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.32;
+}
+
+.gb-phrase-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--duo-sky-soft);
+  color: var(--duo-sky-lip);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gb-phrase-ic svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sc-mini-opt.is-selected {
+  background: var(--duo-sky-soft);
+  border-color: var(--duo-sky);
+  color: var(--duo-sky-lip);
+  box-shadow: 0 3px 0 var(--duo-sky-lip);
+}
+
+html[data-theme="dark"] .sc-mini-opt.is-selected {
+  background: rgba(28, 176, 246, 0.2);
+  color: #7AD6FF;
+}
+
+.le-chat-bubble--user {
+  align-self: flex-end;
+  background: var(--duo-green-soft);
+  border: 1.5px solid var(--duo-green);
+  color: var(--text-primary);
+}
+
+.le-chat-bubble--user .chat-reply-check {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--duo-green-lip);
+  margin-left: 4px;
+}
+
+.le-chat-bubble--user .chat-reply-check svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sb-status-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sb-status-bar svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 /* 2. Raised Juicy 3D Word Hero Panel in Feed (Duolingo New Word Feel) */
@@ -6443,8 +6609,8 @@ html[data-theme="dark"] .duo-new-word-badge {
   padding-bottom: 2px;
 }
 
-/* 3. ZERO-LAYOUT-SHIFT FLOATING ANCHORED POPOVERS (Exact Duolingo Bubble!) */
-@keyframes duoPopIn {
+/* 3. ZERO-LAYOUT-SHIFT FLOATING ANCHORED POPOVERS (Separate keyframe name so .duo-popover NEVER flies left!) */
+@keyframes duoPeekPopIn {
   from { opacity: 0; transform: translate(-50%, -4px) scale(0.96); }
   to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
@@ -6471,7 +6637,7 @@ html[data-theme="dark"] .duo-new-word-badge {
   text-align: center;
   color: var(--text-primary);
   box-shadow: 0 12px 30px rgba(24, 52, 92, 0.16);
-  animation: duoPopIn 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: duoPeekPopIn 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sc-peek-pop::before {
@@ -6769,29 +6935,34 @@ html[data-theme="dark"] .duo-unit-bar {
   color: var(--sec-accent, #557DB5);
 }
 
-.duo-puck-face {
-  position: relative;
-  overflow: hidden;
+.duo-puck-face .ph-ico,
+.duo-puck-face svg {
+  width: 30px;
+  height: 30px;
 }
 
-.duo-puck-face::after {
+.duo-puck.is-completed {
+  background: var(--duo-green);
+  box-shadow: 0 6px 0 var(--duo-green-lip), 0 8px 16px rgba(88, 204, 2, 0.24);
+}
+
+.duo-puck.is-completed:active {
+  box-shadow: 0 1px 0 var(--duo-green-lip);
+}
+
+.duo-puck::after {
   content: "";
   position: absolute;
-  top: 6px;
-  left: 14px;
-  right: 14px;
-  height: 10px;
+  top: 7px;
+  left: 16px;
+  right: 16px;
+  height: 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.26);
   pointer-events: none;
 }
 
-.duo-puck.is-completed .duo-puck-face {
-  background: var(--duo-green);
-  box-shadow: 0 7px 0 var(--duo-green-lip);
-}
-
-.duo-puck.is-locked .duo-puck-face::after {
+.duo-puck.is-locked::after {
   opacity: 0.14;
 }
 
@@ -6967,4 +7138,82 @@ html[data-theme="dark"] .card-action-btn[data-act-save] {
   background: rgba(165, 94, 234, 0.18);
   color: #D2A3FF;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Sticky bottom dock inside Feed cards: 3 action buttons are ALWAYS visible & clickable even on compact screens */
+.edu-card .card-actions {
+  position: sticky;
+  bottom: -14px;
+  z-index: 6;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--bg-surface) 22%, var(--bg-surface) 100%);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-top: 10px;
+}
+
+html[data-theme="dark"] .edu-card .card-actions {
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0) 0%, var(--bg-surface) 22%, var(--bg-surface) 100%);
+}
+
+/* Compact mobile height safeguard (iPhone SE / Telegram Mini App half-sheet <= 740px) */
+@media (max-height: 740px) {
+  .feed-slide {
+    padding-top: calc(8px + var(--safe-top));
+  }
+
+  .edu-card {
+    padding: 12px 14px 12px;
+  }
+
+  .task-question {
+    font-size: 18px;
+    line-height: 1.24;
+    margin-bottom: 10px;
+  }
+
+  .option-stack {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .choice-card,
+  .choice-card.sc-opt-card {
+    padding: 9px 12px;
+    gap: 10px;
+  }
+
+  .choice-title {
+    font-size: 14px;
+    line-height: 1.28;
+  }
+
+  .sc-opt-key {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .guess-art-box {
+    height: 122px;
+    margin: 2px auto 10px;
+  }
+
+  .match-chip {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .edu-card .card-actions {
+    gap: 18px;
+    margin-top: 8px;
+    padding-top: 6px;
+    padding-bottom: 8px;
+    bottom: -10px;
+  }
+
+  .card-action-btn {
+    width: 44px;
+    height: 44px;
+  }
 }

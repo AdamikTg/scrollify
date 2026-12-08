@@ -84,7 +84,7 @@ export function playAnswerSfx(isCorrect) {
   })();
 }
 
-export async function speakText(text, lang = "en", triggerBtn = null) {
+export async function speakText(text, lang = "en", triggerBtn = null, { rate = 1.0 } = {}) {
   if (!text) return;
   haptic("light");
 
@@ -106,7 +106,7 @@ export async function speakText(text, lang = "en", triggerBtn = null) {
 
   try {
     if (memoryCache.has(cacheKey)) {
-      await playBlobUrl(memoryCache.get(cacheKey));
+      await playBlobUrl(memoryCache.get(cacheKey), rate);
       setSpeaking(false);
       return;
     }
@@ -117,7 +117,7 @@ export async function speakText(text, lang = "en", triggerBtn = null) {
       const blob = await resp.blob();
       const url = URL.createObjectURL(blob);
       memoryCache.set(cacheKey, url);
-      await playBlobUrl(url);
+      await playBlobUrl(url, rate);
       setSpeaking(false);
       return;
     }
@@ -127,9 +127,9 @@ export async function speakText(text, lang = "en", triggerBtn = null) {
       setSpeaking(false);
       return;
     }
-    await speakBrowserFallback(data.text || text, data.lang || (lang.startsWith("ru") ? "ru-RU" : "en-US"));
+    await speakBrowserFallback(data.text || text, data.lang || (lang.startsWith("ru") ? "ru-RU" : "en-US"), rate);
   } catch {
-    await speakBrowserFallback(text, lang.startsWith("ru") ? "ru-RU" : "en-US");
+    await speakBrowserFallback(text, lang.startsWith("ru") ? "ru-RU" : "en-US", rate);
   } finally {
     setSpeaking(false);
   }
@@ -137,10 +137,12 @@ export async function speakText(text, lang = "en", triggerBtn = null) {
 
 let audioCtx = null;
 
-function playBlobUrl(url) {
+function playBlobUrl(url, rate = 1.0) {
   return new Promise((resolve) => {
     const audio = new Audio(url);
     audio.volume = 1.0;
+    audio.playbackRate = Math.max(0.55, Math.min(1.25, Number(rate) || 1.0));
+    if ("preservesPitch" in audio) audio.preservesPitch = true;
     currentAudio = audio;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -166,7 +168,7 @@ function playBlobUrl(url) {
   });
 }
 
-function speakBrowserFallback(text, langTag) {
+function speakBrowserFallback(text, langTag, rate = 1.0) {
   return new Promise((resolve) => {
     if (!("speechSynthesis" in window)) {
       resolve();
@@ -176,7 +178,7 @@ function speakBrowserFallback(text, langTag) {
       const utt = new SpeechSynthesisUtterance(text);
       utt.lang = langTag;
       utt.volume = 1.0;
-      utt.rate = 0.92;
+      utt.rate = Math.max(0.55, Math.min(1.15, (Number(rate) || 1.0) * 0.92));
       utt.pitch = 1.0;
       const voices = window.speechSynthesis.getVoices();
       const match = voices.find((v) => v.lang.toLowerCase().startsWith(langTag.slice(0, 2).toLowerCase()));

@@ -481,10 +481,16 @@ async def test_section_diagnostic_placement_confirmation(learn_client: AsyncClie
 @pytest.mark.asyncio
 async def test_feed_word_intro_4choice_and_3step_scaffolding(learn_client: AsyncClient):
     h = _headers(601005)
-    feed = (await learn_client.get("/api/feed?limit=12", headers=h)).json()
+    # Main Feed is strictly practice/progression (zero passive teaching cards);
+    # topic-scoped study (?topic_id=family) includes interactive 4-choice word_intro!
+    main_feed = (await learn_client.get("/api/feed?limit=20", headers=h)).json()["cards"]
+    assert len(main_feed) >= 15
+    assert all(c["format"] not in ("word_intro", "grammar_card") for c in main_feed)
+
+    feed = (await learn_client.get("/api/feed?topic_id=family&limit=12", headers=h)).json()
     cards = feed["cards"]
     wcard = next((c for c in cards if c.get("format") == "word_intro"), None)
-    assert wcard is not None, "Expected a word_intro card in Feed"
+    assert wcard is not None, "Expected a word_intro card in topic-scoped Feed"
     assert len(wcard.get("choice_options", [])) == 4, "word_intro must have 4 interactive choice options"
     assert wcard.get("peek_info") and wcard["peek_info"].get("translation")
 

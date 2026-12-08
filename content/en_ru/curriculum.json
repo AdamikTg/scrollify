@@ -106,7 +106,33 @@
                   "highlight": "Извините"
                 }
               ],
-              "contrast_tip": "Use «Извините» with strangers and «Привет» only with friends or peers."
+              "contrast_tip": "Use «Извините» with strangers and «Привет» only with friends or peers.",
+              "interactive_chips": [
+                {
+                  "chip_label": "Привет (ты)",
+                  "meaning": "Hi (friends & peers)",
+                  "example_en": "Привет! Как дела?",
+                  "example_ru": "Hi! How are you?",
+                  "highlight": "Привет",
+                  "tts_text": "Привет! Как дела?"
+                },
+                {
+                  "chip_label": "Здравствуйте (вы)",
+                  "meaning": "Hello (polite / formal)",
+                  "example_en": "Здравствуйте! Извините, где вокзал?",
+                  "example_ru": "Hello! Excuse me, where is the station?",
+                  "highlight": "Здравствуйте",
+                  "tts_text": "Здравствуйте! Извините, где вокзал?"
+                },
+                {
+                  "chip_label": "Пожалуйста",
+                  "meaning": "Please & You're welcome",
+                  "example_en": "Один кофе, пожалуйста!",
+                  "example_ru": "One coffee, please!",
+                  "highlight": "пожалуйста",
+                  "tts_text": "Один кофе, пожалуйста!"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -419,18 +445,18 @@
                     {
                       "chip_label": "Здравствуйте (вы)",
                       "meaning": "Hello (polite / formal)",
-                      "example_en": "Извините, где вокзал?",
-                      "example_ru": "Excuse me, where is the station?",
-                      "highlight": "Извините",
-                      "tts_text": "Извините, где вокзал?"
+                      "example_en": "Здравствуйте! Извините, где вокзал?",
+                      "example_ru": "Hello! Excuse me, where is the station?",
+                      "highlight": "Здравствуйте",
+                      "tts_text": "Здравствуйте! Извините, где вокзал?"
                     },
                     {
                       "chip_label": "Пожалуйста",
                       "meaning": "Please & You're welcome",
-                      "example_en": "Привет! Как дела?",
-                      "example_ru": "Hi! How are you?",
-                      "highlight": "Привет",
-                      "tts_text": "Привет! Как дела?"
+                      "example_en": "Один кофе, пожалуйста!",
+                      "example_ru": "One coffee, please!",
+                      "highlight": "пожалуйста",
+                      "tts_text": "Один кофе, пожалуйста!"
                     }
                   ],
                   "mini_check": {
@@ -1098,7 +1124,33 @@
                   "highlight": "мой"
                 }
               ],
-              "contrast_tip": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!"
+              "contrast_tip": "Look at the ending of the noun: words ending in -а/-я are usually feminine (моя), except «папа» which is masculine (мой папа)!",
+              "interactive_chips": [
+                {
+                  "chip_label": "мой (masc.)",
+                  "meaning": "мой брат, мой папа, мой друг",
+                  "example_en": "Это мой брат.",
+                  "example_ru": "This is my brother.",
+                  "highlight": "мой",
+                  "tts_text": "Это мой брат."
+                },
+                {
+                  "chip_label": "моя (fem.)",
+                  "meaning": "моя мама, моя сестра, моя семья",
+                  "example_en": "Это моя мама.",
+                  "example_ru": "This is my mom.",
+                  "highlight": "моя",
+                  "tts_text": "Это моя мама."
+                },
+                {
+                  "chip_label": "мои (plural)",
+                  "meaning": "мои родители, мои друзья",
+                  "example_en": "Это мои родители.",
+                  "example_ru": "These are my parents.",
+                  "highlight": "мои",
+                  "tts_text": "Это мои родители."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -1403,26 +1455,26 @@
                     {
                       "chip_label": "мой (masc.)",
                       "meaning": "мой брат, мой папа, мой друг",
-                      "example_en": "Это моя мама.",
-                      "example_ru": "This is my mom.",
-                      "highlight": "моя",
-                      "tts_text": "Это моя мама."
-                    },
-                    {
-                      "chip_label": "моя (fem.)",
-                      "meaning": "моя мама, моя сестра, моя семья",
                       "example_en": "Это мой брат.",
                       "example_ru": "This is my brother.",
                       "highlight": "мой",
                       "tts_text": "Это мой брат."
                     },
                     {
-                      "chip_label": "мои (plural)",
-                      "meaning": "мои родители, мои друзья",
+                      "chip_label": "моя (fem.)",
+                      "meaning": "моя мама, моя сестра, моя семья",
                       "example_en": "Это моя мама.",
                       "example_ru": "This is my mom.",
                       "highlight": "моя",
                       "tts_text": "Это моя мама."
+                    },
+                    {
+                      "chip_label": "мои (plural)",
+                      "meaning": "мои родители, мои друзья",
+                      "example_en": "Это мои родители.",
+                      "example_ru": "These are my parents.",
+                      "highlight": "мои",
+                      "tts_text": "Это мои родители."
                     }
                   ],
                   "mini_check": {
@@ -2108,7 +2160,33 @@
                   "highlight": "счёт"
                 }
               ],
-              "contrast_tip": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations."
+              "contrast_tip": "«Можно...» works everywhere — cafes, shops, and hotels — without needing complex verb conjugations.",
+              "interactive_chips": [
+                {
+                  "chip_label": "Можно меню?",
+                  "meaning": "May I see the menu?",
+                  "example_en": "Можно меню, пожалуйста?",
+                  "example_ru": "May I have the menu, please?",
+                  "highlight": "Можно меню",
+                  "tts_text": "Можно меню, пожалуйста?"
+                },
+                {
+                  "chip_label": "Можно счёт?",
+                  "meaning": "May I have the bill?",
+                  "example_en": "Можно счёт, пожалуйста?",
+                  "example_ru": "May I have the bill, please?",
+                  "highlight": "счёт",
+                  "tts_text": "Можно счёт, пожалуйста?"
+                },
+                {
+                  "chip_label": "Очень вкусно!",
+                  "meaning": "Very delicious!",
+                  "example_en": "Спасибо, было очень вкусно!",
+                  "example_ru": "Thank you, it was very delicious!",
+                  "highlight": "очень вкусно",
+                  "tts_text": "Спасибо, было очень вкусно!"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -2415,7 +2493,7 @@
                       "meaning": "May I see the menu?",
                       "example_en": "Можно меню, пожалуйста?",
                       "example_ru": "May I have the menu, please?",
-                      "highlight": "Можно",
+                      "highlight": "Можно меню",
                       "tts_text": "Можно меню, пожалуйста?"
                     },
                     {
@@ -2429,10 +2507,10 @@
                     {
                       "chip_label": "Очень вкусно!",
                       "meaning": "Very delicious!",
-                      "example_en": "Можно меню, пожалуйста?",
-                      "example_ru": "May I have the menu, please?",
-                      "highlight": "Можно",
-                      "tts_text": "Можно меню, пожалуйста?"
+                      "example_en": "Спасибо, было очень вкусно!",
+                      "example_ru": "Thank you, it was very delicious!",
+                      "highlight": "очень вкусно",
+                      "tts_text": "Спасибо, было очень вкусно!"
                     }
                   ],
                   "mini_check": {

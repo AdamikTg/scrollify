@@ -115,7 +115,41 @@
                   "highlight": "Sorry"
                 }
               ],
-              "contrast_tip": "Не путай «Excuse me» и «Sorry»: «Excuse me» используют ДО вопроса или просьбы, а «Sorry» — когда извиняются за ошибку."
+              "contrast_tip": "Не путай «Excuse me» и «Sorry»: «Excuse me» используют ДО вопроса или просьбы, а «Sorry» — когда извиняются за ошибку.",
+              "interactive_chips": [
+                {
+                  "chip_label": "Hi / Hello",
+                  "meaning": "Привет / Здравствуйте",
+                  "example_en": "Hello! Nice to meet you.",
+                  "example_ru": "Здравствуйте! Приятно познакомиться.",
+                  "highlight": "Hello",
+                  "tts_text": "Hello! Nice to meet you."
+                },
+                {
+                  "chip_label": "Please",
+                  "meaning": "Пожалуйста (в просьбе)",
+                  "example_en": "A cup of tea, please.",
+                  "example_ru": "Чашку чая, пожалуйста.",
+                  "highlight": "please",
+                  "tts_text": "A cup of tea, please."
+                },
+                {
+                  "chip_label": "Excuse me",
+                  "meaning": "Извините (привлечь внимание)",
+                  "example_en": "Excuse me, is this seat free?",
+                  "example_ru": "Извините, это место свободно?",
+                  "highlight": "Excuse me",
+                  "tts_text": "Excuse me, is this seat free?"
+                },
+                {
+                  "chip_label": "Sorry",
+                  "meaning": "Простите (если ошибся)",
+                  "example_en": "Sorry, I am late!",
+                  "example_ru": "Простите, я опоздал!",
+                  "highlight": "Sorry",
+                  "tts_text": "Sorry, I am late!"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -434,10 +468,10 @@
                     {
                       "chip_label": "Hi / Hello",
                       "meaning": "Привет / Здравствуйте",
-                      "example_en": "Excuse me, is this seat free?",
-                      "example_ru": "Извините, это место свободно?",
-                      "highlight": "Excuse me",
-                      "tts_text": "Excuse me, is this seat free?"
+                      "example_en": "Hello! Nice to meet you.",
+                      "example_ru": "Здравствуйте! Приятно познакомиться.",
+                      "highlight": "Hello",
+                      "tts_text": "Hello! Nice to meet you."
                     },
                     {
                       "chip_label": "Please",
@@ -450,18 +484,18 @@
                     {
                       "chip_label": "Excuse me",
                       "meaning": "Извините (привлечь внимание)",
-                      "example_en": "Sorry, I am late!",
-                      "example_ru": "Простите, я опоздал!",
-                      "highlight": "Sorry",
-                      "tts_text": "Sorry, I am late!"
-                    },
-                    {
-                      "chip_label": "Sorry",
-                      "meaning": "Простите (если ошибся)",
                       "example_en": "Excuse me, is this seat free?",
                       "example_ru": "Извините, это место свободно?",
                       "highlight": "Excuse me",
                       "tts_text": "Excuse me, is this seat free?"
+                    },
+                    {
+                      "chip_label": "Sorry",
+                      "meaning": "Простите (если ошибся)",
+                      "example_en": "Sorry, I am late!",
+                      "example_ru": "Простите, я опоздал!",
+                      "highlight": "Sorry",
+                      "tts_text": "Sorry, I am late!"
                     }
                   ],
                   "mini_check": {
@@ -1167,7 +1201,33 @@
                   "highlight": "are"
                 }
               ],
-              "contrast_tip": "С «he / she / it» всегда используется «is», а с «you / we / they» — «are». Никогда не говори «She are» или «I is»."
+              "contrast_tip": "С «he / she / it» всегда используется «is», а с «you / we / they» — «are». Никогда не говори «She are» или «I is».",
+              "interactive_chips": [
+                {
+                  "chip_label": "I → am",
+                  "meaning": "I am (I'm)",
+                  "example_en": "I am happy today.",
+                  "example_ru": "Я счастлив сегодня.",
+                  "highlight": "am",
+                  "tts_text": "I am happy today."
+                },
+                {
+                  "chip_label": "He / She / It → is",
+                  "meaning": "is (He's / She's)",
+                  "example_en": "She is a great teacher.",
+                  "example_ru": "Она отличный преподаватель.",
+                  "highlight": "is",
+                  "tts_text": "She is a great teacher."
+                },
+                {
+                  "chip_label": "You / We / They → are",
+                  "meaning": "are (You're / We're)",
+                  "example_en": "We are at home now.",
+                  "example_ru": "Мы сейчас дома.",
+                  "highlight": "are",
+                  "tts_text": "We are at home now."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -1475,15 +1535,15 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "I",
-                      "meaning": "am (I'm)",
+                      "chip_label": "I → am",
+                      "meaning": "I am (I'm)",
                       "example_en": "I am happy today.",
                       "example_ru": "Я счастлив сегодня.",
                       "highlight": "am",
                       "tts_text": "I am happy today."
                     },
                     {
-                      "chip_label": "He / She / It",
+                      "chip_label": "He / She / It → is",
                       "meaning": "is (He's / She's)",
                       "example_en": "She is a great teacher.",
                       "example_ru": "Она отличный преподаватель.",
@@ -1491,7 +1551,7 @@
                       "tts_text": "She is a great teacher."
                     },
                     {
-                      "chip_label": "You / We / They",
+                      "chip_label": "You / We / They → are",
                       "meaning": "are (You're / We're)",
                       "example_en": "We are at home now.",
                       "example_ru": "Мы сейчас дома.",
@@ -2180,7 +2240,33 @@
                   "highlight": "the book"
                 }
               ],
-              "contrast_tip": "Выбирай «an» по ЗВУКУ, а не просто букве: an apple (/æ/), an umbrella (/ʌ/)."
+              "contrast_tip": "Выбирай «an» по ЗВУКУ, а не просто букве: an apple (/æ/), an umbrella (/ʌ/).",
+              "interactive_chips": [
+                {
+                  "chip_label": "a + согласный",
+                  "meaning": "a book, a chair, a backpack",
+                  "example_en": "I have a backpack.",
+                  "example_ru": "У меня есть рюкзак.",
+                  "highlight": "a backpack",
+                  "tts_text": "I have a backpack."
+                },
+                {
+                  "chip_label": "an + гласный",
+                  "meaning": "an apple, an umbrella",
+                  "example_en": "Take an umbrella with you.",
+                  "example_ru": "Возьми с собой зонт.",
+                  "highlight": "an umbrella",
+                  "tts_text": "Take an umbrella with you."
+                },
+                {
+                  "chip_label": "the (конкретный)",
+                  "meaning": "the book on the desk",
+                  "example_en": "Please give me the book on the desk.",
+                  "example_ru": "Пожалуйста, дай мне книгу со стола.",
+                  "highlight": "the book",
+                  "tts_text": "Please give me the book on the desk."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -2483,28 +2569,28 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "a + согласный звук",
-                      "meaning": "a book, a chair, a bottle",
-                      "example_en": "I have a backpack and an umbrella.",
-                      "example_ru": "У меня есть рюкзак и зонт.",
-                      "highlight": "an umbrella",
-                      "tts_text": "I have a backpack and an umbrella."
+                      "chip_label": "a + согласный",
+                      "meaning": "a book, a chair, a backpack",
+                      "example_en": "I have a backpack.",
+                      "example_ru": "У меня есть рюкзак.",
+                      "highlight": "a backpack",
+                      "tts_text": "I have a backpack."
                     },
                     {
-                      "chip_label": "an + гласный звук",
+                      "chip_label": "an + гласный",
                       "meaning": "an apple, an umbrella",
+                      "example_en": "Take an umbrella with you.",
+                      "example_ru": "Возьми с собой зонт.",
+                      "highlight": "an umbrella",
+                      "tts_text": "Take an umbrella with you."
+                    },
+                    {
+                      "chip_label": "the (конкретный)",
+                      "meaning": "the book on the desk",
                       "example_en": "Please give me the book on the desk.",
                       "example_ru": "Пожалуйста, дай мне книгу со стола.",
                       "highlight": "the book",
                       "tts_text": "Please give me the book on the desk."
-                    },
-                    {
-                      "chip_label": "the (конкретный)",
-                      "meaning": "the book on the table",
-                      "example_en": "I have a backpack and an umbrella.",
-                      "example_ru": "У меня есть рюкзак и зонт.",
-                      "highlight": "an umbrella",
-                      "tts_text": "I have a backpack and an umbrella."
                     }
                   ],
                   "mini_check": {
@@ -3225,7 +3311,49 @@
                   "highlight": "Her"
                 }
               ],
-              "contrast_tip": "В отличие от русского, «my» одинаково для «my brother», «my sister» и «my parents». Не путай «his» (его) и «her» (её)!"
+              "contrast_tip": "В отличие от русского, «my» одинаково для «my brother», «my sister» и «my parents». Не путай «his» (его) и «her» (её)!",
+              "interactive_chips": [
+                {
+                  "chip_label": "My",
+                  "meaning": "мой / моя / мои",
+                  "example_en": "This is my mother.",
+                  "example_ru": "Это моя мама.",
+                  "highlight": "my",
+                  "tts_text": "This is my mother."
+                },
+                {
+                  "chip_label": "Your",
+                  "meaning": "твой / ваш",
+                  "example_en": "Is this your brother?",
+                  "example_ru": "Это твой брат?",
+                  "highlight": "your",
+                  "tts_text": "Is this your brother?"
+                },
+                {
+                  "chip_label": "His",
+                  "meaning": "его",
+                  "example_en": "This is his father.",
+                  "example_ru": "Это его отец.",
+                  "highlight": "his",
+                  "tts_text": "This is his father."
+                },
+                {
+                  "chip_label": "Her",
+                  "meaning": "её",
+                  "example_en": "Her sister is very friendly.",
+                  "example_ru": "Её сестра очень дружелюбная.",
+                  "highlight": "Her",
+                  "tts_text": "Her sister is very friendly."
+                },
+                {
+                  "chip_label": "Our / Their",
+                  "meaning": "наш / их",
+                  "example_en": "Our family lives near the park.",
+                  "example_ru": "Наша семья живёт рядом с парком.",
+                  "highlight": "Our",
+                  "tts_text": "Our family lives near the park."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -3551,34 +3679,34 @@
                     {
                       "chip_label": "Your",
                       "meaning": "твой / ваш",
+                      "example_en": "Is this your brother?",
+                      "example_ru": "Это твой брат?",
+                      "highlight": "your",
+                      "tts_text": "Is this your brother?"
+                    },
+                    {
+                      "chip_label": "His",
+                      "meaning": "его",
                       "example_en": "This is his father.",
                       "example_ru": "Это его отец.",
                       "highlight": "his",
                       "tts_text": "This is his father."
                     },
                     {
-                      "chip_label": "His",
-                      "meaning": "его",
+                      "chip_label": "Her",
+                      "meaning": "её",
                       "example_en": "Her sister is very friendly.",
                       "example_ru": "Её сестра очень дружелюбная.",
                       "highlight": "Her",
                       "tts_text": "Her sister is very friendly."
                     },
                     {
-                      "chip_label": "Her",
-                      "meaning": "её",
-                      "example_en": "This is my mother.",
-                      "example_ru": "Это моя мама.",
-                      "highlight": "my",
-                      "tts_text": "This is my mother."
-                    },
-                    {
                       "chip_label": "Our / Their",
                       "meaning": "наш / их",
-                      "example_en": "This is his father.",
-                      "example_ru": "Это его отец.",
-                      "highlight": "his",
-                      "tts_text": "This is his father."
+                      "example_en": "Our family lives near the park.",
+                      "example_ru": "Наша семья живёт рядом с парком.",
+                      "highlight": "Our",
+                      "tts_text": "Our family lives near the park."
                     }
                   ],
                   "mini_check": {
@@ -4281,7 +4409,33 @@
                   "highlight": "Do you"
                 }
               ],
-              "contrast_tip": "После «Let's» и «Do / Does» глагол всегда стоит в начальной форме — без окончания -s и без частицы to!"
+              "contrast_tip": "После «Let's» и «Do / Does» глагол всегда стоит в начальной форме — без окончания -s и без частицы to!",
+              "interactive_chips": [
+                {
+                  "chip_label": "Let's + глагол",
+                  "meaning": "Давай ... (Let's meet!)",
+                  "example_en": "Let's meet after work!",
+                  "example_ru": "Давай встретимся после работы!",
+                  "highlight": "Let's meet",
+                  "tts_text": "Let's meet after work!"
+                },
+                {
+                  "chip_label": "Do you + глагол?",
+                  "meaning": "Ты ...? (Do you want...?)",
+                  "example_en": "Do you want to walk together?",
+                  "example_ru": "Ты хочешь погулять вместе?",
+                  "highlight": "Do you",
+                  "tts_text": "Do you want to walk together?"
+                },
+                {
+                  "chip_label": "Does he/she...?",
+                  "meaning": "Он/она ...? (без -s у глагола)",
+                  "example_en": "Does she live near here?",
+                  "example_ru": "Она живёт здесь рядом?",
+                  "highlight": "Does she",
+                  "tts_text": "Does she live near here?"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -4593,19 +4747,19 @@
                     },
                     {
                       "chip_label": "Do you + глагол?",
-                      "meaning": "Ты ...? (Do you want coffee?)",
+                      "meaning": "Ты ...? (Do you want...?)",
                       "example_en": "Do you want to walk together?",
                       "example_ru": "Ты хочешь погулять вместе?",
                       "highlight": "Do you",
                       "tts_text": "Do you want to walk together?"
                     },
                     {
-                      "chip_label": "Does he/she + глагол?",
-                      "meaning": "Он/она ...? (Does she live here?)",
-                      "example_en": "Let's meet after work!",
-                      "example_ru": "Давай встретимся после работы!",
-                      "highlight": "Let's meet",
-                      "tts_text": "Let's meet after work!"
+                      "chip_label": "Does he/she...?",
+                      "meaning": "Он/она ...? (без -s у глагола)",
+                      "example_en": "Does she live near here?",
+                      "example_ru": "Она живёт здесь рядом?",
+                      "highlight": "Does she",
+                      "tts_text": "Does she live near here?"
                     }
                   ],
                   "mini_check": {
@@ -5287,7 +5441,33 @@
                   "highlight": "is tall"
                 }
               ],
-              "contrast_tip": "Не переводи дословно «у него есть» через «at him is»: по-английски всегда «He has...»."
+              "contrast_tip": "Не переводи дословно «у него есть» через «at him is»: по-английски всегда «He has...».",
+              "interactive_chips": [
+                {
+                  "chip_label": "I / You / We → have",
+                  "meaning": "have (brown eyes)",
+                  "example_en": "I have brown eyes and dark hair.",
+                  "example_ru": "У меня карие глаза и тёмные волосы.",
+                  "highlight": "have",
+                  "tts_text": "I have brown eyes and dark hair."
+                },
+                {
+                  "chip_label": "He / She → has",
+                  "meaning": "has (curly hair)",
+                  "example_en": "She has curly hair and kind eyes.",
+                  "example_ru": "У неё кудрявые волосы и добрые глаза.",
+                  "highlight": "has",
+                  "tts_text": "She has curly hair and kind eyes."
+                },
+                {
+                  "chip_label": "Прилаг. + сущ.",
+                  "meaning": "сначала признак, потом предмет",
+                  "example_en": "He has a friendly smile and a warm jacket.",
+                  "example_ru": "У него дружелюбная улыбка и тёплая куртка.",
+                  "highlight": "friendly smile",
+                  "tts_text": "He has a friendly smile and a warm jacket."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -5590,28 +5770,28 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "I / You / We / They",
+                      "chip_label": "I / You / We → have",
                       "meaning": "have (brown eyes)",
+                      "example_en": "I have brown eyes and dark hair.",
+                      "example_ru": "У меня карие глаза и тёмные волосы.",
+                      "highlight": "have",
+                      "tts_text": "I have brown eyes and dark hair."
+                    },
+                    {
+                      "chip_label": "He / She → has",
+                      "meaning": "has (curly hair)",
                       "example_en": "She has curly hair and kind eyes.",
                       "example_ru": "У неё кудрявые волосы и добрые глаза.",
                       "highlight": "has",
                       "tts_text": "She has curly hair and kind eyes."
-                    },
-                    {
-                      "chip_label": "He / She / It",
-                      "meaning": "has (curly hair)",
-                      "example_en": "He is tall and honest.",
-                      "example_ru": "Он высокий и честный.",
-                      "highlight": "is tall",
-                      "tts_text": "He is tall and honest."
                     },
                     {
                       "chip_label": "Прилаг. + сущ.",
-                      "meaning": "a warm jacket, friendly smile",
-                      "example_en": "She has curly hair and kind eyes.",
-                      "example_ru": "У неё кудрявые волосы и добрые глаза.",
-                      "highlight": "has",
-                      "tts_text": "She has curly hair and kind eyes."
+                      "meaning": "сначала признак, потом предмет",
+                      "example_en": "He has a friendly smile and a warm jacket.",
+                      "example_ru": "У него дружелюбная улыбка и тёплая куртка.",
+                      "highlight": "friendly smile",
+                      "tts_text": "He has a friendly smile and a warm jacket."
                     }
                   ],
                   "mini_check": {
@@ -6320,7 +6500,33 @@
                   "highlight": "doesn't drink"
                 }
               ],
-              "contrast_tip": "Если уже есть «doesn't», окончание -s у основного глагола исчезает: «He doesn't wake up» (не «wakes»!)."
+              "contrast_tip": "Если уже есть «doesn't», окончание -s у основного глагола исчезает: «He doesn't wake up» (не «wakes»!).",
+              "interactive_chips": [
+                {
+                  "chip_label": "I / You / We / They",
+                  "meaning": "wake up, work, relax (без -s)",
+                  "example_en": "I wake up at seven every day.",
+                  "example_ru": "Я просыпаюсь в семь каждый день.",
+                  "highlight": "wake up",
+                  "tts_text": "I wake up at seven every day."
+                },
+                {
+                  "chip_label": "He / She / It (+s)",
+                  "meaning": "wakes up, works, relaxes",
+                  "example_en": "She wakes up at eight on Sundays.",
+                  "example_ru": "Она просыпается в восемь по воскресеньям.",
+                  "highlight": "wakes up",
+                  "tts_text": "She wakes up at eight on Sundays."
+                },
+                {
+                  "chip_label": "Отрицание (doesn't)",
+                  "meaning": "don't / doesn't + базовый глагол",
+                  "example_en": "He doesn't drink coffee at night.",
+                  "example_ru": "Он не пьёт кофе на ночь.",
+                  "highlight": "doesn't drink",
+                  "tts_text": "He doesn't drink coffee at night."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -6629,14 +6835,14 @@
                   "sandbox_chips": [
                     {
                       "chip_label": "I / You / We / They",
-                      "meaning": "wake up, work, relax",
+                      "meaning": "wake up, work, relax (без -s)",
                       "example_en": "I wake up at seven every day.",
                       "example_ru": "Я просыпаюсь в семь каждый день.",
                       "highlight": "wake up",
                       "tts_text": "I wake up at seven every day."
                     },
                     {
-                      "chip_label": "He / She / It",
+                      "chip_label": "He / She / It (+s)",
                       "meaning": "wakes up, works, relaxes",
                       "example_en": "She wakes up at eight on Sundays.",
                       "example_ru": "Она просыпается в восемь по воскресеньям.",
@@ -6644,8 +6850,8 @@
                       "tts_text": "She wakes up at eight on Sundays."
                     },
                     {
-                      "chip_label": "Отрицание",
-                      "meaning": "don't / doesn't + глагол",
+                      "chip_label": "Отрицание (doesn't)",
+                      "meaning": "don't / doesn't + базовый глагол",
                       "example_en": "He doesn't drink coffee at night.",
                       "example_ru": "Он не пьёт кофе на ночь.",
                       "highlight": "doesn't drink",
@@ -7353,7 +7559,33 @@
                   "highlight": "There are"
                 }
               ],
-              "contrast_tip": "Выбор «is» или «are» зависит от ПЕРВОГО предмета после конструкции: «There is a lamp and two chairs»."
+              "contrast_tip": "Выбор «is» или «are» зависит от ПЕРВОГО предмета после конструкции: «There is a lamp and two chairs».",
+              "interactive_chips": [
+                {
+                  "chip_label": "There is (ед. ч.)",
+                  "meaning": "один предмет в комнате",
+                  "example_en": "There is a wooden chair near the desk.",
+                  "example_ru": "Возле стола есть деревянный стул.",
+                  "highlight": "There is",
+                  "tts_text": "There is a wooden chair near the desk."
+                },
+                {
+                  "chip_label": "There are (мн. ч.)",
+                  "meaning": "несколько предметов",
+                  "example_en": "There are many books on the shelf.",
+                  "example_ru": "На полке много книг.",
+                  "highlight": "There are",
+                  "tts_text": "There are many books on the shelf."
+                },
+                {
+                  "chip_label": "Вопрос (Is / Are there?)",
+                  "meaning": "глагол выносится на первое место",
+                  "example_en": "Is there a lamp on the table?",
+                  "example_ru": "На столе есть лампа?",
+                  "highlight": "Is there",
+                  "tts_text": "Is there a lamp on the table?"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -7656,28 +7888,28 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "There is + ед. число",
-                      "meaning": "There is a chair in the room.",
+                      "chip_label": "There is (ед. ч.)",
+                      "meaning": "один предмет в комнате",
                       "example_en": "There is a wooden chair near the desk.",
                       "example_ru": "Возле стола есть деревянный стул.",
                       "highlight": "There is",
                       "tts_text": "There is a wooden chair near the desk."
                     },
                     {
-                      "chip_label": "There are + мн. число",
-                      "meaning": "There are two windows here.",
+                      "chip_label": "There are (мн. ч.)",
+                      "meaning": "несколько предметов",
                       "example_en": "There are many books on the shelf.",
                       "example_ru": "На полке много книг.",
                       "highlight": "There are",
                       "tts_text": "There are many books on the shelf."
                     },
                     {
-                      "chip_label": "Вопрос",
-                      "meaning": "Is there...? / Are there...?",
-                      "example_en": "There is a wooden chair near the desk.",
-                      "example_ru": "Возле стола есть деревянный стул.",
-                      "highlight": "There is",
-                      "tts_text": "There is a wooden chair near the desk."
+                      "chip_label": "Вопрос (Is / Are there?)",
+                      "meaning": "глагол выносится на первое место",
+                      "example_en": "Is there a lamp on the table?",
+                      "example_ru": "На столе есть лампа?",
+                      "highlight": "Is there",
+                      "tts_text": "Is there a lamp on the table?"
                     }
                   ],
                   "mini_check": {
@@ -8380,7 +8612,33 @@
                   "highlight": "any"
                 }
               ],
-              "contrast_tip": "Исключение для вежливых предложений: «Would you like some coffee?» — здесь ставим «some», потому что предлагаем угощение."
+              "contrast_tip": "Исключение для вежливых предложений: «Would you like some coffee?» — здесь ставим «some», потому что предлагаем угощение.",
+              "interactive_chips": [
+                {
+                  "chip_label": "some (утверждение)",
+                  "meaning": "немного / несколько (в плюсе)",
+                  "example_en": "We have some tasty pasta in the kitchen.",
+                  "example_ru": "У нас на кухне есть вкусная паста.",
+                  "highlight": "some",
+                  "tts_text": "We have some tasty pasta in the kitchen."
+                },
+                {
+                  "chip_label": "any (отрицание)",
+                  "meaning": "совсем нет (с not)",
+                  "example_en": "There isn't any milk in the fridge.",
+                  "example_ru": "В холодильнике совсем нет молока.",
+                  "highlight": "any",
+                  "tts_text": "There isn't any milk in the fridge."
+                },
+                {
+                  "chip_label": "any (вопрос)",
+                  "meaning": "есть ли...? (в вопросе)",
+                  "example_en": "Do we have any coffee left?",
+                  "example_ru": "У нас остался кофе?",
+                  "highlight": "any",
+                  "tts_text": "Do we have any coffee left?"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -8684,7 +8942,7 @@
                   "sandbox_chips": [
                     {
                       "chip_label": "some (утверждение)",
-                      "meaning": "I have some fresh apples.",
+                      "meaning": "немного / несколько (в плюсе)",
                       "example_en": "We have some tasty pasta in the kitchen.",
                       "example_ru": "У нас на кухне есть вкусная паста.",
                       "highlight": "some",
@@ -8692,7 +8950,7 @@
                     },
                     {
                       "chip_label": "any (отрицание)",
-                      "meaning": "There isn't any water left.",
+                      "meaning": "совсем нет (с not)",
                       "example_en": "There isn't any milk in the fridge.",
                       "example_ru": "В холодильнике совсем нет молока.",
                       "highlight": "any",
@@ -8700,11 +8958,11 @@
                     },
                     {
                       "chip_label": "any (вопрос)",
-                      "meaning": "Do we have any coffee?",
-                      "example_en": "We have some tasty pasta in the kitchen.",
-                      "example_ru": "У нас на кухне есть вкусная паста.",
-                      "highlight": "some",
-                      "tts_text": "We have some tasty pasta in the kitchen."
+                      "meaning": "есть ли...? (в вопросе)",
+                      "example_en": "Do we have any coffee left?",
+                      "example_ru": "У нас остался кофе?",
+                      "highlight": "any",
+                      "tts_text": "Do we have any coffee left?"
                     }
                   ],
                   "mini_check": {
@@ -9398,7 +9656,33 @@
                   "highlight": "How much"
                 }
               ],
-              "contrast_tip": "Помни: «How much» всегда используется для денег и цены, даже если сумма большая!"
+              "contrast_tip": "Помни: «How much» всегда используется для денег и цены, даже если сумма большая!",
+              "interactive_chips": [
+                {
+                  "chip_label": "I'd like...",
+                  "meaning": "Я бы хотел(а)... (вежливо)",
+                  "example_en": "I'd like to order pasta and water.",
+                  "example_ru": "Я бы хотел заказать пасту и воду.",
+                  "highlight": "I'd like",
+                  "tts_text": "I'd like to order pasta and water."
+                },
+                {
+                  "chip_label": "How much...?",
+                  "meaning": "Сколько стоит? / неисчисляемое",
+                  "example_en": "How much is this jacket?",
+                  "example_ru": "Сколько стоит эта куртка?",
+                  "highlight": "How much",
+                  "tts_text": "How much is this jacket?"
+                },
+                {
+                  "chip_label": "How many...?",
+                  "meaning": "Сколько штук? (мн. число)",
+                  "example_en": "How many cups of coffee would you like?",
+                  "example_ru": "Сколько чашек кофе вы бы хотели?",
+                  "highlight": "How many",
+                  "tts_text": "How many cups of coffee would you like?"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -9701,28 +9985,28 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "I'd like + сущ./to...",
-                      "meaning": "Я бы хотел(а)...",
+                      "chip_label": "I'd like...",
+                      "meaning": "Я бы хотел(а)... (вежливо)",
                       "example_en": "I'd like to order pasta and water.",
                       "example_ru": "Я бы хотел заказать пасту и воду.",
                       "highlight": "I'd like",
                       "tts_text": "I'd like to order pasta and water."
                     },
                     {
-                      "chip_label": "How much is it?",
-                      "meaning": "Сколько это стоит?",
+                      "chip_label": "How much...?",
+                      "meaning": "Сколько стоит? / неисчисляемое",
                       "example_en": "How much is this jacket?",
                       "example_ru": "Сколько стоит эта куртка?",
                       "highlight": "How much",
                       "tts_text": "How much is this jacket?"
                     },
                     {
-                      "chip_label": "How many + мн. ч.",
-                      "meaning": "Сколько штук? (How many cups?)",
-                      "example_en": "I'd like to order pasta and water.",
-                      "example_ru": "Я бы хотел заказать пасту и воду.",
-                      "highlight": "I'd like",
-                      "tts_text": "I'd like to order pasta and water."
+                      "chip_label": "How many...?",
+                      "meaning": "Сколько штук? (мн. число)",
+                      "example_en": "How many cups of coffee would you like?",
+                      "example_ru": "Сколько чашек кофе вы бы хотели?",
+                      "highlight": "How many",
+                      "tts_text": "How many cups of coffee would you like?"
                     }
                   ],
                   "mini_check": {
@@ -10422,7 +10706,33 @@
                   "highlight": "on foot"
                 }
               ],
-              "contrast_tip": "Не ставь артикль после «by»: правильно «by bus», а не «by the bus»."
+              "contrast_tip": "Не ставь артикль после «by»: правильно «by bus», а не «by the bus».",
+              "interactive_chips": [
+                {
+                  "chip_label": "by + транспорт",
+                  "meaning": "by train, by bus, by bicycle",
+                  "example_en": "We went to the airport by train.",
+                  "example_ru": "Мы поехали в аэропорт на поезде.",
+                  "highlight": "by train",
+                  "tts_text": "We went to the airport by train."
+                },
+                {
+                  "chip_label": "on foot",
+                  "meaning": "пешком (без артикля!)",
+                  "example_en": "The museum is close, let's go on foot.",
+                  "example_ru": "Музей близко, пойдём пешком.",
+                  "highlight": "on foot",
+                  "tts_text": "The museum is close, let's go on foot."
+                },
+                {
+                  "chip_label": "at / on (место)",
+                  "meaning": "at the station, on platform 3",
+                  "example_en": "Meet me at the station on platform three.",
+                  "example_ru": "Встреть меня на вокзале на третьей платформе.",
+                  "highlight": "at the station",
+                  "tts_text": "Meet me at the station on platform three."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -10734,7 +11044,7 @@
                     },
                     {
                       "chip_label": "on foot",
-                      "meaning": "пешком",
+                      "meaning": "пешком (без артикля!)",
                       "example_en": "The museum is close, let's go on foot.",
                       "example_ru": "Музей близко, пойдём пешком.",
                       "highlight": "on foot",
@@ -10743,10 +11053,10 @@
                     {
                       "chip_label": "at / on (место)",
                       "meaning": "at the station, on platform 3",
-                      "example_en": "We went to the airport by train.",
-                      "example_ru": "Мы поехали в аэропорт на поезде.",
-                      "highlight": "by train",
-                      "tts_text": "We went to the airport by train."
+                      "example_en": "Meet me at the station on platform three.",
+                      "example_ru": "Встреть меня на вокзале на третьей платформе.",
+                      "highlight": "at the station",
+                      "tts_text": "Meet me at the station on platform three."
                     }
                   ],
                   "mini_check": {
@@ -11441,7 +11751,33 @@
                   "highlight": "Did you check"
                 }
               ],
-              "contrast_tip": "После «did» или «didn't» глагол возвращается в первую форму: «Did you arrive?» (не «arrived»!)."
+              "contrast_tip": "После «did» или «didn't» глагол возвращается в первую форму: «Did you arrive?» (не «arrived»!).",
+              "interactive_chips": [
+                {
+                  "chip_label": "Правильные (+ed)",
+                  "meaning": "arrive → arrived, pack → packed",
+                  "example_en": "We arrived in Rome yesterday.",
+                  "example_ru": "Мы прибыли в Рим вчера.",
+                  "highlight": "arrived",
+                  "tts_text": "We arrived in Rome yesterday."
+                },
+                {
+                  "chip_label": "Неправильные (V2)",
+                  "meaning": "go → went, fly → flew, take → took",
+                  "example_en": "We flew to Lisbon last summer.",
+                  "example_ru": "Мы летали в Лиссабон прошлым летом.",
+                  "highlight": "flew",
+                  "tts_text": "We flew to Lisbon last summer."
+                },
+                {
+                  "chip_label": "Вопрос (Did...?)",
+                  "meaning": "Did + подлежащее + V1",
+                  "example_en": "Did you check your luggage?",
+                  "example_ru": "Ты сдал багаж?",
+                  "highlight": "Did you check",
+                  "tts_text": "Did you check your luggage?"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -11752,20 +12088,20 @@
                       "tts_text": "We arrived in Rome yesterday."
                     },
                     {
-                      "chip_label": "Неправильные",
+                      "chip_label": "Неправильные (V2)",
                       "meaning": "go → went, fly → flew, take → took",
+                      "example_en": "We flew to Lisbon last summer.",
+                      "example_ru": "Мы летали в Лиссабон прошлым летом.",
+                      "highlight": "flew",
+                      "tts_text": "We flew to Lisbon last summer."
+                    },
+                    {
+                      "chip_label": "Вопрос (Did...?)",
+                      "meaning": "Did + подлежащее + V1",
                       "example_en": "Did you check your luggage?",
                       "example_ru": "Ты сдал багаж?",
                       "highlight": "Did you check",
                       "tts_text": "Did you check your luggage?"
-                    },
-                    {
-                      "chip_label": "Вопрос / Отрицание",
-                      "meaning": "Did you fly? / I didn't forget.",
-                      "example_en": "We arrived in Rome yesterday.",
-                      "example_ru": "Мы прибыли в Рим вчера.",
-                      "highlight": "arrived",
-                      "tts_text": "We arrived in Rome yesterday."
                     }
                   ],
                   "mini_check": {
@@ -12469,7 +12805,33 @@
                   "highlight": "Could I have"
                 }
               ],
-              "contrast_tip": "После модальных глаголов «could / would» частица «to» НЕ ставится: «Could you help», не «Could you to help»."
+              "contrast_tip": "После модальных глаголов «could / would» частица «to» НЕ ставится: «Could you help», не «Could you to help».",
+              "interactive_chips": [
+                {
+                  "chip_label": "Could you...?",
+                  "meaning": "Не могли бы вы...?",
+                  "example_en": "Could you check my reservation, please?",
+                  "example_ru": "Не могли бы вы проверить мою бронь?",
+                  "highlight": "Could you",
+                  "tts_text": "Could you check my reservation, please?"
+                },
+                {
+                  "chip_label": "Could I have...?",
+                  "meaning": "Можно мне...?",
+                  "example_en": "Could I have a quiet room?",
+                  "example_ru": "Можно мне тихий номер?",
+                  "highlight": "Could I have",
+                  "tts_text": "Could I have a quiet room?"
+                },
+                {
+                  "chip_label": "Would it be possible...?",
+                  "meaning": "Возможно ли...?",
+                  "example_en": "Would it be possible to check out at noon?",
+                  "example_ru": "Возможно ли выехать в полдень?",
+                  "highlight": "Would it be possible",
+                  "tts_text": "Would it be possible to check out at noon?"
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -12772,7 +13134,7 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "Could you + глагол?",
+                      "chip_label": "Could you...?",
                       "meaning": "Не могли бы вы...?",
                       "example_en": "Could you check my reservation, please?",
                       "example_ru": "Не могли бы вы проверить мою бронь?",
@@ -12780,7 +13142,7 @@
                       "tts_text": "Could you check my reservation, please?"
                     },
                     {
-                      "chip_label": "Could I have + сущ.?",
+                      "chip_label": "Could I have...?",
                       "meaning": "Можно мне...?",
                       "example_en": "Could I have a quiet room?",
                       "example_ru": "Можно мне тихий номер?",
@@ -12790,10 +13152,10 @@
                     {
                       "chip_label": "Would it be possible...?",
                       "meaning": "Возможно ли...?",
-                      "example_en": "Could you check my reservation, please?",
-                      "example_ru": "Не могли бы вы проверить мою бронь?",
-                      "highlight": "Could you",
-                      "tts_text": "Could you check my reservation, please?"
+                      "example_en": "Would it be possible to check out at noon?",
+                      "example_ru": "Возможно ли выехать в полдень?",
+                      "highlight": "Would it be possible",
+                      "tts_text": "Would it be possible to check out at noon?"
                     }
                   ],
                   "mini_check": {
@@ -13499,7 +13861,33 @@
                   "highlight": "finished"
                 }
               ],
-              "contrast_tip": "Увидел точное прошлое время (yesterday, last year, in 2022)? Тогда выбирай Past Simple, а не Present Perfect!"
+              "contrast_tip": "Увидел точное прошлое время (yesterday, last year, in 2022)? Тогда выбирай Past Simple, а не Present Perfect!",
+              "interactive_chips": [
+                {
+                  "chip_label": "Опыт (ever / never)",
+                  "meaning": "Have you ever + V3?",
+                  "example_en": "Have you ever visited London?",
+                  "example_ru": "Ты когда-нибудь бывал в Лондоне?",
+                  "highlight": "Have you ever visited",
+                  "tts_text": "Have you ever visited London?"
+                },
+                {
+                  "chip_label": "Результат (already)",
+                  "meaning": "have / has + already + V3",
+                  "example_en": "I have already finished my homework.",
+                  "example_ru": "Я уже закончил домашнюю работу.",
+                  "highlight": "have already finished",
+                  "tts_text": "I have already finished my homework."
+                },
+                {
+                  "chip_label": "Точное время → Past",
+                  "meaning": "yesterday, last year → V2",
+                  "example_en": "She finished it yesterday evening.",
+                  "example_ru": "Она закончила её вчера вечером.",
+                  "highlight": "finished",
+                  "tts_text": "She finished it yesterday evening."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -13803,27 +14191,27 @@
                   "sandbox_chips": [
                     {
                       "chip_label": "Опыт (ever / never)",
-                      "meaning": "Have you ever visited London?",
+                      "meaning": "Have you ever + V3?",
+                      "example_en": "Have you ever visited London?",
+                      "example_ru": "Ты когда-нибудь бывал в Лондоне?",
+                      "highlight": "Have you ever visited",
+                      "tts_text": "Have you ever visited London?"
+                    },
+                    {
+                      "chip_label": "Результат (already)",
+                      "meaning": "have / has + already + V3",
                       "example_en": "I have already finished my homework.",
                       "example_ru": "Я уже закончил домашнюю работу.",
                       "highlight": "have already finished",
                       "tts_text": "I have already finished my homework."
                     },
                     {
-                      "chip_label": "Результат (already / yet)",
-                      "meaning": "I have already finished.",
+                      "chip_label": "Точное время → Past",
+                      "meaning": "yesterday, last year → V2",
                       "example_en": "She finished it yesterday evening.",
                       "example_ru": "Она закончила её вчера вечером.",
                       "highlight": "finished",
                       "tts_text": "She finished it yesterday evening."
-                    },
-                    {
-                      "chip_label": "Точное время → Past",
-                      "meaning": "I visited London in 2023.",
-                      "example_en": "I have already finished my homework.",
-                      "example_ru": "Я уже закончил домашнюю работу.",
-                      "highlight": "have already finished",
-                      "tts_text": "I have already finished my homework."
                     }
                   ],
                   "mini_check": {
@@ -14506,7 +14894,33 @@
                   "highlight": "must"
                 }
               ],
-              "contrast_tip": "Обрати внимание на отрицание: «mustn't» = строго запрещено, а «don't have to» = необязательно!"
+              "contrast_tip": "Обрати внимание на отрицание: «mustn't» = строго запрещено, а «don't have to» = необязательно!",
+              "interactive_chips": [
+                {
+                  "chip_label": "should (совет)",
+                  "meaning": "дружеский совет (стоит)",
+                  "example_en": "You should take an umbrella today.",
+                  "example_ru": "Тебе стоит взять сегодня зонт.",
+                  "highlight": "should",
+                  "tts_text": "You should take an umbrella today."
+                },
+                {
+                  "chip_label": "must (правило)",
+                  "meaning": "строгая необходимость / обязанность",
+                  "example_en": "You must show your passport at border control.",
+                  "example_ru": "Вы обязаны показать паспорт на границе.",
+                  "highlight": "must",
+                  "tts_text": "You must show your passport at border control."
+                },
+                {
+                  "chip_label": "might (возможно)",
+                  "meaning": "вероятность (может быть)",
+                  "example_en": "Look at the clouds — it might rain soon.",
+                  "example_ru": "Посмотри на облака — скоро может пойти дождь.",
+                  "highlight": "might",
+                  "tts_text": "Look at the clouds — it might rain soon."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -14809,28 +15223,28 @@
                   },
                   "sandbox_chips": [
                     {
-                      "chip_label": "should",
+                      "chip_label": "should (совет)",
                       "meaning": "дружеский совет (стоит)",
-                      "example_en": "You should take an umbrella — it might rain.",
-                      "example_ru": "Тебе стоит взять зонт — может пойти дождь.",
+                      "example_en": "You should take an umbrella today.",
+                      "example_ru": "Тебе стоит взять сегодня зонт.",
                       "highlight": "should",
-                      "tts_text": "You should take an umbrella — it might rain."
+                      "tts_text": "You should take an umbrella today."
                     },
                     {
-                      "chip_label": "must / have to",
-                      "meaning": "необходимость / правило",
+                      "chip_label": "must (правило)",
+                      "meaning": "строгая необходимость / обязанность",
                       "example_en": "You must show your passport at border control.",
                       "example_ru": "Вы обязаны показать паспорт на границе.",
                       "highlight": "must",
                       "tts_text": "You must show your passport at border control."
                     },
                     {
-                      "chip_label": "might",
-                      "meaning": "вероятность (возможно)",
-                      "example_en": "You should take an umbrella — it might rain.",
-                      "example_ru": "Тебе стоит взять зонт — может пойти дождь.",
-                      "highlight": "should",
-                      "tts_text": "You should take an umbrella — it might rain."
+                      "chip_label": "might (возможно)",
+                      "meaning": "вероятность (может быть)",
+                      "example_en": "Look at the clouds — it might rain soon.",
+                      "example_ru": "Посмотри на облака — скоро может пойти дождь.",
+                      "highlight": "might",
+                      "tts_text": "Look at the clouds — it might rain soon."
                     }
                   ],
                   "mini_check": {
@@ -15524,7 +15938,33 @@
                   "highlight": "are going to"
                 }
               ],
-              "contrast_tip": "Главная ловушка: после «if» НЕ ставь «will»! Правильно «If it rains, we will stay», а не «If it will rain»."
+              "contrast_tip": "Главная ловушка: после «if» НЕ ставь «will»! Правильно «If it rains, we will stay», а не «If it will rain».",
+              "interactive_chips": [
+                {
+                  "chip_label": "Условие (If...)",
+                  "meaning": "Present Simple (БЕЗ will!)",
+                  "example_en": "If you practice every day, you will speak fluently.",
+                  "example_ru": "Если ты будешь практиковаться каждый день, ты заговоришь свободно.",
+                  "highlight": "If you practice",
+                  "tts_text": "If you practice every day, you will speak fluently."
+                },
+                {
+                  "chip_label": "Результат (will)",
+                  "meaning": "will + базовый глагол",
+                  "example_en": "If we start early, we will finish on time.",
+                  "example_ru": "Если мы начнём рано, мы успеем вовремя.",
+                  "highlight": "will finish",
+                  "tts_text": "If we start early, we will finish on time."
+                },
+                {
+                  "chip_label": "Планы (going to)",
+                  "meaning": "am/is/are going to + глагол",
+                  "example_en": "We are going to finish this project on Friday.",
+                  "example_ru": "Мы собираемся завершить этот проект в пятницу.",
+                  "highlight": "are going to",
+                  "tts_text": "We are going to finish this project on Friday."
+                }
+              ]
             }
           ],
           "dialogue": {
@@ -15835,20 +16275,20 @@
                       "tts_text": "If you practice every day, you will speak fluently."
                     },
                     {
-                      "chip_label": "Результат",
-                      "meaning": "will + глагол",
+                      "chip_label": "Результат (will)",
+                      "meaning": "will + базовый глагол",
+                      "example_en": "If we start early, we will finish on time.",
+                      "example_ru": "Если мы начнём рано, мы успеем вовремя.",
+                      "highlight": "will finish",
+                      "tts_text": "If we start early, we will finish on time."
+                    },
+                    {
+                      "chip_label": "Планы (going to)",
+                      "meaning": "am/is/are going to + глагол",
                       "example_en": "We are going to finish this project on Friday.",
                       "example_ru": "Мы собираемся завершить этот проект в пятницу.",
                       "highlight": "are going to",
                       "tts_text": "We are going to finish this project on Friday."
-                    },
-                    {
-                      "chip_label": "Планы заранее",
-                      "meaning": "am/is/are going to + глагол",
-                      "example_en": "If you practice every day, you will speak fluently.",
-                      "example_ru": "Если ты будешь практиковаться каждый день, ты заговоришь свободно.",
-                      "highlight": "If you practice",
-                      "tts_text": "If you practice every day, you will speak fluently."
                     }
                   ],
                   "mini_check": {

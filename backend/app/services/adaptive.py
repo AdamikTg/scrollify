@@ -839,21 +839,26 @@ async def build_adaptive_feed(
                     ordered.append(m)
                     added_ids.add(m["id"])
         else:
+            # Main Feed ("Лента") is strictly interactive practice & progression;
+            # structured teaching lives in Lessons ("Уроки") and topic-scoped study.
+            practice_cards = [c for c in t_cards if not _is_teaching_card(c)]
+            if not practice_cards:
+                continue
             node = node_by_id.get(tid, {})
             # Skip already-completed topics during primary pass (keep them in deferred review tail)
             if node.get("state") == "completed":
                 full_seq = _order_topic_cards_pedagogically(
-                    t_cards, prog_map, effective_level, easing_active, now, include_completed_tail=True
+                    practice_cards, prog_map, effective_level, easing_active, now, include_completed_tail=True
                 )
                 for m in full_seq:
                     deferred_review.append(m)
                 continue
 
             active_seq = _order_topic_cards_pedagogically(
-                t_cards, prog_map, effective_level, easing_active, now, include_completed_tail=False
+                practice_cards, prog_map, effective_level, easing_active, now, include_completed_tail=False
             )
             full_seq = _order_topic_cards_pedagogically(
-                t_cards, prog_map, effective_level, easing_active, now, include_completed_tail=True
+                practice_cards, prog_map, effective_level, easing_active, now, include_completed_tail=True
             )
             active_ids = {m["id"] for m in active_seq}
             for m in active_seq:
@@ -871,6 +876,28 @@ async def build_adaptive_feed(
             if m["id"] not in added_ids:
                 ordered.append(m)
                 added_ids.add(m["id"])
+            if len(ordered) >= limit:
+                break
+
+    # Infinite practice progression for Main Feed ("Лента"): if unlocked topics alone have fewer
+    # practice cards than `limit`, extend smoothly with level-appropriate practice exercises.
+    if not topic_id and len(ordered) < limit:
+        extra_practice = [
+            m
+            for m in all_materials
+            if m["id"] not in added_ids and not _is_teaching_card(m)
+        ]
+        extra_practice.sort(
+            key=lambda m: (
+                abs(int(m.get("difficulty", 1)) - effective_level),
+                int(m.get("difficulty", 1)),
+                get_card_phase(m),
+                m["id"],
+            )
+        )
+        for m in extra_practice:
+            ordered.append(m)
+            added_ids.add(m["id"])
             if len(ordered) >= limit:
                 break
 

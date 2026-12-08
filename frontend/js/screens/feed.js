@@ -480,15 +480,14 @@ function buildCardMarkup(card, t, easingActive) {
             <div class="sc-sandbox-ru" data-sb-ru>${escapeHtml(firstItem.example_ru)}</div>
             <button type="button" class="sc-mini-audio" data-sb-audio="${escapeHtml(firstItem.tts_text || firstItem.example_en)}" aria-label="${isRu ? "Озвучить фразу" : "Play audio"}">
               ${phIcon("speakerHigh")}
-              <span>${isRu ? "Послушать" : "Listen"}</span>
             </button>
           </div>
         `
             : `<div class="grammar-pattern">${escapeHtml(card.pattern || card.summary || "")}</div>`
         }
 
-        <button type="button" class="btn btn-primary btn-full" style="margin-top:14px;min-height:48px" data-study-done>
-          ${isRu ? "Понятно, идём дальше" : "Got it, continue"}
+        <button type="button" class="btn btn-primary btn-full" style="margin-top:14px;min-height:48px" data-study-done ${items.length > 1 ? "disabled" : ""}>
+          ${items.length > 1 ? (isRu ? "Нажми на плашку выше, чтобы продолжить" : "Tap a chip above to continue") : (isRu ? "ДАЛЕЕ" : "CONTINUE")}
         </button>
         ${buildActionIconsHtml(card)}
       </div>
@@ -647,11 +646,26 @@ function buildCardMarkup(card, t, easingActive) {
     `;
   }
 
-  // Format 8: Standard Quiz
+  // Format 8: Standard Quiz (including Duolingo icon-only Listening tasks!)
+  const isListeningQuiz = card.skill === "listening" && Boolean(card.tts_text);
   return `
-    <div class="edu-card${card.card_role === "final_check" ? " edu-card--final" : ""}">
+    <div class="edu-card${card.card_role === "final_check" ? " edu-card--final" : ""}${isListeningQuiz ? " edu-card--listening" : ""}">
       <h2 class="task-question">${escapeHtml(card.question)}</h2>
-      ${card.subtext ? `<div style="font-size:14px;color:var(--text-secondary);margin-bottom:14px">${escapeHtml(card.subtext)}</div>` : ""}
+      ${
+        isListeningQuiz
+          ? `
+        <div class="duo-listen-row">
+          <button type="button" class="duo-listen-btn is-normal" data-feed-tts aria-label="${isRu ? "Послушать" : "Listen"}">
+            ${phIcon("speakerHigh")}
+          </button>
+          <button type="button" class="duo-listen-btn is-slow" data-feed-tts-slow aria-label="${isRu ? "Послушать медленно" : "Listen slowly"}">
+            ${phIcon("turtle")}
+          </button>
+        </div>`
+          : card.subtext
+            ? `<div style="font-size:14px;color:var(--text-secondary);margin-bottom:14px">${escapeHtml(card.subtext)}</div>`
+            : ""
+      }
       <div class="option-stack" style="margin-bottom:4px">
         ${(card.options || [])
           .map(
@@ -739,11 +753,28 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
       if (state.bootstrap.user.tts_enabled !== false) {
         speakText(item.tts_text || item.example_en, targetLang, null);
       }
+      const studyBtn = slide.querySelector("[data-study-done]");
+      if (studyBtn && studyBtn.disabled) {
+        studyBtn.disabled = false;
+        studyBtn.textContent = isRuUi ? "ДАЛЕЕ" : "CONTINUE";
+      }
     });
   });
   sbAudio?.addEventListener("click", () => {
     haptic("light");
     speakText(sbAudio.dataset.sbAudio, targetLang, sbAudio);
+  });
+
+  // 1b-2. Duolingo icon-only Listening buttons inside Feed listening quizzes
+  slide.querySelector("[data-feed-tts]")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    haptic("light");
+    speakText(card.tts_text, targetLang, e.currentTarget, { rate: 1.0 });
+  });
+  slide.querySelector("[data-feed-tts-slow]")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    haptic("light");
+    speakText(card.tts_text, targetLang, e.currentTarget, { rate: 0.68 });
   });
 
   // 1c. Legacy fallback reveal tap
@@ -1256,14 +1287,14 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
       checkSentBtn.classList.add("is-correct-btn");
       if (statusBar) {
         statusBar.className = "sb-status-bar is-visible is-ok";
-        statusBar.textContent = `✓ ${t("correct_title")}`;
+        statusBar.innerHTML = `${phIcon("checkBold")} <span>${escapeHtml(t("correct_title"))}</span>`;
       }
     } else {
       dropzone?.classList.add("is-wrong");
       checkSentBtn.classList.add("is-wrong-btn");
       if (statusBar) {
         statusBar.className = "sb-status-bar is-visible is-err";
-        statusBar.textContent = `✕ ${t("wrong_title")}`;
+        statusBar.innerHTML = `${phIcon("xBold")} <span>${escapeHtml(t("wrong_title"))}</span>`;
       }
     }
   });

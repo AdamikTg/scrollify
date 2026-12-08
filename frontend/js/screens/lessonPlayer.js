@@ -343,26 +343,42 @@ export async function openLessonPlayer({
     stepHintsUsed += 1;
 
     const rulesHtml = (refData.rules || [])
-      .map(
-        (r) => `
+      .map((r) => {
+        const chips = r.interactive_chips || [];
+        const cards = chips.length
+          ? chips.map((ch) => ({
+              left: ch.chip_label,
+              right: ch.example_en || ch.meaning,
+              sub: ch.example_ru || "",
+              tts: ch.tts_text || ch.example_en || ch.chip_label,
+            }))
+          : (r.table || []).map((row) => ({
+              left: row.left,
+              right: row.right,
+              sub: "",
+              tts: row.left,
+            }));
+        return `
         <div class="gb-rule-card">
           <div class="gb-rule-title">${escapeHtml(r.title)}</div>
           <p class="gb-rule-sum">${escapeHtml(r.summary)}</p>
-          <div class="lt-gram-table">
-            ${(r.table || [])
+          <div class="gb-phrase-grid">
+            ${cards
               .map(
-                (row) => `
-              <div class="lt-gram-row">
-                <span class="lt-gram-left">${escapeHtml(row.left)}</span>
-                <span class="lt-gram-arrow">${phIcon("arrowRight")}</span>
-                <span class="lt-gram-right">${escapeHtml(row.right)}</span>
-              </div>`
+                (c) => `
+              <button type="button" class="gb-phrase-btn" data-ref-tts="${escapeHtml(c.tts)}" data-ref-card>
+                <span class="gb-phrase-copy">
+                  <span class="gb-phrase-en">${escapeHtml(c.left)}</span>
+                  <span class="gb-phrase-ru">${escapeHtml(c.right)}${c.sub ? ` · ${escapeHtml(c.sub)}` : ""}</span>
+                </span>
+                <span class="gb-phrase-ic">${phIcon("speakerHigh")}</span>
+              </button>`
               )
               .join("")}
           </div>
           ${r.contrast_tip ? `<div class="lt-tip-box" style="margin-top:8px"><div class="lt-tip-icon">${phIcon("lightbulb")}</div><div class="lt-tip-text">${escapeHtml(r.contrast_tip)}</div></div>` : ""}
-        </div>`
-      )
+        </div>`;
+      })
       .join("");
 
     const wordsHtml = (refData.words || [])
@@ -400,6 +416,11 @@ export async function openLessonPlayer({
     };
     modal.querySelectorAll("[data-ref-tts]").forEach((b) => {
       b.addEventListener("click", () => {
+        if (b.hasAttribute("data-ref-card")) {
+          const parent = b.closest(".gb-phrase-grid");
+          parent?.querySelectorAll("[data-ref-card]").forEach((c) => c.classList.toggle("is-active", c === b));
+          haptic("selection");
+        }
         if (state.bootstrap.user.tts_enabled !== false) speakText(b.dataset.refTts, targetLang, b);
       });
     });
@@ -770,12 +791,23 @@ export async function openLessonPlayer({
         highlight: rule.examples?.[0]?.highlight || "",
         tts_text: rule.examples?.[0]?.en || "",
       };
-      const mini = step.mini_check || null;
+      const mini =
+        step.mini_check ||
+        (chips.length >= 2
+          ? {
+              prompt: isRu ? "Попробуй сам — выбери верную форму:" : "Try it yourself — pick the right form:",
+              sentence: `${firstChip.meaning || firstChip.example_ru || ""} → _____`,
+              translation: firstChip.example_ru || "",
+              options: chips.slice(0, 2).map((c) => c.chip_label),
+              expected: firstChip.chip_label,
+              tip: firstChip.example_en || "",
+            }
+          : null);
 
       bodyHtml = `
         <div class="lt-stage">
           <h1 class="lt-title">${escapeHtml(rule.title || "")}</h1>
-          <p class="lt-sub">${isRu ? "Нажимай на плашки, чтобы пощупать правило вживую — без скучных таблиц:" : "Tap the chips to explore how the pattern works interactively:"}</p>
+          <p class="lt-sub">${isRu ? "Нажимай на плашки, чтобы услышать правило вживую, и выбери ответ ниже:" : "Tap the chips to hear the pattern live, then pick the right answer below:"}</p>
 
           <div class="sc-toggle-group" role="group" aria-label="${isRu ? "Формы правила" : "Pattern forms"}">
             ${chips
@@ -794,7 +826,6 @@ export async function openLessonPlayer({
             <div class="sc-sandbox-ru" id="gsb-ru">${escapeHtml(firstChip.example_ru || "")}</div>
             <button type="button" class="sc-mini-audio" id="gsb-audio" data-tts-text="${escapeHtml(firstChip.tts_text || firstChip.example_en)}" aria-label="${isRu ? "Озвучить пример" : "Listen"}">
               ${phIcon("speakerHigh")}
-              <span>${isRu ? "Послушать фразу" : "Listen"}</span>
             </button>
           </div>
 
@@ -821,7 +852,7 @@ export async function openLessonPlayer({
       `;
       footerHtml = isReviewingPast
         ? `<button type="button" class="lp-3d-btn lp-3d-btn-primary" data-return-active><span>${isRu ? "Вернуться к текущему шагу" : "Back to current step"}</span>${phIcon("arrowRight")}</button>`
-        : `<button type="button" class="lp-3d-btn lp-3d-btn-primary" data-teach-next id="gsb-next-btn" ${mini ? "disabled" : ""}>${isRu ? "ПОНЯТНО, ДАЛЬШЕ" : "GOT IT, NEXT"}</button>`;
+        : `<button type="button" class="lp-3d-btn lp-3d-btn-primary" id="gsb-check-btn" disabled>${isRu ? "ПРОВЕРИТЬ" : "CHECK"}</button>`;
     }
 
     // =========================================================================
@@ -871,7 +902,7 @@ export async function openLessonPlayer({
         `;
         footerHtml = isReviewingPast
           ? `<button type="button" class="lp-3d-btn lp-3d-btn-primary" data-return-active><span>${isRu ? "Вернуться к текущему шагу" : "Back to current step"}</span>${phIcon("arrowRight")}</button>`
-          : `<button type="button" class="lp-3d-btn lp-3d-btn-primary" data-teach-next id="ctx-next-btn" disabled>${isRu ? "ПЕРЕЙТИ К ПРАКТИКЕ" : "START PRACTICE"}</button>`;
+          : `<button type="button" class="lp-3d-btn lp-3d-btn-primary" data-teach-next id="ctx-next-btn" disabled>${isRu ? "ДАЛЕЕ" : "CONTINUE"}</button>`;
       } else {
         bodyHtml = `
           <div class="lt-stage">
@@ -1064,13 +1095,12 @@ export async function openLessonPlayer({
         `;
       } else if (step.type === "listening_choice") {
         stimulusHtml = `
-          <div class="le-listen-box">
-            <button type="button" class="le-listen-big" data-tts-text="${escapeHtml(step.tts_text || "")}">
+          <div class="duo-listen-row">
+            <button type="button" class="duo-listen-btn is-normal" data-tts-text="${escapeHtml(step.tts_text || "")}" aria-label="${isRu ? "Послушать" : "Listen"}">
               ${phIcon("speakerHigh")}
-              <span>${isRu ? "Послушать" : "Listen"}</span>
             </button>
-            <button type="button" class="le-listen-slow" data-tts-slow="${escapeHtml(step.tts_text || "")}">
-              ${isRu ? "Медленно 0.75×" : "Slow 0.75×"}
+            <button type="button" class="duo-listen-btn is-slow" data-tts-slow="${escapeHtml(step.tts_text || "")}" aria-label="${isRu ? "Послушать медленно" : "Listen slowly"}">
+              ${phIcon("turtle")}
             </button>
           </div>
         `;
@@ -1132,9 +1162,16 @@ export async function openLessonPlayer({
         `;
       }
 
+      const headingPrompt =
+        step.type === "listening_choice"
+          ? isRu
+            ? "Что ты слышишь?"
+            : "What do you hear?"
+          : step.prompt;
+
       bodyHtml = `
         <div class="le-stage">
-          <h2 class="le-prompt">${escapeHtml(step.prompt)}</h2>
+          <h2 class="le-prompt">${escapeHtml(headingPrompt)}</h2>
           ${stimulusHtml}
           <div class="le-options-list">
             ${(step.options || [])
@@ -1181,7 +1218,7 @@ export async function openLessonPlayer({
           <span class="lesson-stage-pill ${badge.cls}">${escapeHtml(badge.text)}</span>
           <div class="lesson-meta-right">
             ${
-              !isReviewingPast && peekWords.length
+              step.type !== "listening_choice" && !isReviewingPast && peekWords.length
                 ? `<button type="button" class="sc-peek-pill-btn" data-peek-step-btn aria-label="${isRu ? "Узнать значение слова" : "Peek word meaning"}">
                      ${phIcon("lightbulb")}
                      <span>${isRu ? "Значение" : "Meaning"}</span>
@@ -1311,41 +1348,88 @@ export async function openLessonPlayer({
         });
       });
 
-      const mini = step.mini_check;
+      const mini =
+        step.mini_check ||
+        (chips.length >= 2
+          ? {
+              expected: chips[0]?.chip_label || "",
+              sentence: `${chips[0]?.meaning || ""} → _____`,
+              tip: chips[0]?.example_en || "",
+            }
+          : null);
       const mcSlot = container.querySelector("#gsb-mc-slot");
       const mcFb = container.querySelector("#gsb-mc-fb");
-      const nextBtn = container.querySelector("#gsb-next-btn");
+      const checkBtn = container.querySelector("#gsb-check-btn");
+      let gsbPickedBtn = null;
+      let gsbSolved = !mini;
+      if (gsbSolved && checkBtn) {
+        checkBtn.disabled = false;
+        checkBtn.textContent = isRu ? "ДАЛЕЕ" : "CONTINUE";
+      }
       if (mini) {
         container.querySelectorAll("[data-gsb-opt]").forEach((ob) => {
           ob.addEventListener("click", () => {
-            const picked = ob.dataset.gsbOpt;
-            const ok = picked.trim().toLowerCase() === String(mini.expected || "").trim().toLowerCase();
-            if (mcSlot) mcSlot.textContent = picked;
-            if (ok) {
-              playAnswerSfx(true);
-              haptic("success");
-              ob.classList.add("is-correct");
-              container.querySelectorAll("[data-gsb-opt]").forEach((x) => {
-                x.disabled = true;
-              });
-              if (mcFb) {
-                mcFb.textContent = isRu ? `Верно! ${mini.tip || ""}` : `Spot on! ${mini.tip || ""}`;
-                mcFb.className = "sc-mini-check-fb is-ok";
-              }
-              if (nextBtn) nextBtn.disabled = false;
-            } else {
-              playAnswerSfx(false);
-              haptic("error");
-              ob.classList.add("is-eliminated");
-              ob.disabled = true;
-              if (mcFb) {
-                mcFb.textContent = isRu ? `Намёк: ${mini.tip || "попробуй второй вариант!"}` : `Nudge: ${mini.tip || "try the other option!"}`;
-                mcFb.className = "sc-mini-check-fb is-nudge";
-              }
+            if (gsbSolved || ob.disabled) return;
+            haptic("selection");
+            playTapPop();
+            gsbPickedBtn = ob;
+            container.querySelectorAll("[data-gsb-opt]").forEach((x) => x.classList.toggle("is-selected", x === ob));
+            if (mcSlot) {
+              mcSlot.textContent = ob.dataset.gsbOpt;
+              mcSlot.classList.add("is-filled");
             }
+            if (checkBtn) checkBtn.disabled = false;
           });
         });
       }
+      checkBtn?.addEventListener("click", () => {
+        if (gsbSolved) {
+          haptic("medium");
+          submitAndAdvance({ acknowledged: true }, { skipFeedback: true });
+          return;
+        }
+        if (!gsbPickedBtn || !mini) return;
+        const picked = gsbPickedBtn.dataset.gsbOpt;
+        const ok = picked.trim().toLowerCase() === String(mini.expected || "").trim().toLowerCase();
+        if (ok) {
+          gsbSolved = true;
+          playAnswerSfx(true);
+          haptic("success");
+          gsbPickedBtn.classList.remove("is-selected");
+          gsbPickedBtn.classList.add("is-correct");
+          container.querySelectorAll("[data-gsb-opt]").forEach((x) => {
+            x.disabled = true;
+          });
+          if (mcFb) {
+            mcFb.textContent = isRu ? `Верно! ${mini.tip || ""}` : `Spot on! ${mini.tip || ""}`;
+            mcFb.className = "sc-mini-check-fb is-ok";
+          }
+          const spoken = String(mini.sentence || "").replace("_____", picked);
+          if (spoken && !spoken.includes("→") && state.bootstrap.user.tts_enabled !== false) {
+            speakText(spoken, targetLang, null);
+          }
+          checkBtn.classList.remove("lp-3d-btn-primary");
+          checkBtn.classList.add("lp-3d-btn-success");
+          checkBtn.textContent = isRu ? "ДАЛЕЕ" : "CONTINUE";
+          checkBtn.disabled = false;
+        } else {
+          playAnswerSfx(false);
+          haptic("error");
+          gsbPickedBtn.classList.remove("is-selected");
+          gsbPickedBtn.classList.add("is-eliminated");
+          gsbPickedBtn.disabled = true;
+          gsbPickedBtn = null;
+          checkBtn.disabled = true;
+          if (mcSlot) {
+            mcSlot.textContent = "_____";
+            mcSlot.classList.remove("is-filled");
+          }
+          if (mcFb) {
+            mcFb.textContent = isRu ? `Намёк: ${mini.tip || "попробуй другой вариант!"}` : `Nudge: ${mini.tip || "try another option!"}`;
+            mcFb.className = "sc-mini-check-fb is-nudge";
+          }
+        }
+      });
     }
 
     // Interactive Context Dialogue Pick wiring (Stage 3)
@@ -1372,8 +1456,19 @@ export async function openLessonPlayer({
                 : `<strong>${isRu ? "Отлично!" : "Great!"}</strong> ${escapeHtml(whyText)}`;
               whyBox.classList.remove("hidden");
             }
+            const chatMsgs = container.querySelector("#ctx-chat-msgs");
+            if (chatMsgs && !chatMsgs.querySelector(".le-chat-bubble--user")) {
+              const userBubble = document.createElement("div");
+              userBubble.className = "le-chat-bubble le-chat-bubble--user";
+              userBubble.innerHTML = `<div class="le-chat-en">${escapeHtml(val)} <span class="chat-reply-check">${phIcon("checkBold")}</span></div>`;
+              chatMsgs.appendChild(userBubble);
+            }
             if (state.bootstrap.user.tts_enabled !== false) speakText(val, targetLang, null);
-            if (nextBtn) nextBtn.disabled = false;
+            if (nextBtn) {
+              nextBtn.disabled = false;
+              nextBtn.classList.remove("lp-3d-btn-primary");
+              nextBtn.classList.add("lp-3d-btn-success");
+            }
           } else {
             playAnswerSfx(false);
             haptic("error");
@@ -1420,19 +1515,9 @@ export async function openLessonPlayer({
     container.querySelectorAll("[data-tts-slow]").forEach((btn) => {
       btn.addEventListener("click", () => {
         haptic("light");
-        try {
-          if (window.speechSynthesis) {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(btn.dataset.ttsSlow);
-            u.lang = (step.tts_lang || targetLang) === "ru" ? "ru-RU" : "en-US";
-            u.rate = 0.72;
-            window.speechSynthesis.speak(u);
-            return;
-          }
-        } catch {
-          // fallback
+        if (state.bootstrap.user.tts_enabled !== false) {
+          speakText(btn.dataset.ttsSlow, step.tts_lang || targetLang, btn, { rate: 0.68 });
         }
-        speakText(btn.dataset.ttsSlow, step.tts_lang || targetLang, btn);
       });
     });
 
@@ -1665,6 +1750,21 @@ export async function openSectionPlacementPlayer({ container, state, sectionId, 
           ${(step.word_bank || []).map((t, i) => `<span class="duo-bank-slot"><button type="button" class="le-chip" data-pl-b="${i}" data-tok="${escapeHtml(t)}">${escapeHtml(t)}</button></span>`).join("")}
         </div>
       `;
+    } else if (step.type === "listening_choice") {
+      inner = `
+        <h2 class="le-prompt">${isRu ? "Что ты слышишь?" : "What do you hear?"}</h2>
+        <div class="duo-listen-row">
+          <button type="button" class="duo-listen-btn is-normal" data-pl-tts="${escapeHtml(step.tts_text || "")}" aria-label="${isRu ? "Послушать" : "Listen"}">
+            ${phIcon("speakerHigh")}
+          </button>
+          <button type="button" class="duo-listen-btn is-slow" data-pl-tts-slow="${escapeHtml(step.tts_text || "")}" aria-label="${isRu ? "Послушать медленно" : "Listen slowly"}">
+            ${phIcon("turtle")}
+          </button>
+        </div>
+        <div class="le-options-list">
+          ${(step.options || []).map((o, i) => `<button type="button" class="le-option-btn" data-pl-opt="${escapeHtml(o)}"><span class="le-opt-idx">${String.fromCharCode(65 + i)}</span><span class="le-opt-text">${escapeHtml(o)}</span></button>`).join("")}
+        </div>
+      `;
     } else {
       inner = `
         <h2 class="le-prompt">${escapeHtml(step.prompt)}</h2>
@@ -1694,6 +1794,19 @@ export async function openSectionPlacementPlayer({ container, state, sectionId, 
       container.innerHTML = "";
       onExit?.(false);
     });
+
+    const plLang = step.tts_lang || (state.bootstrap.user.direction === "ru_en" ? "en" : "ru");
+    container.querySelector("[data-pl-tts]")?.addEventListener("click", (e) => {
+      haptic("light");
+      speakText(e.currentTarget.dataset.plTts, plLang, e.currentTarget);
+    });
+    container.querySelector("[data-pl-tts-slow]")?.addEventListener("click", (e) => {
+      haptic("light");
+      speakText(e.currentTarget.dataset.plTtsSlow, plLang, e.currentTarget, { rate: 0.68 });
+    });
+    if (step.type === "listening_choice" && step.tts_text && state.bootstrap.user.tts_enabled !== false) {
+      setTimeout(() => speakText(step.tts_text, plLang, null), 220);
+    }
 
     let val = null;
     const nextBtn = container.querySelector("#pl-next");

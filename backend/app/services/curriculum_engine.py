@@ -148,14 +148,19 @@ def _sanitize_step_for_client(
     strip_keys = {"expected", "explanation_correct", "explanation_wrong", "tokens", "pairs", "nudge_hint", "clue_hint"}
 
     out = {k: v for k, v in step.items() if k not in strip_keys}
-    peek = _build_peek_words(step, words_idx)
-    if peek:
-        out["peek_words"] = peek
-        # Ensure word_hints map exists for dotted-word tap hints even on adaptive/checkpoint steps!
-        wh = dict(out.get("word_hints") or {})
-        for pw in peek:
-            wh.setdefault(pw["word"].lower(), pw["translation"])
-        out["word_hints"] = wh
+    # Listening tasks must NEVER leak spoken target text via peek_words or dotted hints!
+    if st_type == "listening_choice":
+        out.pop("peek_words", None)
+        out.pop("word_hints", None)
+    else:
+        peek = _build_peek_words(step, words_idx)
+        if peek:
+            out["peek_words"] = peek
+            # Ensure word_hints map exists for dotted-word tap hints even on adaptive/checkpoint steps!
+            wh = dict(out.get("word_hints") or {})
+            for pw in peek:
+                wh.setdefault(pw["word"].lower(), pw["translation"])
+            out["word_hints"] = wh
 
     if st_type == "sentence_builder":
         tokens = step.get("tokens", [])
