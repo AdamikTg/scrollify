@@ -236,8 +236,8 @@ async def test_full_7_stage_cycle_multi_context_mastery_remediation_and_unlock(l
     )
     assert r2.status_code == 200 and r2.json()["is_correct"] is True
 
-    # Test 3-STEP PROGRESSIVE INTERACTIVE SCAFFOLDING on step 3 (NEVER spoil answer on attempts 1 & 2!):
-    # Attempt 1 -> Stage 1 Nudge (Намёк), expected stays empty, retry allowed!
+    # Test 2-OPTION (50/50) RETRY on step 3 (NO forced breakdown stage!):
+    # Attempt 1 -> narrows choices to 2 options (50/50), expected stays empty, retry allowed!
     sc1 = (
         await learn_client.post(
             "/api/learn/lessons/greetings/greetings_l1_words/step",
@@ -249,35 +249,20 @@ async def test_full_7_stage_cycle_multi_context_mastery_remediation_and_unlock(l
     assert sc1["retry_allowed"] is True
     assert sc1["scaffold_stage"] == 1
     assert sc1["expected"] == ""
-    assert sc1["nudge"]
+    assert sc1["clue"]
+    assert sc1["extra_eliminated_option"]
 
-    # Attempt 2 -> Stage 2 Hint (50/50 elimination), expected still empty, retry allowed!
-    sc2 = (
+    # Attempt 2 -> records mistake cleanly with review_material + appended error-retry step, NO breakdown!
+    wrong_res = (
         await learn_client.post(
             "/api/learn/lessons/greetings/greetings_l1_words/step",
             headers=h,
             json={"step_index": 3, "answer": "второй неверный ответ", "attempt_num": 2},
         )
     ).json()
-    assert sc2["is_correct"] is False
-    assert sc2["retry_allowed"] is True
-    assert sc2["scaffold_stage"] == 2
-    assert sc2["expected"] == ""
-    assert sc2["clue"]
-    assert sc2["extra_eliminated_option"]
-
-    # Attempt 3 -> Stage 3 Interactive Breakdown + review_material + appended error-retry step!
-    wrong_res = (
-        await learn_client.post(
-            "/api/learn/lessons/greetings/greetings_l1_words/step",
-            headers=h,
-            json={"step_index": 3, "answer": "третий неверный ответ", "attempt_num": 3},
-        )
-    ).json()
     assert wrong_res["is_correct"] is False
-    assert wrong_res["scaffold_stage"] == 3
-    assert wrong_res["interactive_breakdown"] is not None
-    assert wrong_res["interactive_breakdown"]["left"] and wrong_res["interactive_breakdown"]["right"]
+    assert wrong_res["retry_allowed"] is False
+    assert wrong_res["interactive_breakdown"] is None
     assert wrong_res["review_material"] is not None
     assert wrong_res["appended_step"] is not None
     assert wrong_res["appended_step"]["is_error_retry"] is True
@@ -501,7 +486,7 @@ async def test_feed_word_intro_4choice_and_3step_scaffolding(learn_client: Async
     )
     wrong_indices = [i for i in range(4) if i != right_idx]
 
-    # Attempt 1 wrong -> Stage 1 Nudge (no spoiler!)
+    # Attempt 1 wrong -> 50/50 retry leaving 2 options (no spoiler!)
     a1 = (
         await learn_client.post(
             "/api/feed/answer",
@@ -513,9 +498,10 @@ async def test_feed_word_intro_4choice_and_3step_scaffolding(learn_client: Async
     assert a1["retry_allowed"] is True
     assert a1["scaffold_stage"] == 1
     assert a1["correct_display"] == ""
-    assert a1["nudge"]
+    assert a1["clue"]
+    assert a1["extra_eliminated_index"] is not None
 
-    # Attempt 2 wrong -> Stage 2 Hint 50/50 (eliminates extra wrong option, still no spoiler!)
+    # Attempt 2 wrong -> finalizes cleanly with ZERO interactive_breakdown!
     a2 = (
         await learn_client.post(
             "/api/feed/answer",
@@ -524,23 +510,8 @@ async def test_feed_word_intro_4choice_and_3step_scaffolding(learn_client: Async
         )
     ).json()
     assert a2["is_correct"] is False
-    assert a2["retry_allowed"] is True
-    assert a2["scaffold_stage"] == 2
-    assert a2["correct_display"] == ""
-    assert a2["extra_eliminated_index"] is not None
-
-    # Attempt 3 wrong -> Stage 3 Interactive Breakdown!
-    a3 = (
-        await learn_client.post(
-            "/api/feed/answer",
-            headers=h,
-            json={"material_id": wcard["id"], "selected_index": wrong_indices[2], "attempt_num": 3},
-        )
-    ).json()
-    assert a3["is_correct"] is False
-    assert a3["scaffold_stage"] == 3
-    assert a3["interactive_breakdown"] is not None
-    assert a3["interactive_breakdown"]["left"] and a3["interactive_breakdown"]["right"]
+    assert a2["retry_allowed"] is False
+    assert a2["interactive_breakdown"] is None
 
     # Now pick the right option -> succeeds and awards mastery progress!
     ok = (

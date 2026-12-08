@@ -864,83 +864,34 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
   function renderScaffoldUI(res) {
     if (!scaffoldHost) return;
     document.getElementById("swipe-cue")?.remove();
-    if (res.scaffold_stage === 1) {
-      scaffoldHost.innerHTML = `
-        <div class="sc-alert is-nudge" role="status">
-          <div class="sc-alert-head">
-            <span class="sc-alert-badge">${isRuUi ? "Намёк · 1/3" : "Nudge · 1/3"}</span>
-            ${
-              card.tts_text || card.target_text
-                ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(card.tts_text || card.target_text)}" aria-label="${isRuUi ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>`
-                : ""
-            }
-          </div>
-          <div class="sc-alert-body">${escapeHtml(res.nudge || "")}</div>
+    const extraBits = [
+      res.first_token_hint ? `${isRuUi ? "Первое слово" : "First word"}: «${res.first_token_hint}»` : "",
+      res.letter_hint ? `${isRuUi ? "Начало слова" : "Starts with"}: ${res.letter_hint}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const isChoiceFmt = card.format !== "image_guess_input" && card.format !== "sentence_builder";
+    const badgeLabel = isChoiceFmt
+      ? isRuUi
+        ? "Осталось 2 варианта"
+        : "2 options left"
+      : isRuUi
+        ? "Попробуй ещё раз"
+        : "Try again";
+    const msg = res.clue || res.nudge || "";
+    scaffoldHost.innerHTML = `
+      <div class="sc-alert is-hint" role="status">
+        <div class="sc-alert-head">
+          <span class="sc-alert-badge">${badgeLabel}</span>
+          ${
+            card.tts_text || card.target_text
+              ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(card.tts_text || card.target_text)}" aria-label="${isRuUi ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>`
+              : ""
+          }
         </div>
-      `;
-    } else if (res.scaffold_stage === 2) {
-      const extraBits = [res.first_token_hint ? `${isRuUi ? "Первое слово" : "First word"}: «${res.first_token_hint}»` : "", res.letter_hint ? `${isRuUi ? "Начало слова" : "Starts with"}: ${res.letter_hint}` : ""]
-        .filter(Boolean)
-        .join(" · ");
-      const isChoiceFmt = card.format !== "image_guess_input" && card.format !== "sentence_builder";
-      const s2Badge = isChoiceFmt
-        ? isRuUi
-          ? "Подсказка 50/50 · 2/3"
-          : "50/50 Hint · 2/3"
-        : isRuUi
-          ? "Подсказка · 2/3"
-          : "Hint · 2/3";
-      scaffoldHost.innerHTML = `
-        <div class="sc-alert is-hint" role="status">
-          <div class="sc-alert-head">
-            <span class="sc-alert-badge">${s2Badge}</span>
-            ${
-              card.tts_text || card.target_text
-                ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(card.tts_text || card.target_text)}" aria-label="${isRuUi ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>`
-                : ""
-            }
-          </div>
-          <div class="sc-alert-body">${escapeHtml(res.clue || "")}${extraBits ? `<div class="sc-alert-sub">${escapeHtml(extraBits)}</div>` : ""}</div>
-        </div>
-      `;
-    } else if (res.scaffold_stage === 3 && res.interactive_breakdown) {
-      const bd = res.interactive_breakdown;
-      scaffoldHost.innerHTML = `
-        <div class="sc-breakdown-card" role="status">
-          <div class="sc-alert-head">
-            <span class="sc-alert-badge is-breakdown">${isRuUi ? "Интерактивный разбор · 3/3" : "Interactive Review · 3/3"}</span>
-          </div>
-          <p class="sc-bd-tip">${escapeHtml(bd.tip || "")}</p>
-          <button type="button" class="sc-bd-pair-btn" data-bd-lock>
-            <span class="sc-bd-left">${escapeHtml(bd.left || card.target_text || "")}</span>
-            <span class="sc-bd-arrow">${phIcon("arrowRight")}</span>
-            <span class="sc-bd-right">${escapeHtml(bd.right || res.correct_display || "")}</span>
-          </button>
-          ${bd.example_en ? `<div class="sc-bd-example hidden" data-bd-example><div class="sc-bd-ex-en">${escapeHtml(bd.example_en)}</div>${bd.example_ru ? `<div class="sc-bd-ex-ru">${escapeHtml(bd.example_ru)}</div>` : ""}</div>` : ""}
-          <button type="button" class="btn btn-primary btn-full hidden" style="margin-top:10px;min-height:46px" data-bd-next>
-            ${isRuUi ? "Запомнил, дальше" : "Got it, continue"}
-          </button>
-        </div>
-      `;
-      const lockBtn = scaffoldHost.querySelector("[data-bd-lock]");
-      const exBox = scaffoldHost.querySelector("[data-bd-example]");
-      const nextBtn = scaffoldHost.querySelector("[data-bd-next]");
-      lockBtn?.addEventListener("click", () => {
-        haptic("success");
-        playAnswerSfx(true);
-        lockBtn.classList.add("is-locked");
-        exBox?.classList.remove("hidden");
-        nextBtn?.classList.remove("hidden");
-        if (bd.tts_text) speakText(bd.tts_text, targetLang, null);
-        solved = true;
-        onCompleted?.();
-        api.acknowledgeStudy(card.id).catch(() => {});
-      });
-      nextBtn?.addEventListener("click", () => {
-        haptic("light");
-        onNext();
-      });
-    }
+        <div class="sc-alert-body">${escapeHtml(msg)}${extraBits ? `<div class="sc-alert-sub">${escapeHtml(extraBits)}</div>` : ""}</div>
+      </div>
+    `;
 
     scaffoldHost.querySelectorAll("[data-sc-tts]").forEach((b) => {
       b.addEventListener("click", () => speakText(b.dataset.scTts, targetLang, b));
@@ -949,7 +900,7 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
 
   async function finalizeAnswer(payload, { deferVfx = false } = {}) {
     attempts += 1;
-    const attemptNum = Math.min(3, wrongAttempts + 1);
+    const attemptNum = Math.min(2, wrongAttempts + 1);
     const res = await api.submitAnswer({
       material_id: card.id,
       hints_used: hintsUsed,
@@ -967,7 +918,7 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
       playAnswerSfx(false);
       haptic("error");
 
-      // Eliminate wrong option(s) smoothly without shaking any other buttons!
+      // Eliminate tapped wrong option + 1 extra wrong distractor smoothly so exactly 2 options remain (50/50)!
       if (res.eliminated_index !== undefined && res.eliminated_index !== null) {
         const el = slide.querySelector(`[data-mcq-opt="${res.eliminated_index}"]`);
         if (el) {
@@ -975,7 +926,6 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
           el.disabled = true;
         }
       }
-      // Keep true 50/50 (at least 2 choices active) so Stage 2 never spoils the answer into a single button!
       if (res.extra_eliminated_index !== undefined && res.extra_eliminated_index !== null) {
         const activeLeft = slide.querySelectorAll("[data-mcq-opt]:not([disabled])").length;
         if (activeLeft > 2) {
@@ -992,14 +942,7 @@ function wireCardInteractions(slide, card, { t, targetLang, state, onCompleted, 
         return res;
       }
 
-      // Stage 3 Interactive Breakdown (no full-screen text dump — learner interacts right on card!)
-      if (res.interactive_breakdown) {
-        slide.querySelectorAll("[data-mcq-opt]").forEach((b) => {
-          b.disabled = true;
-        });
-        renderScaffoldUI(res);
-        return res;
-      }
+      if (scaffoldHost) scaffoldHost.innerHTML = "";
     }
 
     if (res.reward?.oranges_balance !== undefined) {

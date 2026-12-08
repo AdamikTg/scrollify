@@ -426,7 +426,7 @@ export async function openLessonPlayer({
     });
   }
 
-  function showFeedbackDrawer({ isCorrect, expected, explanation, reviewMaterial, interactiveBreakdown, onContinue }) {
+  function showFeedbackDrawer({ isCorrect, expected, explanation, reviewMaterial, onContinue }) {
     const host = container.querySelector("#lesson-feedback-host");
     if (!host) {
       onContinue();
@@ -434,67 +434,6 @@ export async function openLessonPlayer({
     }
     playAnswerSfx(Boolean(isCorrect));
     haptic(isCorrect ? "success" : "error");
-
-    // Stage 3 Interactive Breakdown (NOT a static text wall — learner taps the glowing pair to lock it in!)
-    if (!isCorrect && interactiveBreakdown) {
-      const bd = interactiveBreakdown;
-      host.innerHTML = `
-        <div class="lf-drawer is-wrong">
-          <div class="lf-head">
-            <span class="lf-status-icon">${phIcon("lightbulb")}</span>
-            <div style="flex:1;min-width:0">
-              <div class="lf-title">${isRu ? "Интерактивный разбор · 3/3" : "Interactive Review · 3/3"}</div>
-              <div class="lf-expected">${escapeHtml(bd.tip || "")}</div>
-            </div>
-          </div>
-
-          <button type="button" class="sc-bd-pair-btn" data-lf-bd-lock>
-            <span class="sc-bd-left">${escapeHtml(bd.left || "")}</span>
-            <span class="sc-bd-arrow">${phIcon("arrowRight")}</span>
-            <span class="sc-bd-right">${escapeHtml(bd.right || expected || "")}</span>
-          </button>
-
-          ${
-            bd.example_en
-              ? `<div class="sc-bd-example hidden" data-lf-bd-ex>
-                   <div class="sc-bd-ex-en">${escapeHtml(bd.example_en)}</div>
-                   ${bd.example_ru ? `<div class="sc-bd-ex-ru">${escapeHtml(bd.example_ru)}</div>` : ""}
-                 </div>`
-              : ""
-          }
-
-          <div class="lf-actions" style="margin-top:12px">
-            <button type="button" class="lp-3d-btn lp-3d-btn-danger" data-lf-continue disabled>
-              ${isRu ? "СНАЧАЛА НАЖМИ НА СВЯЗКУ ВЫШЕ" : "TAP THE PAIR ABOVE FIRST"}
-            </button>
-          </div>
-        </div>
-      `;
-      const lockBtn = host.querySelector("[data-lf-bd-lock]");
-      const exEl = host.querySelector("[data-lf-bd-ex]");
-      const contBtn = host.querySelector("[data-lf-continue]");
-      lockBtn?.addEventListener("click", () => {
-        haptic("success");
-        playAnswerSfx(true);
-        lockBtn.classList.add("is-locked");
-        exEl?.classList.remove("hidden");
-        if (bd.tts_text && state.bootstrap.user.tts_enabled !== false) {
-          speakText(bd.tts_text, targetLang, null);
-        }
-        if (contBtn) {
-          contBtn.disabled = false;
-          contBtn.classList.remove("lp-3d-btn-danger");
-          contBtn.classList.add("lp-3d-btn-primary");
-          contBtn.textContent = isRu ? "ЗАПОМНИЛ, ДАЛЕЕ" : "GOT IT, CONTINUE";
-        }
-      });
-      contBtn?.addEventListener("click", () => {
-        if (contBtn.disabled) return;
-        haptic("light");
-        onContinue();
-      });
-      return;
-    }
 
     const hasReview =
       reviewMaterial && ((reviewMaterial.words && reviewMaterial.words.length) || (reviewMaterial.rules && reviewMaterial.rules.length));
@@ -551,41 +490,30 @@ export async function openLessonPlayer({
     const host = container.querySelector("#lesson-scaffold-host");
     if (!host) return;
     const tts = step.tts_text || step.target_word || "";
-    if (res.scaffold_stage === 1) {
-      host.innerHTML = `
-        <div class="sc-alert is-nudge" role="status">
-          <div class="sc-alert-head">
-            <span class="sc-alert-badge">${isRu ? "Намёк · 1/3" : "Nudge · 1/3"}</span>
-            ${tts ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(tts)}" aria-label="${isRu ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>` : ""}
-          </div>
-          <div class="sc-alert-body">${escapeHtml(res.nudge || "")}</div>
+    const extraBits = [
+      res.first_token_hint ? `${isRu ? "Первое слово" : "First word"}: «${res.first_token_hint}»` : "",
+      res.letter_hint ? `${isRu ? "Начало слова" : "Starts with"}: ${res.letter_hint}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const isChoiceStep = step.type !== "type_word" && step.type !== "sentence_builder";
+    const badgeLabel = isChoiceStep
+      ? isRu
+        ? "Осталось 2 варианта"
+        : "2 options left"
+      : isRu
+        ? "Попробуй ещё раз"
+        : "Try again";
+    const msg = res.clue || res.nudge || "";
+    host.innerHTML = `
+      <div class="sc-alert is-hint" role="status">
+        <div class="sc-alert-head">
+          <span class="sc-alert-badge">${badgeLabel}</span>
+          ${tts ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(tts)}" aria-label="${isRu ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>` : ""}
         </div>
-      `;
-    } else if (res.scaffold_stage === 2) {
-      const extraBits = [
-        res.first_token_hint ? `${isRu ? "Первое слово" : "First word"}: «${res.first_token_hint}»` : "",
-        res.letter_hint ? `${isRu ? "Начало слова" : "Starts with"}: ${res.letter_hint}` : "",
-      ]
-        .filter(Boolean)
-        .join(" · ");
-      const isChoiceStep = step.type !== "type_word" && step.type !== "sentence_builder";
-      const badgeLabel = isChoiceStep
-        ? isRu
-          ? "Подсказка 50/50 · 2/3"
-          : "50/50 Hint · 2/3"
-        : isRu
-          ? "Подсказка · 2/3"
-          : "Hint · 2/3";
-      host.innerHTML = `
-        <div class="sc-alert is-hint" role="status">
-          <div class="sc-alert-head">
-            <span class="sc-alert-badge">${badgeLabel}</span>
-            ${tts ? `<button type="button" class="sc-alert-audio" data-sc-tts="${escapeHtml(tts)}" aria-label="${isRu ? "Послушать" : "Listen"}">${phIcon("speakerHigh")}</button>` : ""}
-          </div>
-          <div class="sc-alert-body">${escapeHtml(res.clue || "")}${extraBits ? `<div class="sc-alert-sub">${escapeHtml(extraBits)}</div>` : ""}</div>
-        </div>
-      `;
-    }
+        <div class="sc-alert-body">${escapeHtml(msg)}${extraBits ? `<div class="sc-alert-sub">${escapeHtml(extraBits)}</div>` : ""}</div>
+      </div>
+    `;
     host.querySelectorAll("[data-sc-tts]").forEach((b) => {
       b.addEventListener("click", () => {
         if (state.bootstrap.user.tts_enabled !== false) speakText(b.dataset.scTts, step.tts_lang || targetLang, b);
@@ -598,7 +526,7 @@ export async function openLessonPlayer({
     isSubmitting = true;
     const step = steps[viewIdx];
     const elapsedMs = Math.round(Math.max(100, performance.now() - stepStartedAt));
-    const attemptNum = Math.min(3, stepWrongAttempts + 1);
+    const attemptNum = Math.min(2, stepWrongAttempts + 1);
     try {
       const res = await api.submitLessonStep(topicId, lessonId, viewIdx, answer, stepHintsUsed, elapsedMs, attemptNum);
 
@@ -660,7 +588,6 @@ export async function openLessonPlayer({
           expected: res.expected,
           explanation: res.explanation,
           reviewMaterial: res.review_material,
-          interactiveBreakdown: res.interactive_breakdown,
           onContinue: proceed,
         });
       }

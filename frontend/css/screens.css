@@ -264,16 +264,21 @@
 }
 
 .paywall-check {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--brand-tint-12);
-  color: var(--brand-primary);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 0;
+}
+
+.paywall-check .ph-ico,
+.paywall-check svg {
+  width: 24px;
+  height: 24px;
 }
 
 /* ---- Daily Mood Check-in (Headspace 80% calm space) ---- */
@@ -4658,14 +4663,14 @@ textarea {
 }
 
 .lt-tip-icon {
-  color: var(--brand-primary);
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 0;
 }
 
+.lt-tip-icon .ph-ico,
 .lt-tip-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .lt-tip-text {
@@ -5440,7 +5445,13 @@ textarea {
 }
 
 .lf-drawer.is-correct .lf-status-icon {
-  background: #2ea043;
+  background: transparent;
+}
+
+.lf-drawer.is-correct .lf-status-icon .ph-ico,
+.lf-drawer.is-correct .lf-status-icon svg {
+  width: 34px;
+  height: 34px;
 }
 
 .lf-drawer.is-wrong .lf-status-icon {
@@ -7140,15 +7151,42 @@ html[data-theme="dark"] .card-action-btn[data-act-save] {
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
 }
 
-/* Sticky bottom dock inside Feed cards: 3 action buttons are ALWAYS visible & clickable even on compact screens */
+/* Sticky bottom dock inside Feed cards: placed cleanly lower with generous breathing room below options */
 .edu-card .card-actions {
   position: sticky;
   bottom: -14px;
   z-index: 6;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--bg-surface) 22%, var(--bg-surface) 100%);
-  padding-top: 10px;
+  padding-top: 12px;
   padding-bottom: 10px;
-  margin-top: 10px;
+  margin-top: 32px;
+}
+
+.edu-card--chat .card-actions {
+  margin-top: 16px;
+}
+
+.card-action-btn[data-act-hint] svg {
+  width: 27px;
+  height: 27px;
+}
+
+.sc-peek-pill-btn .ph-ico,
+.sc-peek-pill-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.chat-reply-check .ph-ico,
+.chat-reply-check svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sb-status-bar .ph-ico,
+.sb-status-bar svg {
+  width: 20px;
+  height: 20px;
 }
 
 html[data-theme="dark"] .edu-card .card-actions {
@@ -7206,7 +7244,7 @@ html[data-theme="dark"] .edu-card .card-actions {
 
   .edu-card .card-actions {
     gap: 18px;
-    margin-top: 8px;
+    margin-top: 16px;
     padding-top: 6px;
     padding-bottom: 8px;
     bottom: -10px;
@@ -7215,5 +7253,10 @@ html[data-theme="dark"] .edu-card .card-actions {
   .card-action-btn {
     width: 44px;
     height: 44px;
+  }
+
+  .card-action-btn[data-act-hint] svg {
+    width: 25px;
+    height: 25px;
   }
 }

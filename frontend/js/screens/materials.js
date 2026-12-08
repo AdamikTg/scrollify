@@ -16,7 +16,7 @@ const WINDING_X = [0, -44, -68, -42, 0, 44, 68, 42];
 
 function puckIconName(kind, state) {
   if (state === "locked") return "lockSimpleFill";
-  if (state === "completed") return "checkBold";
+  if (state === "completed") return "checkPuck";
   if (state === "needs_review") return "arrowsClockwise";
   if (kind === "vocab") return "bookOpen";
   if (kind === "grammar") return "lightbulb";

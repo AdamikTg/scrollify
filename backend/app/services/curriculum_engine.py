@@ -1152,43 +1152,11 @@ async def submit_lesson_step(
     rules_idx = _all_rules_index(curriculum)
     is_ru = user.ui_language == "ru"
 
-    # 3-STEP PROGRESSIVE INTERACTIVE SCAFFOLDING (NEVER spoil the full answer on attempts 1 & 2!):
-    #   attempt_num == 1 -> Stage 1 Nudge (Намёк): dims wrong option + contextual nudge, lets learner retry!
-    #   attempt_num == 2 -> Stage 2 Hint (Подсказка 50/50): eliminates 1 extra wrong option / gives key clue!
-    #   attempt_num >= 3 -> Stage 3 Interactive Breakdown (Интерактивный разбор): records mistake + tap-to-lock!
-    if not is_teach and not is_correct and step.get("type") != "match_pairs" and attempt_num < 3:
-        peek = _build_peek_words(step, words_idx)
-        nudge = step.get("nudge_hint") or (
-            f"Попробуй ещё раз — прислушайся к звучанию или нажми на слово для подсказки."
-            if is_ru
-            else "Try again — listen closely or tap the word for a quick hint."
-        )
-        if not step.get("nudge_hint") and peek and peek[0].get("example"):
-            nudge = (
-                f"Посмотри на слово в живой фразе: «{peek[0]['example']}»"
-                if is_ru
-                else f"See it in context: «{peek[0]['example']}»"
-            )
-
-        if attempt_num == 1:
-            return {
-                "step_index": step_index,
-                "is_teach": False,
-                "is_correct": False,
-                "retry_allowed": True,
-                "scaffold_stage": 1,
-                "nudge": nudge,
-                "eliminated_option": user_answer_str,
-                "peek_words": peek,
-                "expected": "",
-                "explanation": "",
-                "total_steps": len(steps),
-                "next_step_index": max_unlocked,
-                "is_last_step": False,
-                "streak": user.current_streak,
-            }
-
-        # Attempt 2: Strong interactive hint (50/50 elimination on choice cards, first token on builder, prefix on type_word)
+    # 2-OPTION (50/50) INTERACTIVE RETRY ON FIRST WRONG ANSWER (NO forced breakdown stage!):
+    #   attempt_num == 1 -> narrows choices down to 2 options (50/50) + non-spoiler hint so learner picks cleanly!
+    #   attempt_num >= 2 -> records final mistake & shows concise feedback without any forced breakdown box.
+    if not is_teach and not is_correct and step.get("type") != "match_pairs" and attempt_num < 2:
+        peek = [] if step.get("type") == "listening_choice" else _build_peek_words(step, words_idx)
         raw_opts: list[str] = []
         if step.get("options"):
             raw_opts = [str(o) for o in step["options"]]
@@ -1198,23 +1166,24 @@ async def submit_lesson_step(
         extra_elim = ""
         norm_exp = _normalize_text(expected_str)
         norm_user = _normalize_text(user_answer_str)
-        for o in raw_opts:
-            if _normalize_text(o) != norm_exp and _normalize_text(o) != norm_user:
-                extra_elim = o
-                break
+        if len(raw_opts) > 2:
+            for o in raw_opts:
+                if _normalize_text(o) != norm_exp and _normalize_text(o) != norm_user:
+                    extra_elim = o
+                    break
 
-        clue = step.get("clue_hint") or ""
-        if not clue and peek and peek[0].get("example_ru"):
+        clue = step.get("clue_hint") or step.get("nudge_hint") or ""
+        if not clue and peek and peek[0].get("example"):
             clue = (
-                f"Контекст: «{peek[0]['example_ru']}». Мы убрали лишний вариант — выбери из оставшихся!"
+                f"Подсказка в контексте: «{peek[0]['example']}». Оставили два варианта — выбери верный!"
                 if is_ru
-                else f"Context: «{peek[0]['example_ru']}». Extra distractor removed — choose from the remaining!"
+                else f"Context hint: «{peek[0]['example']}». Two choices left — try again!"
             )
         elif not clue:
             clue = (
-                "Мы убрали лишний вариант, чтобы сузить выбор. Попробуй ещё раз!"
+                "Оставили два варианта — попробуй выбрать верный!"
                 if is_ru
-                else "We narrowed down the choices. Try once more!"
+                else "Two choices left — pick the right one!"
             )
 
         first_token_hint = ""
@@ -1230,7 +1199,8 @@ async def submit_lesson_step(
             "is_teach": False,
             "is_correct": False,
             "retry_allowed": True,
-            "scaffold_stage": 2,
+            "scaffold_stage": 1,
+            "nudge": clue,
             "clue": clue,
             "eliminated_option": user_answer_str,
             "extra_eliminated_option": extra_elim,
@@ -1324,21 +1294,15 @@ async def submit_lesson_step(
     row.current_step_index = min(len(steps), max(max_unlocked, step_index + 1))
     await db.commit()
 
-    interactive_breakdown = (
-        _build_interactive_breakdown(step, expected_str, words_idx, rules_idx, is_ru)
-        if (not is_teach and not is_correct)
-        else None
-    )
-
     return {
         "step_index": step_index,
         "is_teach": is_teach,
         "is_correct": is_correct,
         "retry_allowed": False,
-        "scaffold_stage": 0 if is_correct else 3,
+        "scaffold_stage": 0,
         "expected": expected_str,
         "explanation": explanation,
-        "interactive_breakdown": interactive_breakdown,
+        "interactive_breakdown": None,
         "review_material": review_material if not is_correct else None,
         "appended_step": appended_step_for_client,
         "total_steps": len(steps),

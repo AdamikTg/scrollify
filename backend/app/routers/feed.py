@@ -323,66 +323,31 @@ async def submit_answer(
     prog.seen_count = max(1, prog.seen_count)
     is_ru = user.ui_language == "ru"
 
-    # 3-STEP PROGRESSIVE INTERACTIVE SCAFFOLDING ON WRONG ANSWERS (DO NOT reveal full answer on attempts 1 & 2!)
-    if not is_correct and fmt != "two_columns" and body.attempt_num < 3:
+    # 2-OPTION (50/50) INTERACTIVE RETRY ON FIRST WRONG ANSWER (NO forced breakdown box!):
+    #   attempt_num == 1 -> dims tapped wrong option + 1 extra wrong distractor (leaving 2 choices!) + helpful hint!
+    #   attempt_num >= 2 -> records final result cleanly without any breakdown dump.
+    if not is_correct and fmt != "two_columns" and body.attempt_num < 2:
         hints = list(mat.get("hints") or [])
-        if body.attempt_num == 1:
-            nudge = ""
-            if fmt == "word_intro" and mat.get("example_target"):
-                nudge = (
-                    f"Посмотри на слово в живой фразе: «{mat['example_target']}»"
-                    if is_ru
-                    else f"See it in context: «{mat['example_target']}»"
-                )
-            elif hints:
-                nudge = hints[0]
-            else:
-                nudge = (
-                    "Не спеши — прислушайся к звучанию и попробуй другой вариант!"
-                    if is_ru
-                    else "Take another look — listen to the audio and try again!"
-                )
-            await db.commit()
-            return {
-                "is_correct": False,
-                "retry_allowed": True,
-                "scaffold_stage": 1,
-                "nudge": nudge,
-                "eliminated_index": body.selected_index,
-                "correct_display": "",
-                "explanation_wrong": "",
-                "mastery_score": prog.mastery_score,
-                "is_mastered": prog.is_mastered,
-                "current_streak": user.current_streak,
-                "max_streak": user.max_streak,
-                "celebration_tier": "none",
-                "reward": {"oranges_awarded": 0, "oranges_balance": user.oranges_balance},
-                "new_achievements": [],
-            }
-
-        # Attempt 2 -> Stage 2 Hint (50/50 elimination + clue)
         extra_elim_idx = None
-        if choice_opts and 0 <= correct_idx < len(choice_opts):
+        if choice_opts and 0 <= correct_idx < len(choice_opts) and len(choice_opts) > 2:
             for idx_opt in range(len(choice_opts)):
                 if idx_opt != correct_idx and idx_opt != body.selected_index:
                     extra_elim_idx = idx_opt
                     break
         clue = ""
-        if fmt == "word_intro" and mat.get("example_translation"):
+        if fmt == "word_intro" and mat.get("example_target"):
             clue = (
-                f"Подсказка 50/50 — перевод фразы: «{mat['example_translation']}»"
+                f"Подсказка — посмотри в фразе: «{mat['example_target']}»"
                 if is_ru
-                else f"50/50 hint — phrase meaning: «{mat['example_translation']}»"
+                else f"Hint — see it in context: «{mat['example_target']}»"
             )
-        elif len(hints) >= 2:
-            clue = hints[1]
         elif hints:
             clue = hints[0]
         else:
             clue = (
-                "Убрали лишний вариант — осталось выбрать из двух!"
+                "Оставили два варианта — попробуй выбрать верный!"
                 if is_ru
-                else "Extra wrong option removed — pick from the remaining two!"
+                else "Two choices left — pick the right one!"
             )
         first_token_hint = ""
         if fmt == "sentence_builder" and mat.get("correct_tokens"):
@@ -395,7 +360,8 @@ async def submit_answer(
         return {
             "is_correct": False,
             "retry_allowed": True,
-            "scaffold_stage": 2,
+            "scaffold_stage": 1,
+            "nudge": clue,
             "clue": clue,
             "eliminated_index": body.selected_index,
             "extra_eliminated_index": extra_elim_idx,
@@ -496,29 +462,13 @@ async def submit_answer(
         else:
             celebration_tier = "good"
 
-    interactive_breakdown = None
-    if not is_correct:
-        interactive_breakdown = {
-            "left": mat.get("target_text") or mat.get("prompt_title") or mat.get("question") or "",
-            "ipa": mat.get("transcription") or "",
-            "right": correct_display,
-            "example_en": mat.get("example_target") or mat.get("tts_text") or "",
-            "example_ru": mat.get("example_translation") or mat.get("explanation_wrong") or "",
-            "tts_text": mat.get("tts_text") or mat.get("target_text") or correct_display,
-            "tip": (
-                "Нажми на связку ниже, чтобы послушать и закрепить"
-                if is_ru
-                else "Tap the pair below to listen and lock it in"
-            ),
-        }
-
     return {
         "is_correct": is_correct,
         "retry_allowed": False,
-        "scaffold_stage": 0 if is_correct else 3,
+        "scaffold_stage": 0,
         "correct_display": correct_display,
         "explanation_wrong": mat.get("explanation_wrong", "") if not is_correct else "",
-        "interactive_breakdown": interactive_breakdown,
+        "interactive_breakdown": None,
         "mastery_score": prog.mastery_score,
         "is_mastered": prog.is_mastered,
         "current_streak": user.current_streak,
