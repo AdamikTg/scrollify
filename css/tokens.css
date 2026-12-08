@@ -120,7 +120,7 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tabbar-height: 64px;
   --tabbar-bottom-gap: 14px;
-  --tabbar-clearance: calc(var(--tabbar-height) + var(--tabbar-bottom-gap) + var(--safe-bottom) + 12px);
+  --tabbar-clearance: calc(var(--tabbar-height) + var(--tabbar-bottom-gap) + var(--safe-bottom) + 18px);
   --app-max-width: 460px;
 
   /* Apple Fluid Interfaces Motion Curves */

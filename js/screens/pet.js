@@ -1,6 +1,6 @@
-import { api, haptic } from "../api.js?v=1796662179";
-import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796662179";
-import { escapeHtml, showToast } from "../vfx.js?v=1796662179";
+import { api, haptic } from "../api.js?v=1796738671";
+import { attachSafeImgFallback, buildFallbackSvgUrl } from "../icons.js?v=1796738671";
+import { escapeHtml, showToast } from "../vfx.js?v=1796738671";
 
 /**
  * Virtual Capybara Pet Screen (Premium-exclusive):
@@ -11,7 +11,7 @@ import { escapeHtml, showToast } from "../vfx.js?v=1796662179";
  * - 8 growth stages driven by educational XP & auto-feeding
  * - Shop with live try-on preview before purchase + Storage
  */
-const ASSET_VER = "35";
+const ASSET_VER = "36";
 
 /**
  * Pixel-calibrated per-item worn anchors in % of the 512x512 Capybara body wrap.
@@ -245,11 +245,11 @@ export async function renderPetScreen({ container, state, t, signal = undefined,
             <div class="pet-emotion-badge">${t("emo_" + pet.emotion)}</div>
             <div class="pet-top-actions">
               <button type="button" class="pet-side-btn" data-open-shop aria-label="${t("pet_shop")}">
-                <img src="./assets/pet/ui/shop_icon.png" alt="" class="pet-side-art" />
+                <img src="${withAssetVer("./assets/pet/ui/shop_icon.png")}" alt="" class="pet-side-art" />
                 <span>${t("pet_shop")}</span>
               </button>
               <button type="button" class="pet-side-btn" data-open-storage aria-label="${t("pet_storage")}">
-                <img src="./assets/pet/ui/storage_icon.png" alt="" class="pet-side-art" />
+                <img src="${withAssetVer("./assets/pet/ui/storage_icon.png")}" alt="" class="pet-side-art" />
                 <span>${t("pet_storage")}</span>
               </button>
             </div>

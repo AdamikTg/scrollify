@@ -383,13 +383,15 @@ html[data-theme="dark"] body.has-sheet-open .app-shell {
   border-radius: var(--radius-lg);
 }
 
-/* ---- Card Action Bar: 3 Minimalist #557DB5 Icons (Audio, 3-stage Hint, Save) ---- */
+/* ---- Card Action Bar: 3 Minimalist Icons (Audio, 3-stage Hint, Save) ---- */
 .card-actions {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 22px;
-  margin-top: 24px;
+  margin-top: 14px;
+  padding-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .card-action-btn {

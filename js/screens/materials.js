@@ -1,7 +1,7 @@
-import { api, haptic } from "../api.js?v=1796662179";
-import { speakText } from "../audio.js?v=1796662179";
-import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js?v=1796662179";
-import { escapeHtml } from "../vfx.js?v=1796662179";
+import { api, haptic } from "../api.js?v=1796738671";
+import { speakText } from "../audio.js?v=1796738671";
+import { attachSafeImgFallback, phIcon, topicIllustrationUrl } from "../icons.js?v=1796738671";
+import { escapeHtml } from "../vfx.js?v=1796738671";
 
 /**
  * Scrollify Sequential Learning Path ("Материалы"):
@@ -386,29 +386,49 @@ export async function renderMaterialsScreen({
       haptic("light");
 
       const rulesHtml = (gb.rules || [])
-        .map(
-          (r) => `
+        .map((r) => {
+          const chips = r.interactive_chips || [];
+          const cards = chips.length
+            ? chips.map((ch) => ({
+                left: ch.chip_label,
+                right: ch.example_en || ch.meaning,
+                sub: ch.example_ru || "",
+                tts: ch.tts_text || ch.example_en || ch.chip_label,
+              }))
+            : (r.table || []).map((row) => ({
+                left: row.left,
+                right: row.right,
+                sub: "",
+                tts: row.left,
+              }));
+          return `
           <div class="gb-rule-card">
             <div class="gb-rule-title">${escapeHtml(r.title)}</div>
             <p class="gb-rule-sum">${escapeHtml(r.summary)}</p>
-            <div class="lt-gram-table">
-              ${(r.table || [])
+            <div class="gb-phrase-grid">
+              ${cards
                 .map(
-                  (row) => `
-                <div class="lt-gram-row">
-                  <span class="lt-gram-left">${escapeHtml(row.left)}</span>
-                  <span class="lt-gram-arrow">${phIcon("arrowRight")}</span>
-                  <span class="lt-gram-right">${escapeHtml(row.right)}</span>
-                </div>`
+                  (c) => `
+                <button type="button" class="gb-phrase-btn" data-gb-tts="${escapeHtml(c.tts)}" data-gb-card>
+                  <span class="gb-phrase-copy">
+                    <span class="gb-phrase-en">${escapeHtml(c.left)}</span>
+                    <span class="gb-phrase-ru">${escapeHtml(c.right)}${c.sub ? ` · ${escapeHtml(c.sub)}` : ""}</span>
+                  </span>
+                  <span class="gb-phrase-ic">${phIcon("speakerHigh")}</span>
+                </button>`
                 )
                 .join("")}
             </div>
-            <div class="lt-tip-box" style="margin-top:10px">
-              <div class="lt-tip-icon">${phIcon("lightbulb")}</div>
-              <div class="lt-tip-text">${escapeHtml(r.contrast_tip || "")}</div>
-            </div>
-          </div>`
-        )
+            ${
+              r.contrast_tip
+                ? `<div class="lt-tip-box" style="margin-top:10px">
+                     <div class="lt-tip-icon">${phIcon("lightbulb")}</div>
+                     <div class="lt-tip-text">${escapeHtml(r.contrast_tip)}</div>
+                   </div>`
+                : ""
+            }
+          </div>`;
+        })
         .join("");
 
       const wordsHtml = (gb.words || [])
@@ -445,6 +465,11 @@ export async function renderMaterialsScreen({
       guideSheet.querySelector("[data-close-guide]")?.addEventListener("click", closeGuide);
       guideSheet.querySelectorAll("[data-gb-tts]").forEach((tb) => {
         tb.addEventListener("click", () => {
+          if (tb.hasAttribute("data-gb-card")) {
+            const parent = tb.closest(".gb-phrase-grid");
+            parent?.querySelectorAll("[data-gb-card]").forEach((c) => c.classList.toggle("is-active", c === tb));
+            haptic("selection");
+          }
           if (u.tts_enabled !== false) {
             speakText(tb.dataset.gbTts, targetLang, tb);
           }
