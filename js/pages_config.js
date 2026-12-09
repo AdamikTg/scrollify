@@ -1,2 +1,2 @@
-window.__SCROLLIFY_API_BASE__ = "https://c046645d556432.app.lhr.life";
+window.__SCROLLIFY_API_BASE__ = "https://cddce1251da1e7.app.lhr.life";
 window.__SCROLLIFY_ASSET_PREFIX__ = "./";
